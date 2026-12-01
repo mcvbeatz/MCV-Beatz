@@ -35,6 +35,7 @@ import "./app-shell.css";
 import "./menu-theme.css";
 import "./progression.css";
 import "./interface-update.css";
+import "./setup-screen.css";
 import {
   Combat,
   ELEMENTS,
@@ -316,7 +317,7 @@ function newGame() {
   formSignature = "";
   $("game-overlay").hidden = true;
   $("pause-btn").textContent = "Settings";
-  $("begin-btn").innerHTML = "Restart battle <span>→</span>";
+  $("begin-btn").innerHTML = "Restart Battle <span>→</span>";
   $("game").focus({ preventScroll: true });
   app?.start();
   enterImmersive();
@@ -1416,7 +1417,12 @@ function updateHUD() {
                                       : game.mode === "boss"
                                         ? "Last team standing wins. Friendly fire and fusion are off."
                                         : "Target lock and token fusion are automatic.";
-  if (game.finished && !game.celebrationRemaining && !shownResult) {
+  if (
+    !game.spectating &&
+    game.finished &&
+    !game.celebrationRemaining &&
+    !shownResult
+  ) {
     shownResult = true;
     releaseInput();
     $("game-overlay").hidden = false;
@@ -1445,7 +1451,7 @@ function frame(now) {
   if (
     started &&
     !paused &&
-    !game.finished &&
+    (!game.finished || game.spectating) &&
     app?.screen === "battle" &&
     !app?.slidesOpen &&
     !app?.settingsOpen &&

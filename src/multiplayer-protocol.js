@@ -102,7 +102,11 @@ export function packGame(game, graph = null) {
   for (let i = 0; i < nodes.length; i++) nodes[i] ??= null;
   return {
     mapState: game.map
-      ? { activeRoom: game.map.activeRoom, travelRooms: game.map.travelRooms }
+      ? {
+          activeRoom: game.map.activeRoom,
+          travelRooms: game.map.travelRooms,
+          courseWalls: game.map.courseWalls,
+        }
       : null,
     options: {
       mode: game.mode,
@@ -157,6 +161,7 @@ export function unpackGame(packet, previous = null) {
           value[key] = decode(v);
   });
   if (game.map && packet.mapState) Object.assign(game.map, packet.mapState);
+  game.map?.setWalls?.(packet.mapState?.courseWalls === true);
   return game;
 }
 export function resultFor(game, actor) {

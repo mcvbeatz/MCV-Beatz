@@ -77,7 +77,8 @@ for (const mode of [
         element: "fire",
         players: room.capacity,
         size: room.capacity / 2,
-        random: () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2 ** 32),
+        random: () =>
+          (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2 ** 32,
       });
       room.startBattle();
       await Promise.all(
@@ -121,7 +122,9 @@ for (const mode of [
         };
       });
       await a.waitForFunction(() => __app.lobby.prediction.presentation());
-      const before = await a.evaluate(() => __app.lobby.prediction.presentation());
+      const before = await a.evaluate(() =>
+        __app.lobby.prediction.presentation(),
+      );
       expect(before).not.toBeNull();
       await a.keyboard.down(key);
       await a.waitForTimeout(65);
@@ -197,7 +200,9 @@ test("new and legacy movement clients share a room; disabling prediction and rej
   }
 });
 
-test("developer URL comparison controls negotiation and shows diagnostics without a settings change", async ({ page }) => {
+test("developer URL comparison controls negotiation and shows diagnostics without a settings change", async ({
+  page,
+}) => {
   await open(page, "ffa", false, true, "?netdebug=1&prediction=0");
   await expect(page.locator("#network-debug")).toContainText("Prediction OFF");
   expect(await page.evaluate(() => __app.lobby.prediction.enabled)).toBe(false);
@@ -207,31 +212,67 @@ test("developer URL comparison controls negotiation and shows diagnostics withou
   await expect(page.locator("#network-debug")).toHaveCount(0);
 });
 
-test("authoritative knockback, teleport, death and form changes reset local presentation under delayed delivery", async ({ page }) => {
+test("confirmed knockback predicts smoothly while teleport, death and forms reset under delayed delivery", async ({
+  page,
+}) => {
   await open(page, "ffa");
-  const room = service.rooms.get(await page.evaluate(() => __app.lobby.state.roomId));
-  room.preparedGame = new Combat({ mode: "ffa", players: 4, element: "fire", mapId: "classic", random: () => 0.2 });
+  const room = service.rooms.get(
+    await page.evaluate(() => __app.lobby.state.roomId),
+  );
+  room.preparedGame = new Combat({
+    mode: "ffa",
+    players: 4,
+    element: "fire",
+    mapId: "classic",
+    random: () => 0.2,
+  });
   room.startBattle();
-  await page.waitForFunction(() => __app.lobby.state.phase === "battle" && __app.lobby.prediction.presentation());
+  await page.waitForFunction(
+    () =>
+      __app.lobby.state.phase === "battle" &&
+      __app.lobby.prediction.presentation(),
+  );
   const actor = room.game.player;
   actor.knockX = 160;
-  await page.waitForFunction(() => __arena.game.player.knockX > 10 && __app.lobby.prediction.presentation() === null);
+  await page.waitForFunction(
+    () =>
+      __arena.game.player.knockX > 10 &&
+      __app.lobby.prediction.presentation() !== null,
+  );
   actor.knockX = actor.knockY = 0;
   actor.x = 400;
   actor.y = 300;
   actor.teleportArrival = 0.6;
-  await page.waitForFunction(() => __arena.game.player.teleportArrival > 0 && __app.lobby.prediction.presentation() === null);
+  await page.waitForFunction(
+    () =>
+      __arena.game.player.teleportArrival > 0 &&
+      __app.lobby.prediction.presentation() === null,
+  );
   expect(await page.evaluate(() => __app.lobby.prediction.state.x)).toBe(400);
   actor.alive = false;
   actor.ghost = false;
-  await page.waitForFunction(() => !__arena.game.player.alive && __app.lobby.prediction.presentation() === null);
+  await page.waitForFunction(
+    () =>
+      !__arena.game.player.alive &&
+      __app.lobby.prediction.presentation() === null,
+  );
   actor.alive = true;
   actor.hp = actor.maxHp;
   actor.teleportArrival = 0;
   actor.element = "air";
   actor.parts = ["air"];
   actor.vx = actor.vy = 0;
-  await page.waitForFunction(() => __app.lobby.prediction.state?.element === "air" && __app.lobby.prediction.presentation());
-  expect(await page.evaluate(() => __app.lobby.prediction.history.length)).toBeLessThan(12);
-  expect(await page.evaluate(() => __app.lobby.prediction.state.hp === __arena.game.player.hp)).toBe(true);
+  await page.waitForFunction(
+    () =>
+      __app.lobby.prediction.state?.element === "air" &&
+      __app.lobby.prediction.presentation(),
+  );
+  expect(
+    await page.evaluate(() => __app.lobby.prediction.history.length),
+  ).toBeLessThan(12);
+  expect(
+    await page.evaluate(
+      () => __app.lobby.prediction.state.hp === __arena.game.player.hp,
+    ),
+  ).toBe(true);
 });

@@ -25,7 +25,7 @@ export function lobbyTeamCounts(mode, capacity, members) {
 export function renderLobbyTeams(root, state, userId, onTeam) {
   const me = state.members.find((m) => m.id === userId);
   const teams = state.teams || [];
-  root.hidden = state.phase !== "lobby" || !teams.length;
+  root.hidden = !me || state.phase !== "lobby" || !teams.length;
   if (root.hidden) return;
   const signature = JSON.stringify([state.roomId, me?.team, teams]);
   if (root.dataset.signature === signature) return;

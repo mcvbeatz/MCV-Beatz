@@ -121,25 +121,48 @@ test("Leave is prominent from battle start and returns to the same setup before 
   await expect(page.locator("#setup-mode-title")).toHaveText("Fused II Duel");
   await expect(page.locator("#resume-btn")).toBeHidden();
 });
-test("element cards keep identical proportions across orientation changes", async ({
+test("element cards adapt to orientation without stretching artwork or losing selection", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await ready(page);
   await page.evaluate(() => __app.chooseMode("fused3"));
-  const portrait = await page
-    .locator("[data-element]")
-    .first()
-    .evaluate((e) => ({ w: e.offsetWidth, h: e.offsetHeight }));
+  await page.locator('[data-element="demonic"]').click();
+  const measure = () =>
+    page.locator("#element-grid .element-option").evaluateAll((nodes) =>
+      nodes.map((e) => {
+        const art = e.querySelector("canvas");
+        return {
+          w: e.offsetWidth,
+          h: e.offsetHeight,
+          aw: art.offsetWidth,
+          ah: art.offsetHeight,
+          fits: e.scrollHeight <= e.clientHeight + 1,
+        };
+      }),
+    );
+  const portrait = await measure();
   await page.evaluate(() => __app.show("settings"));
   await page.locator("#orientation-setting").selectOption("landscape");
-  await page.evaluate(() => __app.chooseMode("fused3"));
-  const landscape = await page
-    .locator("[data-element]")
-    .first()
-    .evaluate((e) => ({ w: e.offsetWidth, h: e.offsetHeight }));
-  expect(landscape).toEqual(portrait);
-  expect(landscape).toEqual({ w: 120, h: 112 });
+  await page.evaluate(() => __app.show("setup"));
+  await expect(page.locator("#profile-name")).toHaveText("Demonic");
+  const landscape = await measure();
+  for (const cards of [portrait, landscape]) {
+    for (const card of cards) {
+      expect(card).toEqual(cards[0]);
+      expect(card.aw).toBe(card.ah);
+      expect(card.aw).toBeGreaterThanOrEqual(44);
+      expect(card.w).toBeGreaterThanOrEqual(card.aw);
+      expect(card.fits).toBe(true);
+    }
+  }
+  // Wider cards in landscape are deliberate; returning restores the portrait geometry.
+  expect(landscape[0].w).toBeGreaterThan(portrait[0].w);
+  await page.evaluate(() => __app.show("settings"));
+  await page.locator("#orientation-setting").selectOption("portrait");
+  await page.evaluate(() => __app.show("setup"));
+  expect(await measure()).toEqual(portrait);
+  await expect(page.locator("#profile-name")).toHaveText("Demonic");
 });
 test("portrait separates controls, zooms fighters and follows the player while clamping the map", async ({
   page,

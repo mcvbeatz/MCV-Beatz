@@ -1,3 +1,5 @@
+import { assignDifficulty, difficultyFromStats } from "./ai-difficulty.js";
+import { MAX_SPECTATORS } from "./lobby-status.js";
 import {
   acceptMovement,
   neutralMovement,
@@ -32,6 +34,8 @@ export class LobbyRoom {
     this.mode = mode;
     this.now = now;
     this.members = new Map();
+    this.spectators = new Map();
+    this.rejoinReservations = new Map();
     this.order = 0;
     this.capacity = lobbySizes(mode).at(-1);
     this.phase = "lobby";
@@ -79,10 +83,10 @@ export class LobbyRoom {
       for (const m of this.members.values()) this.applyMember(m);
     }
   }
-  createLobby() {
-    this.game = new Combat({ mode: "duel", mapId: "classic" });
-    this.game.lobby = true;
-    this.game.fighters = Array.from({ length: this.capacity }, (_, i) =>
+  makeLobbyGame() {
+    const game = new Combat({ mode: "duel", mapId: "classic" });
+    game.lobby = true;
+    game.fighters = Array.from({ length: this.capacity }, (_, i) =>
       makeFighter(
         `seat-${i}`,
         forcedLobbyElement(this.mode) || BASE_FORMS[i % 6],
@@ -91,23 +95,31 @@ export class LobbyRoom {
         260 + Math.floor(i / 5) * 155,
       ),
     );
-    this.game.fighters.forEach((a, i) => (a.displayName = `AI ${i + 1}`));
-    this.game.player = this.game.fighters[0];
-    this.game.humanInputs = new Map();
+    game.fighters.forEach((a, i) => (a.displayName = `AI ${i + 1}`));
+    game.player = game.fighters[0];
+    game.humanInputs = new Map();
+    return game;
+  }
+  createLobby() {
+    this.game = this.waitingGame || this.makeLobbyGame();
+    this.waitingGame = null;
     this.phase = "lobby";
     this.deadline = null;
     for (const m of this.members.values()) {
       m.ready = false;
+      m.resultsDone = false;
+      m.actorId = null;
       this.applyMember(m);
     }
+    this.promoteSpectators();
     this.refreshWar();
   }
-  applyMember(m) {
-    const a = this.game.fighters[m.seat];
+  applyMember(m, game = this.game, force = false) {
+    const a = game.fighters[m.seat];
     if (!a) return;
     a.displayName = m.name;
     a.cosmetics = m.cosmetics || {};
-    if (this.phase === "lobby" || this.phase === "countdown")
+    if (force || this.phase === "lobby" || this.phase === "countdown")
       Object.assign(
         a,
         makeFighter(
@@ -124,7 +136,92 @@ export class LobbyRoom {
         },
       );
   }
-  join(id, name, element = "fire", cosmetics = {}, { guest = false } = {}) {
+  get spectatorOccupancy() {
+    return (
+      this.spectators.size +
+      [...this.rejoinReservations.values()].filter(
+        (r) => r.watcher && r.until > this.now(),
+      ).length
+    );
+  }
+  canResume(id) {
+    const r = this.rejoinReservations.get(id);
+    return !!(
+      r &&
+      r.until > this.now() &&
+      (r.watcher || (r.roundId === this.roundId && this.phase === "battle"))
+    );
+  }
+  spectate(id, name, element, cosmetics, options = {}) {
+    if (this.members.has(id)) return this.members.get(id);
+    if (this.spectators.has(id)) return this.spectators.get(id);
+    const reservation = this.rejoinReservations.get(id);
+    if (reservation?.watcher && reservation.until > this.now()) {
+      this.rejoinReservations.delete(id);
+      this.spectators.set(id, reservation.watcher);
+      if (this.phase === "lobby") this.promoteSpectators();
+      return this.members.get(id) || reservation.watcher;
+    }
+    if (
+      reservation &&
+      reservation.until > this.now() &&
+      reservation.roundId === this.roundId &&
+      this.phase === "battle"
+    ) {
+      this.members.set(id, reservation.member);
+      this.rejoinReservations.delete(id);
+      const actor = this.game.fighters.find(
+        (a) => a.id === reservation.member.actorId,
+      );
+      if (actor) {
+        actor.displayName = reservation.member.name;
+        actor.cosmetics = reservation.member.cosmetics;
+      }
+      return reservation.member;
+    }
+    if (this.spectatorOccupancy >= MAX_SPECTATORS)
+      throw new Error("The spectator queue is full.");
+    const watcher = {
+      id,
+      name: String(name || "Player").slice(0, 24),
+      element: BASE_FORMS.includes(element) ? element : "fire",
+      cosmetics: cleanCosmetics(cosmetics),
+      guest: !!options.guest,
+      difficulty: difficultyFromStats(options.stats),
+      order: this.order++,
+      spectator: true,
+    };
+    this.spectators.set(id, watcher);
+    if (this.phase === "lobby") this.promoteSpectators();
+    return this.members.get(id) || watcher;
+  }
+  promoteSpectators() {
+    if (this.phase !== "lobby") return;
+    for (const watcher of [...this.spectators.values()].sort(
+      (a, b) => a.order - b.order,
+    )) {
+      if (this.members.size >= this.capacity) break;
+      this.spectators.delete(watcher.id);
+      const m = this.join(
+        watcher.id,
+        watcher.name,
+        watcher.element,
+        watcher.cosmetics,
+        { guest: watcher.guest },
+      );
+      m.difficulty = watcher.difficulty;
+    }
+  }
+  get population() {
+    return this.members.size + this.spectators.size;
+  }
+  join(
+    id,
+    name,
+    element = "fire",
+    cosmetics = {},
+    { guest = false, stats = null } = {},
+  ) {
     if (this.members.has(id)) return this.members.get(id);
     if (this.phase !== "lobby" || this.members.size >= this.capacity)
       throw new Error("This lobby is full or its round has started.");
@@ -134,6 +231,7 @@ export class LobbyRoom {
     const member = {
       id,
       guest,
+      difficulty: guest ? "easy" : difficultyFromStats(stats),
       name: String(name || "Player").slice(0, 24),
       element: BASE_FORMS.includes(element) ? element : "fire",
       cosmetics: cleanCosmetics(cosmetics),
@@ -148,10 +246,23 @@ export class LobbyRoom {
     this.refreshWar();
     return member;
   }
-  leave(id) {
+  leave(id, { reconnect = false } = {}) {
+    const watcher = this.spectators.get(id);
+    if (watcher) {
+      this.spectators.delete(id);
+      if (reconnect)
+        this.rejoinReservations.set(id, { watcher, until: this.now() + 60000 });
+      return;
+    }
     const m = this.members.get(id);
     if (!m) return;
     this.members.delete(id);
+    if (reconnect && this.phase === "battle")
+      this.rejoinReservations.set(id, {
+        member: { ...m, input: { x: 0, y: 0 }, lastInput: 0 },
+        roundId: this.roundId,
+        until: this.now() + 60000,
+      });
     const actor = ["lobby", "countdown"].includes(this.phase)
       ? this.game.fighters[m.seat]
       : this.game.fighters.find((a) => a.id === m.actorId);
@@ -174,6 +285,7 @@ export class LobbyRoom {
         this.game.matchStats = this.game.sessionActors.get(next.id).stats;
       }
     }
+    this.promoteSpectators();
     this.refreshWar();
     // Countdown cancellation prevents a new captain inheriting an unexpected start.
     if (this.phase === "countdown") {
@@ -184,9 +296,25 @@ export class LobbyRoom {
   command(id, message) {
     const m = this.members.get(id);
     if (!m) return;
+    if (message.kind === "resultsDone" && this.phase === "results") {
+      m.resultsDone = true;
+      m.input = { x: 0, y: 0 };
+      m.lastInput = 0;
+      neutralMovement(m);
+      if (!this.waitingGame) {
+        this.waitingGame = this.makeLobbyGame();
+        for (const member of this.members.values())
+          this.applyMember(member, this.waitingGame, true);
+      }
+      return;
+    }
+    const targetGame =
+      this.phase === "results" && m.resultsDone ? this.waitingGame : this.game;
     const a =
-      this.game.fighters.find((a) => a.id === m.actorId) ||
-      this.game.fighters[m.seat];
+      this.phase === "results" && m.resultsDone
+        ? targetGame?.fighters[m.seat]
+        : this.game.fighters.find((a) => a.id === m.actorId) ||
+          this.game.fighters[m.seat];
     if (message.kind === "neutral") {
       neutralMovement(m);
       m.input = { x: 0, y: 0 };
@@ -385,6 +513,7 @@ export class LobbyRoom {
     this.game.player = roster[this.members.get(this.captain)?.seat || 0];
     beginStatistics(this.game);
     this.game.humanInputs = new Map();
+    assignDifficulty(this.game, this.members.values());
     this.phase = "battle";
     this.roundId = crypto.randomUUID();
     this.deadline = null;
@@ -393,16 +522,34 @@ export class LobbyRoom {
   tick(dt) {
     const now = this.now(),
       g = this.game;
+    for (const [id, r] of this.rejoinReservations)
+      if (r.until <= now || (!r.watcher && r.roundId !== this.roundId))
+        this.rejoinReservations.delete(id);
     if (this.phase === "countdown" && now >= this.deadline) {
       this.startBattle();
       return;
     }
-    if (this.phase === "results" && now >= this.deadline) {
+    if (
+      this.phase === "results" &&
+      (now >= this.deadline ||
+        [...this.members.values()].every((m) => m.resultsDone))
+    ) {
       this.preparedGame = null;
       this.createLobby();
       return;
     }
     g.humanInputs = new Map();
+    if (this.waitingGame)
+      for (const m of this.members.values())
+        if (m.resultsDone) {
+          const input = now - m.lastInput > 500 ? { x: 0, y: 0 } : m.input;
+          this.waitingGame.move(
+            this.waitingGame.fighters[m.seat],
+            input.x,
+            input.y,
+            dt,
+          );
+        }
     for (const m of this.members.values()) {
       const a =
         this.phase === "lobby" || this.phase === "countdown"
@@ -451,6 +598,10 @@ export class LobbyRoom {
       mode: this.mode,
       nextMapId: this.preparedGame?.mapId,
       capacity: this.capacity,
+      spectators: [...this.spectators.values()].map(
+        ({ difficulty, ...m }, i) => ({ ...m, queuePosition: i + 1 }),
+      ),
+      waitingGame: this.waitingGame ? packGame(this.waitingGame) : null,
       teams: lobbyTeamCounts(this.mode, this.capacity, this.members.values()),
       phase: this.phase,
       captain: this.captain,
@@ -459,7 +610,7 @@ export class LobbyRoom {
       roundId: this.roundId,
       sequence: this.sequence,
       members: [...this.members.values()].map(
-        ({ input, lastInput, moveState, ...m }) => ({
+        ({ input, lastInput, moveState, difficulty, ...m }) => ({
           ...m,
           team: lobbyTeam(this.mode, m.seat),
           element: this.memberElement(m),

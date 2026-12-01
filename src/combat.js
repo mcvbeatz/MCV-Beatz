@@ -1,3 +1,4 @@
+import { waitForDecision } from "./ai-difficulty.js";
 import { integrateMovement } from "./movement-physics.js";
 export { FLOOD_WATER_SPEED } from "./movement-physics.js";
 import {
@@ -863,6 +864,10 @@ export class Combat {
     );
   }
   move(a, dx, dy, dt) {
+    if (a.aiSteeringCache) {
+      a.aiSteeringCache.x = dx;
+      a.aiSteeringCache.y = dy;
+    }
     const old = { x: a.x, y: a.y };
     if (!integrateMovement(this, a, dx, dy, dt)) return;
     if (checkWarChasms(this, a, old)) return;
@@ -2678,6 +2683,7 @@ export class Combat {
     return true;
   }
   ai(a, dt) {
+    if (waitForDecision(this, a, dt)) return;
     if (zombieAI(this, a, dt)) return;
     if (this.mode === "gridiron") return gridironAI(this, a, dt);
     if (this.mode === "turnpike") return raceAI(this, a, dt);

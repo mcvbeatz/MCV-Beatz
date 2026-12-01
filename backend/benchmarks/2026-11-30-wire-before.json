@@ -1,0 +1,395 @@
+{
+  "date": "2026-11-30T23:30:25.587Z",
+  "node": "v24.19.0",
+  "seconds": 8,
+  "results": [
+    {
+      "name": "1v1",
+      "mode": "ffa",
+      "players": 2,
+      "prediction": true,
+      "transport": "delta",
+      "compression": true,
+      "compressionLevel": 6,
+      "report": {
+        "seconds": 8.000901229,
+        "playerSeconds": 16.020000000000024,
+        "roomSeconds": 8.010000000000012,
+        "snapshots": 81,
+        "serializedBytes": 283856,
+        "deltaFrames": 162,
+        "wireBytes": 44120,
+        "roomWireBytes": 44120,
+        "timings": {
+          "combatMs": {
+            "count": 242,
+            "mean": 0.06573770661156014,
+            "p95": 0.11409199999980046,
+            "max": 0.4305770000009943
+          },
+          "packMs": {
+            "count": 81,
+            "mean": 0.09211461728386613,
+            "p95": 0.1307070000002568,
+            "max": 0.17223899999953574
+          },
+          "encodeMs": {
+            "count": 81,
+            "mean": 0.2213205432098737,
+            "p95": 0.30412799999976414,
+            "max": 0.7538230000000112
+          },
+          "fullSnapshotBytes": {
+            "count": 81,
+            "mean": 6910.7037037037035,
+            "p95": 7438,
+            "max": 7755
+          },
+          "snapshotBytes": {
+            "count": 162,
+            "mean": 1752.1975308641975,
+            "p95": 2133,
+            "max": 2822
+          },
+          "tickMs": {
+            "count": 242,
+            "mean": 0.21647207024791384,
+            "p95": 0.6361670000001141,
+            "max": 1.1667039999992994
+          },
+          "sendCompletionMs": {
+            "count": 162,
+            "mean": 0.3080561604938451,
+            "p95": 0.4994110000006913,
+            "max": 0.9847409999997581
+          }
+        },
+        "wireBytesPerPlayerMinute": 165243.44569288363,
+        "snapshotsPerSecond": 10.112359550561782,
+        "cpuMs": 161.974,
+        "cpuMsPerSecond": 20.244469387137336,
+        "eventLoopUtilization": 0.013084416623466712,
+        "eventLoopDelayMs": {
+          "mean": 20.07097632160804,
+          "p95": 20.725759,
+          "max": 21.020671
+        }
+      },
+      "fighters": 2,
+      "phase": "battle",
+      "client": {
+        "snapshotBytes": {
+          "count": 81,
+          "mean": 1752.1975308641975,
+          "p95": 2133
+        },
+        "wireSnapshotBytes": {
+          "count": 81,
+          "mean": 272.14814814814815,
+          "p95": 364
+        },
+        "snapshotIntervalMs": {
+          "count": 80,
+          "mean": 99.29685505,
+          "p95": 100.32789000000048
+        },
+        "websocketRttMs": {
+          "count": 16,
+          "mean": 0.2063665624999942,
+          "p95": 0.4256199999999808
+        }
+      }
+    },
+    {
+      "name": "4v4",
+      "mode": "tdm",
+      "players": 8,
+      "prediction": true,
+      "transport": "delta",
+      "compression": true,
+      "compressionLevel": 6,
+      "report": {
+        "seconds": 8.000961981,
+        "playerSeconds": 64.02400000000007,
+        "roomSeconds": 8.003000000000009,
+        "snapshots": 81,
+        "serializedBytes": 2925056,
+        "deltaFrames": 648,
+        "wireBytes": 476264,
+        "roomWireBytes": 476264,
+        "timings": {
+          "combatMs": {
+            "count": 242,
+            "mean": 0.1262949008264457,
+            "p95": 0.3317489999999452,
+            "max": 0.6923710000000938
+          },
+          "packMs": {
+            "count": 81,
+            "mean": 0.20164534567903716,
+            "p95": 0.31577500000003056,
+            "max": 0.7415550000005169
+          },
+          "encodeMs": {
+            "count": 81,
+            "mean": 0.4464359876543189,
+            "p95": 0.5898270000002412,
+            "max": 2.21556099999907
+          },
+          "fullSnapshotBytes": {
+            "count": 81,
+            "mean": 22160.493827160495,
+            "p95": 24467,
+            "max": 25687
+          },
+          "snapshotBytes": {
+            "count": 648,
+            "mean": 4513.975308641975,
+            "p95": 6189,
+            "max": 9920
+          },
+          "tickMs": {
+            "count": 242,
+            "mean": 0.4351571652892605,
+            "p95": 1.339082999999846,
+            "max": 2.991807999998855
+          },
+          "sendCompletionMs": {
+            "count": 648,
+            "mean": 0.68176976697533,
+            "p95": 1.238282000000254,
+            "max": 3.0952729999999065
+          }
+        },
+        "wireBytesPerPlayerMinute": 446330.1262026735,
+        "snapshotsPerSecond": 10.121204548294378,
+        "cpuMs": 389.468,
+        "cpuMsPerSecond": 48.677646628602325,
+        "eventLoopUtilization": 0.027322006967159744,
+        "eventLoopDelayMs": {
+          "mean": 20.074187256281405,
+          "p95": 20.676607,
+          "max": 22.052863
+        }
+      },
+      "fighters": 8,
+      "phase": "battle",
+      "client": {
+        "snapshotBytes": {
+          "count": 81,
+          "mean": 4513.975308641975,
+          "p95": 6189
+        },
+        "wireSnapshotBytes": {
+          "count": 81,
+          "mean": 734.925925925926,
+          "p95": 1075
+        },
+        "snapshotIntervalMs": {
+          "count": 80,
+          "mean": 99.20791021249997,
+          "p95": 100.76075299999866
+        },
+        "websocketRttMs": {
+          "count": 16,
+          "mean": 0.39070300000003044,
+          "p95": 1.9474879999997938
+        }
+      }
+    },
+    {
+      "name": "5v5",
+      "mode": "war",
+      "players": 10,
+      "prediction": true,
+      "transport": "delta",
+      "compression": true,
+      "compressionLevel": 6,
+      "report": {
+        "seconds": 8.000673637,
+        "playerSeconds": 80.08999999999988,
+        "roomSeconds": 8.00900000000001,
+        "snapshots": 81,
+        "serializedBytes": 4415210,
+        "deltaFrames": 810,
+        "wireBytes": 762972,
+        "roomWireBytes": 762972,
+        "timings": {
+          "combatMs": {
+            "count": 242,
+            "mean": 0.12715086363641603,
+            "p95": 0.250014000000192,
+            "max": 0.9938940000001821
+          },
+          "packMs": {
+            "count": 81,
+            "mean": 0.21269304938269995,
+            "p95": 0.3206419999987702,
+            "max": 0.607082999999875
+          },
+          "encodeMs": {
+            "count": 81,
+            "mean": 0.4948635432099,
+            "p95": 0.7022560000004887,
+            "max": 1.1945460000006278
+          },
+          "fullSnapshotBytes": {
+            "count": 81,
+            "mean": 28201.728395061727,
+            "p95": 30722,
+            "max": 32750
+          },
+          "snapshotBytes": {
+            "count": 810,
+            "mean": 5450.876543209876,
+            "p95": 7481,
+            "max": 12252
+          },
+          "tickMs": {
+            "count": 242,
+            "mean": 0.4627419917355142,
+            "p95": 1.3183619999999792,
+            "max": 2.612567999998646
+          },
+          "sendCompletionMs": {
+            "count": 810,
+            "mean": 0.7621850024691266,
+            "p95": 1.6136260000002949,
+            "max": 2.4316460000000006
+          }
+        },
+        "wireBytesPerPlayerMinute": 571585.9657884889,
+        "snapshotsPerSecond": 10.113622175053054,
+        "cpuMs": 434.069,
+        "cpuMsPerSecond": 54.25405655751285,
+        "eventLoopUtilization": 0.02781312580249034,
+        "eventLoopDelayMs": {
+          "mean": 20.100712463476068,
+          "p95": 20.758527,
+          "max": 26.427391
+        }
+      },
+      "fighters": 10,
+      "phase": "battle",
+      "client": {
+        "snapshotBytes": {
+          "count": 81,
+          "mean": 5450.876543209876,
+          "p95": 7481
+        },
+        "wireSnapshotBytes": {
+          "count": 81,
+          "mean": 941.9012345679013,
+          "p95": 1422
+        },
+        "snapshotIntervalMs": {
+          "count": 80,
+          "mean": 99.28652192499999,
+          "p95": 100.4884290000009
+        },
+        "websocketRttMs": {
+          "count": 16,
+          "mean": 0.22346599999946193,
+          "p95": 0.9787919999980659
+        }
+      }
+    },
+    {
+      "name": "Zombies",
+      "mode": "zombies",
+      "players": 8,
+      "prediction": true,
+      "transport": "delta",
+      "compression": true,
+      "compressionLevel": 6,
+      "report": {
+        "seconds": 8.000958969000001,
+        "playerSeconds": 64.00000000000006,
+        "roomSeconds": 8.000000000000007,
+        "snapshots": 80,
+        "serializedBytes": 23986432,
+        "deltaFrames": 640,
+        "wireBytes": 5150024,
+        "roomWireBytes": 5150024,
+        "timings": {
+          "combatMs": {
+            "count": 241,
+            "mean": 1.8467728962655579,
+            "p95": 5.4963229999998475,
+            "max": 47.357612999999674
+          },
+          "tickMs": {
+            "count": 241,
+            "mean": 3.662464730290562,
+            "p95": 9.924430999999913,
+            "max": 47.36382300000014
+          },
+          "packMs": {
+            "count": 80,
+            "mean": 1.3441862874999344,
+            "p95": 2.3544999999999163,
+            "max": 7.522289000000001
+          },
+          "encodeMs": {
+            "count": 80,
+            "mean": 3.1487323374999336,
+            "p95": 4.875338000000738,
+            "max": 9.283805999999913
+          },
+          "fullSnapshotBytes": {
+            "count": 80,
+            "mean": 219524.0875,
+            "p95": 220712,
+            "max": 220913
+          },
+          "snapshotBytes": {
+            "count": 640,
+            "mean": 37478.8,
+            "p95": 48040,
+            "max": 50112
+          },
+          "sendCompletionMs": {
+            "count": 640,
+            "mean": 2.1571666937500025,
+            "p95": 3.546937000000071,
+            "max": 10.427354000000378
+          }
+        },
+        "wireBytesPerPlayerMinute": 4828147.499999995,
+        "snapshotsPerSecond": 9.999999999999991,
+        "cpuMs": 1886.628,
+        "cpuMsPerSecond": 235.8002343606319,
+        "eventLoopUtilization": 0.13131441053355025,
+        "eventLoopDelayMs": {
+          "mean": 20.488902745501285,
+          "p95": 24.395775,
+          "max": 50.462719
+        }
+      },
+      "fighters": 110,
+      "phase": "battle",
+      "client": {
+        "snapshotBytes": {
+          "count": 80,
+          "mean": 37478.8,
+          "p95": 48040
+        },
+        "wireSnapshotBytes": {
+          "count": 80,
+          "mean": 8046.8625,
+          "p95": 9788
+        },
+        "snapshotIntervalMs": {
+          "count": 79,
+          "mean": 99.49679196202528,
+          "p95": 108.57997199999954
+        },
+        "websocketRttMs": {
+          "count": 16,
+          "mean": 1.1311643749997984,
+          "p95": 14.823105000003125
+        }
+      }
+    }
+  ]
+}

@@ -1,5 +1,10 @@
 # Movement prediction — implementation and approval guide
 
+> This document records the original prediction release. For v0.68.0 confirmed
+> knockback/dash prediction, stale-frame holding, racing walls and current limits,
+> see [ONLINE-ENHANCEMENTS.md](ONLINE-ENHANCEMENTS.md). Its behavior table supersedes
+> the original burst/knockback fallback descriptions below.
+
 **Deployment approved by the owner on 2026-11-24.** The implementation was reviewed as commit `dfbb981`. The approval authorizes publishing the source and Pages client. Confirm the running Render version with `/health` as described below; a Git push alone is not proof that Render has finished deploying.
 
 ## Architecture and authority

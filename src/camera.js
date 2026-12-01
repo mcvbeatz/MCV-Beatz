@@ -71,9 +71,15 @@ export function cameraView(
 export function updateRespawnCamera(game, dt, input) {
   const a = game.player;
   const canSpectate =
+    game.spectating ||
     a.respawnAt > game.time ||
     ["boss", "gauntlet-team", "zombies"].includes(game.mode);
-  if (game.finished || a.alive || a.ghost || !canSpectate) {
+  if (
+    (!game.spectating && game.finished) ||
+    a.alive ||
+    a.ghost ||
+    !canSpectate
+  ) {
     game.spectatorFocus = null;
     return;
   }

@@ -129,7 +129,7 @@ export function createApp(api) {
     api.releaseInput();
   }
   lastResultsButton.onclick = () => {
-    if (!lastSession || lobby?.state?.phase !== "lobby") return;
+    if (!lastSession || !api.game().lobby) return;
     api.releaseInput();
     lastResultsPanel.hidden = false;
     lastResultsPanel.innerHTML =
@@ -171,6 +171,7 @@ export function createApp(api) {
     delete lobbyPanel.dataset.tab;
     delete document.body.dataset.lobby;
     $("overlay-play").disabled = false;
+    document.body.dataset.spectating = "false";
     api.releaseInput();
   }
   function roomProfile() {
@@ -296,29 +297,46 @@ export function createApp(api) {
   function receiveLobby(state, client, profile) {
     if (lobby !== client) return;
     client.mode = state.mode;
-    const member = state.members.find((m) => m.id === client.userId);
+    const member =
+      state.members.find((m) => m.id === client.userId) ||
+      state.spectators?.find((m) => m.id === client.userId);
     if (!member) return;
     const old = api.game();
     const presentation = old.networked ? samplePresentation(old) : null;
     const localFocus =
       old.networked && !old.player.alive ? old.spectatorFocus : null;
-    const g = unpackGame(state.game, old.networked ? old : null);
+    const earlyLobby =
+      state.phase === "results" && member.resultsDone && state.waitingGame;
+    const g = unpackGame(earlyLobby || state.game, old.networked ? old : null);
     g.presentationFrom = presentation;
     g.presentationAt = performance.now();
-    const waiting = ["lobby", "countdown"].includes(state.phase);
-    g.player = waiting
-      ? g.fighters[member.seat]
-      : g.fighters.find((a) => a.id === member.actorId);
+    const waiting =
+      !!earlyLobby || ["lobby", "countdown"].includes(state.phase);
+    g.spectating = !!member.spectator;
+    g.player = member.spectator
+      ? {
+          ...g.fighters[0],
+          id: "spectator-view",
+          alive: false,
+          ghost: false,
+          hp: 0,
+          displayName: "Spectating",
+          respawnAt: Infinity,
+        }
+      : waiting
+        ? g.fighters[member.seat]
+        : g.fighters.find((a) => a.id === member.actorId);
     if (!g.player) return;
     g.spectatorFocus = !g.player.alive ? localFocus : null;
     g.networked = true;
     g.lobby = waiting;
+    if (member.spectator) client.prediction.clear();
     client.prediction.reconcile(
       g,
       member.movementAck,
-      `${state.roomId}:${state.roundId}:${state.phase}:${member.seat}`,
+      `${state.roomId}:${state.roundId}:${state.phase}:${member.seat}:${!!earlyLobby}`,
     );
-    g.localPrediction = client.prediction;
+    g.localPrediction = member.spectator ? null : client.prediction;
 
     g.networkCommand = (message) => client.send(message);
     g.update = (dt, input) => {
@@ -332,7 +350,8 @@ export function createApp(api) {
     g.advanceCelebration = () => {};
     // Local controls express actions; only the room server changes gameplay state.
     g.strike = () => {
-      if (performance.now() - (client.lastStrike || 0) < 80) return;
+      if (member.spectator || performance.now() - (client.lastStrike || 0) < 80)
+        return;
       client.lastStrike = performance.now();
       client.send({ kind: "strike" });
     };
@@ -344,8 +363,10 @@ export function createApp(api) {
       teleport: "teleport",
       placeChasm: "chasm",
     }))
-      g[method] = (_actor, ...args) => client.send({ kind, args });
-    g.chooseReward = (id) => client.send({ kind: "reward", args: [id] });
+      g[method] = (_actor, ...args) =>
+        !member.spectator && client.send({ kind, args });
+    g.chooseReward = (id) =>
+      !member.spectator && client.send({ kind: "reward", args: [id] });
     if (g.sessionActors) {
       for (const row of g.sessionActors.values())
         row.isPlayer = row.id === g.player.id;
@@ -366,16 +387,23 @@ export function createApp(api) {
       !old.networked;
     if (screen !== "battle") setScreen("battle");
     api.receiveGame(g, fresh);
-    lastResultsButton.hidden = state.phase !== "lobby" || !lastSession;
-    if (state.phase !== "lobby" && !lastResultsPanel.hidden) closeLastResults();
+    lastResultsButton.hidden =
+      !(state.phase === "lobby" || earlyLobby) || !lastSession;
+    if ((!waiting || state.phase === "countdown") && !lastResultsPanel.hidden)
+      closeLastResults();
     document.body.dataset.lobby = String(waiting);
+    document.body.dataset.spectating = String(!!member.spectator);
     lobbyControls.hidden = lobbyStatus.hidden = !waiting;
     if (!waiting) lobbyPanel.hidden = true;
     renderLobbyTeams(lobbyTeams, state, client.userId, (team) => {
       api.releaseInput();
       client.send({ kind: "team", team });
     });
-    if (state.phase === "battle" && lobbyRound !== state.roundId) {
+    if (
+      !member.spectator &&
+      state.phase === "battle" &&
+      lobbyRound !== state.roundId
+    ) {
       lobbyRound = state.roundId;
       start();
       matchTicket.id = member.matchId;
@@ -388,7 +416,13 @@ export function createApp(api) {
         true,
       );
     }
-    if (waiting) {
+    if (member.spectator) {
+      matchTicket = null;
+      lobbyPanel.hidden = lobbyControls.hidden = true;
+      lobbyStatus.hidden = false;
+      lobbyStatus.textContent = `${MODES[state.mode].name} · Spectating · Queue ${member.queuePosition} · You’ll join when a seat opens in the waiting lobby.`;
+    }
+    if (waiting && !member.spectator) {
       const signature = JSON.stringify([
         state.phase,
         state.capacity,
@@ -427,6 +461,8 @@ export function createApp(api) {
         });
       }
     }
+    if (earlyLobby)
+      lobbyStatus.textContent = `${MODES[state.mode].name} · Waiting for others to finish results. The captain starts the next match.`;
     // Background tabs may suspend animation frames while the room keeps running.
     // Persist a completed round before its next match replaces the ticket.
     if (g.finished) tick(g);
@@ -519,7 +555,7 @@ export function createApp(api) {
   document.querySelector(".setup-panel").append(resume);
   const change = document.createElement("button");
   change.id = "change-mode-btn";
-  change.textContent = "Change mode";
+  change.textContent = "Change Mode";
   document.querySelector(".setup-panel").append(change);
   change.onclick = () => show(category);
   const setupActions = document.createElement("div");
@@ -883,7 +919,8 @@ export function createApp(api) {
     if (battleSettings.open) return closeSettings();
     sound.menuClick();
     api.releaseInput();
-    resumeAfterSettings = !api.paused();
+    // Online play never paused; resuming it would also change lobby fullscreen layout.
+    resumeAfterSettings = !api.game().networked && !api.paused();
     api.pause();
     renderSettings(battleSettings.querySelector("[data-settings-content]"));
     if (api.game().networked) {
@@ -1262,6 +1299,7 @@ export function createApp(api) {
     $("game-overlay").dataset.reportStage = "";
     $("overlay-play").hidden = false;
     $("match-report")?.remove();
+    $("results-done-btn")?.remove();
     $("save-status").textContent = "";
   }
   function battleExit() {
@@ -1274,7 +1312,13 @@ export function createApp(api) {
   }
   let lastReward = null;
   function completeProgress(g) {
-    if (!g.finished || !matchTicket || matchTicket.progressProcessed) return;
+    if (
+      g.spectating ||
+      !g.finished ||
+      !matchTicket ||
+      matchTicket.progressProcessed
+    )
+      return;
     matchTicket.progressProcessed = true;
     if (matchTicket.practice) return;
     const snapshot = completedSnapshot(g, matchTicket);
@@ -1301,6 +1345,7 @@ export function createApp(api) {
     if (signedIn) syncProgress(store);
   }
   function showResults(g) {
+    if (g.spectating) return;
     if (matchTicket?.practice) {
       $("game-overlay").hidden = true;
       $("match-report")?.remove();
@@ -1342,7 +1387,21 @@ export function createApp(api) {
         },
       },
     );
+    if (lobby?.lobbyFeatures && !$("results-done-btn")) {
+      const done = document.createElement("button");
+      done.id = "results-done-btn";
+      done.textContent = "Back to lobby";
+      done.onclick = () => {
+        sound.menuClick();
+        completeProgress(g);
+        clientResultsDone();
+      };
+      $("game-overlay").prepend(done);
+    }
     $("game-overlay").scrollTop = 0;
+  }
+  function clientResultsDone() {
+    lobby?.send({ kind: "resultsDone" });
   }
   function tick(g) {
     completeProgress(g);
@@ -1359,7 +1418,7 @@ export function createApp(api) {
           lobbyClock.innerHTML = `<span>Starting together</span><strong>${count}</strong>`;
         }
       }
-      if (state?.phase === "results") {
+      if (state?.phase === "results" && !g.lobby && !g.spectating) {
         let timer = $("results-sync");
         if (!timer) {
           timer = document.createElement("p");
@@ -1373,7 +1432,7 @@ export function createApp(api) {
       } else $("results-sync")?.remove();
     }
     sound.setScene(
-      lobby?.state?.phase === "lobby"
+      api.game().lobby && lobby?.state?.phase !== "countdown"
         ? "menu"
         : lobby?.state?.phase === "countdown"
           ? musicScene("battle", {

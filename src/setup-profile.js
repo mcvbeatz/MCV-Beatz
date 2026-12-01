@@ -1,40 +1,19 @@
-import { skillsFor, extraSkillsFor, recipe, COMBOS, nameOf } from "./combat.js";
+import {
+  skillsFor,
+  extraSkillsFor,
+  recipe,
+  nameOf,
+  ELEMENTS,
+  COMBOS,
+} from "./combat.js";
+import { setupPassives, comparisonRatings } from "./setup-metadata.js";
 import { SKILL_HELP } from "./mode-catalog.js";
 import { portraitMarkup, paintPortraits } from "./characters.js";
 import { icon } from "./icons.js";
 
-// Editorial play-style comparisons, not combat multipliers. Gameplay values stay
-// in Combat. Compatibility counts actual recipes reachable from the chosen form.
-const RATINGS = {
-  light: [2, 4, 3, 2],
-  dark: [2, 3, 3, 3],
-  water: [4, 2, 4, 3],
-  air: [3, 2, 3, 5],
-  earth: [2, 5, 1, 2],
-  fire: [4, 2, 3, 2],
-  ice: [3, 3, 4, 3],
-  abyssal: [4, 5, 4, 2],
-  mud: [3, 4, 4, 2],
-  spirit: [2, 4, 3, 5],
-  mirror: [2, 5, 2, 2],
-  sun: [5, 3, 5, 2],
-  blaze: [4, 2, 2, 5],
-  cloud: [4, 3, 5, 5],
-  smoke: [4, 3, 4, 3],
-  gravity: [3, 5, 4, 2],
-  apparition: [3, 3, 3, 5],
-  demonic: [5, 3, 4, 5],
-  divine: [2, 5, 4, 5],
-  "multi-dimensional": [2, 5, 3, 5],
-  lightning: [5, 3, 5, 5],
-  invincible: [5, 5, 2, 1],
-  phoenix: [5, 4, 5, 5],
-  terraformer: [4, 5, 4, 5],
-  sanctuary: [2, 5, 3, 2],
-};
 const SHORT_HELP = {
-  Healing: "Charge to restore health to the living ally who needs it most.",
-  Flash: "Briefly blind nearby vulnerable fighters and create space.",
+  Healing: "Charge to restore an ally’s health.",
+  Flash: "Blind nearby enemies and create space.",
   "Hydro pump": "Launch a focused jet of water that pushes rivals back.",
   "Sonic boom": "Send a spreading sound wave that weakens with distance.",
   "Rock shield": "Hold a breakable shield to absorb incoming attacks.",
@@ -57,7 +36,7 @@ const SHORT_HELP = {
   Heatwave: "Surround yourself with damaging heat.",
   Tornado: "Send a swirling tornado toward your rivals.",
   Flood: "Flood the field; Water moves faster while grounded rivals slow.",
-  Vog: "Expand a cloud of damaging volcanic fog.",
+  Vog: "Obscure the field with a cloud of volcanic fog.",
   "Speed burst": "Dash forward with a flame trail and contact damage.",
   "Gravity x2": "Pull nearby fighters into a heavy gravitational field.",
   Doppelgänger: "Summon a double that pursues your enemies.",
@@ -112,21 +91,31 @@ const esc = (s) =>
       ],
   );
 export function setupDetails(element, mode) {
-  let abilities = [
-    ...skillsFor(element),
-    ...extraSkillsFor(element).map((s) => s.name),
-  ].filter(Boolean);
-  if (element === "multi-dimensional") abilities.unshift("Teleport");
-  if (mode === "corruption") abilities = ["Healing"];
-  if (mode === "turnpike") abilities = ["Tailwind"];
-  abilities = [...new Set(abilities)];
   const parts = recipe(element);
-  const compatible = Object.keys(COMBOS).filter((key) => {
-    const target = key.split("+");
-    return (
-      target.length > parts.length && parts.every((p) => target.includes(p))
-    );
-  }).length;
+  const skills = (form) =>
+    [
+      ...skillsFor(form),
+      ...extraSkillsFor(form).map((skill) => skill.name),
+    ].filter(Boolean);
+  // Show this level's own ability buttons, not the inherited origin tabs.
+  let abilities = skills(element);
+  if (element === "multi-dimensional") abilities.unshift("Teleport");
+  let available =
+    mode === "zombies" ? abilities : [...abilities, ...parts.flatMap(skills)];
+  if (mode === "corruption") abilities = available = ["Healing"];
+  if (mode === "turnpike") abilities = available = ["Tailwind"];
+  const inherited = new Set(
+    [...Object.keys(ELEMENTS), ...Object.values(COMBOS)]
+      .filter(
+        (form) =>
+          recipe(form).length < parts.length &&
+          recipe(form).every((part) => parts.includes(part)),
+      )
+      .flatMap(skills),
+  );
+  abilities = [...new Set(abilities)].filter((name) => !inherited.has(name));
+  // Comparisons still describe the complete playable kit, independently of display.
+  const comparison = comparisonRatings(element, [...new Set(available)]);
   return {
     abilities: abilities.map((name) => ({
       name,
@@ -136,8 +125,8 @@ export function setupDetails(element, mode) {
         "Use this skill from its ability button."
       ).split(/(?<=[.!?])\s+(?=[A-Z])/)[0],
     })),
-    ratings: [...RATINGS[element], Math.min(5, compatible)],
-    compatible,
+    ...comparison,
+    passives: setupPassives(element),
   };
 }
 export function renderSetupProfile(root, element, profile, mode) {
@@ -145,6 +134,28 @@ export function renderSetupProfile(root, element, profile, mode) {
   const stats = ["Power", "Defense", "Range", "Mobility", "Compatibility"];
   const symbols = ["strike", "invincible", "practice", "air", "fusion"];
   root.style.setProperty("--profile-color", profile.color);
-  root.innerHTML = `<div class="setup-champion" aria-label="${esc(profile.name)} artwork"><div class="champion-halo"></div>${portraitMarkup(element).replaceAll('="96"', '="360"')}</div><div class="setup-kit"><div class="profile-heading"><h2 id="profile-name">${esc(profile.name)}</h2><span class="tier">${["I", "II", "III"][recipe(element).length - 1]}</span></div><h3 class="ornament-heading">◇ Abilities ◇</h3><div class="setup-abilities">${details.abilities.map((a) => `<article class="setup-ability"><span>${icon(abilitySymbols[a.name] || element)}</span><div><h4>${esc(a.name)}</h4><p>${esc(a.description)}</p></div></article>`).join("")}</div>${mode === "turnpike" ? '<p class="setup-mode-note">Collect an ability drop on the track to gain another skill.</p>' : ""}</div><section class="setup-passive"><h3>◆ Passive Ability ◆</h3><div>${icon("invincible")}<strong id="profile-passive">${esc(profile.passive)}</strong></div></section><section class="setup-comparison"><h3 class="ornament-heading">◇ Comparison Stats ◇</h3><p>Relative play-style strengths · ${details.compatible} further fusion${details.compatible === 1 ? "" : "s"}</p>${stats.map((label, i) => `<div class="comparison-row">${icon(symbols[i])}<span>${label}</span><meter min="0" max="5" value="${details.ratings[i]}" aria-label="${esc(nameOf(element))} ${label}"></meter><b>${details.ratings[i]} / 5</b></div>`).join("")}</section>`;
+  root.innerHTML = `
+    <div class="setup-showcase">
+      <div class="setup-champion" aria-label="${esc(profile.name)} artwork">
+        <div class="champion-halo" aria-hidden="true"></div><div class="champion-ground" aria-hidden="true"></div>
+        ${portraitMarkup(element).replaceAll('="96"', '="480"')}
+      </div>
+      <div class="setup-kit">
+        <div class="profile-heading"><h2 id="profile-name">${esc(profile.name)}</h2><span class="tier">${["I", "II", "III"][recipe(element).length - 1]}</span></div>
+        <h3 class="ornament-heading"><span>Abilities</span></h3>
+        <div class="setup-abilities">${details.abilities.length ? "" : '<p class="setup-mode-note">This level adds passive abilities. Inherited skills remain available in battle.</p>'}${details.abilities.map((a) => `<article class="setup-ability" data-skill="${esc(a.name)}"><span class="setup-ability-icon" data-icon="${abilitySymbols[a.name] || element}">${icon(abilitySymbols[a.name] || element)}</span><div><h4>${esc(a.name)}</h4><p>${esc(a.description)}</p></div></article>`).join("")}</div>
+        ${mode === "turnpike" ? '<p class="setup-mode-note">Collect ability drops on the track to gain another skill.</p>' : ""}
+      </div>
+    </div>
+    <div class="setup-details">
+      <section class="setup-passive" aria-labelledby="setup-passive-heading">
+        <h3 id="setup-passive-heading">◆ &nbsp; Passive ${details.passives.length === 1 ? "Ability" : "Abilities"} &nbsp; ◆</h3>
+        <div class="passive-body"><div class="passive-emblem" aria-hidden="true">${icon("mastery-shield")}</div><div id="profile-passive">${details.passives.map((p) => `<article data-passive="${p.id}"><h4>${esc(p.name)}</h4><p>${esc(p.description)}</p></article>`).join("")}</div></div>
+      </section>
+      <section class="setup-comparison" aria-labelledby="setup-comparison-heading">
+        <h3 class="ornament-heading" id="setup-comparison-heading"><span>Comparison Stats</span></h3>
+        ${stats.map((label, i) => `<div class="comparison-row">${icon(symbols[i])}<span>${label}</span><meter min="0" max="5" value="${details.ratings[i]}" aria-label="${esc(nameOf(element))} ${label}"></meter><b>${details.ratings[i]} / 5</b></div>`).join("")}
+      </section>
+    </div>`;
   paintPortraits(root);
 }

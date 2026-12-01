@@ -1,3 +1,4 @@
+import { SPECTATOR_CAPABILITY } from "./lobby-status.js";
 import {
   MovementPrediction,
   MOVEMENT_PREDICTION,
@@ -21,6 +22,13 @@ export class LobbyClient {
     this.decoder = new SnapshotDecoder();
     this.diagnostics = new ClientNetworkDiagnostics();
     this.prediction = new MovementPrediction(this.diagnostics);
+  }
+  guestResumeToken() {
+    try {
+      return sessionStorage.getItem("fusion-lobby-resume") || undefined;
+    } catch {
+      return undefined;
+    }
   }
   async connect(
     mode,
@@ -87,7 +95,9 @@ export class LobbyClient {
         mode,
         token,
         guest,
+        guestResume: this.guestResumeToken(),
         snapshotCodec: SNAPSHOT_CODEC,
+        lobbyFeatures: SPECTATOR_CAPABILITY,
         movementPrediction: !predictionRequested()
           ? undefined
           : MOVEMENT_PREDICTION,
@@ -105,6 +115,11 @@ export class LobbyClient {
         if (msg.kind === "identity") {
           if (!this.checkProtocol(msg)) return;
           this.userId = msg.userId;
+          this.lobbyFeatures = msg.lobbyFeatures;
+          if (msg.resumeToken)
+            try {
+              sessionStorage.setItem("fusion-lobby-resume", msg.resumeToken);
+            } catch {}
           this.prediction.enabled =
             msg.movementPrediction === MOVEMENT_PREDICTION &&
             predictionRequested();
@@ -235,6 +250,7 @@ export class LobbyClient {
       this.socket.send(JSON.stringify(message));
   }
   move(x, y, dt = 0) {
+    if (this.state?.spectators?.some((m) => m.id === this.userId)) return;
     const now = performance.now();
     if ((x || y) && !(this.previousInput?.x || this.previousInput?.y))
       this.diagnostics.armMovement();

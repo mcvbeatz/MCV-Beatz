@@ -172,6 +172,70 @@ export function createTurnpikeMap() {
     return best;
   };
   map.onTrack = (p) => map.projectTrack(p).gap <= map.trackRadius;
+  const legacyMovement = Object.fromEntries(
+    ["walkable", "nearest", "move", "lineClear", "route"].map((k) => [
+      k,
+      map[k],
+    ]),
+  );
+  // A swept tube around the real circuit. Flying and boosts obey the same wall.
+  map.walkable = (p, r = 13) =>
+    Number.isFinite(p.x) &&
+    Number.isFinite(p.y) &&
+    map.projectTrack(p).gap <= map.trackRadius - r + 1e-6;
+  map.nearest = (p, r = 13) => {
+    if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) p = map.track[0];
+    const q = map.projectTrack(p),
+      limit = Math.max(0, map.trackRadius - r);
+    if (q.gap <= limit) return { x: p.x, y: p.y };
+    return {
+      x: q.x + ((p.x - q.x) * limit) / q.gap,
+      y: q.y + ((p.y - q.y) * limit) / q.gap,
+    };
+  };
+  map.move = (a, x, y) => {
+    const before = { x: a.x, y: a.y },
+      n = Math.max(1, Math.ceil(Math.hypot(x - a.x, y - a.y) / 8));
+    const dx = (x - a.x) / n,
+      dy = (y - a.y) / n;
+    for (let i = 0; i < n; i++)
+      Object.assign(a, map.nearest({ x: a.x + dx, y: a.y + dy }));
+    return distance(a, before);
+  };
+  map.lineClear = (a, b, r = 13) => {
+    const n = Math.max(1, Math.ceil(distance(a, b) / 8));
+    for (let i = 0; i <= n; i++)
+      if (
+        !map.walkable(
+          { x: a.x + ((b.x - a.x) * i) / n, y: a.y + ((b.y - a.y) * i) / n },
+          r,
+        )
+      )
+        return false;
+    return true;
+  };
+  map.route = (a, b) => {
+    if (map.lineClear(a, b)) return map.nearest(b);
+    const from = map.projectTrack(a).progress,
+      to = map.projectTrack(b).progress;
+    const forward = (to - from + length) % length;
+    return map.trackAt(
+      from +
+        (forward <= length / 2 ? 1 : -1) *
+          Math.min(70, forward, length - forward),
+    );
+  };
+  const railMovement = Object.fromEntries(
+    ["walkable", "nearest", "move", "lineClear", "route"].map((k) => [
+      k,
+      map[k],
+    ]),
+  );
+  map.setWalls = (enabled) => {
+    map.courseWalls = enabled;
+    Object.assign(map, enabled ? railMovement : legacyMovement);
+  };
+  map.setWalls(true);
   map.checkpoints = Array.from({ length: 16 }, (_, i) =>
     map.trackAt((i * length) / 16),
   );

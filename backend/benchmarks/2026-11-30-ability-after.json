@@ -1,0 +1,275 @@
+{
+  "description": "Synthetic deterministic presentation replay; world units at 60 Hz",
+  "results": [
+    {
+      "enabled": false,
+      "effect": "knockback",
+      "rtt": 0,
+      "maxFrameStep": 7.449415382116001,
+      "frozenFrames": 1,
+      "frames": 30,
+      "meanPositionLag": 19.0760690611917
+    },
+    {
+      "enabled": false,
+      "effect": "knockback",
+      "rtt": 40,
+      "maxFrameStep": 7.449415382116001,
+      "frozenFrames": 3,
+      "frames": 30,
+      "meanPositionLag": 26.09956877646014
+    },
+    {
+      "enabled": false,
+      "effect": "knockback",
+      "rtt": 80,
+      "maxFrameStep": 7.449415382116115,
+      "frozenFrames": 4,
+      "frames": 30,
+      "meanPositionLag": 29.565707194081007
+    },
+    {
+      "enabled": false,
+      "effect": "knockback",
+      "rtt": 150,
+      "maxFrameStep": 7.449415382116115,
+      "frozenFrames": 6,
+      "frames": 30,
+      "meanPositionLag": 36.40676114929609
+    },
+    {
+      "enabled": false,
+      "effect": "knockback",
+      "rtt": 250,
+      "maxFrameStep": 7.449415382116115,
+      "frozenFrames": 9,
+      "frames": 30,
+      "meanPositionLag": 46.347807440441734
+    },
+    {
+      "enabled": false,
+      "effect": "burst",
+      "rtt": 0,
+      "maxFrameStep": 10.833333333333542,
+      "frozenFrames": 1,
+      "frames": 30,
+      "meanPositionLag": 53.083333333333364
+    },
+    {
+      "enabled": false,
+      "effect": "burst",
+      "rtt": 40,
+      "maxFrameStep": 10.833333333333485,
+      "frozenFrames": 3,
+      "frames": 30,
+      "meanPositionLag": 70.77777777777787
+    },
+    {
+      "enabled": false,
+      "effect": "burst",
+      "rtt": 80,
+      "maxFrameStep": 10.833333333333542,
+      "frozenFrames": 4,
+      "frames": 30,
+      "meanPositionLag": 79.08333333333339
+    },
+    {
+      "enabled": false,
+      "effect": "burst",
+      "rtt": 150,
+      "maxFrameStep": 10.833333333333542,
+      "frozenFrames": 6,
+      "frames": 30,
+      "meanPositionLag": 94.61111111111123
+    },
+    {
+      "enabled": false,
+      "effect": "burst",
+      "rtt": 250,
+      "maxFrameStep": 10.833333333333542,
+      "frozenFrames": 9,
+      "frames": 30,
+      "meanPositionLag": 115.19444444444456
+    },
+    {
+      "enabled": false,
+      "effect": "tailwind",
+      "rtt": 0,
+      "maxFrameStep": 4.250000000000114,
+      "frozenFrames": 0,
+      "frames": 30,
+      "meanPositionLag": 22.558333333333334
+    },
+    {
+      "enabled": false,
+      "effect": "tailwind",
+      "rtt": 40,
+      "maxFrameStep": 4.250000000000057,
+      "frozenFrames": 0,
+      "frames": 30,
+      "meanPositionLag": 30.416666666666682
+    },
+    {
+      "enabled": false,
+      "effect": "tailwind",
+      "rtt": 80,
+      "maxFrameStep": 4.250000000000114,
+      "frozenFrames": 0,
+      "frames": 30,
+      "meanPositionLag": 34.25833333333333
+    },
+    {
+      "enabled": false,
+      "effect": "tailwind",
+      "rtt": 150,
+      "maxFrameStep": 4.250000000000057,
+      "frozenFrames": 0,
+      "frames": 30,
+      "meanPositionLag": 41.76666666666666
+    },
+    {
+      "enabled": false,
+      "effect": "tailwind",
+      "rtt": 250,
+      "maxFrameStep": 4.250000000000057,
+      "frozenFrames": 0,
+      "frames": 30,
+      "meanPositionLag": 52.59166666666668
+    },
+    {
+      "enabled": true,
+      "effect": "knockback",
+      "rtt": 0,
+      "maxFrameStep": 14.182400293205205,
+      "frozenFrames": 0,
+      "frames": 30,
+      "meanPositionLag": 1.715670328067326
+    },
+    {
+      "enabled": true,
+      "effect": "knockback",
+      "rtt": 40,
+      "maxFrameStep": 16.895285000995273,
+      "frozenFrames": 2,
+      "frames": 30,
+      "meanPositionLag": 4.492036633371439
+    },
+    {
+      "enabled": true,
+      "effect": "knockback",
+      "rtt": 80,
+      "maxFrameStep": 17.557746196162043,
+      "frozenFrames": 3,
+      "frames": 30,
+      "meanPositionLag": 6.65042115123624
+    },
+    {
+      "enabled": true,
+      "effect": "knockback",
+      "rtt": 150,
+      "maxFrameStep": 20.15420122012398,
+      "frozenFrames": 5,
+      "frames": 30,
+      "meanPositionLag": 11.224984469413313
+    },
+    {
+      "enabled": true,
+      "effect": "knockback",
+      "rtt": 250,
+      "maxFrameStep": 21.772531120830706,
+      "frozenFrames": 8,
+      "frames": 30,
+      "meanPositionLag": 19.491738562032562
+    },
+    {
+      "enabled": true,
+      "effect": "burst",
+      "rtt": 0,
+      "maxFrameStep": 15.42390139885157,
+      "frozenFrames": 4,
+      "frames": 30,
+      "meanPositionLag": 11.82186412803955
+    },
+    {
+      "enabled": true,
+      "effect": "burst",
+      "rtt": 40,
+      "maxFrameStep": 22.309753497128952,
+      "frozenFrames": 2,
+      "frames": 30,
+      "meanPositionLag": 18.462912654989836
+    },
+    {
+      "enabled": true,
+      "effect": "burst",
+      "rtt": 80,
+      "maxFrameStep": 24.60503752988808,
+      "frozenFrames": 3,
+      "frames": 30,
+      "meanPositionLag": 18.560750387438087
+    },
+    {
+      "enabled": true,
+      "effect": "burst",
+      "rtt": 150,
+      "maxFrameStep": 36.081457693683774,
+      "frozenFrames": 5,
+      "frames": 30,
+      "meanPositionLag": 34.72989244073129
+    },
+    {
+      "enabled": true,
+      "effect": "burst",
+      "rtt": 250,
+      "maxFrameStep": 49.85316189023854,
+      "frozenFrames": 8,
+      "frames": 30,
+      "meanPositionLag": 44.51873130613951
+    },
+    {
+      "enabled": true,
+      "effect": "tailwind",
+      "rtt": 0,
+      "maxFrameStep": 4.991553302891418,
+      "frozenFrames": 0,
+      "frames": 30,
+      "meanPositionLag": 5.941363759094494
+    },
+    {
+      "enabled": true,
+      "effect": "tailwind",
+      "rtt": 40,
+      "maxFrameStep": 6.103883018664135,
+      "frozenFrames": 0,
+      "frames": 30,
+      "meanPositionLag": 9.016432723048718
+    },
+    {
+      "enabled": true,
+      "effect": "tailwind",
+      "rtt": 80,
+      "maxFrameStep": 6.47465666932618,
+      "frozenFrames": 0,
+      "frames": 30,
+      "meanPositionLag": 8.583500603501493
+    },
+    {
+      "enabled": true,
+      "effect": "tailwind",
+      "rtt": 150,
+      "maxFrameStep": 8.32855045709448,
+      "frozenFrames": 0,
+      "frames": 30,
+      "meanPositionLag": 18.369304896049222
+    },
+    {
+      "enabled": true,
+      "effect": "tailwind",
+      "rtt": 250,
+      "maxFrameStep": 10.553241785437251,
+      "frozenFrames": 0,
+      "frames": 30,
+      "meanPositionLag": 26.1556128942048
+    }
+  ]
+}

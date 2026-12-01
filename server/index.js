@@ -1,3 +1,8 @@
+import {
+  SPECTATOR_CAPABILITY,
+  MAX_SPECTATORS,
+  roomStatus,
+} from "../src/lobby-status.js";
 import { enableMovement, MOVEMENT_CAPABILITY } from "../src/movement-ack.js";
 import { LOBBY_PROTOCOL, SnapshotGraph } from "../src/multiplayer-protocol.js";
 import http from "node:http";
@@ -10,6 +15,7 @@ import { MULTIPLAYER_MODES } from "../src/mode-catalog.js";
 import { LobbyRoom } from "../src/lobby-room.js";
 export function createLobbyServer({
   verifyUser,
+  loadPlayerStats = async () => null,
   origins = [],
   maxRooms = 12,
   prediction = process.env.MOVEMENT_PREDICTION !== "0",
@@ -20,6 +26,7 @@ export function createLobbyServer({
   const metrics = new NetworkMetrics(diagnostics);
   const rooms = new Map(),
     clients = new Map();
+  const guestSessions = new Map();
   const encoders = new WeakMap();
   const graphs = new WeakMap();
   const server = http.createServer((req, res) => {
@@ -40,6 +47,7 @@ export function createLobbyServer({
         rooms: rooms.size,
         protocolVersion: LOBBY_PROTOCOL,
         snapshotCodec: SNAPSHOT_CODEC,
+        lobbyFeatures: SPECTATOR_CAPABILITY,
         movementPrediction: prediction ? MOVEMENT_CAPABILITY : null,
       }),
     );
@@ -82,13 +90,16 @@ export function createLobbyServer({
     metrics.observe("serializeMs", performance.now() - start);
     return transmit(ws, json, packet.kind === "state");
   };
-  function leave(ws) {
+  function leave(ws, reconnect = false) {
     const c = clients.get(ws);
     if (c) {
       metrics.setActive(ws, false);
-      c.room?.leave(c.user.id);
+      c.room?.leave(c.user.id, { reconnect });
+      if (c.resumeToken && guestSessions.has(c.resumeToken))
+        guestSessions.get(c.resumeToken).until = Date.now() + 60000;
       clients.delete(ws);
-      if (c.room && !c.room.members.size) rooms.delete(c.room.id);
+      if (c.room && !c.room.population && !c.room.rejoinReservations.size)
+        rooms.delete(c.room.id);
     }
   }
   wss.on("connection", (ws) => {
@@ -117,9 +128,17 @@ export function createLobbyServer({
             throw new Error("Unknown multiplayer mode");
           if (!c) {
             const guest = msg.guest === true && msg.token == null;
+            for (const [token, session] of guestSessions)
+              if (session.until <= Date.now()) guestSessions.delete(token);
+            const resumed =
+              guest && typeof msg.guestResume === "string"
+                ? guestSessions.get(msg.guestResume)
+                : null;
+            if (guest && !resumed && guestSessions.size >= 1024)
+              throw new Error("Guest connections are busy. Try again shortly.");
             const guestId = guest ? crypto.randomUUID() : null;
             const user = guest
-              ? {
+              ? resumed?.user || {
                   id: `guest:${guestId}`,
                   guest: true,
                   user_metadata: {
@@ -129,6 +148,12 @@ export function createLobbyServer({
               : { ...(await verifyUser(msg.token)), guest: false };
             if (ws.readyState !== WebSocket.OPEN) return;
             if (!user?.id) throw new Error("Sign in to join an online lobby.");
+            const stats = user.guest
+              ? null
+              : await Promise.resolve()
+                  .then(() => loadPlayerStats(user, msg.token))
+                  .catch(() => null);
+            if (ws.readyState !== WebSocket.OPEN) return;
             for (const [other, member] of clients)
               if (member.user.id === user.id) {
                 send(other, {
@@ -136,11 +161,18 @@ export function createLobbyServer({
                   message:
                     "This account connected in another browser. Use different accounts to play together.",
                 });
-                leave(other);
+                leave(other, true);
                 other.close(1000, "Joined on another connection");
               }
             c = {
               user,
+              stats,
+              spectators: msg.lobbyFeatures === SPECTATOR_CAPABILITY,
+              resumeToken: guest
+                ? resumed
+                  ? msg.guestResume
+                  : crypto.randomUUID()
+                : null,
               room: null,
               delta: msg.snapshotCodec === SNAPSHOT_CODEC,
               prediction:
@@ -150,6 +182,8 @@ export function createLobbyServer({
               frameId: 0,
             };
             clients.set(ws, c);
+            if (guest)
+              guestSessions.set(c.resumeToken, { user, until: Infinity });
             clearTimeout(authTimeout);
           }
           if (c.room) throw new Error("Leave your current lobby first.");
@@ -159,12 +193,22 @@ export function createLobbyServer({
               protocolVersion: LOBBY_PROTOCOL,
               mode: msg.mode,
               rooms: [...rooms.values()]
-                .filter((r) => r.mode === msg.mode && r.phase === "lobby")
+                .filter(
+                  (r) =>
+                    r.mode === msg.mode &&
+                    (c.spectators || r.phase === "lobby"),
+                )
                 .map((r) => ({
                   roomId: r.id,
                   captainName: r.members.get(r.captain)?.name || "Player",
                   humans: r.members.size,
                   capacity: r.capacity,
+                  spectators: r.spectators.size,
+                  canSpectate:
+                    c.spectators &&
+                    r.phase !== "lobby" &&
+                    r.spectatorOccupancy < MAX_SPECTATORS,
+                  ...roomStatus(r),
                 })),
             });
           } else {
@@ -186,8 +230,12 @@ export function createLobbyServer({
               action === "join" &&
               (!room ||
                 room.mode !== msg.mode ||
-                room.phase !== "lobby" ||
-                room.members.size >= room.capacity)
+                (room.phase === "lobby" &&
+                  room.members.size >= room.capacity) ||
+                (room.phase !== "lobby" &&
+                  (!c.spectators ||
+                    (room.spectatorOccupancy >= MAX_SPECTATORS &&
+                      !room.canResume(c.user.id)))))
             )
               throw new Error(
                 "That lobby is full or no longer open. Refresh the list or create a lobby.",
@@ -198,14 +246,21 @@ export function createLobbyServer({
               room = new LobbyRoom(msg.mode);
               rooms.set(room.id, room);
             }
-            room.join(
+            if (room.mode === "turnpike" && !c.spectators)
+              throw new Error(
+                "Racing has updated course walls. Refresh the game website before joining.",
+              );
+            const watching =
+              room.phase !== "lobby" || room.members.size >= room.capacity;
+            room[watching ? "spectate" : "join"](
               c.user.id,
               c.user.user_metadata?.username,
               msg.element,
               msg.cosmetics,
-              { guest: c.user.guest },
+              { guest: c.user.guest, stats: c.stats },
             );
-            if (c.prediction) enableMovement(room.members.get(c.user.id));
+            if (c.prediction && room.members.has(c.user.id))
+              enableMovement(room.members.get(c.user.id));
             c.room = room;
             metrics.setActive(ws, true);
             c.frameId = 0;
@@ -215,6 +270,8 @@ export function createLobbyServer({
                 movementPrediction: c.prediction ? MOVEMENT_CAPABILITY : null,
                 protocolVersion: LOBBY_PROTOCOL,
                 userId: c.user.id,
+                lobbyFeatures: c.spectators ? SPECTATOR_CAPABILITY : null,
+                resumeToken: c.resumeToken,
               });
             else
               send(ws, {
@@ -267,7 +324,7 @@ export function createLobbyServer({
     ws.on("close", () => {
       clearTimeout(authTimeout);
       metrics.collect(ws, true);
-      leave(ws);
+      leave(ws, true);
     });
     ws.on("error", () => {});
   });
@@ -288,6 +345,10 @@ export function createLobbyServer({
       try {
         const combatStart = performance.now();
         room.tick(dt);
+        if (!room.population && !room.rejoinReservations.size) {
+          rooms.delete(room.id);
+          continue;
+        }
         metrics.observe("combatMs", performance.now() - combatStart);
         if (++room.sequence % 3 === 0) {
           const recipients = [...clients].filter(([, c]) => c.room === room);
@@ -315,6 +376,9 @@ export function createLobbyServer({
             metrics.observe("fullSnapshotBytes", encoded.fullBytes);
           }
           for (const [ws, c] of recipients) {
+            const member = room.members.get(c.user.id);
+            if (c.prediction && member && !member.moveState)
+              enableMovement(member);
             if (!c.delta)
               send(ws, { kind: "state", userId: c.user.id, ...legacy });
             else {
@@ -397,6 +461,16 @@ if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {
   };
   const app = createLobbyServer({
     verifyUser,
+    loadPlayerStats: async (user, token) => {
+      const response = await fetch(
+        `${url.replace(/\/$/, "")}/rest/v1/player_stats?user_id=eq.${encodeURIComponent(user.id)}&select=kills,deaths,wins,losses`,
+        {
+          headers: { apikey: key, Authorization: `Bearer ${token}` },
+          signal: AbortSignal.timeout(5000),
+        },
+      );
+      return response.ok ? (await response.json())[0] : null;
+    },
     origins: (
       process.env.ALLOWED_ORIGINS || "https://mcvbeatz.github.io"
     ).split(","),

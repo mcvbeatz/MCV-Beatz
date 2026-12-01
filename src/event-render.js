@@ -169,7 +169,11 @@ export function paintTurnpike(c, map) {
   trackPath(c, map);
   c.lineJoin = "round";
   c.lineCap = "round";
-  c.lineWidth = 164;
+  // Raised luminous stone rail follows both edges of the circuit.
+  c.lineWidth = map.trackRadius * 2 + 16;
+  c.strokeStyle = "#18283e";
+  c.stroke();
+  c.lineWidth = map.trackRadius * 2 + 6;
   c.strokeStyle = "#c0f0ec";
   c.shadowColor = "#a4ffff";
   c.shadowBlur = 14;

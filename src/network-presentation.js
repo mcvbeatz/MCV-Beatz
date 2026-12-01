@@ -42,9 +42,9 @@ export function samplePresentation(game, now = performance.now()) {
         dimension: a.dimension,
         transit: a.transit,
       };
-      if (local)
-        for (const key of PRESENTATION_FIELDS)
-          p[key] = predicted?.[key] ?? a[key];
+      if (predicted)
+        for (const key of PRESENTATION_FIELDS) p[key] = predicted[key];
+      // Unsafe prediction still uses interpolation, never raw 10 Hz steps.
       return [a.id, p];
     }),
   );

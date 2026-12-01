@@ -136,14 +136,16 @@ test("history and stale extrapolation are bounded; recovery discards old movemen
     p.advance(0.016, i * 16);
   }
   assert.ok(p.history.length <= PREDICTION_LIMITS.maxHistory);
-  assert.equal(p.presentation(), null);
+  assert.ok(p.suspended);
+  const held = p.presentation();
+  assert.ok(held && Number.isFinite(held.x));
+  p.advance(0.04, 16900);
+  assert.deepEqual(p.presentation(), held);
   p.reconcile(g, [10000, 0, 3, 0], "round", 17000);
   assert.ok(p.history.length <= 1);
 });
-test("knockback, speed-burst dashes, portals, prison, shock and hazardous transitions remain authoritative", () => {
+test("portals, prison, shock and hazardous transitions remain authoritative", () => {
   for (const patch of [
-    { knockX: 120 },
-    { burst: 1 },
     { blink: {} },
     { prisonHp: 40 },
     { teleportArrival: 0.3 },
@@ -266,4 +268,27 @@ test("portal approach and neutral epochs discard speculative travel without affe
   assert.equal(p.history.length, 0);
   assert.equal(p.presentation().x, a.x);
   assert.equal(p.offset.x, 0);
+});
+
+test("delayed confirmed forces correct smoothly, stale history holds, teleport still resets", () => {
+  const { g, a, p } = setup();
+  p.setInput(0, 0);
+  p.command();
+  const start = p.presentation().x;
+  a.x += 100;
+  a.burst = 0.3;
+  a.burstX = 1;
+  a.burstY = 0;
+  p.reconcile(g, [1, 0, 7, 0], "round", 200);
+  assert.equal(p.presentation().x, start);
+  p.advance(1 / 60, 217);
+  assert.ok(p.presentation().x > start && p.presentation().x < a.x);
+  const visible = p.presentation();
+  p.advance(1 / 60, 800);
+  assert.deepEqual(p.presentation(), visible);
+  a.teleportArrival = 0.2;
+  a.x = 800;
+  p.reconcile(g, [1, 0, 30, 0], "round", 900);
+  assert.equal(p.presentation(), null);
+  assert.equal(p.state.x, 800);
 });

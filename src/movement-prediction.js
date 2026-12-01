@@ -11,6 +11,8 @@ export const PREDICTION_LIMITS = Object.freeze({
   snapDistance: 70,
   correctionSeconds: 0.07,
   transitionMargin: 45,
+  forceCorrectionSeconds: 0.3,
+  maxForceCorrection: 220,
 });
 export function predictionRequested() {
   return (
@@ -43,14 +45,7 @@ export function predictionSafe(g, a) {
     !inWorld(a)
   )
     return false;
-  if (
-    a.burst > 0 ||
-    a.blink ||
-    a.prisonHp > 0 ||
-    a.teleportArrival > 0 ||
-    Math.hypot(a.knockX || 0, a.knockY || 0) > 1 ||
-    g.isShocked(a)
-  )
+  if (a.blink || a.prisonHp > 0 || a.teleportArrival > 0 || g.isShocked(a))
     return false;
   const margin = PREDICTION_LIMITS.transitionMargin;
   if (
@@ -101,6 +96,7 @@ export class MovementPrediction {
     this.epoch = null;
     this.game = null;
     this.suspended = false;
+    this.heldPresentation = null;
   }
   setInput(x, y) {
     if (!this.current || this.current.x !== x || this.current.y !== y)
@@ -111,6 +107,7 @@ export class MovementPrediction {
     this.history.push(entry);
     if (this.history.length > PREDICTION_LIMITS.maxHistory) {
       this.history.shift();
+      this.heldPresentation = this.presentation();
       this.suspended = true;
     }
     return entry;
@@ -131,6 +128,8 @@ export class MovementPrediction {
           actor[key] = Math.max(0, (actor[key] || 0) - dt);
       if (!predictionSafe(this.game, actor)) return false;
       integrateMovement(this.game, actor, input.x, input.y, dt);
+      // Confirmed dash duration ages after movement, just like updateBurst.
+      actor.burst = Math.max(0, (actor.burst || 0) - dt);
       remaining -= dt;
     }
     return true;
@@ -142,6 +141,7 @@ export class MovementPrediction {
       this.history.reduce((n, e) => n + e.dt, 0) >
         PREDICTION_LIMITS.maxReplaySeconds
     ) {
+      this.heldPresentation ||= this.presentation();
       this.suspended = true;
       this.offset = { x: 0, y: 0 };
       return;
@@ -150,6 +150,7 @@ export class MovementPrediction {
     this.current.dt += dt;
     if (this.suspended || !predictionSafe(this.game, this.game.player)) return;
     if (!this.simulate(this.state, dt, this.current)) {
+      this.heldPresentation = null;
       this.suspended = true;
       this.offset = { x: 0, y: 0 };
       return;
@@ -167,6 +168,8 @@ export class MovementPrediction {
       return;
     const started = performance.now(),
       old = this.presentation(),
+      previous = this.state,
+      authorityGap = Math.min(0.35, Math.max(0, (step - this.lastStep) / 30)),
       changed = key !== this.key || epoch !== this.epoch;
     this.receivedAt = now;
     this.lastStep = step;
@@ -197,14 +200,39 @@ export class MovementPrediction {
         }
       }
     this.state = actor;
+    this.heldPresentation = null;
     this.suspended = !safe;
     this.offset = { x: 0, y: 0 };
     const error = old ? distance(old, actor) : 0;
     if (old && !changed && safe) {
       this.diagnostics?.observe("predictionError", error);
       if (error > 0.25) this.diagnostics?.count("predictionCorrections");
+      // Confirmed impulses can travel farther than one ordinary snapshot step.
+      // Bound correction by their speed, never smooth a blocked/discontinuous path.
+      const forceSpeed = Math.max(
+        Math.hypot(game.player.knockX || 0, game.player.knockY || 0) *
+          Math.exp(7 * authorityGap),
+        ...[game.player, actor, previous]
+          .filter(Boolean)
+          .map(
+            (a) =>
+              (a.burst > 0 ? 650 : 0) +
+              Math.hypot(a.knockX || 0, a.knockY || 0) +
+              (a.boost > 0 ? Math.hypot(a.vx || 0, a.vy || 0) : 0),
+          ),
+      );
+      const correctionLimit =
+        forceSpeed > 1
+          ? Math.min(
+              PREDICTION_LIMITS.maxForceCorrection,
+              Math.max(
+                PREDICTION_LIMITS.snapDistance,
+                forceSpeed * PREDICTION_LIMITS.forceCorrectionSeconds,
+              ),
+            )
+          : PREDICTION_LIMITS.softCorrection;
       if (
-        error <= PREDICTION_LIMITS.softCorrection &&
+        error <= correctionLimit &&
         (!game.map?.lineClear || game.map.lineClear(actor, old, 13))
       )
         this.offset = { x: old.x - actor.x, y: old.y - actor.y };
@@ -215,7 +243,8 @@ export class MovementPrediction {
     this.diagnostics?.observe("reconcileMs", performance.now() - started);
   }
   presentation() {
-    if (!this.enabled || !this.state || this.suspended) return null;
+    if (!this.enabled || !this.state) return null;
+    if (this.suspended) return this.heldPresentation;
     const p = {};
     for (const key of PRESENTATION_FIELDS) p[key] = this.state[key];
     p.x += this.offset.x;

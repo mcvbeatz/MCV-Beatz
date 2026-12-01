@@ -192,20 +192,20 @@ for (const [item] of RACE_ITEMS)
     const g = new Combat({ mode: "turnpike", random: () => 0.4 }),
       a = g.player,
       b = g.fighters[1];
-    Object.assign(a, { x: 1000, y: 1000, fx: 1, fy: 0 });
-    Object.assign(b, { x: 1080, y: 1000 });
+    Object.assign(a, { x: 1000, y: 1300, fx: 1, fy: 0 });
+    Object.assign(b, { x: 1080, y: 1300 });
     for (const c of g.fighters.slice(2)) Object.assign(c, { x: 2000, y: 1500 });
     a.raceItem = item;
     assert.ok(useRaceItem(g, a), item);
     if (item === "teleport") {
       assert.equal(a.raceItem, item);
-      assert.ok(g.teleport(a, 1150, 1000));
+      assert.ok(g.teleport(a, 1150, 1300));
     }
     assert.equal(a.raceItem, null);
     if (item === "portals") {
       assert.equal(g.portals.placing, a.id);
-      assert.ok(g.portals.place(a, 1250, 1000));
-      assert.ok(g.portals.place(a, 1500, 1000));
+      assert.ok(g.portals.place(a, 1250, 1300));
+      assert.ok(g.portals.place(a, 1500, 1300));
       assert.equal(g.portals.owned(a).length, 2);
     }
     if (item === "prison") assert.ok(b.prisonHp > 0);

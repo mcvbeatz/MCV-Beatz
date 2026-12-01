@@ -1,4 +1,13 @@
-# Fusion Throwdown · v0.66.2
+# Fusion Throwdown · v0.68.0
+
+## v0.68.0 Setup, online movement and shared lobbies
+
+- Reference-based portrait/landscape Battle Setup, level-specific active skills, complete inherited passives, and mechanics-based comparison ratings. Lobby controls ignore Ability Layout.
+- Confirmed knockback/dashes use shared predicted movement; bounded corrections and stale-frame holding reduce visible jumps while combat stays authoritative.
+- Match-start AI decision tiers use verified eligible human K/D, with a balanced mixture for mixed lobbies and Easy fallback for newcomers/guests.
+- Turnpike has continuous collision rails around its actual circuit, including flight and boosted movement.
+- Active matches appear in the lobby browser with authoritative status/time. Spectators queue into AI seats; reconnect reservations preserve identities. Players can return from results early without rushing others or automatically starting a match.
+- [Setup and rating rubric](backend/BATTLE-SETUP-DESIGN.md) · [Online architecture, measured performance, tests and deployment](backend/ONLINE-ENHANCEMENTS.md). Update Render and Pages; protocol remains 4, with optional `spectate-v1`. No Supabase migration or new environment variables.
 
 ## v0.66.2 Racing music
 

@@ -1,4 +1,6 @@
 const shapes = {
+  "mastery-shield":
+    '<path d="m12 1 9 5v7c0 5-9 10-9 10S3 18 3 13V6Z"/><path d="m12 5 2 6 4 1-4 2-2 6-2-6-4-2 4-1Z"/>',
   healing: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/>',
   magma:
     '<ellipse cx="12" cy="17" rx="10" ry="4"/><path d="M5 15c-3-4 4-4 1-8M12 14c-3-4 4-4 1-10M18 15c-3-4 4-4 1-8"/>',
