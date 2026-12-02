@@ -1,8 +1,9 @@
 # Account, rotation and battle usability review
 
 Implementation branch: `account-battle-usability`, based on v0.68.0 (`def5160`).
-This update is **not deployed**. Gameplay protocol 4 and the existing server APIs
-are unchanged. Publishing requires the owner's approval.
+Publication was approved by the owner on December 2, 2026. Gameplay protocol 4
+and the existing server APIs are unchanged. The verification below records the
+pre-publication review.
 
 ## Behavior and causes
 
@@ -117,9 +118,9 @@ Last Results review close button remains. The main-menu footer reads `MCV`.
 No combat, prediction, server, protocol, database schema or reward definitions
 were changed.
 
-## Deployment, after approval
+## Publishing procedure
 
-1. Review this branch and the screenshots first. No live service was changed.
+1. This branch and its screenshots were reviewed and approved for publication.
 2. Publish the tested client to GitHub Pages using the repository's existing
    deployment procedure (`npm run deploy:pages`, from the approved revision).
    It builds and pushes the generated site to `gh-pages`; do not run before

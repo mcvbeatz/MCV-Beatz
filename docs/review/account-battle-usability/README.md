@@ -2,7 +2,8 @@
 
 These are actual Chromium screenshots of the working branch, using local test
 accounts and a local authoritative multiplayer server. They are not mockups.
-The live site has not been updated. The top-level Guest label in account captures
+These captures precede publication, approved on December 2, 2026.
+The top-level Guest label in account captures
 comes from the test account fixture; the account profile uses its fixture name.
 
 ## My Account — portrait
