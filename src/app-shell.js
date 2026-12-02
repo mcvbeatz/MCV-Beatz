@@ -1,4 +1,4 @@
-import { updateRespawnCamera } from "./camera.js";
+import { cameraSpectating, updateRespawnCamera } from "./camera.js";
 import { samplePresentation } from "./network-presentation.js";
 import {
   defaultElement,
@@ -72,6 +72,7 @@ export function createApp(api) {
   } catch {}
   const sound = new Soundtrack(settings),
     account = new AccountService();
+  let accountView = null;
   const progressionStores = new Map();
   const progressionStore = (id = account.user?.id || null) => {
     if (!progressionStores.has(id))
@@ -301,6 +302,9 @@ export function createApp(api) {
       state.members.find((m) => m.id === client.userId) ||
       state.spectators?.find((m) => m.id === client.userId);
     if (!member) return;
+    const context = `${state.roomId}:${state.roundId}:${state.phase}:${!!member.resultsDone}:${!!member.spectator}`;
+    const fresh = client.presentationContext !== context;
+    client.presentationContext = context;
     const old = api.game();
     const presentation = old.networked ? samplePresentation(old) : null;
     const localFocus =
@@ -341,6 +345,13 @@ export function createApp(api) {
     g.networkCommand = (message) => client.send(message);
     g.update = (dt, input) => {
       updateRespawnCamera(g, dt, input);
+      if (cameraSpectating(g)) {
+        if (!client.cameraOnly && !member.spectator)
+          client.send({ kind: "neutral" });
+        client.cameraOnly = true;
+        return;
+      }
+      client.cameraOnly = false;
       client.move(
         lastResultsPanel.hidden ? input.x : 0,
         lastResultsPanel.hidden ? input.y : 0,
@@ -381,10 +392,6 @@ export function createApp(api) {
       g.portals.placing = g.portals.placingOwners.has(g.player.id)
         ? g.player.id
         : null;
-    const fresh =
-      waiting !== !!old.lobby ||
-      (state.phase === "battle" && lobbyRound !== state.roundId) ||
-      !old.networked;
     if (screen !== "battle") setScreen("battle");
     api.receiveGame(g, fresh);
     lastResultsButton.hidden =
@@ -472,7 +479,7 @@ export function createApp(api) {
     const current = defaultElement(account.user);
     const panel = document.createElement("section");
     panel.className = "default-picker";
-    panel.innerHTML = `<h2>Default elemental</h2><p>Your starting choice in lobbies. Mode-specific forms still apply.</p><div>${BASE_FORMS.map((e) => `<button data-default="${e}" aria-pressed="${e === current}">${portraitMarkup(e)}${nameOf(e)}</button>`).join("")}</div><p role="status"></p><button data-close>Done</button>`;
+    panel.innerHTML = `<h2>Favorite Elemental</h2><p>Your starting choice in lobbies. Mode-specific forms still apply.</p><div>${BASE_FORMS.map((e) => `<button data-default="${e}" aria-pressed="${e === current}">${portraitMarkup(e)}${nameOf(e)}</button>`).join("")}</div><p role="status"></p><button data-close>Done</button>`;
     $("shell-content").replaceChildren(panel);
     paintPortraits(panel);
     panel.querySelector("[data-close]").onclick = renderAccount;
@@ -489,7 +496,7 @@ export function createApp(api) {
                 b.setAttribute("aria-pressed", String(b === button)),
               );
             panel.querySelector("[role=status]").textContent =
-              "Default elemental saved.";
+              "Favorite Elemental saved.";
           } catch (e) {
             panel.querySelector("[role=status]").textContent = e.message;
           } finally {
@@ -509,9 +516,10 @@ export function createApp(api) {
       screen === "account" &&
       store === progressionStore() &&
       !account.recovery &&
-      !$("manage-account-forms")
+      !$("manage-account-forms") &&
+      !$("shell-content").querySelector(".default-picker")
     )
-      renderAccount();
+      accountView?.refresh();
     if (api.game().progressReport && matchTicket?.store === store)
       $("save-status").textContent = store.status;
   }
@@ -631,9 +639,7 @@ export function createApp(api) {
           ([target, label, symbol]) =>
             `<button data-screen="${target}"><span class="menu-icon">${icon(symbol)}</span><span class="menu-copy"><strong>${label}</strong></span><span class="menu-chevron" aria-hidden="true">›</span></button>`,
         )
-        .join(
-          "",
-        )}</nav><p class="shell-note">Shared battles. Six origins. Endless possibilities.</p>`;
+        .join("")}</nav><p class="shell-note">MCV</p>`;
     else if (next === "play") {
       category = "play";
       c.innerHTML = `<div class="screen-intro"><h1>Choose your battles.</h1><p>Find your team. Face the arena alone. Or let Quick Match decide.</p></div><nav class="battle-categories"><button data-screen="team-battles"><strong>Multiplayer</strong><span>Join a lobby and face the arena together →</span></button><button data-screen="solo-battles"><strong>Solo</strong><span>Dungeon and Solo Waves →</span></button><button id="quick-match"><strong>Quick Match</strong><span>Join an open multiplayer lobby →</span></button></nav>`;
@@ -983,7 +989,7 @@ export function createApp(api) {
     if (account.recovery) return renderAuth("password");
     if (!account.user) return renderAuth();
     enableOrientedScroll($("shell-content"));
-    mountProgression($("shell-content"), progressionStore(), {
+    accountView = mountProgression($("shell-content"), progressionStore(), {
       section: accountSection,
       user: account.user,
       onOverview: loadStats,
@@ -1387,21 +1393,25 @@ export function createApp(api) {
         },
       },
     );
-    if (lobby?.lobbyFeatures && !$("results-done-btn")) {
-      const done = document.createElement("button");
-      done.id = "results-done-btn";
-      done.textContent = "Back to lobby";
-      done.onclick = () => {
-        sound.menuClick();
-        completeProgress(g);
-        clientResultsDone();
-      };
-      $("game-overlay").prepend(done);
-    }
     $("game-overlay").scrollTop = 0;
   }
-  function clientResultsDone() {
-    lobby?.send({ kind: "resultsDone" });
+  let returnRequest = null,
+    returnError = "";
+  function returnToLobby() {
+    if (!lobby || lobby.state?.phase !== "results" || api.game().lobby)
+      return false;
+    if (!lobby.lobbyFeatures) return true;
+    if (returnRequest && performance.now() - returnRequest.at < 3000)
+      return true;
+    sound.menuClick();
+    completeProgress(api.game());
+    returnError = "";
+    if (lobby.send({ kind: "resultsDone" }))
+      returnRequest = { round: lobby.state.roundId, at: performance.now() };
+    else
+      returnError =
+        "Connection unavailable. Reconnect to this lobby to return.";
+    return true;
   }
   function tick(g) {
     completeProgress(g);
@@ -1425,11 +1435,28 @@ export function createApp(api) {
           timer.id = "results-sync";
           $("game-overlay").append(timer);
         }
-        timer.textContent = `Back to the lobby in ${Math.ceil(remaining)}s · View each page at your own pace.`;
+        if (
+          returnRequest &&
+          (returnRequest.round !== state.roundId ||
+            performance.now() - returnRequest.at > 3000)
+        ) {
+          returnRequest = null;
+          returnError =
+            "Return not acknowledged. Tap Return to Lobby to retry.";
+        }
+        timer.textContent =
+          returnError ||
+          (returnRequest
+            ? "Requesting return to lobby…"
+            : "Review results or return early. You’ll return automatically when the timer ends.");
         $("overlay-play").textContent =
-          `Returning to lobby · ${Math.ceil(remaining)}s`;
-        $("overlay-play").disabled = true;
-      } else $("results-sync")?.remove();
+          `Return to Lobby · ${Math.ceil(remaining)}s`;
+        $("overlay-play").disabled = !lobby.lobbyFeatures;
+      } else {
+        $("results-sync")?.remove();
+        returnRequest = null;
+        returnError = "";
+      }
     }
     sound.setScene(
       api.game().lobby && lobby?.state?.phase !== "countdown"
@@ -1598,6 +1625,7 @@ export function createApp(api) {
     openProgress,
     showResults,
     progressionStore,
+    returnToLobby,
     chooseMode,
     openLobby,
     get reviewingResults() {

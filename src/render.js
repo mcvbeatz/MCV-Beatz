@@ -668,7 +668,7 @@ export class Renderer {
       focus: game.spectatorFocus || game.player,
       spectating: !!game.spectatorFocus,
       map: game.map,
-      overview: game.finished,
+      overview: game.finished && !game.spectating,
     });
     const { scale, tx, ty } = view;
     this.view = view;

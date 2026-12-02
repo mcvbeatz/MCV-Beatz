@@ -1,3 +1,4 @@
+import { cameraSpectating } from "./camera.js";
 import { installAbilityLayout } from "./ability-layout.js";
 import { renderSetupProfile } from "./setup-profile.js";
 import { installNetworkDebug } from "./network-debug-panel.js";
@@ -36,6 +37,7 @@ import "./menu-theme.css";
 import "./progression.css";
 import "./interface-update.css";
 import "./setup-screen.css";
+import "./battle-layout.css";
 import {
   Combat,
   ELEMENTS,
@@ -773,12 +775,16 @@ document.addEventListener("fullscreenchange", () => {
     setImmersive(false);
 });
 window.addEventListener("resize", releaseInput);
+window.addEventListener("appviewportchange", releaseInput);
 $("begin-btn").onclick = newGame;
 $("teleport-info-btn").onclick = () => {
   if (started && !paused && game.player.alive)
     game.cue("portal", game.player, "#d4bef3");
 };
-$("overlay-play").onclick = () => (paused ? pause(false) : newGame());
+$("overlay-play").onclick = () => {
+  if (app?.returnToLobby()) return;
+  paused ? pause(false) : newGame();
+};
 $("pause-btn").onclick = () => app?.openSettings();
 $("arena-nav").onclick = () => {
   $("game-wrap").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -998,15 +1004,19 @@ function updateHUD() {
       !game.intermission &&
       !game.waveTravel &&
       !game.countingDown;
-  const signature = a.forms.join("|") + ":" + form;
+  const watching = cameraSpectating(game);
+  const signature = a.forms.join("|") + ":" + form + ":" + watching;
   if (signature !== formSignature) {
-    $("skill-switcher").innerHTML = a.forms
-      .map(
-        (f) =>
-          `<button data-form="${f}" class="form-button ${f === form ? "selected" : ""}" aria-pressed="${f === form}" style="--element:${profile(f).color}">${icon(f)}<span>${nameOf(f)}</span></button>`,
-      )
-      .join("");
+    $("skill-switcher").innerHTML = watching
+      ? '<strong class="spectating-indicator" role="status">SPECTATING</strong>'
+      : a.forms
+          .map(
+            (f) =>
+              `<button data-form="${f}" class="form-button ${f === form ? "selected" : ""}" aria-pressed="${f === form}" style="--element:${profile(f).color}">${icon(f)}<span>${nameOf(f)}</span></button>`,
+          )
+          .join("");
     formSignature = signature;
+    document.body.dataset.cameraSpectating = String(watching);
   }
   if (
     (a.selfHealOnly && form === "light") ||
@@ -1014,7 +1024,7 @@ function updateHUD() {
   )
     skills[1] = null;
   if (a.element === "lightning" && form === "air") skills[1] = "Tailwind";
-  $("skill-switcher").hidden = game.mode === "turnpike";
+  $("skill-switcher").hidden = !watching && game.mode === "turnpike";
   if (game.mode === "turnpike") {
     skills[0] = a.raceItem ? raceItemName(a.raceItem) : "Ability pickup";
     skills[1] =
@@ -1031,14 +1041,17 @@ function updateHUD() {
   }
   $("leave-btn").textContent = "Leave →";
   $("leave-btn").classList.add("match-leave");
-  $("hud-name").textContent = e.name.toUpperCase();
-  $("hud-symbol").innerHTML = icon(a.element);
+  $("hud-name").textContent = game.spectating
+    ? "SPECTATOR"
+    : e.name.toUpperCase();
+  $("hud-symbol").innerHTML = game.spectating ? "" : icon(a.element);
   $("hud-symbol").style.color = e.color;
   $("health-fill").style.width = `${(a.hp / a.maxHp) * 100}%`;
-  $("health-label").textContent =
-    !a.alive &&
-    ["boss", "gauntlet-team", "zombies"].includes(game.mode) &&
-    !game.finished
+  $("health-label").textContent = game.spectating
+    ? "CAMERA ONLY"
+    : !a.alive &&
+        ["boss", "gauntlet-team", "zombies"].includes(game.mode) &&
+        !game.finished
       ? "FELLED · MOVE TO LOOK"
       : !a.alive && a.respawnAt !== undefined && !game.finished
         ? `RESPAWN ${Math.max(0, Math.ceil(a.respawnAt - game.time))}s`
@@ -1354,69 +1367,71 @@ function updateHUD() {
   $("move-label").textContent = game.spectatorFocus ? "LOOK" : "MOVE";
   $("joystick").setAttribute(
     "aria-label",
-    game.spectatorFocus
-      ? "Look around the map while waiting to respawn"
-      : "Movement joystick",
+    game.spectatorFocus ? "Look around the battlefield" : "Movement joystick",
   );
   $("arena-hint").textContent = game.waveTravel
     ? "Follow the corridor. The next wave waits for you and your allies."
-    : game.spectatorFocus
-      ? game.mode === "zombies"
-        ? "FELLED · Move to watch your team. A teammate with Revival can bring you back."
-        : `Respawn in ${Math.max(0, Math.ceil(a.respawnAt - game.time))}s · Move stick to look around. Camera returns on respawn.`
-      : a.prisonHp > 0
-        ? `STONE PRISON · ${Math.ceil(a.prisonHp)} / 65 HP · ${hasPassive(a, "multi-dimensional") ? "Tap outside to teleport free, or strike." : canUseSkill(a, "blaze", "utility") ? "Use Speed burst or Strike to break free." : "Strike to break free."}`
-        : activeForm(a) === "terraformer"
-          ? "CHASM · Tap the arena · opens after 1 second · flyers are safe."
-          : a.ghost
-            ? "ANGEL GUARD · Move between an enemy and an ally to block melee."
-            : !a.alive
-              ? game.respawnDelay
-                ? `Respawn in ${Math.max(0, Math.ceil(a.respawnAt - game.time))} seconds. ${game.mode === "corruption" ? `You return as ${nameOf(a.spawn.element)}.` : "Your next life starts unfused."}`
-                : game.mode === "ffa"
-                  ? "You are down. Watch the remaining fighters battle."
-                  : "You are down. Your allies can still win."
-              : a.dimension
-                ? "Pull the stick back against your entry direction to return."
-                : game.isShocked(a)
-                  ? "SHOCK · Contact stops movement. You can still strike."
-                  : form === "gravity"
-                    ? "TELEKINESIS · Swipe an enemy or tap to push the nearest away · 400 range."
-                    : hasPassive(a, "multi-dimensional")
-                      ? a.blink
-                        ? "TELEPORT PREPARING · You can still take damage."
-                        : "TAP TO TELEPORT · 180 range · 0.2s preparation · No cooldown."
-                      : game.mode === "zombies"
-                        ? zombieGateHint(game, a)
-                        : game.target(a)
-                          ? "AUTO LOCK · Nearest rival in strike range."
-                          : game.mode === "gridiron"
-                            ? "Carry the ball to the opposite end zone. Shields protect possession; hits cause fumbles."
-                            : game.mode === "turnpike"
-                              ? "Follow the circuit. Use your pickup before collecting another."
-                              : game.mode === "ctf"
-                                ? game.flags.some((f) => f.carrier === a.id)
-                                  ? "FLAG CARRIED · Return home. Your flag must be at base to score."
-                                  : "Steal the red flag. Defend the blue flag. First to 3 or most at 3 minutes · Tied time: next capture wins."
-                                : game.mode === "war"
-                                  ? game.mapId === "skykeep"
-                                    ? "ROOFTOP CHASMS · Flyers cross safely. Grounded elementals fall near the edges."
-                                    : game.mapId === "temple"
-                                      ? game.warElements[a.team] === "dark"
-                                        ? "SPIKE TRAPS · You can see them, but they still hurt you."
-                                        : "HIDDEN SPIKES · Trigger a trap to reveal it. Heal your teammates."
-                                      : game.warElements[a.team] === "light"
-                                        ? "LIGHT ARMY · No health drops. Every two deaths without a kill bring a base token."
-                                        : "BASE SUPPLIES · Healing every 7s · Every two deaths without a kill bring a token."
-                                  : game.mode === "ffa"
-                                    ? "Every rival is an enemy. Touch compatible tokens to fuse."
-                                    : game.mode === "corruption"
-                                      ? a.team === 1
-                                        ? `Two strikes corrupt Light. You can take ${Math.ceil(a.hp)} more Light strike${a.hp === 1 ? "" : "s"}.`
-                                        : "Take two hits before corruption. Heal yourself to recover. Dark respawns in 10 seconds."
-                                      : game.mode === "boss"
-                                        ? "Last team standing wins. Friendly fire and fusion are off."
-                                        : "Target lock and token fusion are automatic.";
+    : game.spectating
+      ? "SPECTATING · Use Move to look around. You’ll join when a lobby seat opens."
+      : game.spectatorFocus
+        ? game.mode === "zombies"
+          ? "FELLED · Move to watch your team. A teammate with Revival can bring you back."
+          : !Number.isFinite(a.respawnAt)
+            ? "FELLED · Move to watch your team."
+            : `Respawn in ${Math.max(0, Math.ceil(a.respawnAt - game.time))}s · Move stick to look around. Camera returns on respawn.`
+        : a.prisonHp > 0
+          ? `STONE PRISON · ${Math.ceil(a.prisonHp)} / 65 HP · ${hasPassive(a, "multi-dimensional") ? "Tap outside to teleport free, or strike." : canUseSkill(a, "blaze", "utility") ? "Use Speed burst or Strike to break free." : "Strike to break free."}`
+          : activeForm(a) === "terraformer"
+            ? "CHASM · Tap the arena · opens after 1 second · flyers are safe."
+            : a.ghost
+              ? "ANGEL GUARD · Move between an enemy and an ally to block melee."
+              : !a.alive
+                ? game.respawnDelay
+                  ? `Respawn in ${Math.max(0, Math.ceil(a.respawnAt - game.time))} seconds. ${game.mode === "corruption" ? `You return as ${nameOf(a.spawn.element)}.` : "Your next life starts unfused."}`
+                  : game.mode === "ffa"
+                    ? "You are down. Watch the remaining fighters battle."
+                    : "You are down. Your allies can still win."
+                : a.dimension
+                  ? "Pull the stick back against your entry direction to return."
+                  : game.isShocked(a)
+                    ? "SHOCK · Contact stops movement. You can still strike."
+                    : form === "gravity"
+                      ? "TELEKINESIS · Swipe an enemy or tap to push the nearest away · 400 range."
+                      : hasPassive(a, "multi-dimensional")
+                        ? a.blink
+                          ? "TELEPORT PREPARING · You can still take damage."
+                          : "TAP TO TELEPORT · 180 range · 0.2s preparation · No cooldown."
+                        : game.mode === "zombies"
+                          ? zombieGateHint(game, a)
+                          : game.target(a)
+                            ? "AUTO LOCK · Nearest rival in strike range."
+                            : game.mode === "gridiron"
+                              ? "Carry the ball to the opposite end zone. Shields protect possession; hits cause fumbles."
+                              : game.mode === "turnpike"
+                                ? "Follow the circuit. Use your pickup before collecting another."
+                                : game.mode === "ctf"
+                                  ? game.flags.some((f) => f.carrier === a.id)
+                                    ? "FLAG CARRIED · Return home. Your flag must be at base to score."
+                                    : "Steal the red flag. Defend the blue flag. First to 3 or most at 3 minutes · Tied time: next capture wins."
+                                  : game.mode === "war"
+                                    ? game.mapId === "skykeep"
+                                      ? "ROOFTOP CHASMS · Flyers cross safely. Grounded elementals fall near the edges."
+                                      : game.mapId === "temple"
+                                        ? game.warElements[a.team] === "dark"
+                                          ? "SPIKE TRAPS · You can see them, but they still hurt you."
+                                          : "HIDDEN SPIKES · Trigger a trap to reveal it. Heal your teammates."
+                                        : game.warElements[a.team] === "light"
+                                          ? "LIGHT ARMY · No health drops. Every two deaths without a kill bring a base token."
+                                          : "BASE SUPPLIES · Healing every 7s · Every two deaths without a kill bring a token."
+                                    : game.mode === "ffa"
+                                      ? "Every rival is an enemy. Touch compatible tokens to fuse."
+                                      : game.mode === "corruption"
+                                        ? a.team === 1
+                                          ? `Two strikes corrupt Light. You can take ${Math.ceil(a.hp)} more Light strike${a.hp === 1 ? "" : "s"}.`
+                                          : "Take two hits before corruption. Heal yourself to recover. Dark respawns in 10 seconds."
+                                        : game.mode === "boss"
+                                          ? "Last team standing wins. Friendly fire and fusion are off."
+                                          : "Target lock and token fusion are automatic.";
   if (
     !game.spectating &&
     game.finished &&

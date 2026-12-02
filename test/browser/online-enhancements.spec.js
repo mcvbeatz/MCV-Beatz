@@ -93,10 +93,13 @@ for (const viewport of [
       );
       room.game.finish(0, "Browser verification");
       room.game.celebrationRemaining = 0;
-      await expect(a.locator("#results-done-btn")).toBeVisible();
+      await expect(a.locator("#results-done-btn")).toHaveCount(0);
+      await a.locator("[data-next]").click();
+      await a.locator("[data-next]").click();
+      await expect(a.locator("#overlay-play")).toBeEnabled();
       await expect(b.locator("#match-report")).toBeVisible();
       await expect(c.locator("#match-report")).toHaveCount(0);
-      await a.locator("#results-done-btn").click();
+      await a.locator("#overlay-play").click();
       await a.waitForFunction(() => __arena.game.lobby);
       await expect(b.locator("#match-report")).toBeVisible();
       expect(room.phase).toBe("results");
@@ -104,7 +107,9 @@ for (const viewport of [
       await a.locator("#last-results-btn").click();
       await expect(a.locator("#last-results-panel")).toBeVisible();
       await a.locator("[data-close-results]").click();
-      await b.locator("#results-done-btn").click();
+      await b.locator("[data-next]").click();
+      await b.locator("[data-next]").click();
+      await b.locator("#overlay-play").click();
       await c.waitForFunction(
         () => __app.lobby.state.phase === "lobby" && !__arena.game.spectating,
       );

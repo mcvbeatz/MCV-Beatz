@@ -88,12 +88,14 @@ test("lobby has four controls beside movement, hidden player-settings panel, max
   await expect(page.locator('[data-cosmetic="aura"]')).toBeVisible();
   await page.locator("#leave-btn").click();
   await signedTestAccount(page);
-  await page.evaluate(() => { __app.account.client.auth.updateUser = async () => ({error:null}); });
+  await page.evaluate(() => {
+    __app.account.client.auth.updateUser = async () => ({ error: null });
+  });
   await page.evaluate(() => __app.show("account"));
   await page.locator(".profile-name").click();
   await page.locator('[data-default="earth"]').click();
   await expect(page.locator(".default-picker [role=status]")).toContainText(
-    "Default elemental saved",
+    "Favorite Elemental saved",
   );
   await page.evaluate(() => __app.openLobby("ffa"));
   await expect

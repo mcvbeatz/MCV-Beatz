@@ -1,5 +1,7 @@
+import { viewportGeometry } from "./viewport.js";
 let preference = "landscape",
-  angle = 0;
+  angle = 0,
+  geometryKey = "";
 const root = document.createElement("div");
 root.id = "orientation-root";
 for (const child of [...document.body.children])
@@ -7,21 +9,32 @@ for (const child of [...document.body.children])
 document.body.prepend(root);
 export function setOrientation(value = preference) {
   preference = value;
-  const w = window.innerWidth,
-    h = window.innerHeight;
-  const landscape = preference === "auto" ? w >= h : preference === "landscape";
-  angle = landscape && h > w ? 90 : !landscape && w > h ? -90 : 0;
-  const width = landscape ? Math.max(w, h) : Math.min(w, h);
-  const height = landscape ? Math.min(w, h) : Math.max(w, h);
+  const v = viewportGeometry({
+    width: innerWidth,
+    height: innerHeight,
+    visual: window.visualViewport,
+    preference,
+    editing: !!document.activeElement?.matches(
+      "input, textarea, [contenteditable=true]",
+    ),
+  });
+  angle = v.angle;
   for (const [key, val] of Object.entries({
-    "app-width": `${width}px`,
-    "app-height": `${height}px`,
+    "app-width": `${v.width}px`,
+    "app-height": `${v.height}px`,
+    "app-left": `${v.left}px`,
+    "app-top": `${v.top}px`,
     "app-rotation": `${angle}deg`,
   }))
     document.documentElement.style.setProperty(`--${key}`, val);
-  root.dataset.orientation = landscape ? "landscape" : "portrait";
-  document.body.classList.toggle("portrait-play", !landscape);
+  root.dataset.orientation = v.landscape ? "landscape" : "portrait";
+  document.body.classList.toggle("portrait-play", !v.landscape);
   root.dataset.rotation = String(angle);
+  const key = JSON.stringify(v);
+  if (key !== geometryKey) {
+    geometryKey = key;
+    window.dispatchEvent(new Event("appviewportchange"));
+  }
 }
 export const orientationAngle = () => angle;
 export function orientationPoint(el, x, y) {
@@ -32,7 +45,28 @@ export function orientationPoint(el, x, y) {
       ? { x: r.bottom - y, y: x - r.left }
       : { x: x - r.left, y: y - r.top };
 }
-window.addEventListener("resize", () => setOrientation());
+// Safari can report the layout viewport and visual viewport on different frames.
+// Re-measure on either event and once after rotation/fullscreen settles.
+let scheduled = 0,
+  settled = 0;
+function refreshViewport() {
+  cancelAnimationFrame(scheduled);
+  scheduled = requestAnimationFrame(() => {
+    setOrientation();
+  });
+}
+function settleViewport() {
+  refreshViewport();
+  clearTimeout(settled);
+  settled = setTimeout(refreshViewport, 250);
+}
+window.addEventListener("resize", settleViewport);
+window.addEventListener("orientationchange", settleViewport);
+window.screen.orientation?.addEventListener("change", settleViewport);
+window.visualViewport?.addEventListener("resize", settleViewport);
+window.visualViewport?.addEventListener("scroll", refreshViewport);
+document.addEventListener("fullscreenchange", settleViewport);
+new ResizeObserver(refreshViewport).observe(document.documentElement);
 for (const event of ["gesturestart", "gesturechange"])
   document.addEventListener(event, (e) => e.preventDefault(), {
     passive: false,

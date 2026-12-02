@@ -1,0 +1,40 @@
+[
+  {
+    "implementation": "v0.68.0 orientation",
+    "scenario": "visualViewport-only rotation with stale layout dimensions",
+    "before": {
+      "width": 844,
+      "height": 390,
+      "rotation": "0"
+    },
+    "after": {
+      "width": 844,
+      "height": 390,
+      "rotation": "0"
+    },
+    "expected": {
+      "width": 390,
+      "height": 844,
+      "rotation": "0"
+    }
+  },
+  {
+    "implementation": "updated orientation",
+    "scenario": "visualViewport-only rotation with stale layout dimensions",
+    "before": {
+      "width": 844,
+      "height": 390,
+      "rotation": "0"
+    },
+    "after": {
+      "width": 390,
+      "height": 844,
+      "rotation": "0"
+    },
+    "expected": {
+      "width": 390,
+      "height": 844,
+      "rotation": "0"
+    }
+  }
+]

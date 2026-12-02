@@ -1,3 +1,4 @@
+import { progressionNotice } from "./progression-status.js";
 import { defaultElement } from "./player-preferences.js";
 import {
   SESSION_COLUMNS,
@@ -62,13 +63,18 @@ export function mountProgression(
 ) {
   let tab = section,
     selected = null,
+    preview = null,
     mode = "overall",
     filter = "all",
     category = "All";
   const state = () => store.state;
   function render() {
-    const s = state();
-    root.innerHTML = `<div class="screen-intro"><span class="eyebrow">YOUR ELEMENTAL JOURNEY</span><h1>My Account</h1></div><nav class="progress-tabs" aria-label="Account sections">${[
+    const s = state(),
+      notice = progressionNotice(store);
+    const username = user?.user_metadata?.username || "Guest";
+    const favorite = defaultElement(user);
+    const card = (c) => cosmeticCard(c, s, username, favorite, preview);
+    root.innerHTML = `<div class="screen-intro"><span class="eyebrow">YOUR ELEMENTAL JOURNEY</span><h1>My Account</h1></div><section class="account-identity" aria-label="Account profile">${profileMarkup(s, username, favorite)}<div class="account-profile-actions"><p>Current Favorite Elemental: <strong>${esc(nameOf(favorite))}</strong></p><button data-favorite>Favorite Elemental</button><button data-auth>${user ? "Manage account" : "Sign in / Register"}</button></div></section><nav class="progress-tabs" aria-label="Account sections">${[
       ["overview", "Overview"],
       ["records", "Stats"],
       ["mastery", "Elemental Mastery"],
@@ -81,7 +87,7 @@ export function mountProgression(
       )
       .join(
         "",
-      )}</nav><p class="progress-storage" role="status">${esc(user ? store.status : "Sign in to save stats and earn mastery XP.")}</p><div class="progress-toolbar"><button data-auth>${user ? "Manage account" : "Sign in / Register"}</button>${/storage is unavailable|storage is unavailable or full|storage is full/.test(store.status) ? "<button data-save>Retry device save</button>" : ""}${user ? "<button data-sync>Retry sync</button>" : "<small>Guest matches do not save stats or progression.</small>"}</div><section class="progress-content"></section>`;
+      )}</nav>${notice.message ? `<p class="progress-storage" role="status">${esc(notice.message)}</p>` : ""}<div class="progress-toolbar">${notice.retryDevice ? "<button data-save>Retry device save</button>" : ""}${notice.retrySync ? "<button data-sync>Retry sync</button>" : ""}</div><section class="progress-content"></section>`;
     for (const button of root.querySelectorAll("[data-tab]"))
       button.onclick = () => {
         tab = button.dataset.tab;
@@ -90,6 +96,7 @@ export function mountProgression(
         render();
       };
     root.querySelector("[data-auth]").onclick = onAuth;
+    root.querySelector("[data-favorite]").onclick = onDefault;
     const saveButton = root.querySelector("[data-save]");
     if (saveButton)
       saveButton.onclick = () => {
@@ -108,17 +115,11 @@ export function mountProgression(
       };
     const body = root.querySelector(".progress-content");
     if (tab === "overview") {
-      body.innerHTML =
-        profileMarkup(
-          s,
-          user?.user_metadata?.username || "Guest",
-          defaultElement(user),
-        ) +
-        `<h2>Overall performance</h2><p>Progression records begin with this update. Existing account lifetime totals remain available below and on the leaderboard.</p>${statsMarkup(s.totals)}<div class="progress-grid"><article class="progress-card"><h3>Total mastery</h3><strong>${Object.values(s.mastery).reduce((a, xp) => a + mastery(xp).level - 1, 0)} / ${FORMS.length * 19} levels earned</strong>${meter(
-          Object.values(s.mastery).reduce((a, xp) => a + xp, 0),
-          FORMS.length * MAX_XP,
-          "Total mastery XP",
-        )}<p>${Object.keys(s.achievements).length} / ${ACHIEVEMENTS.length} achievements · ${Object.keys(s.unlocks).length} cosmetics unlocked</p></article><article class="progress-card"><h3>Earn your next form</h3><p>Completed Play matches earn progress. Practice and abandoned matches do not. Cosmetics change appearance only.</p><p>Participation XP follows time spent in each form. Action XP belongs to the form performing the action. Endless and respawn rewards have per-match caps.</p></article></div>`;
+      body.innerHTML = `<h2>Overall performance</h2><p>Progression records begin with this update. Existing account lifetime totals remain available below and on the leaderboard.</p>${statsMarkup(s.totals)}<div class="progress-grid"><article class="progress-card"><h3>Total mastery</h3><strong>${Object.values(s.mastery).reduce((a, xp) => a + mastery(xp).level - 1, 0)} / ${FORMS.length * 19} levels earned</strong>${meter(
+        Object.values(s.mastery).reduce((a, xp) => a + xp, 0),
+        FORMS.length * MAX_XP,
+        "Total mastery XP",
+      )}<p>${Object.keys(s.achievements).length} / ${ACHIEVEMENTS.length} achievements · ${Object.keys(s.unlocks).length} cosmetics unlocked</p></article><article class="progress-card"><h3>Earn your next form</h3><p>Completed Play matches earn progress. Practice and abandoned matches do not. Cosmetics change appearance only.</p><p>Participation XP follows time spent in each form. Action XP belongs to the form performing the action. Endless and respawn rewards have per-match caps.</p></article></div>`;
     } else if (tab === "mastery") {
       const list = selected ? [selected] : FORMS;
       body.innerHTML = `<h2>${selected ? esc(nameOf(selected)) + " Mastery" : "Elemental Mastery"}</h2>${selected ? "<button data-all>← All elementals</button>" : "<p>Origins and fusions progress independently. Select an elemental to inspect its rewards.</p>"}<div class="progress-grid mastery-grid">${list
@@ -128,9 +129,9 @@ export function mountProgression(
         })
         .join("")}</div>${
         selected
-          ? `<h3>Mastery rewards</h3><div class="progress-grid">${cosmeticCatalog()
+          ? `<h3>Mastery rewards</h3><div class="progress-grid cosmetics-grid">${cosmeticCatalog()
               .filter((c) => c.element === selected)
-              .map((c) => cosmeticCard(c, s))
+              .map(card)
               .join("")}</div>`
           : ""
       }`;
@@ -187,10 +188,25 @@ export function mountProgression(
         render();
       };
     } else {
-      body.innerHTML = `<h2>Cosmetics</h2>${profileMarkup(s, user?.user_metadata?.username || "Guest")}<p>Equip one reward in each slot. Tap an equipped item to unequip it. Halos, frames, badges, titles, and animated decorations appear on your profile and match report. Halos also surround your elemental in battle. No gameplay effects.</p><div class="progress-grid">${cosmeticCatalog()
-        .map((c) => cosmeticCard(c, s))
-        .join("")}</div>`;
+      const selectedCosmetic = cosmeticCatalog().find((c) => c.id === preview);
+      body.innerHTML = `<h2>Cosmetics</h2><p>Preview a reward to compare it with your current look. Cosmetic rewards never change gameplay.</p>${selectedCosmetic ? `<section class="cosmetic-detail" aria-label="Selected cosmetic preview"><h3>Previewing · ${esc(selectedCosmetic.name)}</h3><p>${cosmeticLocation(selectedCosmetic)}</p><div class="cosmetic-comparison"><div><h4>Previewing</h4>${cosmeticPreview(selectedCosmetic, s, username, favorite, true)}</div><div><h4>Currently equipped</h4>${profileMarkup(s, username, selectedCosmetic.element || favorite)}</div></div>${cosmeticAction(selectedCosmetic, s)}<button data-close-preview>Close preview</button></section>` : ""}<div class="progress-grid cosmetics-grid">${cosmeticCatalog().map(card).join("")}</div>`;
+      body
+        .querySelector("[data-close-preview]")
+        ?.addEventListener("click", () => {
+          preview = null;
+          render();
+        });
     }
+    for (const b of body.querySelectorAll("[data-preview]"))
+      b.onclick = () => {
+        preview = b.dataset.preview;
+        tab = "cosmetics";
+        onTab?.(tab);
+        render();
+        root
+          .querySelector(".cosmetic-detail")
+          ?.scrollIntoView({ block: "nearest" });
+      };
     for (const b of body.querySelectorAll("[data-equip]"))
       b.onclick = () => {
         store.equip(b.dataset.equip);
@@ -204,7 +220,7 @@ export function mountProgression(
       );
       onOverview?.();
     }
-    const profileName = body.querySelector(
+    const profileName = root.querySelector(
       ".progress-profile > div:last-child > strong",
     );
     if (profileName && onDefault) {
@@ -218,11 +234,33 @@ export function mountProgression(
     paintPortraits(root);
   }
   render();
+  return { refresh: render };
 }
-function cosmeticCard(c, s) {
-  const unlocked = !!s.unlocks[c.id],
+export function cosmeticLocation(c) {
+  return {
+    aura: "Halo on your profile and match report; a glowing ground ring surrounds your elemental in battle.",
+    frame: "Decorative frame around your profile and match report nameplate.",
+    badge: "Badge beside your name on your profile and match report.",
+    title: "Title below your name on your profile and match report.",
+    decoration:
+      "Animated orbit around your portrait, with its mastery title, on your profile and match report.",
+  }[c.slot];
+}
+function cosmeticPreview(c, s, username, favorite, combined = false) {
+  return profileMarkup(
+    { ...s, equipped: { ...(combined ? s.equipped : {}), [c.slot]: c.id } },
+    username,
+    c.element || favorite,
+  );
+}
+function cosmeticAction(c, s) {
+  const owned = !!s.unlocks[c.id],
     equipped = s.equipped[c.slot] === c.id;
-  return `<article class="progress-card cosmetic-card ${unlocked ? "unlocked" : "locked"} tone-${c.tone}"><span class="cosmetic-symbol ${c.slot === "decoration" ? "animated-decoration" : ""}">${c.symbol}</span><h3>${esc(c.name)}</h3><small>${c.slot} · ${esc(c.source)}</small><p>${unlocked ? "Unlocked" : "Locked"}${equipped ? " · EQUIPPED" : ""}</p><button data-equip="${c.id}" ${unlocked ? "" : "disabled"} aria-pressed="${equipped}">${equipped ? "Unequip" : unlocked ? "Equip" : "Locked"}</button></article>`;
+  return `<p class="cosmetic-state">${equipped ? "Equipped" : owned ? "Unlocked" : "Locked"}</p><button data-equip="${c.id}" ${owned ? "" : "disabled"} aria-pressed="${equipped}">${equipped ? "Unequip" : owned ? "Equip" : "Locked"}</button>`;
+}
+function cosmeticCard(c, s, username, favorite, preview) {
+  const owned = !!s.unlocks[c.id];
+  return `<article class="progress-card cosmetic-card ${owned ? "unlocked" : "locked"} tone-${c.tone}" data-cosmetic="${c.id}" data-slot="${c.slot}"><div class="cosmetic-card-preview">${cosmeticPreview(c, s, username, favorite)}</div><h3>${esc(c.name)}</h3><small>${esc(c.source)}</small><p>${cosmeticLocation(c)}</p>${cosmeticAction(c, s)}<button data-preview="${c.id}" aria-pressed="${preview === c.id}">${preview === c.id ? "Previewing" : "Preview"}</button></article>`;
 }
 export function renderMatchReport(
   root,

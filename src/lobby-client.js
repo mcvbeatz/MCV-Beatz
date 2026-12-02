@@ -238,16 +238,20 @@ export class LobbyClient {
       : null;
   }
   send(message) {
-    if (this.closed) return;
+    if (this.closed) return false;
     if (message.kind === "neutral") this.prediction.clear();
     if (this.local) {
       try {
         this.room?.command(this.userId, message);
+        return !!this.room;
       } catch (e) {
         this.onError(e.message);
       }
-    } else if (this.socket?.readyState === 1)
+    } else if (this.socket?.readyState === 1) {
       this.socket.send(JSON.stringify(message));
+      return true;
+    }
+    return false;
   }
   move(x, y, dt = 0) {
     if (this.state?.spectators?.some((m) => m.id === this.userId)) return;

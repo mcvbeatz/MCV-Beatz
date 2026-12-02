@@ -1154,3 +1154,106 @@ body[data-screen="lobbies"]
 #lobby-team-picker button[aria-pressed="true"] {
   box-shadow: 0 0 12px #f2d18a99;
 }
+
+/* Account identity persists above every section; previews reuse profile markup. */
+.account-identity {
+  max-width: 1200px;
+  margin: 12px auto 20px;
+  padding: 16px;
+  border: 1px solid #b69b61;
+  border-radius: 14px;
+  background: #102d2de8;
+}
+.account-identity .progress-profile {
+  margin: 0 0 12px;
+}
+.account-profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.account-profile-actions p {
+  flex: 1 1 220px;
+  margin: 0;
+}
+.account-profile-actions button {
+  min-height: 44px;
+  padding: 10px 16px;
+}
+body[data-screen="account"]
+  #shell-content
+  .account-profile-actions
+  [data-favorite] {
+  background: #e5c47c;
+  color: #102d2d;
+  font-weight: 700;
+}
+.cosmetic-card-preview .progress-profile {
+  padding: 10px;
+  gap: 10px;
+  margin: 0;
+  min-height: 140px;
+}
+.cosmetic-card-preview .progress-profile strong {
+  font-size: 16px;
+}
+.cosmetic-card-preview .progress-profile small {
+  display: none;
+}
+.cosmetic-card-preview .profile-orbit {
+  animation-play-state: paused;
+}
+.cosmetic-card-preview .profile-portrait {
+  flex-shrink: 0;
+}
+.cosmetic-card button {
+  margin: 4px;
+}
+.cosmetic-card button[data-preview][aria-pressed="true"] {
+  border-color: #ffe2a1;
+  background: #5a4b2a;
+}
+.cosmetic-detail {
+  border: 1px solid #e6ca84;
+  padding: 18px;
+  border-radius: 12px;
+  background: #163531;
+  scroll-margin: 12px;
+}
+.cosmetic-detail button {
+  min-height: 44px;
+  padding: 10px 16px;
+  margin: 5px;
+}
+.cosmetic-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 16px;
+}
+.cosmetic-comparison > div {
+  min-width: 0;
+}
+.cosmetic-comparison .progress-profile {
+  min-height: 150px;
+}
+.cosmetic-state {
+  color: #f6d78e;
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cosmetic-detail .profile-orbit {
+    animation: none;
+  }
+}
+
+/* Cosmetic previews need room for both portrait and identity at phone widths. */
+.cosmetics-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(275px, 100%), 1fr));
+}
+:is(.cosmetic-card-preview, .cosmetic-comparison)
+  .progress-profile
+  > div:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

@@ -137,6 +137,10 @@ export class ProgressionStore {
     this.userId = userId;
     this.storage = storage;
     this.key = storageKey(userId);
+    this.syncState = userId ? "pending" : "guest";
+    this.deviceState = storage ? "ok" : "error";
+    this.deviceWarning = "";
+    this.revision = 0;
     this.status = userId
       ? "Saved on this device for this account. Cloud sync pending."
       : "Sign in to save stats and earn mastery XP.";
@@ -157,12 +161,18 @@ export class ProgressionStore {
       const parsed = JSON.parse(text);
       if ((parsed.version ?? 0) > STORAGE_VERSION) {
         this.readOnly = true;
+        this.deviceState = "read-only";
+        this.deviceWarning =
+          "This save needs a newer game version; it has not been changed.";
         this.status =
           "This save needs a newer game version; it has not been changed.";
         return;
       }
       this.save = migrateSave(parsed);
     } catch {
+      this.deviceState = "recovered";
+      this.deviceWarning =
+        "A damaged local save could not be read. A backup is retained when storage is available.";
       this.status =
         "A damaged local save could not be read. A backup is retained when storage is available.";
       try {
@@ -204,8 +214,10 @@ export class ProgressionStore {
     try {
       if (!this.storage) throw new Error("Storage unavailable");
       this.storage.setItem(this.key, JSON.stringify(this.save));
+      this.deviceState = "ok";
       return true;
     } catch {
+      this.deviceState = "error";
       this.status =
         "Device storage is unavailable or full. Progress remains in this session; keep this page open and retry saving.";
       return false;
@@ -253,6 +265,9 @@ export class ProgressionStore {
     this.refreshFromDevice();
     if (this.reports.has(match.id))
       return { ...this.reports.get(match.id), duplicate: true };
+    this.revision++;
+    if (this.userId) this.syncState = "pending";
+    if (this.syncing) this.syncAgain = true;
     this.save.matches.push(match);
     const report = applyMatch(this.state, match);
     this.reports.set(match.id, report);
@@ -266,13 +281,20 @@ export class ProgressionStore {
   equip(id) {
     this.refreshFromDevice();
     if (this.readOnly || !equipCosmetic(this.state, id)) return false;
+    this.revision++;
+    if (this.userId) this.syncState = "pending";
+    if (this.syncing) this.syncAgain = true;
     this.save.equipped = { ...this.state.equipped };
     this.save.preferencesUpdatedAt = Date.now();
     this.persist();
     return true;
   }
   async sync(client) {
-    if (!this.userId || !client || this.readOnly) return false;
+    if (!this.userId || this.readOnly) return false;
+    if (!client) {
+      this.syncState = "unavailable";
+      return false;
+    }
     if (this.syncing) {
       this.syncAgain = true;
       return this.syncing;
@@ -290,9 +312,12 @@ export class ProgressionStore {
     return this.syncing;
   }
   async syncOnce(client) {
+    this.syncState = "syncing";
+    const revision = this.revision;
     try {
       const { data: auth, error: authError } = await client.auth.getSession();
-      if (authError || auth.session?.user?.id !== this.userId) return false;
+      if (authError || auth.session?.user?.id !== this.userId)
+        throw new Error("Session unavailable");
       this.refreshFromDevice();
       const remote = [];
       for (let from = 0; ; from += 500) {
@@ -353,11 +378,13 @@ export class ProgressionStore {
         });
         if (error) throw error;
       }
+      this.syncState = revision === this.revision ? "synced" : "pending";
       this.status = this.persist()
         ? "Account progression synced. A separate copy is saved on this device."
         : "Account progression synced, but device storage is unavailable or full.";
       return true;
     } catch {
+      this.syncState = "error";
       this.status =
         "Cloud progression is unavailable. Your account’s progress is saved on this device; use Retry sync when connected. The progression database migration may be needed.";
       return false;

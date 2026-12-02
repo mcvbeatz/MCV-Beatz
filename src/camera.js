@@ -67,19 +67,23 @@ export function cameraView(
   return { scale, tx: width / 2 - x * scale, ty: height / 2 - y * scale };
 }
 
+// Shared eligibility for input, HUD and rendering; playable ghosts remain fighters.
+export function cameraSpectating(game) {
+  const a = game.player;
+  return (
+    !game.lobby &&
+    !a.alive &&
+    !a.ghost &&
+    (game.spectating ||
+      (!game.finished &&
+        (a.respawnAt > game.time ||
+          ["boss", "gauntlet-team", "zombies"].includes(game.mode))))
+  );
+}
 // Camera-only movement: never move a corpse, token, flag or respawn location.
 export function updateRespawnCamera(game, dt, input) {
   const a = game.player;
-  const canSpectate =
-    game.spectating ||
-    a.respawnAt > game.time ||
-    ["boss", "gauntlet-team", "zombies"].includes(game.mode);
-  if (
-    (!game.spectating && game.finished) ||
-    a.alive ||
-    a.ghost ||
-    !canSpectate
-  ) {
+  if (!cameraSpectating(game)) {
     game.spectatorFocus = null;
     return;
   }

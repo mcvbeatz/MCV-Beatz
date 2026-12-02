@@ -81,18 +81,18 @@ test("a completed Play match reports real events once, persists signed-in progre
   await page.locator("#shell-account").click();
   await page.locator('[data-tab="cosmetics"]').click();
   await page.locator('[data-equip="achievement:flawless"]').click();
-  await expect(page.locator("#shell-content .progress-profile")).toHaveClass(
-    /has-frame/,
-  );
+  await expect(
+    page.locator("#shell-content .account-identity .progress-profile"),
+  ).toHaveClass(/has-frame/);
   await page.reload();
   await page.waitForFunction(() =>
     ["home", "setup"].includes(window.__app?.screen),
   );
   await signedTestAccount(page);
   await page.evaluate(() => __app.openProgress());
-  await expect(page.locator("#shell-content .progress-profile")).toHaveClass(
-    /has-frame/,
-  );
+  await expect(
+    page.locator("#shell-content .account-identity .progress-profile"),
+  ).toHaveClass(/has-frame/);
   expect(
     await page.evaluate(() => __app.progressionStore().state.totals.matches),
   ).toBe(1);
@@ -195,17 +195,23 @@ test("mastery milestone cosmetics have visible selectable effects, including the
   });
   for (const level of [5, 10, 15, 20])
     await page.locator(`[data-equip="mastery:ice:${level}"]`).click();
-  await expect(page.locator("#shell-content .profile-badge")).toBeVisible();
-  await expect(page.locator("#shell-content .progress-profile")).toHaveClass(
-    /has-frame/,
-  );
-  await expect(page.locator("#shell-content .has-aura")).toBeVisible();
-  await expect(page.locator("#shell-content .profile-orbit")).toBeVisible();
-  await expect(page.locator("#shell-content .profile-title")).toHaveText(
-    "Master of Ice",
-  );
+  await expect(
+    page.locator("#shell-content .account-identity .profile-badge"),
+  ).toBeVisible();
+  await expect(
+    page.locator("#shell-content .account-identity .progress-profile"),
+  ).toHaveClass(/has-frame/);
+  await expect(
+    page.locator("#shell-content .account-identity .has-aura"),
+  ).toBeVisible();
+  await expect(
+    page.locator("#shell-content .account-identity .profile-orbit"),
+  ).toBeVisible();
+  await expect(
+    page.locator("#shell-content .account-identity .profile-title"),
+  ).toHaveText("Master of Ice");
   await page
-    .locator("#shell-content .progress-profile")
+    .locator("#shell-content .account-identity .progress-profile")
     .scrollIntoViewIfNeeded();
   await page.screenshot({ path: "/tmp/fusion-mastery-cosmetics.png" });
   await page.evaluate(() => __app.chooseMode("gridiron"));

@@ -136,6 +136,7 @@ test("My Account lists Stats second in full-width vertical navigation, and self 
   );
   await page.setViewportSize({ width: 390, height: 844 });
   await ready(page);
+  await signedTestAccount(page);
   await page.evaluate(() => __app.openProgress());
   await expect(page.locator(".progress-tabs button")).toHaveText([
     "Overview",

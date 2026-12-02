@@ -1746,15 +1746,6 @@ dialog article h3 {
   }
 }
 @container app (orientation: portrait) {
-  .arena-panel.immersive {
-    inset: auto;
-    left: 50%;
-    top: 50%;
-    width: var(--app-height);
-    height: var(--app-width);
-    transform: translate(-50%, -50%) rotate(90deg);
-    transform-origin: center;
-  }
   .immersive .game-wrap {
     min-height: 0;
   }

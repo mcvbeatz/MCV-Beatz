@@ -1,0 +1,306 @@
+/* Battle-only layout matrix. Lobby control geometry is owned by progression.css.
+   The canvas and input share CSS-pixel bounds; no CSS scaling of the canvas. */
+body[data-screen="battle"]:not([data-lobby="true"]) {
+  --thumb-size: clamp(76px, 21cqw, 92px);
+  --control-gap: 6px;
+}
+body[data-screen="battle"]:not([data-lobby="true"]) #battle-controls {
+  --cluster-size: clamp(
+    44px,
+    calc(
+      (100cqh - 160px - var(--note-space, 0px)) / var(--cluster-rows, 3) - 6px
+    ),
+    60px
+  );
+}
+body[data-screen="battle"].portrait-play:not([data-lobby="true"]) .game-wrap {
+  --cluster-size: clamp(54px, 15cqw, 64px);
+  --control-height: max(
+    var(--thumb-size),
+    calc(var(--standard-rows, 1) * 66px + (var(--standard-rows, 1) - 1) * 6px)
+  );
+  --portrait-bottom: calc(
+    var(--control-height) + 44px + env(safe-area-inset-bottom)
+  );
+}
+body[data-screen="battle"].portrait-play:not(
+    [data-lobby="true"]
+  )[data-ability-layout="cluster"]
+  .game-wrap {
+  --control-height: calc(
+    var(--cluster-rows, 3) * var(--cluster-size) +
+      (var(--cluster-rows, 3) - 1) * 6px + var(--note-space, 0px)
+  );
+}
+body[data-screen="battle"].portrait-play:not([data-lobby="true"])
+  #battle-controls {
+  --cluster-size: clamp(54px, 15cqw, 64px);
+  position: absolute;
+  inset: auto max(12px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  height: var(--control-height);
+  display: grid;
+  grid-template: 1fr / var(--thumb-size) minmax(0, 1fr) var(--thumb-size);
+  align-items: end;
+  gap: 6px;
+}
+body[data-screen="battle"].portrait-play:not([data-lobby="true"])
+  #battle-controls
+  .stick-area {
+  grid-area: 1 / 1;
+  position: relative;
+  margin: 0;
+  min-width: 0;
+  align-self: end;
+}
+body[data-screen="battle"].portrait-play:not([data-lobby="true"])
+  #battle-controls
+  .stick-area
+  > span {
+  position: absolute;
+  bottom: -14px;
+  font-size: 8px;
+}
+body[data-screen="battle"].portrait-play:not([data-lobby="true"])
+  #battle-controls
+  :is(.joystick, .attack-button) {
+  width: var(--thumb-size);
+  height: var(--thumb-size);
+  min-width: 0;
+  margin: 0;
+}
+body[data-screen="battle"].portrait-play:not([data-lobby="true"])
+  #battle-controls
+  .attack-button {
+  grid-area: 1 / 3;
+  align-self: end;
+}
+body[data-screen="battle"].portrait-play:not(
+    [data-lobby="true"]
+  )[data-ability-layout="standard"]
+  #battle-controls
+  .skill-controls {
+  position: static;
+  grid-area: 1 / 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(66px, auto);
+  align-self: end;
+  gap: 6px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+body[data-screen="battle"].portrait-play:not(
+    [data-lobby="true"]
+  )[data-ability-layout="standard"]
+  .skill-controls
+  > .ability {
+  grid-area: auto !important;
+}
+body[data-screen="battle"].portrait-play:not([data-lobby="true"])
+  #battle-controls
+  .ability {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  height: auto;
+  min-height: 54px;
+  padding: 3px;
+  gap: 2px;
+}
+body[data-screen="battle"].portrait-play:not([data-lobby="true"])
+  #battle-controls
+  .ability
+  strong {
+  font-size: 10px;
+  white-space: normal;
+  line-height: 1.15;
+}
+body[data-screen="battle"].portrait-play:not([data-lobby="true"])
+  #battle-controls
+  .ability
+  small {
+  font-size: 8px;
+  white-space: normal;
+  line-height: 1.15;
+}
+body[data-screen="battle"].portrait-play:not([data-lobby="true"])
+  #battle-controls
+  .ability-icon {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+}
+body[data-screen="battle"].portrait-play:not([data-lobby="true"])
+  #battle-controls
+  .ability-icon
+  svg {
+  width: 18px;
+  height: 18px;
+}
+body[data-screen="battle"]:not(
+    [data-lobby="true"]
+  )[data-ability-layout="cluster"]
+  #battle-controls
+  .skill-controls {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: calc(var(--cluster-size) * 3 + 12px);
+  height: calc(
+    var(--cluster-size) * var(--cluster-rows, 3) +
+      (var(--cluster-rows, 3) - 1) * 6px + var(--note-space, 0px)
+  );
+  display: grid;
+  grid-template: var(--cluster-leading,) repeat(
+      var(--cluster-rows, 3),
+      var(--cluster-size)
+    ) / repeat(3, var(--cluster-size));
+  gap: 6px;
+  margin: 0;
+  max-width: none;
+  pointer-events: none;
+}
+body[data-screen="battle"]:not(
+    [data-lobby="true"]
+  )[data-ability-layout="cluster"]
+  #battle-controls
+  .skill-controls
+  > .ability {
+  width: auto;
+  height: auto;
+  min-height: 44px;
+  min-width: 0;
+  max-width: none;
+  padding: 3px;
+  pointer-events: auto;
+  border-radius: 12px;
+}
+body[data-screen="battle"]:not(
+    [data-lobby="true"]
+  )[data-ability-layout="cluster"]
+  #battle-controls
+  .ability
+  strong {
+  font-size: 10px;
+  line-height: 1.1;
+  white-space: normal;
+}
+body[data-screen="battle"]:not(
+    [data-lobby="true"]
+  )[data-ability-layout="cluster"]
+  #battle-controls
+  .ability
+  small {
+  font-size: 8px;
+  line-height: 1.1;
+  white-space: normal;
+}
+body[data-screen="battle"]:not(
+    [data-lobby="true"]
+  )[data-ability-layout="cluster"]
+  #battle-controls
+  kbd {
+  display: none;
+}
+body[data-screen="battle"]:not(.portrait-play):not(
+    [data-lobby="true"]
+  )[data-ability-layout="cluster"]
+  .game-wrap {
+  --cluster-size: clamp(
+    44px,
+    calc(
+      (100cqh - 160px - var(--note-space, 0px)) / var(--cluster-rows, 3) - 6px
+    ),
+    60px
+  );
+  --field-left: max(124px, calc(env(safe-area-inset-left) + 112px));
+  --field-right: calc(
+    var(--cluster-size) * 3 + 36px + env(safe-area-inset-right)
+  );
+}
+body[data-screen="battle"]:not(.portrait-play):not(
+    [data-lobby="true"]
+  )[data-ability-layout="cluster"]
+  #game {
+  position: absolute;
+  left: var(--field-left);
+  top: 76px;
+  width: calc(100% - var(--field-left) - var(--field-right));
+  height: calc(100% - 94px);
+}
+body[data-screen="battle"]:not(.portrait-play):not(
+    [data-lobby="true"]
+  )[data-ability-layout="cluster"]
+  #battle-controls
+  .attack-button {
+  width: 84px;
+  height: 84px;
+  margin: 0;
+  flex: none;
+}
+body[data-screen="battle"]:not(.portrait-play):not(
+    [data-lobby="true"]
+  )[data-ability-layout="cluster"]
+  #battle-controls
+  .stick-area {
+  margin: 0;
+}
+body[data-screen="battle"]:not(
+    [data-lobby="true"]
+  )[data-camera-spectating="true"]
+  :is(#attack-btn, .skill-controls) {
+  visibility: hidden;
+  pointer-events: none;
+}
+.spectating-indicator {
+  color: #ffe4a4;
+  letter-spacing: 0.12em;
+  font:
+    700 18px "Barlow Condensed",
+    sans-serif;
+  padding: 8px 12px;
+  background: #102c2eea;
+  border: 1px solid #d9bc78;
+  border-radius: 6px;
+  animation: spectating-pulse 1.6s ease-in-out infinite alternate;
+}
+@keyframes spectating-pulse {
+  to {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spectating-indicator {
+    animation: none;
+  }
+}
+
+body[data-screen="battle"]:not([data-lobby="true"]):is(
+    .portrait-play,
+    [data-ability-layout="cluster"]
+  )
+  #battle-controls
+  .passive-note {
+  margin: 0;
+  padding: 4px;
+  min-width: 0;
+  max-width: none;
+  width: auto;
+  font-size: 10px;
+  line-height: 1.2;
+  grid-area: 1 / 1 / 2 / -1;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+body[data-screen="battle"]:not([data-lobby="true"]):is(
+    .portrait-play,
+    [data-ability-layout="cluster"]
+  )
+  #battle-controls
+  .passive-note[hidden] {
+  display: none;
+}
