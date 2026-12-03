@@ -570,6 +570,15 @@ export function createApp(api) {
   setupActions.className = "setup-actions";
   setupActions.append(change, $("begin-btn"), resume);
   document.querySelector(".setup-panel").append(setupActions);
+  // One information scroller; the footer occupies its own reserved grid row.
+  const setupPanel = document.querySelector(".setup-panel");
+  const setupContent = document.createElement("div");
+  setupContent.className = "setup-content";
+  const setupFooter = document.createElement("div");
+  setupFooter.className = "setup-footer";
+  setupFooter.append($("mode-description"), setupActions);
+  setupContent.append(...setupPanel.childNodes);
+  setupPanel.append(setupContent, setupFooter);
   function setScreen(next) {
     if (next !== "battle" && battleSettings.open) {
       resumeAfterSettings = false;
@@ -772,7 +781,7 @@ export function createApp(api) {
     setScreen("setup");
     sound.prepareBattle(id);
     $("setup-mode-title").textContent = MODES[id].name;
-    enableOrientedScroll(document.querySelector(".setup-panel"));
+    enableOrientedScroll(document.querySelector(".setup-content"));
     $("setup-how").onclick = () => modeGuide(id);
     $("setup-element-guide").onclick = () => elementSlides(api.selected());
     $("resume-btn").hidden = true;

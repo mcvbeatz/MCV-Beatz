@@ -16,14 +16,29 @@ preserved. Setup has one vertical scroller; the carousel scrolls horizontally.
 No fixed footer obscures content. Safe-area insets and the logical orientation
 container apply in fixed Portrait, fixed Landscape and Auto-Rotation.
 
-Landscape keeps a horizontal carousel and the same showcase, with a shorter
-header and limited artwork width. Passives and comparisons sit side by side at
-sufficient width, stacking below 740 logical pixels. At 1100+ logical pixels,
-long ability lists use two columns. All content remains in natural document flow.
-The old `layout-polish` single-viewport assertion has been replaced with checks
-for no horizontal overflow, unclipped inner sections, and both footer buttons
-reachable by scrolling, matching the owner's new explicit scrolling requirement.
-All existing test scenarios remain present.
+Landscape uses the approved three-column arrangement: character artwork on the
+left, name and own-level abilities in the center, and passives/comparisons on the
+right. The carousel stays horizontal above them. On short landscape phones, the
+information area scrolls instead of shrinking text or hiding abilities.
+
+The panel is now a two-row grid: `.setup-content` is the **only vertical scroller**;
+`.setup-footer` occupies a separate, always-visible row containing the mode
+summary and battle actions. The footer is neither fixed nor overlaid on content.
+Scrolling to the bottom exposes the last rating/setting above it. Its reserved
+height includes a Resume match button when applicable. Safe areas remain outside
+the panel, using the existing logical viewport container.
+
+Passives use native HTML `details`/`summary`, initially collapsed on form selection.
+The header exposes the passive count and the browser supplies keyboard and
+screen-reader expand/collapse semantics. Every inherited passive is still in the
+expanded content. Rotation changes CSS layout without recreating the selection,
+accordion or game. Reduced motion disables the chevron transition.
+
+The `layout-polish` test now checks `.setup-content` rather than the outer panel
+as the single scroller; its no-horizontal-overflow and unclipped-content checks
+are retained. `setup-compact` adds immediate action visibility, footer/content
+separation, keyboard/touch accordion use, complete long lists, and repeated
+rotation tests at phone, tablet, and desktop dimensions.
 
 ## Assets and differences
 
@@ -50,7 +65,7 @@ level: skills already available to any lower-tier subset of the recipe are
 omitted. Thus Mud shows Quicksand, Demonic shows Minions and Death, and Abyssal
 shows Void Mantle. Phoenix adds Rebirth as a passive; its inherited active skills
 remain usable in battle but are not repeated in this preview. All inherited
-passives remain visible. Comparisons still consider the entire starting kit.
+passives remain available in the expandable panel. Comparisons still consider the entire starting kit.
 Multi-Dimensional's arena-tap Teleport is included. Mode-specific
 starting kits restrict Survive the Night to Healing, Turnpike to Tailwind, and
 Zombies to Ice's starting abilities; later match pickups/perks are not claimed
@@ -121,3 +136,67 @@ selection preservation, and restoration of dimensions on returning to portrait.
 This follows the explicit request for separate portrait and landscape layouts.
 
 The setup changes alone need no backend update; the combined v0.68.0 online release needs the Render update described in ONLINE-ENHANCEMENTS.md.
+
+
+## Compact refinement review (December 2026)
+
+This refinement is on `compact-battle-setup` and has not been deployed.
+Only Battle Setup rendering, layout, and its browser coverage changed. Combat,
+ratings, passive predicates, mode rules, networking, and saved preferences are
+unchanged.
+
+The previous panel used one full-page document flow. Its large stacked showcase,
+expanded passives, and lower comparison section pushed the action buttons below
+the screen. The former landscape layout still placed passives/stats underneath
+the artwork and abilities. The new landscape three-column grid follows the
+approved wide mockup. The portrait order follows the original mockup, with the
+requested collapsed passives and compact spacing.
+
+Measured Light / Solo Waves button positions before and after (CSS pixels):
+
+| Viewport | Previous Start bottom | New Start bottom | New action initially visible |
+|---|---:|---:|---|
+| 960 × 1280 | 1243.8 | 1237.0 | Yes |
+| 1280 × 720 | 1004.8 | 697.0 | Yes |
+| 390 × 844 | 963.6 | 813.9 | Yes |
+| 844 × 390 | 961.6 | 378.0 | Yes |
+
+On short phones, information still scrolls: it is deliberately not compressed
+into tiny text. Change Mode and Start/Restart stay outside that scroll area.
+Expanded fusion passives can be long (Divine has ten); all are reachable and the
+five comparison bars can be scrolled entirely above the footer. Dark's three
+active abilities and Demonic's two new Level III abilities are included in the
+visual checks. Native summary controls support Enter, Space and touch. The action styles also
+supersede an older 40px mobile button rule, keeping both actions at least 48px
+high. Artwork is top-aligned in landscape so a long expanded passive list cannot
+vertically center the portrait below the visible area.
+
+The implementation uses the existing sprite portraits rather than the mockup's
+painted high-resolution illustration. CSS rings/glows and SVG ornaments reproduce
+the visual treatment; exact painted ornamentation and illustration detail are
+not available in the existing assets. Mechanics-based text and ratings are
+preserved even where the example image uses different values.
+
+Screenshot artifacts and verification logs are saved under
+`/workspace/artifacts/setup-refinement/`. The `setup-compact` browser suite can
+recreate the screenshots with `FUSION_REVIEW_DIR` set to a desired directory.
+Coverage includes 390×844, 844×390, 667×375, 768×1024, 960×1280,
+1280×720 and 1440×900, expanded/collapsed passives, keyboard/touch interaction,
+repeated Auto-Rotation, and retained selection. These are Chromium browser
+emulations, not a physical iPhone Safari certification.
+
+Publishing remains approval-gated. For this refinement alone, only the GitHub
+Pages client needs republishing after approval. Render and Supabase need no
+changes, environment variables, or migrations.
+
+Final verification on the compact refinement:
+
+- `npm test`: 558 passed, zero failures.
+- `npm run build`: passed; Vite retains its existing large-bundle advisory.
+- `npx playwright test test/browser/setup-compact.spec.js test/browser/setup-reference.spec.js test/browser/layout-polish.spec.js test/browser/interface-update.spec.js --workers=1`: 30 passed.
+- Real browser screenshots inspected for Light portrait/landscape, collapsed and
+  expanded passives, Dark's three abilities, and expanded multi-passive fusions.
+- Touch scrolling after rotation, keyboard accordion toggles, starting a battle
+  from the footer, changing modes, and unchanged lobby controls passed.
+- Physical iPhone Safari remains an on-device review step; no live deployment
+  was performed to conduct these checks.

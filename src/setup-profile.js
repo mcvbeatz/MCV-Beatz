@@ -148,10 +148,10 @@ export function renderSetupProfile(root, element, profile, mode) {
       </div>
     </div>
     <div class="setup-details">
-      <section class="setup-passive" aria-labelledby="setup-passive-heading">
-        <h3 id="setup-passive-heading">◆ &nbsp; Passive ${details.passives.length === 1 ? "Ability" : "Abilities"} &nbsp; ◆</h3>
-        <div class="passive-body"><div class="passive-emblem" aria-hidden="true">${icon("mastery-shield")}</div><div id="profile-passive">${details.passives.map((p) => `<article data-passive="${p.id}"><h4>${esc(p.name)}</h4><p>${esc(p.description)}</p></article>`).join("")}</div></div>
-      </section>
+      <details class="setup-passive">
+        <summary id="setup-passive-heading"><span>◆ Passive Abilities</span><small>${details.passives.length} ${details.passives.length === 1 ? "passive" : "passives"}</small><span class="passive-chevron" aria-hidden="true">⌄</span></summary>
+        <div id="profile-passive">${details.passives.length ? details.passives.map((p) => `<article data-passive="${p.id}"><span class="passive-emblem" aria-hidden="true">${icon("mastery-shield")}</span><div><h4>${esc(p.name)}</h4><p>${esc(p.description)}</p></div></article>`).join("") : "<p>No passive abilities for this form.</p>"}</div>
+      </details>
       <section class="setup-comparison" aria-labelledby="setup-comparison-heading">
         <h3 class="ornament-heading" id="setup-comparison-heading"><span>Comparison Stats</span></h3>
         ${stats.map((label, i) => `<div class="comparison-row">${icon(symbols[i])}<span>${label}</span><meter min="0" max="5" value="${details.ratings[i]}" aria-label="${esc(nameOf(element))} ${label}"></meter><b>${details.ratings[i]} / 5</b></div>`).join("")}

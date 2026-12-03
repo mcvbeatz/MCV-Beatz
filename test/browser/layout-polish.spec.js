@@ -34,7 +34,7 @@ for (const [width, height, orientation] of [
         await page.locator(`[data-element="${form}"]`).click();
         const overflow = await page.evaluate(() =>
           [
-            ".setup-panel",
+            ".setup-content",
             ".element-profile",
             ".setup-comparison",
             ".setup-abilities",
@@ -54,7 +54,7 @@ for (const [width, height, orientation] of [
           ).toBeLessThanOrEqual(1);
           // The reference-led design explicitly allows ONE vertical scroller.
           // Inner sections must still size to their contents without clipping.
-          if (result.selector !== ".setup-panel")
+          if (result.selector !== ".setup-content")
             expect(
               result.y,
               `${form} ${result.selector} vertical`,
@@ -67,7 +67,7 @@ for (const [width, height, orientation] of [
     await expect(page.locator("#change-mode-btn")).toBeInViewport();
     expect(
       await page
-        .locator(".setup-panel")
+        .locator(".setup-content")
         .evaluate((e) => getComputedStyle(e).overflowY),
     ).toBe("auto");
   });
