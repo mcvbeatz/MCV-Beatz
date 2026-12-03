@@ -140,7 +140,8 @@ The setup changes alone need no backend update; the combined v0.68.0 online rele
 
 ## Compact refinement review (December 2026)
 
-This refinement is on `compact-battle-setup` and has not been deployed.
+This refinement was approved for publication and its source was pushed to `main`
+as `1cd196e`. See the publication record below.
 Only Battle Setup rendering, layout, and its browser coverage changed. Combat,
 ratings, passive predicates, mode rules, networking, and saved preferences are
 unchanged.
@@ -185,7 +186,7 @@ Coverage includes 390×844, 844×390, 667×375, 768×1024, 960×1280,
 repeated Auto-Rotation, and retained selection. These are Chromium browser
 emulations, not a physical iPhone Safari certification.
 
-Publishing remains approval-gated. For this refinement alone, only the GitHub
+Publication was approved by the owner. For this refinement alone, only the GitHub
 Pages client needs republishing after approval. Render and Supabase need no
 changes, environment variables, or migrations.
 
@@ -200,3 +201,19 @@ Final verification on the compact refinement:
   from the footer, changing modes, and unchanged lobby controls passed.
 - Physical iPhone Safari remains an on-device review step; no live deployment
   was performed to conduct these checks.
+
+
+## Approved publication record — December 3, 2026
+
+- Approved implementation: `1cd196eb8fd1bc1d008f278ded68913f94cdebd1` on `main`.
+- Built client pushed successfully to `gh-pages`:
+  `00ea86b36f64a06614c03e9ebf281ef7cd011623`.
+- Deployment script reran all 558 unit tests and the production build successfully.
+- GitHub Pages configuration confirms `gh-pages` at `/` as the publishing source.
+- Published `index.html` matches the local production build SHA-256.
+- Live/CDN rollout could not be independently confirmed: this environment cannot
+  connect to the public Pages URL. The latest Pages build endpoint returned 404;
+  requesting a manual Pages build returned 403 (integration permission).
+- If the public site does not update automatically, the repository owner can
+  inspect Settings → Pages and its latest deployment, or rerun the Pages workflow
+  from Actions if one is listed. No Render or Supabase update is required.
