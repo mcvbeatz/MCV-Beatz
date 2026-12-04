@@ -109,6 +109,7 @@ test("early results dismissal creates a movable waiting scene, preserves other r
   r.startBattle();
   r.game.finish(0, "test");
   r.game.celebrationRemaining = 0;
+  now += 3000; // Finish the real-time ending before entering shared results.
   r.tick(0.03);
   assert.equal(r.phase, "results");
   const finished = r.game;

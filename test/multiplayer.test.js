@@ -102,13 +102,14 @@ test("shared results deadline retains members in the lobby until the captain sta
   const first = r.roundId;
   r.game.finish(0, "done");
   r.game.celebrationRemaining = 0;
+  now += 3000; // Complete the new real-time visual lead-in.
   r.tick(0.03);
   assert.equal(r.phase, "results");
-  assert.equal(r.deadline, 30000);
-  now = 29999;
+  assert.equal(r.deadline, 33000);
+  now = 32999;
   r.tick(0.03);
   assert.equal(r.phase, "results");
-  now = 30000;
+  now = 33000;
   r.tick(0.03);
   assert.equal(r.phase, "lobby");
   assert.equal(r.members.size, 2);

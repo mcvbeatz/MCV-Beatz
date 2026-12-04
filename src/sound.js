@@ -1,3 +1,4 @@
+import { MatchEndingAudio } from "./match-ending-audio.js";
 import { BattlePlaylist, RACING_TRACKS, TRACK_URLS } from "./music-catalog.js";
 import {
   MenuClickSfx,
@@ -6,6 +7,13 @@ import {
   CANCEL_URL,
 } from "./menu-sfx.js";
 import { CombatSfx } from "./combat-sfx.js";
+// Optional until the owner supplies the exact End Sequence recording.
+const endingRecordings = import.meta.glob("./assets/sfx/end-sequence.mp3", {
+  query: "?url",
+  import: "default",
+  eager: true,
+});
+const END_SEQUENCE_URL = Object.values(endingRecordings)[0] || null;
 const SCENE_TRACKS = {
   corruption: "no-escape",
   war: "dont-let-up",
@@ -57,6 +65,8 @@ export class Soundtrack {
   ensureContext() {
     try {
       if (this.context?.state === "closed") {
+        this.matchEnding?.stop();
+        this.matchEnding = null;
         this.context =
           this.music =
           this.sfx =
@@ -86,6 +96,11 @@ export class Soundtrack {
         this.music.connect(this.context.destination);
         this.music.gain.value = this.settings.music;
       }
+      this.matchEnding ||= new MatchEndingAudio(
+        this.context,
+        this.settings,
+        END_SEQUENCE_URL,
+      );
       this.sfx ||= new CombatSfx(this.context, this.settings.sfx);
       this.menuSfx ||= new MenuClickSfx(this.context, this.settings.sfx);
       this.cancelSfx ||= new MenuClickSfx(
@@ -132,6 +147,7 @@ export class Soundtrack {
     if (playlist && (restart || !this.selectedTracks[mode]))
       this.selectedTracks[mode] = this.preparedTracks[mode] || playlist.next();
     if (restart && playlist) delete this.preparedTracks[mode];
+    if (mode === "menu" || mode === "loading") this.matchEnding?.stop();
     this.scene = mode;
     this.paused = paused;
     this.desiredTrackId = playlist
@@ -314,6 +330,7 @@ export class Soundtrack {
       this.sfx?.volume(this.settings.sfx);
       this.menuSfx?.volume(this.settings.sfx);
       this.cancelSfx?.volume(this.settings.sfx);
+      this.matchEnding?.volume(this.settings.sfx);
     }
     if (kind === "music" && this.music)
       this.music.gain.setTargetAtTime(

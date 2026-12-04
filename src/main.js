@@ -1,3 +1,4 @@
+import { endingActive, endingScene, celebrationDelta } from "./match-ending.js";
 import { cameraSpectating } from "./camera.js";
 import { installAbilityLayout } from "./ability-layout.js";
 import { renderSetupProfile } from "./setup-profile.js";
@@ -426,6 +427,7 @@ function action(key, down = true) {
 window.addEventListener("keydown", (e) => {
   if (
     $("info-dialog").open ||
+    document.querySelector(".lobby-element-dialog[open]") ||
     app?.slidesOpen ||
     app?.settingsOpen ||
     app?.screen !== "battle" ||
@@ -1436,6 +1438,7 @@ function updateHUD() {
     !game.spectating &&
     game.finished &&
     !game.celebrationRemaining &&
+    !endingActive(game) &&
     !shownResult
   ) {
     shownResult = true;
@@ -1469,6 +1472,7 @@ function frame(now) {
     (!game.finished || game.spectating) &&
     app?.screen === "battle" &&
     !app?.slidesOpen &&
+    !document.querySelector(".lobby-element-dialog[open]") &&
     !app?.settingsOpen &&
     !app?.reviewingResults
   ) {
@@ -1486,9 +1490,11 @@ function frame(now) {
     if (heldStrike || keys.has("j")) game.strike(game.player);
   }
   if (game.finished && app?.screen === "battle" && !paused)
-    game.advanceCelebration(elapsed);
+    game.advanceCelebration(celebrationDelta(game, elapsed));
   if (app?.screen === "battle") {
-    if (game.networked) {
+    const endingView = endingScene(game);
+    if (endingView) renderer.draw(endingView, false);
+    else if (game.networked) {
       const renderStart = performance.now();
       drawNetwork(renderer, game);
       app?.lobby?.diagnostics?.frame(elapsed, performance.now() - renderStart);

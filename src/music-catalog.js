@@ -1,3 +1,4 @@
+import { endingActive } from "./match-ending.js";
 export const BATTLE_TRACKS = [
   "watch-and-learn",
   "kennebeccebennek",
@@ -64,7 +65,7 @@ export function musicScene(screen, game) {
   if (screen !== "battle") return "menu";
   // These playlists continue uninterrupted through every results page.
   if (["turnpike", "dungeon"].includes(game.mode)) return game.mode;
-  if (game.finished)
+  if (game.finished && !endingActive(game))
     return game.result === "victory"
       ? "victory"
       : game.result === "defeat"

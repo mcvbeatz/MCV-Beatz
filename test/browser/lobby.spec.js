@@ -70,11 +70,12 @@ test("lobby has four controls beside movement, hidden player-settings panel, max
   await expect(page.locator("select[data-size]")).toHaveValue("8");
   await page.locator("[data-lobby-close]").click();
   await page.locator('[data-lobby-tab="elemental"]').click();
-  await page.locator("select[data-element]").selectOption("light");
+  await page.locator('.lobby-element-dialog [data-choice="light"]').click();
+  await page.locator(".lobby-element-dialog [data-confirm]").click();
   await expect
     .poll(() => page.evaluate(() => __arena.game.player.element))
     .toBe("light");
-  await page.locator("[data-lobby-close]").click();
+  await expect(page.locator(".lobby-element-dialog")).toHaveCount(0);
   const before = await page.evaluate(() => __arena.game.player.x);
   await page.keyboard.down("d");
   await expect

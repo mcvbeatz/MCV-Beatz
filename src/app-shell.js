@@ -1,3 +1,4 @@
+import { closeLobbyElementPicker } from "./lobby-element-picker.js";
 import { cameraSpectating, updateRespawnCamera } from "./camera.js";
 import { samplePresentation } from "./network-presentation.js";
 import {
@@ -312,6 +313,7 @@ export function createApp(api) {
     const earlyLobby =
       state.phase === "results" && member.resultsDone && state.waitingGame;
     const g = unpackGame(earlyLobby || state.game, old.networked ? old : null);
+    g.matchClock = () => client.endingNow();
     g.presentationFrom = presentation;
     g.presentationAt = performance.now();
     const waiting =
@@ -401,7 +403,10 @@ export function createApp(api) {
     document.body.dataset.lobby = String(waiting);
     document.body.dataset.spectating = String(!!member.spectator);
     lobbyControls.hidden = lobbyStatus.hidden = !waiting;
-    if (!waiting) lobbyPanel.hidden = true;
+    if (!waiting) {
+      lobbyPanel.hidden = true;
+      closeLobbyElementPicker(lobbyPanel);
+    }
     renderLobbyTeams(lobbyTeams, state, client.userId, (team) => {
       api.releaseInput();
       client.send({ kind: "team", team });
@@ -580,6 +585,7 @@ export function createApp(api) {
   setupContent.append(...setupPanel.childNodes);
   setupPanel.append(setupContent, setupFooter);
   function setScreen(next) {
+    if (next !== "battle") closeLobbyElementPicker(lobbyPanel);
     if (next !== "battle" && battleSettings.open) {
       resumeAfterSettings = false;
       battleSettings.close();
@@ -1287,7 +1293,9 @@ export function createApp(api) {
         screen === "loading" ||
         (screen === "battle" && lobby?.state?.phase !== "lobby") ||
         control.closest("#last-results-panel .report-actions") ||
-        !control.closest("#app-shell, #app, #slides-dialog")
+        !control.closest(
+          "#app-shell, #app, #slides-dialog, .lobby-element-dialog",
+        )
       )
         return;
       sound.menuClick();
@@ -1425,6 +1433,7 @@ export function createApp(api) {
   function tick(g) {
     completeProgress(g);
     sound.combat(g, screen === "battle" && !api.paused());
+    sound.matchEnding?.tick(g, screen === "battle");
     if (lobby) {
       api.positionLobbyTeams?.(lobbyTeams);
       const state = lobby.state,

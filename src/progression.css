@@ -1257,3 +1257,139 @@ body[data-screen="account"]
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+.cosmetic-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+.cosmetic-groups button {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  min-height: 120px;
+  color: #f5dca3;
+}
+.cosmetic-groups svg {
+  width: 36px;
+  height: 36px;
+}
+.lobby-element-dialog {
+  position: fixed;
+  inset: auto;
+  left: var(--app-left, 50%);
+  top: var(--app-top, 50%);
+  margin: 0;
+  transform: translate(-50%, -50%) rotate(var(--app-rotation));
+  box-sizing: border-box;
+  width: min(1100px, 94cqw);
+  max-width: 94cqw;
+  height: min(880px, 92cqh);
+  max-height: 92cqh;
+  padding: 12px;
+  border: 1px solid #d5b875;
+  border-radius: 16px;
+  background: #0b2c30;
+  color: #f7e4b6;
+}
+.lobby-element-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 10px;
+}
+.lobby-element-dialog::backdrop {
+  background: #031a20bb;
+}
+.lobby-element-dialog header,
+.lobby-element-dialog footer {
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lobby-element-dialog h2 {
+  margin: 0;
+  font:
+    700 clamp(20px, 3cqw, 30px) Georgia,
+    serif;
+}
+.lobby-element-dialog button {
+  font-size: 15px;
+  min-height: 44px;
+  color: #f7e4b6;
+  background: #12363a;
+  border: 1px solid #bca36c;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+.lobby-element-dialog footer [data-confirm] {
+  background: linear-gradient(#ffe4a0, #e8be63);
+  color: #302719;
+  flex: 1;
+  max-width: 65%;
+}
+.lobby-element-content {
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.lobby-element-carousel {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 5px;
+  margin-bottom: 12px;
+}
+.lobby-element-carousel button {
+  flex: 0 0 110px;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.lobby-element-carousel canvas {
+  width: 60px;
+  height: 60px;
+}
+.lobby-element-carousel [aria-pressed="true"] {
+  border-color: #ffe09a;
+  box-shadow: 0 0 8px #e6bf65;
+  background: #4b5036;
+}
+#orientation-root:not([data-rotation="0"])
+  :is(.lobby-element-content, .lobby-element-carousel) {
+  touch-action: none;
+}
+
+@container app (orientation: landscape) and (max-height: 500px) {
+  .lobby-element-dialog {
+    padding: 8px 12px;
+    height: 96cqh;
+    max-height: 96cqh;
+  }
+  .lobby-element-dialog[open] {
+    gap: 6px;
+  }
+  .lobby-element-dialog header h2 {
+    font-size: 20px;
+  }
+  .lobby-element-dialog header small {
+    font-size: 10px;
+  }
+  .lobby-element-carousel {
+    gap: 8px;
+    margin-bottom: 6px;
+    padding: 3px;
+  }
+  .lobby-element-carousel button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 0 100px;
+    padding: 3px 6px;
+  }
+  .lobby-element-carousel canvas {
+    width: 40px;
+    height: 40px;
+  }
+}

@@ -64,6 +64,7 @@ export function mountProgression(
   let tab = section,
     selected = null,
     preview = null,
+    cosmeticGroup = null,
     mode = "overall",
     filter = "all",
     category = "All";
@@ -188,8 +189,47 @@ export function mountProgression(
         render();
       };
     } else {
-      const selectedCosmetic = cosmeticCatalog().find((c) => c.id === preview);
-      body.innerHTML = `<h2>Cosmetics</h2><p>Preview a reward to compare it with your current look. Cosmetic rewards never change gameplay.</p>${selectedCosmetic ? `<section class="cosmetic-detail" aria-label="Selected cosmetic preview"><h3>Previewing · ${esc(selectedCosmetic.name)}</h3><p>${cosmeticLocation(selectedCosmetic)}</p><div class="cosmetic-comparison"><div><h4>Previewing</h4>${cosmeticPreview(selectedCosmetic, s, username, favorite, true)}</div><div><h4>Currently equipped</h4>${profileMarkup(s, username, selectedCosmetic.element || favorite)}</div></div>${cosmeticAction(selectedCosmetic, s)}<button data-close-preview>Close preview</button></section>` : ""}<div class="progress-grid cosmetics-grid">${cosmeticCatalog().map(card).join("")}</div>`;
+      const groups = [
+        ["aura", "Auras & Halos", "light"],
+        ["frame", "Frames", "mastery-shield"],
+        ["badge", "Badges", "trophy"],
+        ["title", "Titles", "book"],
+        ["decoration", "Animated Decorations", "fusion"],
+      ];
+      const catalog = cosmeticCatalog();
+      const selectedCosmetic = catalog.find((c) => c.id === preview);
+      const categories = `<div class="cosmetic-groups">${groups
+        .map(([slot, label, glyph]) => {
+          const items = catalog.filter((c) => c.slot === slot);
+          return `<button class="progress-card" data-cosmetic-group="${slot}">${icon(glyph)}<strong>${label}</strong><small>${items.filter((c) => s.unlocks[c.id]).length} / ${items.length} unlocked</small></button>`;
+        })
+        .join(
+          "",
+        )}<button class="progress-card" data-cosmetic-group="all">All cosmetics</button></div>`;
+      body.innerHTML = `<h2>Cosmetics${cosmeticGroup ? " · " + (groups.find((g) => g[0] === cosmeticGroup)?.[1] || "All") : ""}</h2>${cosmeticGroup ? "<button data-cosmetic-categories>← Cosmetic groups</button>" : categories}<p>Preview a reward to compare it with your current look. Cosmetic rewards never change gameplay.</p>${selectedCosmetic ? `<section class="cosmetic-detail" aria-label="Selected cosmetic preview"><h3>Previewing · ${esc(selectedCosmetic.name)}</h3><p>${cosmeticLocation(selectedCosmetic)}</p><div class="cosmetic-comparison"><div><h4>Previewing</h4>${cosmeticPreview(selectedCosmetic, s, username, favorite, true)}</div><div><h4>Currently equipped</h4>${profileMarkup(s, username, selectedCosmetic.element || favorite)}</div></div>${cosmeticAction(selectedCosmetic, s)}<button data-close-preview>Close preview</button></section>` : ""}${
+        cosmeticGroup
+          ? `<div class="progress-grid cosmetics-grid">${catalog
+              .filter(
+                (c) => cosmeticGroup === "all" || c.slot === cosmeticGroup,
+              )
+              .map(card)
+              .join("")}</div>`
+          : ""
+      }`;
+      body.querySelectorAll("[data-cosmetic-group]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            cosmeticGroup = b.dataset.cosmeticGroup;
+            preview = null;
+            render();
+          }),
+      );
+      body
+        .querySelector("[data-cosmetic-categories]")
+        ?.addEventListener("click", () => {
+          cosmeticGroup = preview = null;
+          render();
+        });
       body
         .querySelector("[data-close-preview]")
         ?.addEventListener("click", () => {
@@ -200,6 +240,8 @@ export function mountProgression(
     for (const b of body.querySelectorAll("[data-preview]"))
       b.onclick = () => {
         preview = b.dataset.preview;
+        cosmeticGroup =
+          cosmeticCatalog().find((c) => c.id === preview)?.slot || "all";
         tab = "cosmetics";
         onTab?.(tab);
         render();

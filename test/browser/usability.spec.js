@@ -111,7 +111,9 @@ test("account identity, favorite, typed sync visibility, accurate contextual cos
     await p.locator(`[data-tab="${tab}"]`).click();
     await expect(p.locator(".account-identity")).toContainText("Water");
   }
+  await expect(p.locator(".cosmetic-card")).toHaveCount(0);
   for (const slot of ["aura", "frame", "badge", "title", "decoration"]) {
+    await p.locator(`[data-cosmetic-group="${slot}"]`).click();
     const card = p.locator(`.cosmetic-card[data-slot="${slot}"]`).first();
     await expect(card.locator(".progress-profile canvas")).toHaveCount(1);
     const selector = {
@@ -140,7 +142,9 @@ test("account identity, favorite, typed sync visibility, accurate contextual cos
     await expect(p.locator(".cosmetic-detail .cosmetic-state")).toHaveText(
       "Unlocked",
     );
+    await p.locator("[data-cosmetic-categories]").click();
   }
+  await p.locator('[data-cosmetic-group="all"]').click();
   for (const width of [320, 390]) {
     await p.setViewportSize({ width, height: 844 });
     const sizes = await p

@@ -184,7 +184,7 @@ body[data-screen="setup"] #element-grid .element-option canvas {
   margin: 0;
   flex: none;
 }
-body[data-screen="setup"] .element-profile {
+:is(body[data-screen="setup"], .lobby-element-dialog) .element-profile {
   display: block;
   padding: 12px 18px;
   margin: 0;
@@ -269,14 +269,14 @@ body[data-screen="setup"] .element-profile {
   min-width: 0;
   padding-top: 0;
 }
-body[data-screen="setup"] .profile-heading {
+:is(body[data-screen="setup"], .lobby-element-dialog) .profile-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   margin: 0 0 10px;
 }
-body[data-screen="setup"] .profile-heading h2 {
+:is(body[data-screen="setup"], .lobby-element-dialog) .profile-heading h2 {
   font:
     700 clamp(27px, 5.8cqw, 58px) / 1.05 Georgia,
     serif;
@@ -284,7 +284,7 @@ body[data-screen="setup"] .profile-heading h2 {
   margin: 0;
   overflow-wrap: anywhere;
 }
-body[data-screen="setup"] .profile-heading .tier {
+:is(body[data-screen="setup"], .lobby-element-dialog) .profile-heading .tier {
   position: static;
   font:
     400 clamp(14px, 2.7cqw, 27px) / 1.1 Georgia,
@@ -394,7 +394,7 @@ body[data-screen="setup"] .profile-heading .tier {
   margin: 0 0 3px;
   overflow-wrap: anywhere;
 }
-body[data-screen="setup"] .setup-ability p,
+:is(body[data-screen="setup"], .lobby-element-dialog) .setup-ability p,
 .setup-mode-note {
   font:
     400 clamp(12px, 1.7cqw, 17px) / 1.35 "DM Sans",
@@ -455,11 +455,11 @@ body[data-screen="setup"] .setup-ability p,
 .setup-passive[open] .passive-chevron {
   transform: rotate(180deg);
 }
-#profile-passive {
+.setup-passive-content {
   min-width: 0;
   padding: 0 12px 12px;
 }
-#profile-passive article {
+.setup-passive-content article {
   display: grid;
   grid-template-columns: 38px minmax(0, 1fr);
   align-items: center;
@@ -474,14 +474,14 @@ body[data-screen="setup"] .setup-ability p,
   fill: #a885352b;
   filter: drop-shadow(0 0 8px #f1bf51);
 }
-#profile-passive h4 {
+.setup-passive-content h4 {
   font:
     600 clamp(16px, 2.2cqw, 22px)/1.2 Georgia,
     serif;
   color: #fff0c8;
   margin: 0 0 3px;
 }
-body[data-screen="setup"] #profile-passive p {
+:is(body[data-screen="setup"], .lobby-element-dialog) .setup-passive-content p {
   font:
     400 clamp(12px, 1.7cqw, 17px)/1.35 "DM Sans",
     sans-serif;
@@ -632,7 +632,7 @@ body[data-screen="setup"] #boss-settings {
   body[data-screen="setup"] .setup-app-heading button {
     padding: 5px 8px !important;
   }
-  body[data-screen="setup"] .element-profile {
+  :is(body[data-screen="setup"], .lobby-element-dialog) .element-profile {
     padding: 10px 8px;
   }
   .setup-showcase {
@@ -647,7 +647,7 @@ body[data-screen="setup"] #boss-settings {
   .setup-ability h4 {
     font-size: 16px;
   }
-  body[data-screen="setup"] .setup-ability p {
+  :is(body[data-screen="setup"], .lobby-element-dialog) .setup-ability p {
     font-size: 12px;
   }
   .setup-kit > .ornament-heading {
@@ -741,7 +741,7 @@ body[data-screen="setup"] #boss-settings {
     width: clamp(48px, 9cqh, 68px);
     height: clamp(48px, 9cqh, 68px);
   }
-  body[data-screen="setup"] .element-profile {
+  :is(body[data-screen="setup"], .lobby-element-dialog) .element-profile {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.05fr) minmax(0, 1.2fr);
     gap: 14px;
@@ -761,7 +761,7 @@ body[data-screen="setup"] #boss-settings {
     border-left: 1px solid #b6aa7744;
     padding-left: 12px;
   }
-  body[data-screen="setup"] .profile-heading h2 {
+  :is(body[data-screen="setup"], .lobby-element-dialog) .profile-heading h2 {
     font-size: clamp(28px, 3.5cqw, 44px);
   }
   .setup-kit > .ornament-heading,
@@ -781,8 +781,10 @@ body[data-screen="setup"] #boss-settings {
   .setup-ability h4 {
     font-size: clamp(16px, 1.8cqw, 23px);
   }
-  body[data-screen="setup"] .setup-ability p,
-  body[data-screen="setup"] #profile-passive p {
+  :is(body[data-screen="setup"], .lobby-element-dialog) .setup-ability p,
+  :is(body[data-screen="setup"], .lobby-element-dialog)
+    .setup-passive-content
+    p {
     font-size: clamp(12px, 1.2cqw, 15px);
   }
   .setup-passive summary {
@@ -794,13 +796,13 @@ body[data-screen="setup"] #boss-settings {
   .setup-passive summary small {
     font-size: 12px;
   }
-  #profile-passive {
+  .setup-passive-content {
     padding-inline: 8px;
   }
-  #profile-passive h4 {
+  .setup-passive-content h4 {
     font-size: clamp(16px, 1.6cqw, 20px);
   }
-  #profile-passive article {
+  .setup-passive-content article {
     grid-template-columns: 28px minmax(0, 1fr);
     gap: 6px;
   }
@@ -867,7 +869,7 @@ body[data-screen="setup"] #boss-settings {
   body[data-screen="setup"] .element-carousel {
     margin-bottom: 6px;
   }
-  body[data-screen="setup"] .element-profile {
+  :is(body[data-screen="setup"], .lobby-element-dialog) .element-profile {
     gap: 8px;
     padding: 8px;
   }
@@ -887,7 +889,7 @@ body[data-screen="setup"] #boss-settings {
     left: max(6px, env(safe-area-inset-left));
     right: max(6px, env(safe-area-inset-right));
   }
-  body[data-screen="setup"] .element-profile {
+  :is(body[data-screen="setup"], .lobby-element-dialog) .element-profile {
     grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr) minmax(0, 1.1fr);
   }
   .setup-details {

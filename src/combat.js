@@ -1,3 +1,4 @@
+import { captureMatchEnding } from "./match-ending.js";
 import { waitForDecision } from "./ai-difficulty.js";
 import { integrateMovement } from "./movement-physics.js";
 export { FLOOD_WATER_SPEED } from "./movement-physics.js";
@@ -3924,6 +3925,7 @@ export class Combat {
     return ctfObjective(this, a);
   }
   celebrate(ids) {
+    if (this.finished && ids.length) captureMatchEnding(this);
     this.audioEvents.length = 0;
     this.spectatorFocus = null;
     this.winnerIds = ids;
@@ -3963,6 +3965,7 @@ export class Combat {
       if (a.victory) a.victoryTime = (a.victoryTime || 0) + elapsed;
   }
   finish(winner, reason) {
+    if (this.finished) return true;
     this.finished = true;
     this.result =
       winner === null

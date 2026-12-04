@@ -1,3 +1,4 @@
+import { endingActive, celebrationDelta } from "./match-ending.js";
 import { assignDifficulty, difficultyFromStats } from "./ai-difficulty.js";
 import { MAX_SPECTATORS } from "./lobby-status.js";
 import {
@@ -450,7 +451,7 @@ export class LobbyRoom {
       this.deadline = this.now() + START_SECONDS * 1000;
       return;
     }
-    if (this.phase === "battle" && a) {
+    if (this.phase === "battle" && a && !this.game.finished) {
       if (message.kind === "reward" && id !== this.captain) return;
       control(this.game, a, message);
     }
@@ -475,6 +476,7 @@ export class LobbyRoom {
   startBattle() {
     this.game = this.preparedGame || this.buildBattle();
     this.preparedGame = null;
+    this.game.matchClock = this.now;
     // The lobby countdown is complete. Sports modes also give everyone three
     // locked seconds on the actual field; the fourth second displays Go!
     this.game.countdown = ["gridiron", "turnpike"].includes(this.mode) ? 4 : 0;
@@ -538,6 +540,14 @@ export class LobbyRoom {
       this.createLobby();
       return;
     }
+    if (this.phase === "battle" && g.finished) {
+      g.advanceCelebration(celebrationDelta(g, dt, now));
+      if (!g.celebrationRemaining && !endingActive(g, now)) {
+        this.phase = "results";
+        this.deadline = now + RESULTS_SECONDS * 1000;
+      }
+      return;
+    }
     g.humanInputs = new Map();
     if (this.waitingGame)
       for (const m of this.members.values())
@@ -581,13 +591,6 @@ export class LobbyRoom {
       }
     } else if (this.phase === "battle") {
       if (!g.finished) g.update(dt, { x: 0, y: 0 });
-      else {
-        g.advanceCelebration(dt);
-        if (!g.celebrationRemaining) {
-          this.phase = "results";
-          this.deadline = now + RESULTS_SECONDS * 1000;
-        }
-      }
     }
     acknowledgeMovement(this, dt);
   }

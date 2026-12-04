@@ -221,10 +221,22 @@ export class LobbyClient {
   }
   receive(state) {
     if (this.closed || !this.checkProtocol(state)) return;
+    const localNow = performance.now();
+    const rtt = this.diagnostics.values.roundTripMs;
+    const transit = rtt?.n ? Math.min(500, rtt.sum / rtt.n / 2) : 0;
+    this.endingServerAt = Math.max(
+      this.endingServerAt == null
+        ? 0
+        : this.endingServerAt + localNow - this.receivedAt,
+      state.serverNow + transit,
+    );
     this.state = state;
     this.userId = state.userId;
-    this.receivedAt = performance.now();
+    this.receivedAt = localNow;
     this.onState(state);
+  }
+  endingNow() {
+    return this.endingServerAt + performance.now() - this.receivedAt;
   }
   remaining() {
     return this.state?.deadline

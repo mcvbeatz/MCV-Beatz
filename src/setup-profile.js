@@ -129,7 +129,7 @@ export function setupDetails(element, mode) {
     passives: setupPassives(element),
   };
 }
-export function renderSetupProfile(root, element, profile, mode) {
+export function renderSetupProfile(root, element, profile, mode, prefix = "") {
   const details = setupDetails(element, mode);
   const stats = ["Power", "Defense", "Range", "Mobility", "Compatibility"];
   const symbols = ["strike", "invincible", "practice", "air", "fusion"];
@@ -150,12 +150,17 @@ export function renderSetupProfile(root, element, profile, mode) {
     <div class="setup-details">
       <details class="setup-passive">
         <summary id="setup-passive-heading"><span>◆ Passive Abilities</span><small>${details.passives.length} ${details.passives.length === 1 ? "passive" : "passives"}</small><span class="passive-chevron" aria-hidden="true">⌄</span></summary>
-        <div id="profile-passive">${details.passives.length ? details.passives.map((p) => `<article data-passive="${p.id}"><span class="passive-emblem" aria-hidden="true">${icon("mastery-shield")}</span><div><h4>${esc(p.name)}</h4><p>${esc(p.description)}</p></div></article>`).join("") : "<p>No passive abilities for this form.</p>"}</div>
+        <div id="profile-passive" class="setup-passive-content">${details.passives.length ? details.passives.map((p) => `<article data-passive="${p.id}"><span class="passive-emblem" aria-hidden="true">${icon("mastery-shield")}</span><div><h4>${esc(p.name)}</h4><p>${esc(p.description)}</p></div></article>`).join("") : "<p>No passive abilities for this form.</p>"}</div>
       </details>
       <section class="setup-comparison" aria-labelledby="setup-comparison-heading">
         <h3 class="ornament-heading" id="setup-comparison-heading"><span>Comparison Stats</span></h3>
         ${stats.map((label, i) => `<div class="comparison-row">${icon(symbols[i])}<span>${label}</span><meter min="0" max="5" value="${details.ratings[i]}" aria-label="${esc(nameOf(element))} ${label}"></meter><b>${details.ratings[i]} / 5</b></div>`).join("")}
       </section>
     </div>`;
+  if (prefix)
+    root.innerHTML = root.innerHTML.replace(
+      /(id|aria-labelledby)="([^"]+)"/g,
+      (_, attr, id) => `${attr}="${prefix}${id}"`,
+    );
   paintPortraits(root);
 }

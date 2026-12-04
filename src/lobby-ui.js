@@ -1,9 +1,12 @@
-import { BASE_FORMS } from "./player-preferences.js";
+import {
+  showLobbyElementPicker,
+  closeLobbyElementPicker,
+} from "./lobby-element-picker.js";
 import { lobbySizes } from "./multiplayer-protocol.js";
 import { MODES } from "./mode-catalog.js";
 import { cosmeticCatalog } from "./rewards.js";
 import { escapeHTML as esc, profileMarkup } from "./progression-ui.js";
-import { paintPortraits, portraitMarkup } from "./characters.js";
+import { paintPortraits } from "./characters.js";
 import { icon } from "./icons.js";
 export function renderLobbyPanel(
   root,
@@ -28,7 +31,8 @@ export function renderLobbyPanel(
         s.members.some((m) => m.id === id && id !== s.captain),
       );
     const excess = draft ? Math.max(0, s.members.length - draft.size) : 0;
-    root.hidden = !tab;
+    root.hidden = !tab || tab === "elemental";
+    if (tab !== "elemental") closeLobbyElementPicker(root);
     status.textContent = `${MODES[s.mode].name} · ${client.local ? "Lobby" : "Online lobby"} · ${captain ? "You are captain" : "Captain: " + (s.members.find((m) => m.id === s.captain)?.name || "—")}`;
     controls.innerHTML = `<button data-start ${!waiting || draft ? "disabled" : ""} title="${captain ? "Start the five-second countdown" : "Show Ready! above your elemental"}">${icon("strike")}<strong>START</strong><small>${captain ? "Captain" : me.ready ? "Ready!" : "Signal ready"}</small></button>${[
       ["players", "team", "Players", String(s.capacity)],
@@ -62,6 +66,11 @@ export function renderLobbyPanel(
       root.replaceChildren();
       return;
     }
+    if (tab === "elemental") {
+      root.replaceChildren();
+      showLobbyElementPicker(root, s.mode, me, onProfile);
+      return;
+    }
     let content = "";
     if (tab === "players") {
       const sizes = lobbySizes(s.mode);
@@ -87,8 +96,6 @@ export function renderLobbyPanel(
           return `<li class="${frame ? "member-frame tone-" + frame.tone : ""}">${badge ? `<span title="${esc(badge.name)}">${badge.symbol}</span> ` : ""}${m ? esc(m.name) + (m.id === s.captain ? " · Captain" : m.ready ? " · Ready!" : "") : `AI ${seat + 1}`}<small>${m ? esc(m.element) + (m.team == null ? "" : m.team === 0 ? " · Jade" : " · Ember") : "Available seat"}${title ? " · " + esc(title.name) : ""}</small></li>`;
         },
       ).join("")}</ol>`;
-    } else if (tab === "elemental") {
-      content = `${portraitMarkup(me.element)}<label>Your elemental<select data-element ${me.elementLocked || !waiting ? "disabled" : ""}>${BASE_FORMS.map((e) => `<option value="${e}" ${e === me.element ? "selected" : ""}>${e[0].toUpperCase() + e.slice(1)}</option>`).join("")}</select></label><p>${s.mode === "war" ? "The captain chooses their army; teammates share their assigned army’s element." : s.mode === "boss" ? "One player is randomly assigned the boss form when the match starts." : "Choose your form for this match."}</p>`;
     } else if (tab === "cosmetics") {
       content =
         profileMarkup(store.state, me.name, me.element) +
@@ -138,9 +145,6 @@ export function renderLobbyPanel(
       delete client.sizeDraft;
       paint();
     });
-    root
-      .querySelector("[data-element]")
-      ?.addEventListener("change", (e) => onProfile(e.target.value));
     root
       .querySelectorAll("[data-cosmetic]")
       .forEach(

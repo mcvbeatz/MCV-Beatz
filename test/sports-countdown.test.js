@@ -54,6 +54,7 @@ for (const mode of ["gridiron", "turnpike"]) {
       );
     room.game.finish(0, "done");
     room.game.celebrationRemaining = 0;
+    now += 3000;
     room.tick(0.05);
     now += 30001;
     room.tick(0.05);
