@@ -100,16 +100,23 @@ for (const [density, orientation] of [
       true,
     );
     await page.setViewportSize({ width: 430, height: 932 });
-    await page.waitForTimeout(100);
-    expect(
-      await page.evaluate(
+    // Rotation settles asynchronously (ResizeObserver + the next rendered frame).
+    // Assert the exact DPR mapping once that frame arrives, rather than racing a
+    // fixed 100ms sleep on loaded browser-test hosts.
+    await expect
+      .poll(
         () =>
-          __arena.renderer.canvas.width ===
-          Math.round(
-            __arena.renderer.canvas.clientWidth * Math.min(2, devicePixelRatio),
+          page.evaluate(
+            () =>
+              __arena.renderer.canvas.width ===
+              Math.round(
+                __arena.renderer.canvas.clientWidth *
+                  Math.min(2, devicePixelRatio),
+              ),
           ),
-      ),
-    ).toBe(true);
+        { timeout: 1500 },
+      )
+      .toBe(true);
     await page.screenshot({
       path: `/tmp/elemental-resolution-${density}x.png`,
     });

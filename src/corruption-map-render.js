@@ -123,11 +123,22 @@ export function paintCorruptionMap(c, map) {
     }
   }
 }
-export function drawMazeMap(c, game, width, height, portrait) {
+export function drawMazeMap(
+  c,
+  game,
+  width,
+  height,
+  portrait,
+  placement = null,
+) {
   const map = game.map,
-    size = Math.min(84, width * 0.2, height * (portrait ? 0.28 : 0.22)),
-    x = width - size - 12,
-    y = portrait ? 10 : 82,
+    size = Math.min(
+      84,
+      width * 0.2,
+      placement?.maxHeight ?? height * (portrait ? 0.28 : 0.22),
+    ),
+    x = width - size - (placement?.right ?? 12),
+    y = placement?.top ?? (portrait ? 10 : 82),
     scale = (size - 8) / (map.radius * 2);
   c.save();
   c.translate(x + size / 2, y + size / 2);

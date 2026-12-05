@@ -372,16 +372,27 @@ export function drawBattleAmbience(c, map, time) {
   ])
     lamp(c, x, y, time);
 }
-export function drawBattleMinimap(c, game, width, height, portrait) {
+export function drawBattleMinimap(
+  c,
+  game,
+  width,
+  height,
+  portrait,
+  placement = null,
+) {
   const map = game.map,
     w = Math.min(
       136,
       width * 0.25,
-      portrait ? 136 : (height * 0.22 * map.width) / map.height,
+      placement
+        ? (placement.maxHeight * map.width) / map.height
+        : portrait
+          ? 136
+          : (height * 0.22 * map.width) / map.height,
     ),
     h = (w * map.height) / map.width;
-  const x = width - w - 10,
-    y = portrait ? 10 : 82,
+  const x = width - w - (placement?.right ?? 10),
+    y = placement?.top ?? (portrait ? 10 : 82),
     scale = w / map.width;
   c.save();
   c.translate(x, y);

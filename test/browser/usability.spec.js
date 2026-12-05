@@ -67,6 +67,24 @@ const rect = async (p, selector) =>
       bottom: r.bottom,
     };
   });
+// Landscape mockups intentionally draw arena art behind controls. Protect the
+// camera focus area; portrait still reserves a separate physical canvas region.
+async function protectedField(p) {
+  return p.locator("#game").evaluate((e) => {
+    const r = e.getBoundingClientRect(),
+      g = e.battleLayout;
+    const f =
+      g && !g.portrait
+        ? g.focus
+        : { x: 0, y: 0, width: r.width, height: r.height };
+    return {
+      x: r.x + f.x,
+      y: r.y + f.y,
+      right: r.x + f.x + f.width,
+      bottom: r.y + f.y + f.height,
+    };
+  });
+}
 function overlap(a, b) {
   return (
     a.x < b.right - 1 &&
@@ -227,7 +245,8 @@ test("repeated rotation, portrait thumb stability, cluster field clearance and t
           return { x: r.x, y: r.y, right: r.right, bottom: r.bottom };
         }),
       );
-    for (const r of buttons) expect(overlap(field, r)).toBe(false);
+    const clear = await protectedField(p);
+    for (const r of buttons) expect(overlap(clear, r)).toBe(false);
     await p.evaluate(() => {
       __arena.game.countdown = 0;
       __arena.game.ai = () => {};
@@ -462,7 +481,7 @@ test("extra Zombie abilities reserve canvas space, lobby layout ignores Ability 
       expect(r.h).toBeGreaterThanOrEqual(44);
       expect(r.right).toBeLessThanOrEqual(width);
       expect(r.bottom).toBeLessThanOrEqual(height);
-      for (const other of [field, strike, stick])
+      for (const other of [await protectedField(p), strike, stick])
         expect(overlap(r, other)).toBe(false);
     }
   }
@@ -487,7 +506,7 @@ test("passive status notes retain space, spectating respects reduced motion, and
     await p.waitForTimeout(350);
     const note = await rect(p, "#passive-note"),
       field = await rect(p, "#game");
-    expect(overlap(note, field)).toBe(false);
+    expect(overlap(note, await protectedField(p))).toBe(false);
     const clip = await p
       .locator("#passive-note")
       .evaluate((e) => [

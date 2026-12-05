@@ -557,8 +557,9 @@ function updateStick(e) {
   const el = $("joystick"),
     p = localPoint(el, e.clientX, e.clientY),
     radius = el.clientWidth * 0.34;
-  let x = p.x - el.clientWidth / 2,
-    y = p.y - el.clientHeight / 2,
+  // orientationPoint is border-box local; normalize around the content center.
+  let x = p.x - el.clientLeft - el.clientWidth / 2,
+    y = p.y - el.clientTop - el.clientHeight / 2,
     d = Math.hypot(x, y);
   if (d > radius) {
     x = (x / d) * radius;

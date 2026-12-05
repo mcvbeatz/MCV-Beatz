@@ -12,6 +12,7 @@ export function cameraView(
     map,
     overview = false,
     spectating = false,
+    focusViewport = null,
   } = {},
 ) {
   if (map) {
@@ -27,15 +28,31 @@ export function cameraView(
           width / b.width,
           height / b.height,
         );
-    const halfW = width / scale / 2,
-      halfH = height / scale / 2;
+    const centerX =
+      !overview && focusViewport
+        ? focusViewport.x + focusViewport.width / 2
+        : width / 2;
+    const centerY =
+      !overview && focusViewport
+        ? focusViewport.y + focusViewport.height / 2
+        : height / 2;
+    const halfW = centerX / scale,
+      halfH = centerY / scale;
     const x = overview
       ? map.cx
-      : clamp(focus?.x ?? map.cx, b.left + halfW, b.left + b.width - halfW);
+      : clamp(
+          focus?.x ?? map.cx,
+          b.left + halfW,
+          b.left + b.width - (width - centerX) / scale,
+        );
     const y = overview
       ? map.cy
-      : clamp(focus?.y ?? map.cy, b.top + halfH, b.top + b.height - halfH);
-    return { scale, tx: width / 2 - x * scale, ty: height / 2 - y * scale };
+      : clamp(
+          focus?.y ?? map.cy,
+          b.top + halfH,
+          b.top + b.height - (height - centerY) / scale,
+        );
+    return { scale, tx: centerX - x * scale, ty: centerY - y * scale };
   }
   if (!portrait && !spectating) {
     const scale = Math.min(width / bounds.width, height / bounds.height);

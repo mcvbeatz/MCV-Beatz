@@ -666,6 +666,8 @@ export class Renderer {
       screenWidth: root?.clientWidth || w,
       screenHeight: root?.clientHeight || h,
       focus: game.spectatorFocus || game.player,
+      focusViewport:
+        !game.lobby && !game.finished ? this.canvas.battleLayout?.focus : null,
       spectating: !!game.spectatorFocus,
       map: game.map,
       overview: game.finished && !game.spectating,
@@ -1164,6 +1166,7 @@ export class Renderer {
         w,
         h,
         root?.dataset.orientation === "portrait",
+        !game.lobby ? this.canvas.battleLayout?.minimap : null,
       );
     if (game.player.dimension) {
       c.fillStyle = "#11102a70";
