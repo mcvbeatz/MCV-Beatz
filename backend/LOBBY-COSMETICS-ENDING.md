@@ -47,21 +47,31 @@ session-storage history prevents sound replay on reconnect/reload in the same ta
 Mute, hidden tabs, suspended audio contexts and missing/failed recording loads do
 not block results. Leaving the battle cancels pending playback.
 
-### Outstanding recording
+### End Sequence recording
 
-The exact requested **End Sequence.mp3** has not been supplied in the accessible
-attachments or repository. No replacement sound was invented. The hook is ready
-for `src/assets/sfx/end-sequence.mp3`; the optional Vite import keeps builds valid
-without it. Add the owner's file and verify decoding/playback before declaring
-the requested audio complete. Current audio tests use a controlled buffer to
-verify timing, deduplication and normal playback rate, not the missing recording.
+The supplied **End Sequence.mp3** is installed unchanged at
+`src/assets/sfx/end-sequence.mp3` and imported directly by the soundtrack module.
+It is preloaded and decoded with the existing ending audio controller. The clip is
+approximately 2.9 seconds, fits within the three-second visual lead-in, plays at
+normal speed, and respects SFX volume. Delayed snapshots seek to the elapsed part
+of the cue; repeated snapshots and results review do not replay it.
 
-## Compatibility and deployment (after approval)
+This recording-only addition needs a client build/GitHub Pages publication after
+approval. It needs no Render redeployment, protocol change or Supabase migration
+when the existing match-ending implementation is already deployed.
+
+Recording verification: all 574 unit tests, 25 targeted browser tests and the
+production build pass. The browser test decodes the actual recording and checks
+one normal-speed playback for every Play mode, plus the live application hook.
+The built MP3 has the same SHA-256 as the uploaded file.
+
+## Compatibility and initial sequence-feature deployment (after approval)
 
 - Gameplay protocol remains **4**. These are additive snapshot fields; JSON delta
   transport, compression, movement prediction and reconciliation are unchanged.
-- Deploy the source branch to **Render first**, then build and republish the client
-  to **GitHub Pages**. Both need updates for synchronized final sequences.
+- When installing the synchronized sequence feature for the first time, deploy
+  its source to **Render first**, then republish the client to **GitHub Pages**.
+  Adding or replacing the MP3 alone does not require a Render deployment.
 - An older client still receives the existing authoritative victory/results flow;
   it does not render the new visual lead-in. An updated client with an older server
   falls back to the old flow because no ending field exists.
@@ -81,7 +91,7 @@ verify timing, deduplication and normal playback rate, not the missing recording
 4. Finish a match with another browser watching. The final action slows for three
    seconds, then the usual winner presentation and results follow. A normal
    Gridiron touchdown or wave break must not trigger the final-match sequence.
-5. Once the exact recording is installed, confirm it plays once at normal pitch;
+5. Confirm End Sequence plays once at normal pitch when the final slow motion starts;
    reconnecting or revisiting results must not replay it.
 
 ## Validation

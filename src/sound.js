@@ -7,13 +7,7 @@ import {
   CANCEL_URL,
 } from "./menu-sfx.js";
 import { CombatSfx } from "./combat-sfx.js";
-// Optional until the owner supplies the exact End Sequence recording.
-const endingRecordings = import.meta.glob("./assets/sfx/end-sequence.mp3", {
-  query: "?url",
-  import: "default",
-  eager: true,
-});
-const END_SEQUENCE_URL = Object.values(endingRecordings)[0] || null;
+import END_SEQUENCE_URL from "./assets/sfx/end-sequence.mp3?url";
 const SCENE_TRACKS = {
   corruption: "no-escape",
   war: "dont-let-up",
