@@ -1,3 +1,5 @@
+import approvedLight from "./assets/light-approved.json" with { type: "json" };
+import { lightAnimationFrame } from "./light-animation.js";
 import coldVictory from "./assets/ice-abyssal-victory.json" with { type: "json" };
 import iceCore from "./assets/ice-core.json" with { type: "json" };
 import abyssalCore from "./assets/abyssal-core.json" with { type: "json" };
@@ -14,7 +16,6 @@ import mudCore from "./assets/mud-core.json" with { type: "json" };
 import mudRun from "./assets/run-repair-mud.json" with { type: "json" };
 import waterRunIdentity from "./assets/run-repair-water.json" with { type: "json" };
 import fireRunIdentity from "./assets/run-repair-fire.json" with { type: "json" };
-import lightRunIdentity from "./assets/run-repair-light.json" with { type: "json" };
 import dimensionalRunIdentity from "./assets/run-repair-multi-dimensional.json" with { type: "json" };
 import lightningFlightIdentity from "./assets/flight-lightning.json" with { type: "json" };
 import flightA from "./assets/flight-a.json" with { type: "json" };
@@ -81,6 +82,11 @@ const frames = {
     frames: [0, 6, 12, 2, 8, 14].map((i) => mudCore.mud.frames[i]),
   },
 };
+// These previews share the exact production directional artwork.
+frames.light = {
+  ...approvedLight.light,
+  frames: [0, 20, 40, 12, 32, 52].map((i) => approvedLight.light.frames[i]),
+};
 export const CHARACTERS = Object.keys(frames);
 export const ATTACK_NAMES = {
   ice: "Glacial blades",
@@ -130,6 +136,10 @@ function loadAtlas(spec, url) {
   });
   return atlas;
 }
+const approvedLightAtlas = loadAtlas(
+  { light: approvedLight.light },
+  new URL("./assets/light-approved.webp", import.meta.url).href,
+);
 const iceAtlas = loadAtlas(
   iceCore,
   new URL("./assets/ice-core.webp", import.meta.url).href,
@@ -345,10 +355,6 @@ const repairs = [
     new URL("./assets/run-repair-fire.webp", import.meta.url).href,
   ),
   loadAtlas(
-    lightRunIdentity,
-    new URL("./assets/run-repair-light.webp", import.meta.url).href,
-  ),
-  loadAtlas(
     dimensionalRunIdentity,
     new URL("./assets/run-repair-multi-dimensional.webp", import.meta.url).href,
   ),
@@ -411,6 +417,7 @@ const hurtByElement = Object.fromEntries(
 const byElement = Object.fromEntries(
   atlases.flatMap((atlas) => Object.keys(atlas.spec).map((e) => [e, atlas])),
 );
+byElement.light = approvedLightAtlas;
 const runByElement = Object.fromEntries(
   runs.flatMap((atlas) => Object.keys(atlas.spec).map((e) => [e, atlas])),
 );
@@ -418,6 +425,7 @@ export const charactersReady = Promise.all(
   [
     victory,
     coldVictoryAtlas,
+    approvedLightAtlas,
     teleportAtlas,
     mudAtlas,
     mirrorAtlas,
@@ -625,7 +633,15 @@ function paintFrame(
                 : 0;
     frame = facing * 6 + action;
   }
-  if (running === "hurt" && !atlas?.loaded) {
+  if (element === "light") {
+    atlas = approvedLightAtlas;
+    if (running !== "approved-light") {
+      const facing = running === "hurt" || running === "cast" ? frame : frame % 3;
+      frame = facing * 20 +
+        (running === "hurt" ? 11 : running === "cast" ? 16 : frame >= 3 ? 14 : 0);
+    }
+  }
+  if (running === "hurt" && !atlas?.loaded && element !== "light") {
     atlas = actionByElement[element];
     frame += 6;
   }
@@ -721,6 +737,14 @@ export function drawCharacter(c, a, time) {
 }
 function drawCharacterSprite(c, a, time) {
   if (a.monsterKind) return drawDungeonMonster(c, a, time);
+  if (a.element === "light") {
+    const pose = characterPose(a);
+    return paintFrame(
+      c, "light", lightAnimationFrame(a, pose, time),
+      !a.victory && pose.flip, 64, "approved-light",
+      a.spawnFlash > 0 ? 0.35 + Math.abs(Math.sin(a.spawnFlash * 22)) * 0.65 : 0,
+    );
+  }
   if (a.victory && coldVictory[a.element] && coldVictoryAtlas.loaded) {
     const elapsed = a.victoryTime || 0;
     const frame =
@@ -1033,8 +1057,9 @@ export function paintPortraits(root = document) {
     const frame = Number(canvas.dataset.view || 0);
     const spec = frames[element];
     const f = spec.frames[frame];
+    const referenceHeight = element === "light" ? f.height : spec.height;
     const scale = Math.min(
-      (canvas.height - 12) / spec.height,
+      (canvas.height - 12) / referenceHeight,
       (canvas.width - 6) / f.w,
     );
     c.clearRect(0, 0, canvas.width, canvas.height);
@@ -1043,7 +1068,7 @@ export function paintPortraits(root = document) {
       (canvas.width - f.w * scale) / 2 + f.anchorX * scale,
       canvas.height - 5,
     );
-    paintFrame(c, element, frame, false, scale * spec.height);
+    paintFrame(c, element, frame, false, scale * referenceHeight);
     c.restore();
   }
 }

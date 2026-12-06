@@ -1,4 +1,13 @@
-## Original Light and Dark restored (v0.52.2)
+## Approved Light replacement (December 6, 2026)
+
+The active Light artwork is now `light-approved.webp` with `light-approved.json`.
+All 61 frames come from the four user-approved attachments, retained verbatim in
+`art-source/light-approved/`. See [extraction and animation notes](../../docs/APPROVED-LIGHT.md).
+No new image generation, recoloring, frame rearrangement, or gameplay changes
+are involved. Dark and every fusion still use their previous artwork. The older
+Light atlas files remain archived, but no Light draw path selects them.
+
+## Historical: Original Light and Dark restored (v0.52.2)
 
 The renderer again uses the pre-v0.51.0 Light and Dark atlas selection. `light-core`, `light-running`, `dark-core` and `alternating-strides` artwork and metadata are retained as inactive alternatives; the game no longer imports or loads them. Existing origins, movement, casting, hurt and victory atlases supply their original designs. The historical notes below document the preserved alternatives.
 

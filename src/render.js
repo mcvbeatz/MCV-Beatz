@@ -1,3 +1,4 @@
+import { lightAnimationFrame } from "./light-animation.js";
 import { drawZombies } from "./zombies.js";
 import { drawEventObjects } from "./event-render.js";
 import { clearAllyHealth } from "./battle-awareness.js";
@@ -322,6 +323,7 @@ export class Renderer {
     const pose = characterPose(a);
     const key = [
       a.element,
+      a.element === "light" ? lightAnimationFrame(a, pose, time) : null,
       pose.facing,
       pose.flip,
       pose.flyingMoving,
@@ -371,7 +373,7 @@ export class Renderer {
     c.save();
     c.shadowColor = "#c9fff0aa";
     c.shadowBlur = 4;
-    const bob = a.parts.includes("air") ? Math.sin(time * 3) * 2 - 8 : 0;
+    const bob = a.parts.includes("air") ? Math.sin(time * 3) * 2 - 8 : a.element === "light" ? 6 : 0;
     c.drawImage(
       edge,
       0,
@@ -403,7 +405,7 @@ export class Renderer {
       ? Math.sin(time * 3) * 2 - 8
       : pose.dashing
         ? 0
-        : 6 - (walking ? pose.bob : 0);
+        : 6 - (walking && a.element !== "light" ? pose.bob : 0);
     const color = a.blind > 0 ? shade(fighterColor(a), 0.35) : fighterColor(a);
     c.save();
     c.translate(a.x, a.y);
@@ -567,6 +569,8 @@ export class Renderer {
     c.translate(a.x, a.y);
     // Leave room above the taller crowns and Air's floating silhouette.
     c.translate(0, -10 - 64 * (characterScale(a.element) - 1));
+    // The approved victory spear rises above the normal head silhouette.
+    if (a.element === "light" && a.victory) c.translate(0, -20);
     const label = !a.echo && a.displayName;
     if (a.id !== viewer.id || label) {
       c.fillStyle = "#23332b";

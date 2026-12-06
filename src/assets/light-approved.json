@@ -1,0 +1,1544 @@
+{
+  "light": {
+    "height": 200,
+    "frames": [
+      {
+        "x": 4,
+        "y": 4,
+        "w": 200,
+        "h": 205,
+        "direction": "front",
+        "action": "stand",
+        "key": 0,
+        "source": "1-light_elemental_front_run_swapped_2_3.png",
+        "sourceBox": [
+          159,
+          0,
+          449,
+          217
+        ],
+        "sourceCrop": [
+          163,
+          6,
+          363,
+          211
+        ],
+        "anchorX": 106,
+        "anchorY": 201,
+        "height": 200
+      },
+      {
+        "x": 212,
+        "y": 4,
+        "w": 205,
+        "h": 204,
+        "direction": "front",
+        "action": "stand",
+        "key": 1,
+        "source": "1-light_elemental_front_run_swapped_2_3.png",
+        "sourceBox": [
+          449,
+          0,
+          753,
+          217
+        ],
+        "sourceCrop": [
+          461,
+          6,
+          666,
+          210
+        ],
+        "anchorX": 107,
+        "anchorY": 201,
+        "height": 200
+      },
+      {
+        "x": 425,
+        "y": 4,
+        "w": 216,
+        "h": 204,
+        "direction": "front",
+        "action": "stand",
+        "key": 2,
+        "source": "1-light_elemental_front_run_swapped_2_3.png",
+        "sourceBox": [
+          753,
+          0,
+          1079,
+          217
+        ],
+        "sourceCrop": [
+          754,
+          6,
+          970,
+          210
+        ],
+        "anchorX": 112,
+        "anchorY": 201,
+        "height": 200
+      },
+      {
+        "x": 649,
+        "y": 4,
+        "w": 218,
+        "h": 204,
+        "direction": "front",
+        "action": "stand",
+        "key": 3,
+        "source": "1-light_elemental_front_run_swapped_2_3.png",
+        "sourceBox": [
+          1079,
+          0,
+          1368,
+          217
+        ],
+        "sourceCrop": [
+          1079,
+          6,
+          1297,
+          210
+        ],
+        "anchorX": 118,
+        "anchorY": 201,
+        "height": 200
+      },
+      {
+        "x": 875,
+        "y": 4,
+        "w": 190,
+        "h": 192,
+        "direction": "front",
+        "action": "run",
+        "key": 0,
+        "source": "1-light_elemental_front_run_swapped_2_3.png",
+        "sourceBox": [
+          180,
+          217,
+          449,
+          427
+        ],
+        "sourceCrop": [
+          180,
+          223,
+          370,
+          415
+        ],
+        "anchorX": 101,
+        "anchorY": 188,
+        "height": 200
+      },
+      {
+        "x": 1073,
+        "y": 4,
+        "w": 200,
+        "h": 193,
+        "direction": "front",
+        "action": "run",
+        "key": 1,
+        "source": "1-light_elemental_front_run_swapped_2_3.png",
+        "sourceBox": [
+          449,
+          217,
+          753,
+          427
+        ],
+        "sourceCrop": [
+          488,
+          224,
+          688,
+          417
+        ],
+        "anchorX": 96,
+        "anchorY": 187,
+        "height": 200
+      },
+      {
+        "x": 1281,
+        "y": 4,
+        "w": 204,
+        "h": 192,
+        "direction": "front",
+        "action": "run",
+        "key": 2,
+        "source": "1-light_elemental_front_run_swapped_2_3.png",
+        "sourceBox": [
+          753,
+          217,
+          1079,
+          427
+        ],
+        "sourceCrop": [
+          778,
+          224,
+          982,
+          416
+        ],
+        "anchorX": 102,
+        "anchorY": 187,
+        "height": 200
+      },
+      {
+        "x": 1493,
+        "y": 4,
+        "w": 203,
+        "h": 191,
+        "direction": "front",
+        "action": "run",
+        "key": 3,
+        "source": "1-light_elemental_front_run_swapped_2_3.png",
+        "sourceBox": [
+          1079,
+          217,
+          1368,
+          427
+        ],
+        "sourceCrop": [
+          1103,
+          224,
+          1306,
+          415
+        ],
+        "anchorX": 100,
+        "anchorY": 187,
+        "height": 200
+      },
+      {
+        "x": 1704,
+        "y": 4,
+        "w": 201,
+        "h": 186,
+        "direction": "front",
+        "action": "damaged",
+        "key": 0,
+        "source": "1-light_elemental_front_run_swapped_2_3.png",
+        "sourceBox": [
+          180,
+          427,
+          449,
+          636
+        ],
+        "sourceCrop": [
+          184,
+          437,
+          385,
+          623
+        ],
+        "anchorX": 103,
+        "anchorY": 183,
+        "height": 200
+      },
+      {
+        "x": 4,
+        "y": 217,
+        "w": 216,
+        "h": 197,
+        "direction": "front",
+        "action": "damaged",
+        "key": 1,
+        "source": "1-light_elemental_front_run_swapped_2_3.png",
+        "sourceBox": [
+          449,
+          427,
+          753,
+          636
+        ],
+        "sourceCrop": [
+          483,
+          428,
+          699,
+          625
+        ],
+        "anchorX": 103,
+        "anchorY": 192,
+        "height": 200
+      },
+      {
+        "x": 228,
+        "y": 217,
+        "w": 211,
+        "h": 186,
+        "direction": "front",
+        "action": "damaged",
+        "key": 2,
+        "source": "1-light_elemental_front_run_swapped_2_3.png",
+        "sourceBox": [
+          753,
+          427,
+          1079,
+          636
+        ],
+        "sourceCrop": [
+          793,
+          440,
+          1004,
+          626
+        ],
+        "anchorX": 108,
+        "anchorY": 180,
+        "height": 200
+      },
+      {
+        "x": 447,
+        "y": 217,
+        "w": 216,
+        "h": 186,
+        "direction": "front",
+        "action": "damaged",
+        "key": 3,
+        "source": "1-light_elemental_front_run_swapped_2_3.png",
+        "sourceBox": [
+          1079,
+          427,
+          1368,
+          636
+        ],
+        "sourceCrop": [
+          1104,
+          440,
+          1320,
+          626
+        ],
+        "anchorX": 108,
+        "anchorY": 180,
+        "height": 200
+      },
+      {
+        "x": 671,
+        "y": 217,
+        "w": 191,
+        "h": 187,
+        "direction": "front",
+        "action": "strike",
+        "key": 0,
+        "source": "1-light_elemental_front_run_swapped_2_3.png",
+        "sourceBox": [
+          180,
+          636,
+          449,
+          834
+        ],
+        "sourceCrop": [
+          191,
+          636,
+          382,
+          823
+        ],
+        "anchorX": 96,
+        "anchorY": 182,
+        "height": 200
+      },
+      {
+        "x": 870,
+        "y": 217,
+        "w": 205,
+        "h": 195,
+        "direction": "front",
+        "action": "strike",
+        "key": 1,
+        "source": "1-light_elemental_front_run_swapped_2_3.png",
+        "sourceBox": [
+          449,
+          636,
+          753,
+          843
+        ],
+        "sourceCrop": [
+          488,
+          639,
+          693,
+          834
+        ],
+        "anchorX": 98,
+        "anchorY": 179,
+        "height": 200
+      },
+      {
+        "x": 1083,
+        "y": 217,
+        "w": 225,
+        "h": 202,
+        "direction": "front",
+        "action": "strike",
+        "key": 2,
+        "source": "1-light_elemental_front_run_swapped_2_3.png",
+        "sourceBox": [
+          753,
+          636,
+          1079,
+          843
+        ],
+        "sourceCrop": [
+          788,
+          641,
+          1013,
+          843
+        ],
+        "anchorX": 114,
+        "anchorY": 177,
+        "height": 200
+      },
+      {
+        "x": 1316,
+        "y": 217,
+        "w": 209,
+        "h": 201,
+        "direction": "front",
+        "action": "strike",
+        "key": 3,
+        "source": "1-light_elemental_front_run_swapped_2_3.png",
+        "sourceBox": [
+          1079,
+          636,
+          1368,
+          843
+        ],
+        "sourceCrop": [
+          1118,
+          641,
+          1327,
+          842
+        ],
+        "anchorX": 101,
+        "anchorY": 177,
+        "height": 200
+      },
+      {
+        "x": 1533,
+        "y": 217,
+        "w": 193,
+        "h": 206,
+        "direction": "front",
+        "action": "throw",
+        "key": 0,
+        "source": "1-light_elemental_front_run_swapped_2_3.png",
+        "sourceBox": [
+          180,
+          834,
+          449,
+          1086
+        ],
+        "sourceCrop": [
+          187,
+          834,
+          380,
+          1040
+        ],
+        "anchorX": 97,
+        "anchorY": 201,
+        "height": 200
+      },
+      {
+        "x": 1734,
+        "y": 217,
+        "w": 226,
+        "h": 185,
+        "direction": "front",
+        "action": "throw",
+        "key": 1,
+        "source": "1-light_elemental_front_run_swapped_2_3.png",
+        "sourceBox": [
+          449,
+          854,
+          753,
+          1086
+        ],
+        "sourceCrop": [
+          483,
+          854,
+          709,
+          1039
+        ],
+        "anchorX": 101,
+        "anchorY": 181,
+        "height": 200
+      },
+      {
+        "x": 4,
+        "y": 431,
+        "w": 201,
+        "h": 219,
+        "direction": "front",
+        "action": "throw",
+        "key": 2,
+        "source": "1-light_elemental_front_run_swapped_2_3.png",
+        "sourceBox": [
+          753,
+          851,
+          1079,
+          1086
+        ],
+        "sourceCrop": [
+          801,
+          853,
+          1002,
+          1072
+        ],
+        "anchorX": 105,
+        "anchorY": 182,
+        "height": 200
+      },
+      {
+        "x": 213,
+        "y": 431,
+        "w": 210,
+        "h": 234,
+        "direction": "front",
+        "action": "throw",
+        "key": 3,
+        "source": "1-light_elemental_front_run_swapped_2_3.png",
+        "sourceBox": [
+          1079,
+          851,
+          1368,
+          1086
+        ],
+        "sourceCrop": [
+          1112,
+          851,
+          1322,
+          1085
+        ],
+        "anchorX": 110,
+        "anchorY": 184,
+        "height": 200
+      },
+      {
+        "x": 431,
+        "y": 431,
+        "w": 219,
+        "h": 209,
+        "direction": "side",
+        "action": "stand",
+        "key": 0,
+        "source": "2-Light-Warrior-Animation-Sprite-Sheet.png",
+        "sourceBox": [
+          177,
+          0,
+          472,
+          220
+        ],
+        "sourceCrop": [
+          206,
+          4,
+          425,
+          213
+        ],
+        "anchorX": 118,
+        "anchorY": 205,
+        "height": 200
+      },
+      {
+        "x": 658,
+        "y": 431,
+        "w": 222,
+        "h": 209,
+        "direction": "side",
+        "action": "stand",
+        "key": 1,
+        "source": "2-Light-Warrior-Animation-Sprite-Sheet.png",
+        "sourceBox": [
+          472,
+          0,
+          776,
+          220
+        ],
+        "sourceCrop": [
+          525,
+          4,
+          747,
+          213
+        ],
+        "anchorX": 123,
+        "anchorY": 205,
+        "height": 200
+      },
+      {
+        "x": 888,
+        "y": 431,
+        "w": 222,
+        "h": 196,
+        "direction": "side",
+        "action": "stand",
+        "key": 2,
+        "source": "2-Light-Warrior-Animation-Sprite-Sheet.png",
+        "sourceBox": [
+          776,
+          0,
+          1126,
+          220
+        ],
+        "sourceCrop": [
+          843,
+          13,
+          1065,
+          209
+        ],
+        "anchorX": 134,
+        "anchorY": 196,
+        "height": 200
+      },
+      {
+        "x": 1118,
+        "y": 431,
+        "w": 212,
+        "h": 202,
+        "direction": "side",
+        "action": "stand",
+        "key": 3,
+        "source": "2-Light-Warrior-Animation-Sprite-Sheet.png",
+        "sourceBox": [
+          1126,
+          0,
+          1536,
+          220
+        ],
+        "sourceCrop": [
+          1176,
+          6,
+          1388,
+          208
+        ],
+        "anchorX": 130,
+        "anchorY": 203,
+        "height": 200
+      },
+      {
+        "x": 1338,
+        "y": 431,
+        "w": 237,
+        "h": 196,
+        "direction": "side",
+        "action": "run",
+        "key": 0,
+        "source": "2-Light-Warrior-Animation-Sprite-Sheet.png",
+        "sourceBox": [
+          177,
+          220,
+          472,
+          424
+        ],
+        "sourceCrop": [
+          201,
+          222,
+          438,
+          418
+        ],
+        "anchorX": 112,
+        "anchorY": 191,
+        "height": 200
+      },
+      {
+        "x": 1583,
+        "y": 431,
+        "w": 235,
+        "h": 175,
+        "direction": "side",
+        "action": "run",
+        "key": 1,
+        "source": "2-Light-Warrior-Animation-Sprite-Sheet.png",
+        "sourceBox": [
+          472,
+          220,
+          776,
+          424
+        ],
+        "sourceCrop": [
+          535,
+          224,
+          770,
+          399
+        ],
+        "anchorX": 98,
+        "anchorY": 189,
+        "height": 200
+      },
+      {
+        "x": 4,
+        "y": 673,
+        "w": 234,
+        "h": 193,
+        "direction": "side",
+        "action": "run",
+        "key": 2,
+        "source": "2-Light-Warrior-Animation-Sprite-Sheet.png",
+        "sourceBox": [
+          776,
+          220,
+          1126,
+          424
+        ],
+        "sourceCrop": [
+          863,
+          223,
+          1097,
+          416
+        ],
+        "anchorX": 97,
+        "anchorY": 190,
+        "height": 200
+      },
+      {
+        "x": 246,
+        "y": 673,
+        "w": 235,
+        "h": 190,
+        "direction": "side",
+        "action": "run",
+        "key": 3,
+        "source": "2-Light-Warrior-Animation-Sprite-Sheet.png",
+        "sourceBox": [
+          1126,
+          220,
+          1536,
+          424
+        ],
+        "sourceCrop": [
+          1194,
+          225,
+          1429,
+          415
+        ],
+        "anchorX": 105,
+        "anchorY": 188,
+        "height": 200
+      },
+      {
+        "x": 489,
+        "y": 673,
+        "w": 223,
+        "h": 196,
+        "direction": "side",
+        "action": "damaged",
+        "key": 0,
+        "source": "2-Light-Warrior-Animation-Sprite-Sheet.png",
+        "sourceBox": [
+          177,
+          424,
+          472,
+          630
+        ],
+        "sourceCrop": [
+          210,
+          427,
+          433,
+          623
+        ],
+        "anchorX": 117,
+        "anchorY": 194,
+        "height": 200
+      },
+      {
+        "x": 720,
+        "y": 673,
+        "w": 208,
+        "h": 194,
+        "direction": "side",
+        "action": "damaged",
+        "key": 1,
+        "source": "2-Light-Warrior-Animation-Sprite-Sheet.png",
+        "sourceBox": [
+          472,
+          424,
+          776,
+          630
+        ],
+        "sourceCrop": [
+          541,
+          430,
+          749,
+          624
+        ],
+        "anchorX": 110,
+        "anchorY": 191,
+        "height": 200
+      },
+      {
+        "x": 936,
+        "y": 673,
+        "w": 211,
+        "h": 178,
+        "direction": "side",
+        "action": "damaged",
+        "key": 2,
+        "source": "2-Light-Warrior-Animation-Sprite-Sheet.png",
+        "sourceBox": [
+          776,
+          424,
+          1126,
+          630
+        ],
+        "sourceCrop": [
+          838,
+          445,
+          1049,
+          623
+        ],
+        "anchorX": 127,
+        "anchorY": 176,
+        "height": 200
+      },
+      {
+        "x": 1155,
+        "y": 673,
+        "w": 212,
+        "h": 175,
+        "direction": "side",
+        "action": "damaged",
+        "key": 3,
+        "source": "2-Light-Warrior-Animation-Sprite-Sheet.png",
+        "sourceBox": [
+          1126,
+          424,
+          1536,
+          630
+        ],
+        "sourceCrop": [
+          1171,
+          448,
+          1383,
+          623
+        ],
+        "anchorX": 127,
+        "anchorY": 173,
+        "height": 200
+      },
+      {
+        "x": 1375,
+        "y": 673,
+        "w": 220,
+        "h": 184,
+        "direction": "side",
+        "action": "strike",
+        "key": 0,
+        "source": "2-Light-Warrior-Animation-Sprite-Sheet.png",
+        "sourceBox": [
+          177,
+          630,
+          472,
+          814
+        ],
+        "sourceCrop": [
+          201,
+          630,
+          421,
+          814
+        ],
+        "anchorX": 120,
+        "anchorY": 178,
+        "height": 200
+      },
+      {
+        "x": 1603,
+        "y": 673,
+        "w": 273,
+        "h": 176,
+        "direction": "side",
+        "action": "strike",
+        "key": 1,
+        "source": "2-Light-Warrior-Animation-Sprite-Sheet.png",
+        "sourceBox": [
+          472,
+          630,
+          799,
+          823
+        ],
+        "sourceCrop": [
+          511,
+          636,
+          784,
+          812
+        ],
+        "anchorX": 131,
+        "anchorY": 172,
+        "height": 200
+      },
+      {
+        "x": 4,
+        "y": 877,
+        "w": 310,
+        "h": 173,
+        "direction": "side",
+        "action": "strike",
+        "key": 2,
+        "source": "2-Light-Warrior-Animation-Sprite-Sheet.png",
+        "sourceBox": [
+          829,
+          630,
+          1158,
+          823
+        ],
+        "sourceCrop": [
+          841,
+          639,
+          1151,
+          812
+        ],
+        "anchorX": 125,
+        "anchorY": 169,
+        "height": 200
+      },
+      {
+        "x": 322,
+        "y": 877,
+        "w": 295,
+        "h": 171,
+        "direction": "side",
+        "action": "strike",
+        "key": 3,
+        "source": "2-Light-Warrior-Animation-Sprite-Sheet.png",
+        "sourceBox": [
+          1190,
+          630,
+          1536,
+          823
+        ],
+        "sourceCrop": [
+          1200,
+          639,
+          1495,
+          810
+        ],
+        "anchorX": 109,
+        "anchorY": 169,
+        "height": 200
+      },
+      {
+        "x": 625,
+        "y": 877,
+        "w": 244,
+        "h": 207,
+        "direction": "side",
+        "action": "throw",
+        "key": 0,
+        "source": "2-Light-Warrior-Animation-Sprite-Sheet.png",
+        "sourceBox": [
+          177,
+          814,
+          472,
+          1021
+        ],
+        "sourceCrop": [
+          182,
+          814,
+          426,
+          1021
+        ],
+        "anchorX": 124,
+        "anchorY": 201,
+        "height": 200
+      },
+      {
+        "x": 877,
+        "y": 877,
+        "w": 270,
+        "h": 183,
+        "direction": "side",
+        "action": "throw",
+        "key": 1,
+        "source": "2-Light-Warrior-Animation-Sprite-Sheet.png",
+        "sourceBox": [
+          472,
+          829,
+          776,
+          1021
+        ],
+        "sourceCrop": [
+          481,
+          835,
+          751,
+          1018
+        ],
+        "anchorX": 133,
+        "anchorY": 180,
+        "height": 200
+      },
+      {
+        "x": 1155,
+        "y": 877,
+        "w": 347,
+        "h": 182,
+        "direction": "side",
+        "action": "throw",
+        "key": 2,
+        "source": "2-Light-Warrior-Animation-Sprite-Sheet.png",
+        "sourceBox": [
+          776,
+          829,
+          1126,
+          1021
+        ],
+        "sourceCrop": [
+          776,
+          835,
+          1123,
+          1017
+        ],
+        "anchorX": 175,
+        "anchorY": 180,
+        "height": 200
+      },
+      {
+        "x": 1510,
+        "y": 877,
+        "w": 393,
+        "h": 182,
+        "direction": "side",
+        "action": "throw",
+        "key": 3,
+        "source": "2-Light-Warrior-Animation-Sprite-Sheet.png",
+        "sourceBox": [
+          1126,
+          829,
+          1536,
+          1021
+        ],
+        "sourceCrop": [
+          1129,
+          837,
+          1522,
+          1019
+        ],
+        "anchorX": 160,
+        "anchorY": 178,
+        "height": 200
+      },
+      {
+        "x": 4,
+        "y": 1092,
+        "w": 173,
+        "h": 188,
+        "direction": "back",
+        "action": "stand",
+        "key": 0,
+        "source": "4-ChatGPT-Image-Dec-6-2026-at-10_12_48-AM.png",
+        "sourceBox": [
+          195,
+          0,
+          485,
+          211
+        ],
+        "sourceCrop": [
+          215,
+          9,
+          388,
+          197
+        ],
+        "anchorX": 89,
+        "anchorY": 185,
+        "height": 185
+      },
+      {
+        "x": 185,
+        "y": 1092,
+        "w": 185,
+        "h": 189,
+        "direction": "back",
+        "action": "stand",
+        "key": 1,
+        "source": "4-ChatGPT-Image-Dec-6-2026-at-10_12_48-AM.png",
+        "sourceBox": [
+          485,
+          0,
+          782,
+          211
+        ],
+        "sourceCrop": [
+          509,
+          9,
+          694,
+          198
+        ],
+        "anchorX": 93,
+        "anchorY": 185,
+        "height": 185
+      },
+      {
+        "x": 378,
+        "y": 1092,
+        "w": 196,
+        "h": 190,
+        "direction": "back",
+        "action": "stand",
+        "key": 2,
+        "source": "4-ChatGPT-Image-Dec-6-2026-at-10_12_48-AM.png",
+        "sourceBox": [
+          782,
+          0,
+          1086,
+          211
+        ],
+        "sourceCrop": [
+          799,
+          8,
+          995,
+          198
+        ],
+        "anchorX": 102,
+        "anchorY": 186,
+        "height": 185
+      },
+      {
+        "x": 582,
+        "y": 1092,
+        "w": 193,
+        "h": 190,
+        "direction": "back",
+        "action": "stand",
+        "key": 3,
+        "source": "4-ChatGPT-Image-Dec-6-2026-at-10_12_48-AM.png",
+        "sourceBox": [
+          1086,
+          0,
+          1361,
+          211
+        ],
+        "sourceCrop": [
+          1107,
+          8,
+          1300,
+          198
+        ],
+        "anchorX": 96,
+        "anchorY": 186,
+        "height": 185
+      },
+      {
+        "x": 783,
+        "y": 1092,
+        "w": 174,
+        "h": 197,
+        "direction": "back",
+        "action": "run",
+        "key": 0,
+        "source": "4-ChatGPT-Image-Dec-6-2026-at-10_12_48-AM.png",
+        "sourceBox": [
+          195,
+          211,
+          485,
+          426
+        ],
+        "sourceCrop": [
+          222,
+          219,
+          396,
+          416
+        ],
+        "anchorX": 88,
+        "anchorY": 192,
+        "height": 185
+      },
+      {
+        "x": 965,
+        "y": 1092,
+        "w": 169,
+        "h": 195,
+        "direction": "back",
+        "action": "run",
+        "key": 1,
+        "source": "4-ChatGPT-Image-Dec-6-2026-at-10_12_48-AM.png",
+        "sourceBox": [
+          485,
+          211,
+          782,
+          426
+        ],
+        "sourceCrop": [
+          523,
+          219,
+          692,
+          414
+        ],
+        "anchorX": 87,
+        "anchorY": 192,
+        "height": 185
+      },
+      {
+        "x": 1142,
+        "y": 1092,
+        "w": 175,
+        "h": 194,
+        "direction": "back",
+        "action": "run",
+        "key": 2,
+        "source": "4-ChatGPT-Image-Dec-6-2026-at-10_12_48-AM.png",
+        "sourceBox": [
+          782,
+          211,
+          1086,
+          426
+        ],
+        "sourceCrop": [
+          822,
+          219,
+          997,
+          413
+        ],
+        "anchorX": 86,
+        "anchorY": 192,
+        "height": 185
+      },
+      {
+        "x": 1325,
+        "y": 1092,
+        "w": 179,
+        "h": 198,
+        "direction": "back",
+        "action": "run",
+        "key": 3,
+        "source": "4-ChatGPT-Image-Dec-6-2026-at-10_12_48-AM.png",
+        "sourceBox": [
+          1086,
+          211,
+          1361,
+          426
+        ],
+        "sourceCrop": [
+          1121,
+          218,
+          1300,
+          416
+        ],
+        "anchorX": 90,
+        "anchorY": 193,
+        "height": 185
+      },
+      {
+        "x": 1512,
+        "y": 1092,
+        "w": 182,
+        "h": 175,
+        "direction": "back",
+        "action": "damaged",
+        "key": 0,
+        "source": "4-ChatGPT-Image-Dec-6-2026-at-10_12_48-AM.png",
+        "sourceBox": [
+          195,
+          426,
+          485,
+          624
+        ],
+        "sourceCrop": [
+          224,
+          437,
+          406,
+          612
+        ],
+        "anchorX": 90,
+        "anchorY": 171,
+        "height": 185
+      },
+      {
+        "x": 1702,
+        "y": 1092,
+        "w": 173,
+        "h": 185,
+        "direction": "back",
+        "action": "damaged",
+        "key": 1,
+        "source": "4-ChatGPT-Image-Dec-6-2026-at-10_12_48-AM.png",
+        "sourceBox": [
+          485,
+          426,
+          782,
+          624
+        ],
+        "sourceCrop": [
+          525,
+          428,
+          698,
+          613
+        ],
+        "anchorX": 89,
+        "anchorY": 180,
+        "height": 185
+      },
+      {
+        "x": 4,
+        "y": 1298,
+        "w": 175,
+        "h": 165,
+        "direction": "back",
+        "action": "damaged",
+        "key": 2,
+        "source": "4-ChatGPT-Image-Dec-6-2026-at-10_12_48-AM.png",
+        "sourceBox": [
+          782,
+          426,
+          1086,
+          624
+        ],
+        "sourceCrop": [
+          819,
+          447,
+          994,
+          612
+        ],
+        "anchorX": 93,
+        "anchorY": 161,
+        "height": 185
+      },
+      {
+        "x": 187,
+        "y": 1298,
+        "w": 177,
+        "h": 170,
+        "direction": "back",
+        "action": "damaged",
+        "key": 3,
+        "source": "4-ChatGPT-Image-Dec-6-2026-at-10_12_48-AM.png",
+        "sourceBox": [
+          1086,
+          426,
+          1361,
+          624
+        ],
+        "sourceCrop": [
+          1129,
+          442,
+          1306,
+          612
+        ],
+        "anchorX": 87,
+        "anchorY": 166,
+        "height": 185
+      },
+      {
+        "x": 372,
+        "y": 1298,
+        "w": 177,
+        "h": 196,
+        "direction": "back",
+        "action": "strike",
+        "key": 0,
+        "source": "4-ChatGPT-Image-Dec-6-2026-at-10_12_48-AM.png",
+        "sourceBox": [
+          195,
+          624,
+          485,
+          833
+        ],
+        "sourceCrop": [
+          229,
+          626,
+          406,
+          822
+        ],
+        "anchorX": 90,
+        "anchorY": 192,
+        "height": 185
+      },
+      {
+        "x": 557,
+        "y": 1298,
+        "w": 185,
+        "h": 184,
+        "direction": "back",
+        "action": "strike",
+        "key": 1,
+        "source": "4-ChatGPT-Image-Dec-6-2026-at-10_12_48-AM.png",
+        "sourceBox": [
+          485,
+          624,
+          782,
+          833
+        ],
+        "sourceCrop": [
+          518,
+          638,
+          703,
+          822
+        ],
+        "anchorX": 99,
+        "anchorY": 180,
+        "height": 185
+      },
+      {
+        "x": 750,
+        "y": 1298,
+        "w": 211,
+        "h": 198,
+        "direction": "back",
+        "action": "strike",
+        "key": 2,
+        "source": "4-ChatGPT-Image-Dec-6-2026-at-10_12_48-AM.png",
+        "sourceBox": [
+          782,
+          624,
+          1086,
+          825
+        ],
+        "sourceCrop": [
+          812,
+          624,
+          1023,
+          822
+        ],
+        "anchorX": 105,
+        "anchorY": 194,
+        "height": 185
+      },
+      {
+        "x": 969,
+        "y": 1298,
+        "w": 203,
+        "h": 176,
+        "direction": "back",
+        "action": "strike",
+        "key": 3,
+        "source": "4-ChatGPT-Image-Dec-6-2026-at-10_12_48-AM.png",
+        "sourceBox": [
+          1086,
+          624,
+          1361,
+          825
+        ],
+        "sourceCrop": [
+          1116,
+          646,
+          1319,
+          822
+        ],
+        "anchorX": 106,
+        "anchorY": 172,
+        "height": 185
+      },
+      {
+        "x": 1180,
+        "y": 1298,
+        "w": 178,
+        "h": 232,
+        "direction": "back",
+        "action": "throw",
+        "key": 0,
+        "source": "4-ChatGPT-Image-Dec-6-2026-at-10_12_48-AM.png",
+        "sourceBox": [
+          195,
+          833,
+          485,
+          1086
+        ],
+        "sourceCrop": [
+          225,
+          834,
+          403,
+          1066
+        ],
+        "anchorX": 91,
+        "anchorY": 226,
+        "height": 185
+      },
+      {
+        "x": 1366,
+        "y": 1298,
+        "w": 171,
+        "h": 233,
+        "direction": "back",
+        "action": "throw",
+        "key": 1,
+        "source": "4-ChatGPT-Image-Dec-6-2026-at-10_12_48-AM.png",
+        "sourceBox": [
+          485,
+          833,
+          782,
+          1086
+        ],
+        "sourceCrop": [
+          515,
+          833,
+          686,
+          1066
+        ],
+        "anchorX": 96,
+        "anchorY": 227,
+        "height": 185
+      },
+      {
+        "x": 1545,
+        "y": 1298,
+        "w": 175,
+        "h": 237,
+        "direction": "back",
+        "action": "throw",
+        "key": 2,
+        "source": "4-ChatGPT-Image-Dec-6-2026-at-10_12_48-AM.png",
+        "sourceBox": [
+          782,
+          825,
+          1086,
+          1086
+        ],
+        "sourceCrop": [
+          820,
+          829,
+          995,
+          1066
+        ],
+        "anchorX": 92,
+        "anchorY": 231,
+        "height": 185
+      },
+      {
+        "x": 1728,
+        "y": 1298,
+        "w": 177,
+        "h": 239,
+        "direction": "back",
+        "action": "throw",
+        "key": 3,
+        "source": "4-ChatGPT-Image-Dec-6-2026-at-10_12_48-AM.png",
+        "sourceBox": [
+          1086,
+          825,
+          1361,
+          1086
+        ],
+        "sourceCrop": [
+          1121,
+          827,
+          1298,
+          1066
+        ],
+        "anchorX": 95,
+        "anchorY": 233,
+        "height": 185
+      },
+      {
+        "x": 4,
+        "y": 1545,
+        "w": 233,
+        "h": 292,
+        "direction": "front",
+        "action": "victory",
+        "key": 0,
+        "source": "3-Victorious-Light-Rogue-with-Radiant-Spear.png",
+        "sourceBox": [
+          378,
+          15,
+          1134,
+          962
+        ],
+        "anchorX": 131.70912322274881,
+        "anchorY": 285.41913507109,
+        "height": 200
+      }
+    ]
+  },
+  "sources": [
+    {
+      "file": "1-light_elemental_front_run_swapped_2_3.png",
+      "sha256": "774c03e0e39503ff242eddb68672b67b90cb89fa4b24b9164ed9a07215200e5b"
+    },
+    {
+      "file": "2-Light-Warrior-Animation-Sprite-Sheet.png",
+      "sha256": "1f1ab3d61d6612abb004d2992dda3eae8debbd42983650d81b23a2e30df58c08"
+    },
+    {
+      "file": "4-ChatGPT-Image-Dec-6-2026-at-10_12_48-AM.png",
+      "sha256": "b9c65c81c10cc6d7391767e7c5018aa9acfbb325e273135f4cb5bf940ae67f04"
+    },
+    {
+      "file": "3-Victorious-Light-Rogue-with-Radiant-Spear.png",
+      "sha256": "35bb778356386fb9b88f38570093e3a2bd1fd1aa613bc11acc1cc12bcd4c123a"
+    }
+  ]
+}

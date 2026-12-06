@@ -10,6 +10,7 @@ await page.addInitScript(() => {
   Math.random = () => 0.35;
 });
 const modesOnly = process.argv.includes("--modes-only");
+const onlyElement = process.argv.find((a) => a.startsWith("--element="))?.slice(10);
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 await mkdir("public/guides", { recursive: true });
@@ -57,7 +58,7 @@ async function capture(name) {
     .locator("#arena-panel")
     .screenshot({ path: `public/guides/${name}.png` });
 }
-for (const [i, mode] of modes.entries()) {
+for (const [i, mode] of (onlyElement ? [] : modes).entries()) {
   await page.evaluate(
     ({ i, mode }) => {
       Math.random = () => (mode === "war" ? 0.999 : [0.05, 0.45, 0.85][i % 3]);
@@ -117,7 +118,7 @@ if (!modesOnly) {
     "terraformer",
     "sanctuary",
   ];
-  for (const element of [...origins, ...fusions, ...thirds]) {
+  for (const element of [...origins, ...fusions, ...thirds].filter((e) => !onlyElement || e === onlyElement)) {
     await start(
       origins.includes(element)
         ? "duel"
@@ -159,11 +160,13 @@ if (!modesOnly) {
     }, element);
     await capture(element);
   }
-  await start("duel", "water");
-  await capture("controls");
+  if (!onlyElement) {
+    await start("duel", "water");
+    await capture("controls");
+  }
 }
 await browser.close();
 if (errors.length) throw new Error(errors.join("\n"));
 console.log(
-  `Captured ${modes.length + (modesOnly ? 0 : 24)} real game guide images.`,
+  onlyElement ? `Captured ${onlyElement} guide.` : `Captured ${modes.length + (modesOnly ? 0 : 24)} real game guide images.`,
 );
