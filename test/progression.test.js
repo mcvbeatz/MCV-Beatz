@@ -193,7 +193,7 @@ test("corrupted storage and unavailable storage fail safely; future saves are no
 test("locked cosmetics cannot be equipped, unlocked rewards can be equipped and unequipped and survive restart", () => {
   const storage = memory(),
     s = new ProgressionStore(null, storage);
-  assert.equal(s.equip("achievement:five"), false);
+  assert.equal(s.equip("visible:five"), false);
   s.complete(
     match({
       stats: {
@@ -205,20 +205,21 @@ test("locked cosmetics cannot be equipped, unlocked rewards can be equipped and 
       },
     }),
   );
-  assert.ok(s.equip("achievement:five"));
+  assert.ok(s.equip("visible:five"));
   assert.equal(
-    new ProgressionStore(null, storage).state.equipped.badge,
-    "achievement:five",
+    new ProgressionStore(null, storage).state.equipped.attack,
+    "visible:five",
   );
-  assert.ok(s.equip("achievement:five"));
-  assert.equal(s.state.equipped.badge, undefined);
+  assert.ok(s.equip("visible:five"));
+  assert.equal(s.state.equipped.attack, undefined);
   const state = emptyProgress();
   state.mastery.fire = MAX_XP - 1;
   applyMatch(state, match());
   for (const l of [5, 10, 15, 20])
-    assert.ok(canEquip(state, `mastery:fire:${l}`));
-  assert.ok(equipCosmetic(state, "mastery:fire:20"));
-  assert.equal(state.equipped.decoration, "mastery:fire:20");
+    assert.ok(state.unlocks[`mastery:fire:${l}`]);
+  assert.equal(canEquip(state, "mastery:fire:20"), false);
+  assert.ok(equipCosmetic(state, "mastery:fire:15"));
+  assert.equal(state.equipped.aura, "mastery:fire:15");
 });
 test("personal bests improve only in the correct direction and preserve dates on ties", () => {
   const r = {};
@@ -398,7 +399,9 @@ test("earned achievements and rewards remain permanent when reading an older par
   storage.setItem(storageKey(null), JSON.stringify(saved));
   const restored = new ProgressionStore(null, storage);
   assert.ok(restored.state.achievements.five);
-  assert.ok(canEquip(restored.state, "achievement:five"));
+  assert.ok(restored.state.unlocks["achievement:five"]);
+  assert.equal(canEquip(restored.state, "achievement:five"), false);
+  assert.ok(canEquip(restored.state, "visible:five"));
 });
 test("cloud sync unions private journals, retries idempotently and keeps account data separate", async () => {
   const storage = memory(),
@@ -567,11 +570,11 @@ test("equipment changed during an in-flight cloud save is synchronized in a foll
   };
   const first = store.sync(client);
   await waiting;
-  store.equip("achievement:five");
+  store.equip("visible:five");
   const second = store.sync(client);
   release();
   await Promise.all([first, second]);
   assert.equal(writes, 2);
-  assert.equal(preferences.equipped.badge, "achievement:five");
+  assert.equal(preferences.equipped.attack, "visible:five");
   assert.equal(rows.length, 1);
 });

@@ -216,7 +216,7 @@ test("old guest journals also recalculate Overall Performance without Dungeon/Zo
   assert.equal(store.state.modes.zombies.stats.kills, 250);
   assert.equal(overallEliminations("ffa", 4), 4);
 });
-test("hosted overall totals receive zero PvE eliminations and actual new Night counts", async () => {
+test("client results never submit hosted totals; verified server receipts own public rankings", async () => {
   const a = new AccountService();
   a.user = { id: "user" };
   const sent = [];
@@ -234,14 +234,7 @@ test("hosted overall totals receive zero PvE eliminations and actual new Night c
       player: { kills: 4, deaths: 0 },
       matchStats: { kills: 30, deaths: 5 },
     });
-  assert.deepEqual(
-    sent.map((s) => s.p_kills),
-    [0, 0, 30],
-  );
-  assert.deepEqual(
-    sent.map((s) => s.p_deaths),
-    [5, 5, 5],
-  );
+  assert.deepEqual(sent, []);
 });
 
 test("malformed saved scoreboards are rejected while legacy receipts remain valid", () => {

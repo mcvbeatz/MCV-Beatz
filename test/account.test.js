@@ -24,53 +24,31 @@ test("guest and Practice results never reach the stats backend, even if the gues
   assert.equal(await a.saveMatch(a.startMatch("rush", true), g), false);
   assert.equal(calls, 0);
 });
-test("completed signed-in Play matches save once and cannot be credited to another account", async () => {
+test("signed-in client cannot submit public totals, including forged completed results", async () => {
   const a = new AccountService();
   a.user = { id: "one" };
-  let calls = [];
+  let calls = 0;
   a.client = {
-    rpc: async (name, args) => {
-      calls.push({ name, args });
-      return { error: null };
+    rpc: async () => {
+      calls++;
+      return {};
     },
   };
-  const ticket = a.startMatch("roulette"),
-    g = {
-      finished: false,
-      player: { kills: 4, deaths: 0 },
-      result: "victory",
-      time: 52.5,
-    };
-  assert.equal(await a.saveMatch(ticket, g), false);
-  g.finished = true;
-  assert.equal(await a.saveMatch(ticket, g), true);
-  assert.equal(await a.saveMatch(ticket, g), false);
-  assert.equal(calls.length, 1);
-  assert.equal(calls[0].args.p_duration, 52);
-  assert.equal(calls[0].args.p_mode, "roulette");
-  const other = a.startMatch("rush");
-  a.user = { id: "two" };
-  assert.equal(await a.saveMatch(other, g), false);
-  assert.equal(calls.length, 1);
-});
-test("failed stats submissions remain retryable; unconfigured accounts give an explicit error", async () => {
-  const a = new AccountService();
-  await assert.rejects(
-    () => a.signIn("a@b.com", "not-stored"),
-    /not connected/,
-  );
-  a.user = { id: "one" };
-  a.client = { rpc: async () => ({ error: new Error("Offline") }) };
-  const ticket = a.startMatch("rush");
-  await assert.rejects(
-    () =>
-      a.saveMatch(ticket, {
+  for (const mode of ["roulette", "gridiron", "zombies", "turnpike"]) {
+    const ticket = a.startMatch(mode);
+    assert.equal(
+      await a.saveMatch(ticket, {
         finished: true,
-        player: {},
+        result: "victory",
         time: 180,
-        result: "defeat",
+        player: { kills: 999999, deaths: 0 },
       }),
-    /Offline/,
-  );
-  assert.equal(ticket.saved, undefined);
+      false,
+    );
+  }
+  assert.equal(calls, 0);
+});
+test("unconfigured accounts still give an explicit sign-in error", async () => {
+  const a = new AccountService();
+  await assert.rejects(() => a.signIn("a@b.com", "password"), /not connected/);
 });

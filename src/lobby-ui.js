@@ -1,3 +1,4 @@
+import { formDiscovered } from "./fusion-discovery.js";
 import {
   showLobbyElementPicker,
   closeLobbyElementPicker,
@@ -13,13 +14,25 @@ export function renderLobbyPanel(
   client,
   store,
   profile,
-  { onEquip, onProfile, onStart, onSize, onOpen, controls, status },
+  {
+    onEquip,
+    onProfile,
+    onStart,
+    onSize,
+    onOpen,
+    onFriends,
+    onPlayer,
+    controls,
+    status,
+  },
 ) {
   const s = client.state,
     me = s.members.find((m) => m.id === client.userId);
   const captain = s.captain === client.userId,
     waiting = s.phase === "lobby";
-  const catalog = cosmeticCatalog();
+  const catalog = cosmeticCatalog().filter(
+    (c) => !c.element || formDiscovered(store.state, c.element),
+  );
   if (!waiting) delete root.dataset.tab;
   if (!captain || !waiting || client.sizeDraft?.size === s.capacity)
     delete client.sizeDraft;
@@ -74,7 +87,7 @@ export function renderLobbyPanel(
     let content = "";
     if (tab === "players") {
       const sizes = lobbySizes(s.mode);
-      content = `<p>${captain ? "Choose the lobby’s player limit." : "Only the captain can change the player limit."}${sizes.length === 1 ? " This mode requires eight players." : ""}</p><label>Players<select data-size ${!captain || !waiting || sizes.length === 1 ? "disabled" : ""}>${sizes.map((n) => `<option ${n === (draft?.size ?? s.capacity) ? "selected" : ""}>${n}</option>`).join("")}</select></label>${
+      content = `<button data-friends>Friends & Invitations</button><p>${captain ? "Choose the lobby’s player limit." : "Only the captain can change the player limit."}${sizes.length === 1 ? " This mode requires eight players." : ""}</p><label>Players<select data-size ${!captain || !waiting || sizes.length === 1 ? "disabled" : ""}>${sizes.map((n) => `<option ${n === (draft?.size ?? s.capacity) ? "selected" : ""}>${n}</option>`).join("")}</select></label>${
         draft
           ? `<fieldset class="lobby-kick-picker"><legend>Choose ${excess} player${excess === 1 ? "" : "s"} to remove</legend><p>The limit stays at ${s.capacity} until you confirm. Choose a higher limit above to keep everyone.</p>${s.members
               .filter((m) => m.id !== s.captain)
@@ -90,16 +103,13 @@ export function renderLobbyPanel(
         { length: s.capacity },
         (_, seat) => {
           const m = s.members.find((m) => m.seat === seat);
-          const badge = catalog.find((c) => c.id === m?.cosmetics?.badge),
-            title = catalog.find((c) => c.id === m?.cosmetics?.title),
-            frame = catalog.find((c) => c.id === m?.cosmetics?.frame);
-          return `<li class="${frame ? "member-frame tone-" + frame.tone : ""}">${badge ? `<span title="${esc(badge.name)}">${badge.symbol}</span> ` : ""}${m ? esc(m.name) + (m.id === s.captain ? " · Captain" : m.ready ? " · Ready!" : "") : `AI ${seat + 1}`}<small>${m ? esc(m.element) + (m.team == null ? "" : m.team === 0 ? " · Jade" : " · Ember") : "Available seat"}${title ? " · " + esc(title.name) : ""}</small></li>`;
+          return `<li>${m ? (m.guest || m.id === client.userId ? esc(m.name) : `<button data-player="${esc(m.id)}">${esc(m.name)}</button>`) + (m.id === s.captain ? " · Captain" : m.ready ? " · Ready!" : "") : `AI ${seat + 1}`}<small>${m ? esc(m.element) + (m.team == null ? "" : m.team === 0 ? " · Jade" : " · Ember") : "Available seat"}</small></li>`;
         },
       ).join("")}</ol>`;
     } else if (tab === "cosmetics") {
       content =
         profileMarkup(store.state, me.name, me.element) +
-        ["aura", "frame", "title", "badge", "decoration"]
+        ["aura", "attack"]
           .map(
             (slot) =>
               `<label>${slot}<select data-cosmetic="${slot}"><option value="">None</option>${catalog
@@ -149,6 +159,14 @@ export function renderLobbyPanel(
       .querySelectorAll("[data-cosmetic]")
       .forEach(
         (el) => (el.onchange = () => onEquip(el.dataset.cosmetic, el.value)),
+      );
+    root.querySelector("[data-friends]")?.addEventListener("click", onFriends);
+    root
+      .querySelectorAll("[data-player]")
+      .forEach(
+        (b) =>
+          (b.onclick = () =>
+            onPlayer?.(s.members.find((m) => m.id === b.dataset.player))),
       );
     paintPortraits(root);
   };

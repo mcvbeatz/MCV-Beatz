@@ -1,3 +1,4 @@
+import { discoverTestForms } from "./local-lobby-service.js";
 import { test, expect } from "@playwright/test";
 import { installLobbyService } from "./local-lobby-service.js";
 const route = installLobbyService(test);
@@ -12,6 +13,7 @@ async function open(page) {
   });
   await page.goto("/");
   await page.waitForFunction(() => window.__app?.screen === "home");
+  await discoverTestForms(page);
 }
 for (const [width, height] of [
   [960, 1280],

@@ -100,11 +100,11 @@ test("cosmetics open as categories and retain locked preview rules", async ({
   await signedTestAccount(page);
   await page.evaluate(() => __app.openProgress("cosmetics"));
   await expect(page.locator(".cosmetic-card")).toHaveCount(0);
-  await expect(page.locator("[data-cosmetic-group]")).toHaveCount(6);
+  await expect(page.locator("[data-cosmetic-group]")).toHaveCount(7);
   await page
     .locator(".cosmetic-groups")
     .screenshot({ path: `${shots}/cosmetic-groups.png` });
-  for (const slot of ["aura", "frame", "badge", "title", "decoration"]) {
+  for (const slot of ["aura", "attack"]) {
     await page.locator(`[data-cosmetic-group=${slot}]`).click();
     expect(
       await page

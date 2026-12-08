@@ -1,6 +1,10 @@
 import { BASE_FORMS } from "./player-preferences.js";
 import { ELEMENTS } from "./combat.js";
-import { portraitMarkup, paintPortraits } from "./characters.js";
+import {
+  portraitMarkup,
+  paintPortraits,
+  applyPortraitCosmetics,
+} from "./characters.js";
 import { renderSetupProfile } from "./setup-profile.js";
 import { enableOrientedScroll } from "./orientation.js";
 
@@ -32,6 +36,7 @@ export function showLobbyElementPicker(root, mode, member, onSelect) {
       .forEach((b) =>
         b.setAttribute("aria-pressed", String(b.dataset.choice === selected)),
       );
+    applyPortraitCosmetics(dialog, member.cosmetics);
     dialog.querySelector("[data-confirm]").textContent =
       `Use ${ELEMENTS[selected].name}`;
   };

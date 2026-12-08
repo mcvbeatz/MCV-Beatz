@@ -1,3 +1,4 @@
+import { discoverTestForms } from "./local-lobby-service.js";
 import { test, expect } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
@@ -21,6 +22,7 @@ async function open(page) {
   });
   await page.goto("/");
   await page.waitForFunction(() => window.__app?.screen === "home");
+  await discoverTestForms(page);
   await page.evaluate(() => __app.chooseMode("gauntlet"));
   await page.locator('[data-element="light"]').click();
 }

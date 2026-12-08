@@ -102,7 +102,7 @@ test("account identity, favorite, typed sync visibility, accurate contextual cos
     __app.account.client.auth.updateUser = async () => ({});
     const c = (await import("/src/rewards.js")).cosmeticCatalog();
     const store = __app.progressionStore();
-    for (const slot of ["aura", "frame", "badge", "title", "decoration"]) {
+    for (const slot of ["aura", "attack"]) {
       const item = c.find((x) => x.slot === slot);
       store.save.earned.unlocks[item.id] = new Date().toISOString();
     }
@@ -130,23 +130,20 @@ test("account identity, favorite, typed sync visibility, accurate contextual cos
     await expect(p.locator(".account-identity")).toContainText("Water");
   }
   await expect(p.locator(".cosmetic-card")).toHaveCount(0);
-  for (const slot of ["aura", "frame", "badge", "title", "decoration"]) {
+  for (const slot of ["aura", "attack"]) {
     await p.locator(`[data-cosmetic-group="${slot}"]`).click();
     const card = p.locator(`.cosmetic-card[data-slot="${slot}"]`).first();
     await expect(card.locator(".progress-profile canvas")).toHaveCount(1);
-    const selector = {
-      aura: ".has-aura",
-      frame: ".has-frame",
-      badge: ".profile-badge",
-      title: ".profile-title",
-      decoration: ".profile-orbit",
-    }[slot];
+    const selector =
+      slot === "aura"
+        ? 'canvas[data-aura]:not([data-aura=""])'
+        : 'canvas[data-attack]:not([data-attack=""])';
     await expect(card.locator(selector)).toHaveCount(1);
     await card.locator("[data-preview]").click();
     await expect(p.locator(".cosmetic-detail")).toContainText(
       "Currently equipped",
     );
-    if (slot === "aura" || slot === "decoration") {
+    if (slot === "aura" || slot === "attack") {
       await p.locator(".cosmetic-detail").scrollIntoViewIfNeeded();
       await p.screenshot({
         path: join(reviewDir, `cosmetic-${slot}.png`),

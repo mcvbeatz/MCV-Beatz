@@ -31,3 +31,37 @@ export async function signedTestAccount(page, id = "test-player") {
     };
   }, id);
 }
+
+// Layout/combat tests must now earn their fused practice selections explicitly.
+// Discovery restrictions themselves are covered by social-update.spec.js.
+export async function discoverTestForms(
+  page,
+  forms = ["divine", "demonic", "abyssal"],
+) {
+  await page.evaluate((forms) => {
+    __app
+      .progressionStore()
+      .complete({
+        id: crypto.randomUUID(),
+        date: new Date().toISOString(),
+        mode: "ffa",
+        completed: true,
+        practice: false,
+        result: "victory",
+        duration: 180,
+        startingForm: "fire",
+        finalForm: forms.at(-1),
+        forms: Object.fromEntries(
+          forms.map((e) => [e, { seconds: 10, fusions: 1 }]),
+        ),
+        objectives: { fusions: forms.length },
+        stats: {
+          kills: 0,
+          deaths: 0,
+          damageDealt: 0,
+          damageReceived: 0,
+          healing: 0,
+        },
+      });
+  }, forms);
+}

@@ -223,7 +223,7 @@ export function achievementProgress(a, state) {
   };
   return Math.min(a.goal, values[a.id] || 0);
 }
-export function cosmeticCatalog() {
+export function legacyCosmeticCatalog() {
   return [
     ...ACHIEVEMENTS.map((a) => ({
       id: a.reward,
@@ -278,4 +278,88 @@ export function cosmeticCatalog() {
       })),
     ),
   ];
+}
+
+export const COSMETIC_GROUPS = [
+  ["aura", "Auras & Halos", "light"],
+  ["attack", "Melee trail colors", "strike"],
+  ["outfit", "Outfit colors", "mastery-shield"],
+  ["skin", "Skin tones", "light"],
+  ["hair", "Hair colors", "light"],
+  ["weapon", "Weapon colors", "strike"],
+];
+export function cosmeticCatalog() {
+  return [
+    ...legacyCosmeticCatalog().filter((c) => c.slot === "aura"),
+    ...FORMS.map((element) => ({
+      id: `visible:early:${element}`,
+      slot: "aura",
+      element,
+      level: 2,
+      name: `${nameOf(element)} Silver Halo`,
+      tone: "silver",
+      symbol: "☀",
+      source: `${nameOf(element)} mastery Level 2`,
+    })),
+    {
+      id: "visible:fusion",
+      slot: "aura",
+      achievement: "fusion",
+      name: "Ascension Halo",
+      tone: "violet",
+      symbol: "◇",
+      source: "A New Form achievement",
+    },
+    {
+      id: "visible:ten",
+      slot: "aura",
+      achievement: "ten",
+      name: "Contender Halo",
+      tone: "rose",
+      symbol: "☀",
+      source: "Win ten eligible matches",
+    },
+    {
+      id: "visible:five",
+      slot: "attack",
+      achievement: "five",
+      name: "Emerald weapon trail",
+      tone: "emerald",
+      symbol: "⚔",
+      source: "Five Fallen achievement",
+    },
+    {
+      id: "visible:light:5",
+      slot: "attack",
+      element: "light",
+      level: 5,
+      name: "Azure weapon trail",
+      tone: "ice",
+      symbol: "⚔",
+      source: "Light mastery Level 5",
+    },
+    {
+      id: "visible:light:10",
+      slot: "attack",
+      element: "light",
+      level: 10,
+      name: "Violet weapon trail",
+      tone: "violet",
+      symbol: "⚔",
+      source: "Light mastery Level 10",
+    },
+  ];
+}
+export function unlockVisibleCosmetics(state, date) {
+  const unlocked = [];
+  for (const c of cosmeticCatalog())
+    if (
+      (c.achievement && state.achievements[c.achievement]) ||
+      (c.level && mastery(state.mastery[c.element] || 0).level >= c.level)
+    )
+      if (!state.unlocks[c.id]) {
+        state.unlocks[c.id] = date;
+        unlocked.push(c.id);
+      }
+  return unlocked;
 }

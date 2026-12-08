@@ -1,4 +1,9 @@
-import { ACHIEVEMENTS, cosmeticCatalog } from "./rewards.js";
+import {
+  ACHIEVEMENTS,
+  cosmeticCatalog,
+  legacyCosmeticCatalog,
+  unlockVisibleCosmetics,
+} from "./rewards.js";
 import {
   emptyProgress,
   eligible,
@@ -103,7 +108,7 @@ function validEarned(raw = {}) {
   for (const a of ACHIEVEMENTS)
     if (Number.isFinite(Date.parse(raw.achievements?.[a.id])))
       achievements[a.id] = raw.achievements[a.id];
-  for (const c of cosmeticCatalog())
+  for (const c of [...cosmeticCatalog(), ...legacyCosmeticCatalog()])
     if (Number.isFinite(Date.parse(raw.unlocks?.[c.id])))
       unlocks[c.id] = raw.unlocks[c.id];
   return { achievements, unlocks };
@@ -197,6 +202,7 @@ export class ProgressionStore {
     const earned = validEarned(this.save.earned);
     Object.assign(this.state.achievements, earned.achievements);
     Object.assign(this.state.unlocks, earned.unlocks);
+    unlockVisibleCosmetics(this.state, new Date().toISOString());
     this.save.earned = {
       achievements: { ...this.state.achievements },
       unlocks: { ...this.state.unlocks },

@@ -4,6 +4,7 @@ import {
   ACHIEVEMENTS,
   achievementProgress,
   cosmeticCatalog,
+  unlockVisibleCosmetics,
 } from "./rewards.js";
 import { updateRecords } from "./records.js";
 export const ORIGINS = Object.keys(ELEMENTS);
@@ -126,6 +127,7 @@ export function emptyProgress() {
     unlocks: {},
     baseWins: [],
     fusionForms: [],
+    discoveries: [],
     highestTier: 1,
     fusionCount: 0,
     equipped: {},
@@ -156,6 +158,12 @@ export function applyMatch(state, m) {
       !state.fusionForms.includes(e)
     )
       state.fusionForms.push(e);
+    if (
+      !ORIGINS.includes(e) &&
+      number(m.forms?.[e]?.fusions) > 0 &&
+      !state.discoveries.includes(e)
+    )
+      state.discoveries.push(e);
   }
   state.fusionCount += number(m.objectives?.fusions);
   state.highestTier = Math.max(
@@ -180,6 +188,7 @@ export function applyMatch(state, m) {
       achievements.push(a.id);
       rewards.push(a.reward);
     }
+  rewards.push(...unlockVisibleCosmetics(state, m.date));
   return {
     match: m,
     xp,
