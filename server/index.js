@@ -1,3 +1,5 @@
+import { SocialHub, SOCIAL_CAPABILITY } from "./social.js";
+import { authoritativeResults, ResultOutbox } from "./verified-results.js";
 import {
   SPECTATOR_CAPABILITY,
   MAX_SPECTATORS,
@@ -15,6 +17,9 @@ import { MULTIPLAYER_MODES } from "../src/mode-catalog.js";
 import { LobbyRoom } from "../src/lobby-room.js";
 export function createLobbyServer({
   verifyUser,
+  socialRpc = null,
+  saveVerifiedResult = null,
+  outboxPath = null,
   loadPlayerStats = async () => null,
   origins = [],
   maxRooms = 12,
@@ -26,6 +31,9 @@ export function createLobbyServer({
   const metrics = new NetworkMetrics(diagnostics);
   const rooms = new Map(),
     clients = new Map();
+  const social = new SocialHub({ rpc: socialRpc, clients, rooms });
+  const outbox = new ResultOutbox(saveVerifiedResult, outboxPath);
+  const submitted = new WeakMap();
   const guestSessions = new Map();
   const encoders = new WeakMap();
   const graphs = new WeakMap();
@@ -47,6 +55,8 @@ export function createLobbyServer({
         rooms: rooms.size,
         protocolVersion: LOBBY_PROTOCOL,
         snapshotCodec: SNAPSHOT_CODEC,
+        socialFeatures: socialRpc ? SOCIAL_CAPABILITY : null,
+        verifiedRankings: !!saveVerifiedResult,
         lobbyFeatures: SPECTATOR_CAPABILITY,
         movementPrediction: prediction ? MOVEMENT_CAPABILITY : null,
       }),
@@ -110,7 +120,8 @@ export function createLobbyServer({
       windowAt = Date.now(),
       messages = 0;
     const authTimeout = setTimeout(() => {
-      if (!clients.has(ws)) ws.close(1008, "Lobby request required");
+      if (!clients.has(ws) && !social.peers.has(ws))
+        ws.close(1008, "Lobby request required");
     }, 10000);
     ws.on("message", async (raw) => {
       if (Date.now() - windowAt > 1000) {
@@ -121,6 +132,50 @@ export function createLobbyServer({
       try {
         const msg = JSON.parse(raw);
         let c = clients.get(ws);
+        if (msg.kind === "social-auth") {
+          if (busy || social.peers.has(ws) || c) return;
+          if (!socialRpc)
+            throw Error("Friends requires the server and database update.");
+          busy = true;
+          const user = await verifyUser(msg.token);
+          if (!user?.id || ws.readyState !== WebSocket.OPEN) {
+            busy = false;
+            return;
+          }
+          social.attach(ws, user, msg.token);
+          clearTimeout(authTimeout);
+          busy = false;
+          send(ws, { kind: "social-ready", capability: SOCIAL_CAPABILITY });
+          return;
+        }
+        if (msg.kind === "social") {
+          if (!social.peers.has(ws)) throw Error("Sign in required");
+          if (busy) {
+            send(ws, {
+              kind: "social-result",
+              requestId: msg.requestId,
+              error: "Another request is pending. Please retry.",
+            });
+            return;
+          }
+          busy = true;
+          try {
+            send(ws, {
+              kind: "social-result",
+              requestId: msg.requestId,
+              data: await social.act(ws, msg),
+            });
+          } catch (error) {
+            send(ws, {
+              kind: "social-result",
+              requestId: msg.requestId,
+              error: error.message,
+            });
+          } finally {
+            busy = false;
+          }
+          return;
+        }
         if (["browse", "join"].includes(msg.kind)) {
           if (busy) return;
           busy = true;
@@ -324,6 +379,7 @@ export function createLobbyServer({
     ws.on("close", () => {
       clearTimeout(authTimeout);
       metrics.collect(ws, true);
+      social.detach(ws);
       leave(ws, true);
     });
     ws.on("error", () => {});
@@ -345,6 +401,14 @@ export function createLobbyServer({
       try {
         const combatStart = performance.now();
         room.tick(dt);
+        if (
+          saveVerifiedResult &&
+          room.game.finished &&
+          submitted.get(room) !== room.roundId
+        ) {
+          outbox.add(authoritativeResults(room));
+          submitted.set(room, room.roundId);
+        }
         if (!room.population && !room.rejoinReservations.size) {
           rooms.delete(room.id);
           continue;
@@ -413,7 +477,8 @@ export function createLobbyServer({
       }
     }
     metrics.observe("tickMs", performance.now() - tickStart);
-    if (++frame % 600 === 0)
+    if (++frame % 600 === 0) social.expire();
+    if (frame % 600 === 0)
       for (const ws of wss.clients) {
         if (!ws.isAlive) ws.terminate();
         else {
@@ -422,6 +487,8 @@ export function createLobbyServer({
         }
       }
   }, 1000 / 30);
+  const resultTimer = setInterval(() => outbox.flush(), 5000);
+  resultTimer.unref();
   const metricsTimer = diagnostics
     ? setInterval(() => {
         console.log(JSON.stringify({ network: metrics.report() }));
@@ -431,11 +498,14 @@ export function createLobbyServer({
   metricsTimer?.unref();
   return {
     metrics,
+    social,
+    outbox,
     server,
     wss,
     rooms,
     close: async () => {
       clearInterval(timer);
+      clearInterval(resultTimer);
       clearInterval(metricsTimer);
       metrics.close();
       for (const ws of wss.clients) ws.terminate();
@@ -457,10 +527,64 @@ if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {
       signal: AbortSignal.timeout(8000),
     });
     if (!response.ok) throw new Error("Your session expired. Sign in again.");
-    return response.json();
+    const user = await response.json();
+    const profile = await fetch(
+      `${url.replace(/\/$/, "")}/rest/v1/profiles?id=eq.${encodeURIComponent(user.id)}&select=username`,
+      {
+        headers: { apikey: key, Authorization: `Bearer ${token}` },
+        signal: AbortSignal.timeout(5000),
+      },
+    );
+    if (!profile.ok) throw Error("Account profile is unavailable.");
+    const [row] = await profile.json();
+    if (!row) throw Error("Account profile is unavailable.");
+    return {
+      ...user,
+      user_metadata: { ...user.user_metadata, username: row.username },
+    };
   };
+  const rpc = async (key, token, name, body) => {
+    const response = await fetch(
+      `${url.replace(/\/$/, "")}/rest/v1/rpc/${name}`,
+      {
+        method: "POST",
+        headers: {
+          apikey: key,
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(8000),
+      },
+    );
+    if (!response.ok) {
+      const e = await response.json().catch(() => ({}));
+      throw Error(e.message || "Account service unavailable");
+    }
+    return response.status === 204 ? null : response.json();
+  };
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   const app = createLobbyServer({
     verifyUser,
+    socialRpc:
+      url && key
+        ? (token, action, username, request) =>
+            rpc(key, token, "friend_action", {
+              p_action: action,
+              p_username: username || null,
+              p_request: request || null,
+            })
+        : null,
+    saveVerifiedResult:
+      url && serviceKey
+        ? ({ userId, match }) =>
+            rpc(serviceKey, serviceKey, "record_verified_match", {
+              p_user: userId,
+              p_match: match,
+            })
+        : null,
+    outboxPath:
+      process.env.RESULT_OUTBOX_PATH || "/tmp/fusion-verified-results.json",
     loadPlayerStats: async (user, token) => {
       const response = await fetch(
         `${url.replace(/\/$/, "")}/rest/v1/player_stats?user_id=eq.${encodeURIComponent(user.id)}&select=kills,deaths,wins,losses`,

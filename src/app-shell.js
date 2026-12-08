@@ -1,3 +1,4 @@
+import { FriendsClient, friendsDialog, installInvitations } from "./friends.js";
 import { closeLobbyElementPicker } from "./lobby-element-picker.js";
 import { cameraSpectating, updateRespawnCamera } from "./camera.js";
 import { samplePresentation } from "./network-presentation.js";
@@ -80,7 +81,7 @@ export function createApp(api) {
       progressionStores.set(id, new ProgressionStore(id));
     return progressionStores.get(id);
   };
-  let accountSection = "overview",
+  let accountSection = "records",
     accountInitialization = Promise.resolve();
   let lobby = null,
     lobbyUrl = "",
@@ -89,6 +90,12 @@ export function createApp(api) {
     resultControls = null,
     lobbyCountdown = null,
     lastSession = null;
+  const friends = new FriendsClient(
+    account,
+    () => lobbyUrl,
+    ({ mode, roomId }) => openLobby(mode, false, { action: "join", roomId }),
+  );
+  installInvitations(friends);
   const lobbyPanel = document.createElement("aside");
   lobbyPanel.id = "lobby-panel";
   lobbyPanel.hidden = true;
@@ -454,6 +461,14 @@ export function createApp(api) {
           controls: lobbyControls,
           status: lobbyStatus,
           onOpen: api.releaseInput,
+          onFriends: () => {
+            api.releaseInput();
+            friendsDialog(friends);
+          },
+          onPlayer: (m) => {
+            api.releaseInput();
+            friendsDialog(friends, m);
+          },
           onStart: () => client.send({ kind: "start" }),
           onSize: (size, kick = []) =>
             client.send({ kind: "size", size, kick }),
@@ -511,7 +526,7 @@ export function createApp(api) {
     );
   }
 
-  function openProgress(section = "overview") {
+  function openProgress(section = "records") {
     accountSection = section;
     return show("account");
   }
@@ -533,7 +548,6 @@ export function createApp(api) {
     slide = 0,
     slides = [],
     matchTicket = null,
-    statsBusy = false,
     leaderPage = 0,
     metric = "kd_ratio",
     request = 0;
@@ -1006,8 +1020,8 @@ export function createApp(api) {
     enableOrientedScroll($("shell-content"));
     accountView = mountProgression($("shell-content"), progressionStore(), {
       section: accountSection,
+      friends,
       user: account.user,
-      onOverview: loadStats,
       onDefault: showDefaultPicker,
       onTab: (tab) => {
         accountSection = tab;
@@ -1186,7 +1200,7 @@ export function createApp(api) {
   async function renderLeaderboard() {
     const revision = ++request;
     $("shell-content").innerHTML =
-      `<div class="screen-intro"><h1>Leaderboard</h1><p>Signed-in players · single-player AI matches</p></div><nav class="leader-sections"><button aria-current="page">Public Leaderboard</button><button id="self-stats-btn">My Stats</button></nav><label class="leader-filter">Rank by <select id="leader-metric"><option value="kd_ratio">KD Ratio</option><option value="kills">Kills</option><option value="deaths">Deaths</option><option value="wins">Games won</option><option value="losses">Games lost</option></select></label><div id="leader-table"></div><p id="leader-message" role="status">${account.client ? "Loading…" : "Leaderboards are not connected yet. Guest and Practice matches do not save stats."}</p><div class="menu-pagination"><button id="leader-prev" ${leaderPage ? "" : "disabled"}>← Previous</button><span>Page ${leaderPage + 1}</span><button id="leader-next" disabled>Next →</button></div>`;
+      `<div class="screen-intro"><h1>Leaderboard</h1><p>Online results · legacy totals retained</p></div><nav class="leader-sections"><button aria-current="page">Public Leaderboard</button><button id="self-stats-btn">My Stats</button></nav><label class="leader-filter">Rank by <select id="leader-metric"><option value="kd_ratio">KD Ratio</option><option value="kills">Kills</option><option value="deaths">Deaths</option><option value="wins">Games won</option><option value="losses">Games lost</option><option value="touchdowns">Gridiron touchdowns</option><option value="fastest_lap">Fastest completed lap</option><option value="zombie_survival">Zombies survival</option></select></label><div id="leader-table"></div><p id="leader-message" role="status">${account.client ? "Loading…" : "Leaderboards are not connected yet. Guest and Practice matches do not save stats."}</p><div class="menu-pagination"><button id="leader-prev" ${leaderPage ? "" : "disabled"}>← Previous</button><span>Page ${leaderPage + 1}</span><button id="leader-next" disabled>Next →</button></div>`;
     $("self-stats-btn").onclick = renderSelfStats;
     $("leader-metric").value = metric;
     $("leader-metric").onchange = (e) => {
@@ -1219,7 +1233,13 @@ export function createApp(api) {
       }
       rows.forEach((row, i) => {
         const tr = table.insertRow();
-        for (const v of [leaderPage * 5 + i + 1, row.username, row[metric]])
+        for (const v of [
+          leaderPage * 5 + i + 1,
+          row.username,
+          ["fastest_lap", "zombie_survival"].includes(metric)
+            ? `${Number(row[metric]).toFixed(2)}s`
+            : row[metric],
+        ])
           tr.insertCell().textContent = v;
       });
       $("leader-table").replaceChildren(table);
@@ -1233,6 +1253,7 @@ export function createApp(api) {
   }
   account.listeners.add(() => {
     queueMicrotask(() => {
+      friends.connect().catch(() => {});
       if (account.user) syncProgress();
     });
     $("shell-account").textContent =
@@ -1315,6 +1336,7 @@ export function createApp(api) {
       account.user?.user_metadata?.username ||
       (matchTicket.userId ? "Player" : "Guest");
     api.game().player.displayName = matchTicket.displayName;
+    api.game().player.cosmetics = { ...matchTicket.store.state.equipped };
     const auraId = matchTicket.store.state.equipped.aura;
     api.game().cosmeticAura =
       cosmeticCatalog().find((c) => c.id === auraId)?.tone || null;
@@ -1538,48 +1560,18 @@ export function createApp(api) {
       reward.hidden = true;
       if (!g.intermission && !g.dungeon?.reward) lastReward = null;
     }
-    if (g.finished && matchTicket && !matchTicket.saved && !statsBusy) {
-      if (
-        !matchTicket.userId ||
-        matchTicket.practice ||
-        excludesOverallPerformance(matchTicket.mode)
-      ) {
-        $("save-status").textContent = matchTicket.practice
-          ? "Practice · no stats saved."
-          : !matchTicket.userId
-            ? "Guest match · stats are not saved."
-            : matchTicket.store.status;
-        matchTicket.saved = true;
-      } else {
-        statsBusy = true;
-        $("save-status").textContent = "Saving result…";
-        const ticket = matchTicket;
-        account
-          .saveMatch(ticket, g)
-          .then((saved) => {
-            if (ticket === matchTicket)
-              $("save-status").textContent = saved
-                ? "Leaderboard stats saved. " + ticket.store.status
-                : "Stats were not saved: the signed-in account changed.";
-            ticket.saved = true;
-          })
-          .catch((error) => {
-            if (ticket === matchTicket) {
-              $("save-status").textContent =
-                `Leaderboard stats not saved. ${error.message} ${ticket.store.status}`;
-              const retry = document.createElement("button");
-              retry.textContent = "Retry saving";
-              retry.onclick = () => {
-                ticket.saved = false;
-              };
-              $("save-status").append(retry);
-            }
-            ticket.saved = true;
-          })
-          .finally(() => {
-            statsBusy = false;
-          });
-      }
+    if (g.finished && matchTicket && !matchTicket.saved) {
+      // Private progression is already finalized idempotently above. Public
+      // ranks are submitted by the room server, never from browser state.
+      $("save-status").textContent = matchTicket.practice
+        ? "Practice · no stats saved."
+        : !matchTicket.userId
+          ? "Guest match · stats are not saved."
+          : matchTicket.store.status +
+            (lobby
+              ? " Online rankings are processed by the match server."
+              : " Public rankings require an online match.");
+      matchTicket.saved = true;
     }
   }
   async function initialize() {
@@ -1598,6 +1590,7 @@ export function createApp(api) {
     lobbyUrl = config.multiplayerUrl || "";
     accountInitialization = account
       .initialize(config)
+      .then(() => friends.connect())
       .catch((e) => console.warn("Account service unavailable:", e.message));
     const deepLink = new URLSearchParams(location.search).get("mode");
     if (deepLink && MODES[deepLink]) {

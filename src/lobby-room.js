@@ -257,6 +257,10 @@ export class LobbyRoom {
     }
     const m = this.members.get(id);
     if (!m) return;
+    if (this.phase === "battle" && !this.game.finished) {
+      const receipt = this.verifiedRoster?.find((r) => r.id === id);
+      if (receipt) receipt.interrupted = true;
+    }
     this.members.delete(id);
     if (reconnect && this.phase === "battle")
       this.rejoinReservations.set(id, {
@@ -512,6 +516,9 @@ export class LobbyRoom {
       a.displayName = m.name;
       a.cosmetics = m.cosmetics;
     }
+    this.verifiedRoster = [...this.members.values()].map(
+      ({ id, actorId, matchId, guest }) => ({ id, actorId, matchId, guest }),
+    );
     this.game.player = roster[this.members.get(this.captain)?.seat || 0];
     beginStatistics(this.game);
     this.game.humanInputs = new Map();

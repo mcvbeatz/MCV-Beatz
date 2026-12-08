@@ -1,7 +1,3 @@
-import {
-  overallEliminations,
-  excludesOverallPerformance,
-} from "./session-results.js";
 import { createClient } from "@supabase/supabase-js";
 export const PRACTICE_MODES = new Set([
   "duel",
@@ -130,31 +126,11 @@ export class AccountService {
     };
   }
   async saveMatch(ticket, g) {
-    if (
-      !ticket ||
-      ticket.saved ||
-      ticket.practice ||
-      excludesOverallPerformance(ticket.mode) ||
-      !ticket.userId ||
-      ticket.userId !== this.user?.id ||
-      !g.finished
-    )
-      return false;
-    const { error } = await this.require().rpc("record_match", {
-      p_match_id: ticket.id,
-      p_mode: ticket.mode,
-      p_kills: overallEliminations(
-        ticket.mode,
-        g.matchStats?.kills ?? g.player.kills ?? 0,
-      ),
-      p_deaths: g.matchStats?.deaths ?? g.player.deaths ?? 0,
-      p_result: g.result,
-      p_duration: Math.floor(g.time),
-    });
-    if (error) throw error;
-    ticket.saved = true;
-    return true;
+    // Private progression still saves through ProgressionStore. Public totals
+    // are written exclusively from the authoritative server's completed result.
+    return false;
   }
+
   async stats() {
     if (!this.user) throw new Error("Sign in to view your stats.");
     const { data, error } = await this.require()
@@ -166,16 +142,32 @@ export class AccountService {
     return data;
   }
   async leaderboard(metric = "kills", page = 0) {
-    const order = ["kd_ratio", "kills", "deaths", "wins", "losses"].includes(
-      metric,
-    )
+    const order = [
+      "kd_ratio",
+      "kills",
+      "deaths",
+      "wins",
+      "losses",
+      "touchdowns",
+      "fastest_lap",
+      "zombie_survival",
+    ].includes(metric)
       ? metric
       : "kills";
-    const { data, error } = await this.require()
+    const added = ["touchdowns", "fastest_lap", "zombie_survival"].includes(
+      order,
+    );
+    let query = this.require()
       .from("leaderboard")
-      .select("user_id,username,kills,deaths,wins,losses,kd_ratio")
-      .order(order, { ascending: false })
+      .select(
+        "user_id,username,kills,deaths,wins,losses,kd_ratio" +
+          (added ? "," + order : ""),
+      );
+    if (added) query = query.gt(order, 0);
+    const { data, error } = await query
+      .order(order, { ascending: order === "fastest_lap", nullsFirst: false })
       .order("username")
+      .order("user_id")
       .range(page * 5, page * 5 + 4);
     if (error) throw error;
     return data || [];

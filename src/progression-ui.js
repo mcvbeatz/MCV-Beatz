@@ -1,3 +1,5 @@
+import { mountFriends } from "./friends.js";
+import { formDiscovered, lockedFormMarkup } from "./fusion-discovery.js";
 import { progressionNotice } from "./progression-status.js";
 import { defaultElement } from "./player-preferences.js";
 import {
@@ -12,11 +14,12 @@ import {
   ACHIEVEMENTS,
   achievementProgress,
   cosmeticCatalog,
+  COSMETIC_GROUPS,
 } from "./rewards.js";
 import { STAT_LABELS, RECORDS, formatStat } from "./records.js";
 import { MODES, PLAY_MODES, TEAM_MODES } from "./mode-catalog.js";
 import { nameOf } from "./combat.js";
-import { portraitMarkup, paintPortraits } from "./characters.js";
+import { portraitMarkup, paintPortraits, CHARACTERS } from "./characters.js";
 export const escapeHTML = (s) =>
   String(s ?? "").replace(
     /[&<>"']/g,
@@ -38,27 +41,42 @@ const statsMarkup = (stats) =>
     .join(
       "",
     )}<div><dt>K/D ratio</dt><dd>${((stats?.kills || 0) / Math.max(1, stats?.deaths || 0)).toFixed(2)}</dd></div></dl>`;
-export function profileMarkup(state, username = "Guest", element = null) {
-  const catalog = cosmeticCatalog(),
-    items = Object.values(state.equipped)
-      .map((id) => catalog.find((c) => c.id === id))
-      .filter(Boolean);
+export function profileMarkup(
+  state,
+  username = "Guest",
+  element = null,
+  large = false,
+) {
+  const catalog = cosmeticCatalog();
+  const items = Object.entries(state.equipped)
+    .map(([slot, id]) => catalog.find((c) => c.id === id && c.slot === slot))
+    .filter(Boolean);
   element ||= items.find((c) => c.element)?.element || "light";
-  const by = (slot) => items.find((c) => c.slot === slot);
-  return `<div class="progress-profile tone-${by("frame")?.tone || "default"} ${by("frame") ? "has-frame" : ""}"><div class="profile-portrait ${by("aura") ? "has-aura tone-" + by("aura").tone : ""}">${portraitMarkup(element)}${by("decoration") ? `<span class="profile-orbit tone-${by("decoration").tone}" aria-label="${esc(by("decoration").name)}">${by("decoration").symbol}</span>` : ""}</div><div><strong>${by("badge") ? `<span class="profile-badge tone-${by("badge").tone}" title="${esc(by("badge").name)}">${by("badge").symbol}</span> ` : ""}${esc(username)}</strong>${by("title") || by("decoration")?.title ? `<p class="profile-title">${esc(by("title")?.name || by("decoration").title)}</p>` : ""}<small>${items.length ? items.map((c) => esc(c.name)).join(" · ") : "Your elemental journey"}</small></div></div>`;
+  const aura = items.find((c) => c.slot === "aura"),
+    attack = items.find((c) => c.slot === "attack");
+  const portrait = portraitMarkup(element)
+    .replace(
+      'width="96" height="96"',
+      large ? 'width="256" height="256"' : 'width="96" height="96"',
+    )
+    .replace(
+      "<canvas ",
+      `<canvas data-cosmetic-preview="true" data-aura="${aura?.tone || ""}" data-attack="${attack?.id || ""}" `,
+    );
+  return `<div class="progress-profile"><div class="profile-portrait">${portrait}</div><div><strong>${esc(username)}</strong><small>${items.map((c) => esc(c.name)).join(" · ") || "Original appearance"}</small></div></div>`;
 }
 export function mountProgression(
   root,
   store,
   {
-    section = "overview",
+    section = "records",
     user = null,
     onAuth,
     onSync,
     onEquip,
     onTab,
-    onOverview,
     onDefault,
+    friends,
   } = {},
 ) {
   let tab = section,
@@ -76,11 +94,11 @@ export function mountProgression(
     const favorite = defaultElement(user);
     const card = (c) => cosmeticCard(c, s, username, favorite, preview);
     root.innerHTML = `<div class="screen-intro"><span class="eyebrow">YOUR ELEMENTAL JOURNEY</span><h1>My Account</h1></div><section class="account-identity" aria-label="Account profile">${profileMarkup(s, username, favorite)}<div class="account-profile-actions"><p>Current Favorite Elemental: <strong>${esc(nameOf(favorite))}</strong></p><button data-favorite>Favorite Elemental</button><button data-auth>${user ? "Manage account" : "Sign in / Register"}</button></div></section><nav class="progress-tabs" aria-label="Account sections">${[
-      ["overview", "Overview"],
       ["records", "Stats"],
       ["mastery", "Elemental Mastery"],
       ["achievements", "Achievements"],
       ["cosmetics", "Cosmetics"],
+      ["friends", "Friends"],
     ]
       .map(
         ([id, label]) =>
@@ -115,16 +133,12 @@ export function mountProgression(
         render();
       };
     const body = root.querySelector(".progress-content");
-    if (tab === "overview") {
-      body.innerHTML = `<h2>Overall performance</h2><p>Progression records begin with this update. Existing account lifetime totals remain available below and on the leaderboard.</p>${statsMarkup(s.totals)}<div class="progress-grid"><article class="progress-card"><h3>Total mastery</h3><strong>${Object.values(s.mastery).reduce((a, xp) => a + mastery(xp).level - 1, 0)} / ${FORMS.length * 19} levels earned</strong>${meter(
-        Object.values(s.mastery).reduce((a, xp) => a + xp, 0),
-        FORMS.length * MAX_XP,
-        "Total mastery XP",
-      )}<p>${Object.keys(s.achievements).length} / ${ACHIEVEMENTS.length} achievements · ${Object.keys(s.unlocks).length} cosmetics unlocked</p></article><article class="progress-card"><h3>Earn your next form</h3><p>Completed Play matches earn progress. Practice and abandoned matches do not. Cosmetics change appearance only.</p><p>Participation XP follows time spent in each form. Action XP belongs to the form performing the action. Endless and respawn rewards have per-match caps.</p></article></div>`;
-    } else if (tab === "mastery") {
+    if (tab === "mastery") {
       const list = selected ? [selected] : FORMS;
       body.innerHTML = `<h2>${selected ? esc(nameOf(selected)) + " Mastery" : "Elemental Mastery"}</h2>${selected ? "<button data-all>← All elementals</button>" : "<p>Origins and fusions progress independently. Select an elemental to inspect its rewards.</p>"}<div class="progress-grid mastery-grid">${list
         .map((e) => {
+          if (!formDiscovered(s, e))
+            return lockedFormMarkup(CHARACTERS.indexOf(e), true);
           const m = mastery(s.mastery[e]);
           return `<button class="progress-card mastery-card" data-element="${e}">${portraitMarkup(e)}<strong>${esc(nameOf(e))}</strong><span>Level ${m.level} / 20</span>${meter(m.progress, 1, nameOf(e) + " mastery")}<small>${m.next ? `${m.current} / ${m.next} XP to next level` : "ELEMENTAL MASTER"} · ${m.xp} total XP</small></button>`;
         })
@@ -138,6 +152,7 @@ export function mountProgression(
       }`;
       for (const b of body.querySelectorAll("[data-element]"))
         b.onclick = () => {
+          if (!formDiscovered(s, b.dataset.element)) return;
           selected = b.dataset.element;
           render();
         };
@@ -146,6 +161,8 @@ export function mountProgression(
           selected = null;
           render();
         };
+    } else if (tab === "friends") {
+      mountFriends(body, friends);
     } else if (tab === "records") {
       mountPersonalStats(body, s);
     } else if (tab === "achievements") {
@@ -177,7 +194,12 @@ export function mountProgression(
         .map((a) => {
           const p = achievementProgress(a, s),
             done = !!s.achievements[a.id];
-          return `<article class="progress-card ${done ? "unlocked" : ""}"><small>${a.category} · ${done ? "COMPLETED" : p ? "IN PROGRESS" : "LOCKED"}</small><h3>${a.symbol} ${a.name}</h3><p>${a.description}</p>${meter(p, a.goal, a.name)}<small>${Math.floor(p)} / ${a.goal}${done ? " · " + esc(dateLabel(s.achievements[a.id])) : ""}</small><p class="reward-label">Reward: ${a.rewardName} · ${a.slot}</p></article>`;
+          return `<article class="progress-card ${done ? "unlocked" : ""}"><small>${a.category} · ${done ? "COMPLETED" : p ? "IN PROGRESS" : "LOCKED"}</small><h3>${a.symbol} ${a.name}</h3><p>${a.description}</p>${meter(p, a.goal, a.name)}<small>${Math.floor(p)} / ${a.goal}${done ? " · " + esc(dateLabel(s.achievements[a.id])) : ""}</small><p class="reward-label">${
+            cosmeticCatalog()
+              .filter((c) => c.id === a.reward || c.achievement === a.id)
+              .map((c) => "Reward: " + esc(c.name))
+              .join(" · ") || "Achievement recorded permanently"
+          }</p></article>`;
         })
         .join("")}</div>`;
       body.querySelector("[data-filter]").onchange = (e) => {
@@ -189,26 +211,22 @@ export function mountProgression(
         render();
       };
     } else {
-      const groups = [
-        ["aura", "Auras & Halos", "light"],
-        ["frame", "Frames", "mastery-shield"],
-        ["badge", "Badges", "trophy"],
-        ["title", "Titles", "book"],
-        ["decoration", "Animated Decorations", "fusion"],
-      ];
-      const catalog = cosmeticCatalog();
+      const groups = COSMETIC_GROUPS;
+      const catalog = cosmeticCatalog().filter(
+        (c) => !c.element || formDiscovered(s, c.element),
+      );
       const selectedCosmetic = catalog.find((c) => c.id === preview);
       const categories = `<div class="cosmetic-groups">${groups
         .map(([slot, label, glyph]) => {
           const items = catalog.filter((c) => c.slot === slot);
-          return `<button class="progress-card" data-cosmetic-group="${slot}">${icon(glyph)}<strong>${label}</strong><small>${items.filter((c) => s.unlocks[c.id]).length} / ${items.length} unlocked</small></button>`;
+          return `<button class="progress-card" data-cosmetic-group="${slot}">${icon(glyph)}<strong>${label}</strong><small>${items.length ? items.filter((c) => s.unlocks[c.id]).length + " / " + items.length + " unlocked" : "Awaiting isolated artwork masks"}</small></button>`;
         })
         .join(
           "",
         )}<button class="progress-card" data-cosmetic-group="all">All cosmetics</button></div>`;
-      body.innerHTML = `<h2>Cosmetics${cosmeticGroup ? " · " + (groups.find((g) => g[0] === cosmeticGroup)?.[1] || "All") : ""}</h2>${cosmeticGroup ? "<button data-cosmetic-categories>← Cosmetic groups</button>" : categories}<p>Preview a reward to compare it with your current look. Cosmetic rewards never change gameplay.</p>${selectedCosmetic ? `<section class="cosmetic-detail" aria-label="Selected cosmetic preview"><h3>Previewing · ${esc(selectedCosmetic.name)}</h3><p>${cosmeticLocation(selectedCosmetic)}</p><div class="cosmetic-comparison"><div><h4>Previewing</h4>${cosmeticPreview(selectedCosmetic, s, username, favorite, true)}</div><div><h4>Currently equipped</h4>${profileMarkup(s, username, selectedCosmetic.element || favorite)}</div></div>${cosmeticAction(selectedCosmetic, s)}<button data-close-preview>Close preview</button></section>` : ""}${
+      body.innerHTML = `<h2>Cosmetics${cosmeticGroup ? " · " + (groups.find((g) => g[0] === cosmeticGroup)?.[1] || "All") : ""}</h2>${cosmeticGroup ? "<button data-cosmetic-categories>← Cosmetic groups</button>" : categories}<p>Preview a reward to compare it with your current look. Cosmetic rewards never change gameplay.</p>${selectedCosmetic ? `<section class="cosmetic-detail" aria-label="Selected cosmetic preview"><h3>Previewing · ${esc(selectedCosmetic.name)}</h3><p>${cosmeticLocation(selectedCosmetic)}</p><div class="cosmetic-comparison"><div><h4>Previewing</h4>${cosmeticPreview(selectedCosmetic, s, username, favorite, true)}</div><div><h4>Currently equipped</h4>${profileMarkup(s, username, selectedCosmetic.element || favorite, true)}</div></div>${cosmeticAction(selectedCosmetic, s)}<button data-close-preview>Close preview</button></section>` : ""}${
         cosmeticGroup
-          ? `<div class="progress-grid cosmetics-grid">${catalog
+          ? `${catalog.some((c) => cosmeticGroup === "all" || c.slot === cosmeticGroup) ? "" : "<p>Unavailable: this artwork needs verified, isolated color masks across every animation frame. No whole-character tint is applied.</p>"}<div class="progress-grid cosmetics-grid">${catalog
               .filter(
                 (c) => cosmeticGroup === "all" || c.slot === cosmeticGroup,
               )
@@ -255,13 +273,6 @@ export function mountProgression(
         onEquip?.();
         render();
       };
-    if (tab === "overview" && user) {
-      body.insertAdjacentHTML(
-        "beforeend",
-        '<h2>Account lifetime totals</h2><div id="account-stats" class="stats-grid"></div><p id="account-message" role="status"></p>',
-      );
-      onOverview?.();
-    }
     const profileName = root.querySelector(
       ".progress-profile > div:last-child > strong",
     );
@@ -279,20 +290,16 @@ export function mountProgression(
   return { refresh: render };
 }
 export function cosmeticLocation(c) {
-  return {
-    aura: "Halo on your profile and match report; a glowing ground ring surrounds your elemental in battle.",
-    frame: "Decorative frame around your profile and match report nameplate.",
-    badge: "Badge beside your name on your profile and match report.",
-    title: "Title below your name on your profile and match report.",
-    decoration:
-      "Animated orbit around your portrait, with its mastery title, on your profile and match report.",
-  }[c.slot];
+  return c.slot === "aura"
+    ? "The same ground halo surrounds your character in battles, lobbies and previews."
+    : "Recolors the live melee weapon trail. Character artwork and embedded gold magic stay unchanged.";
 }
 function cosmeticPreview(c, s, username, favorite, combined = false) {
   return profileMarkup(
     { ...s, equipped: { ...(combined ? s.equipped : {}), [c.slot]: c.id } },
     username,
     c.element || favorite,
+    combined,
   );
 }
 function cosmeticAction(c, s) {
@@ -399,10 +406,26 @@ export function renderMatchReport(
       const applicable = ACHIEVEMENTS.filter((a) =>
         report.achievements?.includes(a.id),
       );
-      content = `<section class="report-honors"><div class="results-trophy" role="img" aria-label="Gold trophy">${icon("trophy")}</div><h3>Your personal bests · ${esc(MODES[m.mode]?.name || m.mode)}</h3>${bests.length ? `<div class="personal-best-grid">${bests.map(([key, best]) => `<article><span>${labels[key]}</span><strong>${formatStat(key, best.value)}</strong>${report.records?.some((r) => r.key === key) ? '<b class="new-best">NEW PERSONAL BEST</b>' : ""}<small>${esc(dateLabel(best.date))}</small></article>`).join("")}</div>` : "<p>No personal record set yet for this mode.</p>"}${applicable.length ? `<h3>Achievements unlocked</h3><div class="report-unlocks" ${honorsSeen ? 'style="animation:none"' : 'role="status"'}>${applicable.map((a) => `<article><strong>${a.symbol} ${a.name}</strong><p>${a.description}</p><small>Reward: ${a.rewardName}</small></article>`).join("")}</div>` : ""}${
-        report.rewards?.some((id) => id.startsWith("mastery:"))
-          ? `<h3>Mastery rewards unlocked</h3>${report.rewards
-              .filter((id) => id.startsWith("mastery:"))
+      content = `<section class="report-honors"><div class="results-trophy" role="img" aria-label="Gold trophy">${icon("trophy")}</div><h3>Your personal bests · ${esc(MODES[m.mode]?.name || m.mode)}</h3>${bests.length ? `<div class="personal-best-grid">${bests.map(([key, best]) => `<article><span>${labels[key]}</span><strong>${formatStat(key, best.value)}</strong>${report.records?.some((r) => r.key === key) ? '<b class="new-best">NEW PERSONAL BEST</b>' : ""}<small>${esc(dateLabel(best.date))}</small></article>`).join("")}</div>` : "<p>No personal record set yet for this mode.</p>"}${
+        applicable.length
+          ? `<h3>Achievements unlocked</h3><div class="report-unlocks" ${honorsSeen ? 'style="animation:none"' : 'role="status"'}>${applicable
+              .map(
+                (a) =>
+                  `<article><strong>${a.symbol} ${a.name}</strong><p>${a.description}</p><small>${
+                    cosmeticCatalog()
+                      .filter(
+                        (c) => c.id === a.reward || c.achievement === a.id,
+                      )
+                      .map((c) => esc(c.name))
+                      .join(" · ") || "Achievement recorded"
+                  }</small></article>`,
+              )
+              .join("")}</div>`
+          : ""
+      }${
+        report.rewards?.some((id) => cosmeticCatalog().some((c) => c.id === id))
+          ? `<h3>Cosmetics unlocked</h3>${report.rewards
+              .filter((id) => cosmeticCatalog().some((c) => c.id === id))
               .map(
                 (id) =>
                   `<p>${esc(cosmeticCatalog().find((c) => c.id === id)?.name)}</p>`,

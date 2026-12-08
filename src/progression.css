@@ -1393,3 +1393,68 @@ body[data-screen="account"]
     height: 40px;
   }
 }
+/* Social controls remain in menus/dialogs; they never capture battle gestures. */
+.friends-dialog {
+  width: min(640px, 92%);
+  max-height: 85%;
+  overflow: auto;
+  padding: 20px;
+  background: #0d2d31;
+  color: #eee2be;
+  border: 1px solid #d8b76b;
+  border-radius: 16px;
+}
+.friends-dialog::backdrop {
+  background: #031719b8;
+}
+.friend-list {
+  display: grid;
+  gap: 12px;
+}
+.friend-list button {
+  min-height: 44px;
+  margin: 4px;
+}
+.friend-invitations {
+  position: absolute;
+  right: max(12px, env(safe-area-inset-right));
+  top: max(64px, env(safe-area-inset-top));
+  z-index: 10000;
+  max-width: min(360px, 90%);
+}
+.friend-invitations article {
+  background: #0d2d31;
+  color: #f5deb3;
+  border: 1px solid #d8b76b;
+  padding: 12px;
+  border-radius: 12px;
+}
+.friend-invitations button {
+  min-height: 44px;
+  margin: 5px;
+}
+.mystery-form {
+  color: #c5c6bd;
+  background: #081f22;
+  min-height: 110px;
+}
+#app-shell .mystery-form:disabled,
+.mystery-form:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.mastery-grid .mystery-form {
+  background: #123238;
+}
+.mystery-form canvas {
+  flex-shrink: 0;
+}
+
+/* Selected comparisons enlarge the actual atlas, not just the surrounding card. */
+.cosmetic-comparison .profile-portrait {
+  flex: 0 0 140px;
+}
+.cosmetic-comparison .character-portrait {
+  width: 140px;
+  height: 140px;
+}

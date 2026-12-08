@@ -1,3 +1,5 @@
+import { applyPortraitCosmetics } from "./characters.js";
+import { canPracticeForm, lockedFormMarkup } from "./fusion-discovery.js";
 import { endingActive, endingScene, celebrationDelta } from "./match-ending.js";
 import { cameraSpectating } from "./camera.js";
 import { installAbilityLayout } from "./ability-layout.js";
@@ -202,13 +204,30 @@ function beep(frequency = 180) {
 function chip(e) {
   return `<span class="element-chip" style="--element:${profile(e).color}"><i>${icon(e)}</i>${nameOf(e)}</span>`;
 }
+function practiceAllowed(id) {
+  return canPracticeForm(app?.progressionStore().state, mode, id);
+}
 function setProfile() {
+  $("begin-btn").disabled = !practiceAllowed(selected);
+  const guide = $("setup-element-guide");
+  if (guide) guide.disabled = !practiceAllowed(selected);
+  if (!practiceAllowed(selected)) {
+    document.querySelector(".element-profile").innerHTML =
+      "<h2>???</h2><p>Discover a fusion by creating it in a completed Play match.</p>";
+    for (const id of ["matchup-desc", "strong-against", "weak-against"])
+      $(id).textContent = "";
+    return;
+  }
   const e = profile(selected);
   renderSetupProfile(
     document.querySelector(".element-profile"),
     selected,
     e,
     mode,
+  );
+  applyPortraitCosmetics(
+    document.querySelector(".element-profile"),
+    app?.progressionStore().state.equipped,
   );
   paintPortraits();
   $("matchup-desc").textContent = e.desc;
@@ -257,11 +276,13 @@ function renderSelection() {
               : mode === "fused3"
                 ? LEVEL_THREE
                 : Object.keys(ELEMENTS);
-  if (!pool.includes(selected)) selected = pool[0];
+  if (!pool.includes(selected) || !practiceAllowed(selected))
+    selected = pool.find(practiceAllowed) || pool[0];
   $("element-grid").innerHTML = pool
-    .map(
-      (id) =>
-        `<button class="element-option ${id === selected ? "selected" : ""}" data-element="${id}" style="--element:${profile(id).color}" aria-pressed="${id === selected}"><span class="symbol">${CHARACTERS.includes(id) ? portraitMarkup(id) : icon(id)}</span>${nameOf(id)}</button>`,
+    .map((id) =>
+      !practiceAllowed(id)
+        ? lockedFormMarkup(CHARACTERS.indexOf(id))
+        : `<button class="element-option ${id === selected ? "selected" : ""}" data-element="${id}" style="--element:${profile(id).color}" aria-pressed="${id === selected}"><span class="symbol">${CHARACTERS.includes(id) ? portraitMarkup(id) : icon(id)}</span>${nameOf(id)}</button>`,
     )
     .join("");
   document.querySelector(".setup-panel .subtle").textContent =
@@ -282,7 +303,7 @@ function renderSelection() {
                   : "6 origins";
   $("element-grid").onclick = (e) => {
     const b = e.target.closest("[data-element]");
-    if (!b) return;
+    if (!b || !practiceAllowed(b.dataset.element)) return;
     selected = b.dataset.element;
     setProfile();
     if (!started) {
@@ -304,7 +325,7 @@ function renderSelection() {
       card.offsetLeft - (grid.clientWidth - card.clientWidth) / 2;
 }
 function newGame() {
-  if (app?.lobbyActive) return;
+  if (app?.lobbyActive || !practiceAllowed(selected)) return;
   releaseInput();
   game = new Combat({
     element: selected,

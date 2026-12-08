@@ -23,12 +23,10 @@ test("signed-in account exposes all progression panels, real artwork, filters an
   await expect(page.locator(".progress-tabs button")).toHaveCount(5);
   await expect(page.locator("[data-auth]")).toHaveText("Manage account");
   await page.locator('[data-tab="mastery"]').click();
-  await expect(page.locator(".progress-content [data-element]")).toHaveCount(
-    25,
-  );
-  await page.locator('[data-element="ice"]').click();
+  await expect(page.locator(".progress-content [data-element]")).toHaveCount(6);
+  await page.locator('.mastery-grid [data-element="light"]').click();
   await expect(page.locator(".cosmetic-card")).toHaveCount(4);
-  await expect(page.locator('[data-equip="mastery:ice:5"]')).toBeDisabled();
+  await expect(page.locator('[data-equip="visible:light:5"]')).toBeDisabled();
   await page.locator('[data-tab="achievements"]').click();
   await page.locator("[data-filter]").selectOption("locked");
   await expect(page.locator(".progress-card")).toHaveCount(18);
@@ -52,8 +50,12 @@ test("a completed Play match reports real events once, persists signed-in progre
   await page.evaluate(() => {
     const g = __arena.game;
     g.countdown = 0;
-    for (const a of g.fighters.filter((a) => a.team !== g.player.team))
+    for (let i = 0; i < 5; i++) {
+      const a = g.fighters.find((a) => a.team !== g.player.team);
+      a.alive = true;
+      a.hp = a.maxHp;
       g.fell(a, { killer: g.player });
+    }
     g.time = 180;
     g.finish(g.player.team, "Progression integration test");
     g.celebrationRemaining = 0;
@@ -80,10 +82,13 @@ test("a completed Play match reports real events once, persists signed-in progre
   await expect(page.locator("select[data-mode]")).toBeVisible();
   await page.locator("#shell-account").click();
   await page.locator('[data-tab="cosmetics"]').click();
-  await page.locator('[data-equip="achievement:flawless"]').click();
+  await page.locator('[data-cosmetic-group="attack"]').click();
+  await page.locator('[data-equip="visible:five"]').click();
   await expect(
-    page.locator("#shell-content .account-identity .progress-profile"),
-  ).toHaveClass(/has-frame/);
+    page.locator(
+      '#shell-content .account-identity canvas[data-attack="visible:five"]',
+    ),
+  ).toHaveCount(1);
   await page.reload();
   await page.waitForFunction(() =>
     ["home", "setup"].includes(window.__app?.screen),
@@ -91,8 +96,10 @@ test("a completed Play match reports real events once, persists signed-in progre
   await signedTestAccount(page);
   await page.evaluate(() => __app.openProgress());
   await expect(
-    page.locator("#shell-content .account-identity .progress-profile"),
-  ).toHaveClass(/has-frame/);
+    page.locator(
+      '#shell-content .account-identity canvas[data-attack="visible:five"]',
+    ),
+  ).toHaveCount(1);
   expect(
     await page.evaluate(() => __app.progressionStore().state.totals.matches),
   ).toBe(1);
@@ -139,6 +146,7 @@ test("account and report scrollers remain usable at narrow portrait and landscap
       setOrientation(orientation);
       await __app.openProgress("cosmetics");
     }, orientation);
+    await page.locator('[data-cosmetic-group="all"]').click();
     const last = page.locator("[data-equip]").last();
     await last.scrollIntoViewIfNeeded();
     expect(
@@ -193,23 +201,23 @@ test("mastery milestone cosmetics have visible selectable effects, including the
       });
     await __app.openProgress("cosmetics");
   });
-  for (const level of [5, 10, 15, 20])
-    await page.locator(`[data-equip="mastery:ice:${level}"]`).click();
+  await page.locator('[data-cosmetic-group="aura"]').click();
+  await page.locator('[data-equip="mastery:ice:15"]').click();
   await expect(
-    page.locator("#shell-content .account-identity .profile-badge"),
+    page.locator('#shell-content .account-identity canvas[data-aura="gold"]'),
   ).toBeVisible();
   await expect(
-    page.locator("#shell-content .account-identity .progress-profile"),
-  ).toHaveClass(/has-frame/);
-  await expect(
-    page.locator("#shell-content .account-identity .has-aura"),
-  ).toBeVisible();
-  await expect(
-    page.locator("#shell-content .account-identity .profile-orbit"),
-  ).toBeVisible();
-  await expect(
-    page.locator("#shell-content .account-identity .profile-title"),
-  ).toHaveText("Master of Ice");
+    page.locator(
+      '[data-equip="mastery:ice:5"], [data-equip="mastery:ice:10"], [data-equip="mastery:ice:20"]',
+    ),
+  ).toHaveCount(0);
+  expect(
+    await page.evaluate(() =>
+      [5, 10, 20].every(
+        (n) => __app.progressionStore().state.unlocks[`mastery:ice:${n}`],
+      ),
+    ),
+  ).toBe(true);
   await page
     .locator("#shell-content .account-identity .progress-profile")
     .scrollIntoViewIfNeeded();

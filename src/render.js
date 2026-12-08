@@ -1,3 +1,4 @@
+import { drawCosmeticAura } from "./cosmetic-effects.js";
 import { lightAnimationFrame } from "./light-animation.js";
 import { drawZombies } from "./zombies.js";
 import { drawEventObjects } from "./event-render.js";
@@ -373,7 +374,11 @@ export class Renderer {
     c.save();
     c.shadowColor = "#c9fff0aa";
     c.shadowBlur = 4;
-    const bob = a.parts.includes("air") ? Math.sin(time * 3) * 2 - 8 : a.element === "light" ? 6 : 0;
+    const bob = a.parts.includes("air")
+      ? Math.sin(time * 3) * 2 - 8
+      : a.element === "light"
+        ? 6
+        : 0;
     c.drawImage(
       edge,
       0,
@@ -898,18 +903,13 @@ export class Renderer {
         a.alive &&
         (a.cosmeticAura || (a === game.player && game.cosmeticAura))
       ) {
-        const colors = { gold: "#ffd16d", ice: "#87eaff", emerald: "#7be6a9" };
-        c.save();
-        c.globalAlpha = body.alpha * 0.55;
-        c.strokeStyle =
-          colors[a.cosmeticAura || game.cosmeticAura] || "#ffd16d";
-        c.shadowColor = c.strokeStyle;
-        c.shadowBlur = 9;
-        c.lineWidth = 2;
-        c.beginPath();
-        c.ellipse(a.x, a.y + 6, 29, 12, 0, 0, Math.PI * 2);
-        c.stroke();
-        c.restore();
+        drawCosmeticAura(
+          c,
+          a.cosmeticAura || game.cosmeticAura,
+          a.x,
+          a.y,
+          body.alpha,
+        );
       }
       const immersion = a.victory ? 0 : immersionFor(game, a);
       if (

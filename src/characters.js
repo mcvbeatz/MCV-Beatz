@@ -1,3 +1,9 @@
+import { recipe } from "./combat.js";
+import {
+  cosmeticTone,
+  drawCosmeticAura,
+  COSMETIC_COLORS,
+} from "./cosmetic-effects.js";
 import approvedLight from "./assets/light-approved.json" with { type: "json" };
 import { lightAnimationFrame } from "./light-animation.js";
 import coldVictory from "./assets/ice-abyssal-victory.json" with { type: "json" };
@@ -636,9 +642,17 @@ function paintFrame(
   if (element === "light") {
     atlas = approvedLightAtlas;
     if (running !== "approved-light") {
-      const facing = running === "hurt" || running === "cast" ? frame : frame % 3;
-      frame = facing * 20 +
-        (running === "hurt" ? 11 : running === "cast" ? 16 : frame >= 3 ? 14 : 0);
+      const facing =
+        running === "hurt" || running === "cast" ? frame : frame % 3;
+      frame =
+        facing * 20 +
+        (running === "hurt"
+          ? 11
+          : running === "cast"
+            ? 16
+            : frame >= 3
+              ? 14
+              : 0);
     }
   }
   if (running === "hurt" && !atlas?.loaded && element !== "light") {
@@ -740,9 +754,15 @@ function drawCharacterSprite(c, a, time) {
   if (a.element === "light") {
     const pose = characterPose(a);
     return paintFrame(
-      c, "light", lightAnimationFrame(a, pose, time),
-      !a.victory && pose.flip, 64, "approved-light",
-      a.spawnFlash > 0 ? 0.35 + Math.abs(Math.sin(a.spawnFlash * 22)) * 0.65 : 0,
+      c,
+      "light",
+      lightAnimationFrame(a, pose, time),
+      !a.victory && pose.flip,
+      64,
+      "approved-light",
+      a.spawnFlash > 0
+        ? 0.35 + Math.abs(Math.sin(a.spawnFlash * 22)) * 0.65
+        : 0,
     );
   }
   if (a.victory && coldVictory[a.element] && coldVictoryAtlas.loaded) {
@@ -1050,34 +1070,95 @@ function drawTerrainDeath(c, death, pose) {
 }
 
 export function paintPortraits(root = document) {
-  for (const canvas of root.querySelectorAll("canvas[data-character]")) {
+  for (const canvas of root.querySelectorAll(
+    "canvas[data-character],canvas[data-mystery]",
+  )) {
     const c = canvas.getContext("2d");
-    const element = canvas.dataset.character;
+    const mystery = canvas.hasAttribute("data-mystery");
+    const element = mystery
+      ? CHARACTERS[Number(canvas.dataset.mystery)]
+      : canvas.dataset.character;
     if (!byElement[element]?.loaded) continue;
     const frame = Number(canvas.dataset.view || 0);
     const spec = frames[element];
     const f = spec.frames[frame];
     const referenceHeight = element === "light" ? f.height : spec.height;
+    // Fit the shared world-space effect bounds as well as the sprite. Fixed
+    // pixel padding clipped halos when the same preview grew to showcase size.
+    const unit = referenceHeight / (64 * characterScale(element));
+    // Match the renderer's resting body offset. Air-bearing forms hover;
+    // their ground halo must not move up to their floating feet.
+    const bodyOffset = recipe(element).includes("air") ? -8 : 6;
+    const aura = !!canvas.dataset.aura || !!canvas.dataset.cosmeticPreview,
+      attack = !!canvas.dataset.attack || !!canvas.dataset.cosmeticPreview;
+    const left = Math.max(f.anchorX, aura ? 35 * unit : 0);
+    const right = Math.max(
+      f.w - f.anchorX,
+      aura ? 35 * unit : 0,
+      attack ? 70 * unit : 0,
+    );
+    const bottom = Math.max(
+      aura ? (24 - bodyOffset) * unit : 0,
+      attack ? (12 - bodyOffset) * unit : 0,
+    );
+    const top = Math.max(referenceHeight, attack ? 64 * unit : 0);
     const scale = Math.min(
-      (canvas.height - 12) / referenceHeight,
-      (canvas.width - 6) / f.w,
+      (canvas.height - 10) / (top + bottom),
+      (canvas.width - 6) / (left + right),
     );
     c.clearRect(0, 0, canvas.width, canvas.height);
     c.save();
     c.translate(
-      (canvas.width - f.w * scale) / 2 + f.anchorX * scale,
-      canvas.height - 5,
+      (canvas.width - (left + right) * scale) / 2 + left * scale,
+      canvas.height - 5 - bottom * scale,
     );
+    if (canvas.dataset.aura) {
+      // Aura uses identical world geometry and scale to the character in battle.
+      c.save();
+      c.scale(scale * unit, scale * unit);
+      drawCosmeticAura(c, canvas.dataset.aura, 0, -bodyOffset);
+      c.restore();
+    }
     paintFrame(c, element, frame, false, scale * referenceHeight);
+    if (canvas.dataset.attack) {
+      c.save();
+      c.scale(scale * unit, scale * unit);
+      c.translate(0, -bodyOffset);
+      drawCharacterStrike(c, {
+        element,
+        fx: 1,
+        fy: 0,
+        swing: 0.06,
+        cosmetics: { attack: canvas.dataset.attack },
+      });
+      c.restore();
+    }
     c.restore();
+    if (mystery) {
+      c.save();
+      c.globalCompositeOperation = "source-in";
+      c.fillStyle = "#030c10";
+      c.fillRect(0, 0, canvas.width, canvas.height);
+      c.restore();
+    }
   }
+}
+
+export function applyPortraitCosmetics(root, equipped = {}) {
+  for (const canvas of root.querySelectorAll(".setup-champion canvas")) {
+    canvas.dataset.aura = cosmeticTone(equipped.aura) || "";
+    canvas.dataset.attack = cosmeticTone(equipped.attack)
+      ? equipped.attack
+      : "";
+  }
+  paintPortraits(root);
 }
 
 export function portraitMarkup(element, view = 0) {
   return `<canvas class="character-portrait" data-character="${element}" data-view="${view}" width="96" height="96" aria-hidden="true"></canvas>`;
 }
 
-export function drawCharacterStrike(c, a) {
+function drawCharacterStrikeBase(c, a) {
   if (a.monsterKind) return true;
   if (!CHARACTERS.includes(a.element)) return false;
   if (a.clash > 0) return true;
@@ -1210,4 +1291,25 @@ export function weaponStyle(element) {
       sanctuary: "light",
     }[element] || element
   );
+}
+
+let trailBuffer;
+export function drawCharacterStrike(c, a) {
+  const tone = cosmeticTone(a.cosmetics?.attack);
+  if (!tone || typeof document === "undefined")
+    return drawCharacterStrikeBase(c, a);
+  trailBuffer ||= document.createElement("canvas");
+  if (trailBuffer.width !== 224) trailBuffer.width = trailBuffer.height = 224;
+  const ctx = trailBuffer.getContext("2d");
+  ctx.clearRect(0, 0, 224, 224);
+  ctx.save();
+  ctx.translate(112, 112);
+  const drawn = drawCharacterStrikeBase(ctx, a);
+  ctx.restore();
+  ctx.globalCompositeOperation = "source-in";
+  ctx.fillStyle = COSMETIC_COLORS[tone];
+  ctx.fillRect(0, 0, 224, 224);
+  ctx.globalCompositeOperation = "source-over";
+  c.drawImage(trailBuffer, -112, -112);
+  return drawn;
 }
