@@ -5,7 +5,13 @@ import {
   COSMETIC_COLORS,
 } from "./cosmetic-effects.js";
 import approvedLight from "./assets/light-approved.json" with { type: "json" };
-import { lightAnimationFrame } from "./light-animation.js";
+import { approvedAnimationFrame } from "./approved-animation.js";
+import approvedEarth from "./assets/earth-approved.json" with { type: "json" };
+import approvedDark from "./assets/dark-approved.json" with { type: "json" };
+import approvedWater from "./assets/water-approved.json" with { type: "json" };
+import approvedFire from "./assets/fire-approved.json" with { type: "json" };
+import approvedAir from "./assets/air-approved.json" with { type: "json" };
+
 import coldVictory from "./assets/ice-abyssal-victory.json" with { type: "json" };
 import iceCore from "./assets/ice-core.json" with { type: "json" };
 import abyssalCore from "./assets/abyssal-core.json" with { type: "json" };
@@ -88,11 +94,6 @@ const frames = {
     frames: [0, 6, 12, 2, 8, 14].map((i) => mudCore.mud.frames[i]),
   },
 };
-// These previews share the exact production directional artwork.
-frames.light = {
-  ...approvedLight.light,
-  frames: [0, 20, 40, 12, 32, 52].map((i) => approvedLight.light.frames[i]),
-};
 export const CHARACTERS = Object.keys(frames);
 export const ATTACK_NAMES = {
   ice: "Glacial blades",
@@ -146,6 +147,14 @@ const approvedLightAtlas = loadAtlas(
   { light: approvedLight.light },
   new URL("./assets/light-approved.webp", import.meta.url).href,
 );
+const approvedAtlases = {
+  light: approvedLightAtlas,
+  earth: loadAtlas({ earth: approvedEarth.earth }, new URL("./assets/earth-approved.webp", import.meta.url).href),
+  dark: loadAtlas({ dark: approvedDark.dark }, new URL("./assets/dark-approved.webp", import.meta.url).href),
+  water: loadAtlas({ water: approvedWater.water }, new URL("./assets/water-approved.webp", import.meta.url).href),
+  fire: loadAtlas({ fire: approvedFire.fire }, new URL("./assets/fire-approved.webp", import.meta.url).href),
+  air: loadAtlas({ air: approvedAir.air }, new URL("./assets/air-approved.webp", import.meta.url).href),
+};
 const iceAtlas = loadAtlas(
   iceCore,
   new URL("./assets/ice-core.webp", import.meta.url).href,
@@ -423,7 +432,13 @@ const hurtByElement = Object.fromEntries(
 const byElement = Object.fromEntries(
   atlases.flatMap((atlas) => Object.keys(atlas.spec).map((e) => [e, atlas])),
 );
-byElement.light = approvedLightAtlas;
+for (const [element, atlas] of Object.entries(approvedAtlases)) {
+  byElement[element] = atlas;
+  frames[element] = {
+    height: atlas.spec[element].height,
+    frames: [0, 20, 40, 12, 32, 52].map(i => atlas.spec[element].frames[i]),
+  };
+}
 const runByElement = Object.fromEntries(
   runs.flatMap((atlas) => Object.keys(atlas.spec).map((e) => [e, atlas])),
 );
@@ -431,7 +446,7 @@ export const charactersReady = Promise.all(
   [
     victory,
     coldVictoryAtlas,
-    approvedLightAtlas,
+    ...Object.values(approvedAtlases),
     teleportAtlas,
     mudAtlas,
     mirrorAtlas,
@@ -639,9 +654,9 @@ function paintFrame(
                 : 0;
     frame = facing * 6 + action;
   }
-  if (element === "light") {
-    atlas = approvedLightAtlas;
-    if (running !== "approved-light") {
+  if (approvedAtlases[element]) {
+    atlas = approvedAtlases[element];
+    if (running !== "approved") {
       const facing =
         running === "hurt" || running === "cast" ? frame : frame % 3;
       frame =
@@ -655,7 +670,7 @@ function paintFrame(
               : 0);
     }
   }
-  if (running === "hurt" && !atlas?.loaded && element !== "light") {
+  if (running === "hurt" && !atlas?.loaded && !approvedAtlases[element]) {
     atlas = actionByElement[element];
     frame += 6;
   }
@@ -751,15 +766,15 @@ export function drawCharacter(c, a, time) {
 }
 function drawCharacterSprite(c, a, time) {
   if (a.monsterKind) return drawDungeonMonster(c, a, time);
-  if (a.element === "light") {
+  if (approvedAtlases[a.element]) {
     const pose = characterPose(a);
     return paintFrame(
       c,
-      "light",
-      lightAnimationFrame(a, pose, time),
+      a.element,
+      approvedAnimationFrame(a, pose, time),
       !a.victory && pose.flip,
       64,
-      "approved-light",
+      "approved",
       a.spawnFlash > 0
         ? 0.35 + Math.abs(Math.sin(a.spawnFlash * 22)) * 0.65
         : 0,
@@ -1082,7 +1097,7 @@ export function paintPortraits(root = document) {
     const frame = Number(canvas.dataset.view || 0);
     const spec = frames[element];
     const f = spec.frames[frame];
-    const referenceHeight = element === "light" ? f.height : spec.height;
+    const referenceHeight = f.height || spec.height;
     // Fit the shared world-space effect bounds as well as the sprite. Fixed
     // pixel padding clipped halos when the same preview grew to showcase size.
     const unit = referenceHeight / (64 * characterScale(element));

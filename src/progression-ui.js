@@ -1,3 +1,4 @@
+import { mountAccountMenu } from "./account-menu.js";
 import { mountFriends } from "./friends.js";
 import { formDiscovered, lockedFormMarkup } from "./fusion-discovery.js";
 import { progressionNotice } from "./progression-status.js";
@@ -76,6 +77,8 @@ export function mountProgression(
     onEquip,
     onTab,
     onDefault,
+    onSignOut,
+    onSwitchAccount,
     friends,
   } = {},
 ) {
@@ -276,14 +279,8 @@ export function mountProgression(
     const profileName = root.querySelector(
       ".progress-profile > div:last-child > strong",
     );
-    if (profileName && onDefault) {
-      const button = document.createElement("button");
-      button.className = "profile-name";
-      button.innerHTML = profileName.innerHTML + " ▾";
-      button.title = "Choose your default elemental";
-      button.onclick = onDefault;
-      profileName.replaceWith(button);
-    }
+    if (profileName && user && onSignOut && onSwitchAccount)
+      mountAccountMenu(profileName, { onSignOut, onSwitchAccount });
     paintPortraits(root);
   }
   render();

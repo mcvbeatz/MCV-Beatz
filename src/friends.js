@@ -154,11 +154,9 @@ export function mountFriends(root, client) {
     render();
   }
   function render() {
-    const input = root.querySelector("input[name=username]"),
-      value = input?.value || "",
-      focused = input === document.activeElement;
     const s = client.state;
-    root.innerHTML = `<h2>Friends</h2><p role="status">${esc(message || client.status)}</p><form data-find><label>Exact username<input name="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" required autocomplete="off"></label><button>Send friend request</button></form><nav class="progress-toolbar">${[
+    const template = document.createElement("template");
+    template.innerHTML = `<h2>Friends</h2><p data-friends-status role="status">${esc(message || client.status)}</p><form data-find class="friends-search"><label>Exact username<input name="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" required autocomplete="off" autocapitalize="none" spellcheck="false"></label><button type="submit" class="friend-primary">Send friend request</button></form><nav class="progress-toolbar">${[
       ["friends", "Friends"],
       ["incoming", "Incoming Requests"],
       ["sent", "Sent Requests"],
@@ -184,9 +182,13 @@ export function mountFriends(root, client) {
         )
         .join("") || "<p>No players in this view yet.</p>"
     }</div>`;
-    const restored = root.querySelector("input[name=username]");
-    restored.value = value;
-    if (focused) restored.focus();
+    root.classList.add("friends-panel");
+    if (root.querySelector("[data-find]")) {
+      // Presence refreshes must not replace the focused input: replacing it can
+      // dismiss/reopen the iPhone keyboard and reset the caret while typing.
+      for (const selector of ["h2", "[data-friends-status]", "nav", ".friend-list"])
+        root.querySelector(selector).replaceWith(template.content.querySelector(selector));
+    } else root.replaceChildren(template.content);
     root.querySelector("[data-find]").onsubmit = (e) => {
       e.preventDefault();
       action(async () => {
@@ -258,7 +260,7 @@ export function friendsDialog(client, player = null) {
       (r) => r.userId === player.id,
     );
     dialog.querySelector("section").innerHTML =
-      `<h2>${esc(player.name)}</h2><button data-request ${!client.ready || ["accepted", "pending"].includes(relationship?.status) ? "disabled" : ""}>${relationship?.status === "accepted" ? "Already friends" : relationship?.status === "pending" ? "Request pending" : "Send Friend Request"}</button><button data-invite ${client.state.canInvite && relationship?.status === "accepted" ? "" : "disabled"}>Invite to Lobby</button><p role="status"></p>`;
+      `<h2>${esc(player.name)}</h2><button class="friend-primary" data-request ${!client.ready || ["accepted", "pending"].includes(relationship?.status) ? "disabled" : ""}>${relationship?.status === "accepted" ? "Already friends" : relationship?.status === "pending" ? "Request pending" : "Send Friend Request"}</button><button data-invite ${client.state.canInvite && relationship?.status === "accepted" ? "" : "disabled"}>Invite to Lobby</button><p role="status"></p>`;
     for (const [selector, action, args] of [
       ["request", "request", { username: player.name }],
       ["invite", "invite", { target: player.id }],

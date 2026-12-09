@@ -1458,3 +1458,82 @@ body[data-screen="account"]
   width: 140px;
   height: 140px;
 }
+
+/* Account identity actions and the shared Friends form (account + lobby). */
+.account-identity .progress-profile { overflow: visible; }
+.account-name-menu {
+  position: relative;
+}
+.account-name-menu > summary {
+  cursor: pointer;
+  list-style: none;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.account-name-menu > summary::-webkit-details-marker { display: none; }
+.account-name-actions {
+  position: absolute;
+  z-index: 40;
+  top: 100%;
+  right: 0;
+  box-sizing: border-box;
+  width: min(210px, calc(var(--app-width) - 72px));
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid #d8b76b;
+  border-radius: 10px;
+  background: #09252a;
+}
+.account-name-menu:not([open]) > .account-name-actions { display: none; }
+.account-name-actions button { min-height: 44px; text-align: left; }
+.account-name-actions p:empty { display: none; }
+.friends-search {
+  display: grid;
+  gap: 14px;
+  margin: 16px 0 20px;
+}
+.friends-search label {
+  display: grid;
+  gap: 10px;
+  color: #f5deb3;
+}
+.friends-search input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px;
+  border: 1px solid #a38e60;
+  border-radius: 9px;
+  color: #f5edda;
+  background: #081f23;
+  font-size: 16px; /* Avoid iOS focus zoom. */
+}
+#app-shell .friend-primary,
+.friends-dialog .friend-primary,
+#lobby-panel .lobby-friends-action {
+  min-height: 48px;
+  padding: 12px 18px;
+  color: #172823;
+  background: linear-gradient(135deg, #ffe8a3, #eac16a);
+  border: 1px solid #ffe2a0;
+  border-radius: 10px;
+  box-shadow: 0 0 12px #eac16a30;
+  font-weight: 700;
+}
+#lobby-panel .lobby-friends-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin: 12px 0 18px;
+  font-size: 18px;
+}
+.lobby-friends-action svg { width: 26px; height: 26px; flex-shrink: 0; }
+.account-name-menu summary:focus-visible,
+.friend-primary:focus-visible,
+.lobby-friends-action:focus-visible { outline: 3px solid #fff0bf; outline-offset: 3px; }

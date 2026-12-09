@@ -1,0 +1,1544 @@
+{
+  "dark": {
+    "height": 200,
+    "frames": [
+      {
+        "x": 4,
+        "y": 4,
+        "w": 198,
+        "h": 184,
+        "direction": "front",
+        "action": "stand",
+        "key": 0,
+        "source": "18-Dark-fronts.png",
+        "sourceBox": [
+          181,
+          0,
+          455,
+          210
+        ],
+        "sourceCrop": [
+          189,
+          14,
+          387,
+          198
+        ],
+        "anchorX": 96,
+        "anchorY": 180,
+        "height": 182
+      },
+      {
+        "x": 210,
+        "y": 4,
+        "w": 200,
+        "h": 184,
+        "direction": "front",
+        "action": "stand",
+        "key": 1,
+        "source": "18-Dark-fronts.png",
+        "sourceBox": [
+          455,
+          0,
+          750,
+          210
+        ],
+        "sourceCrop": [
+          478,
+          14,
+          678,
+          198
+        ],
+        "anchorX": 96,
+        "anchorY": 180,
+        "height": 182
+      },
+      {
+        "x": 418,
+        "y": 4,
+        "w": 209,
+        "h": 172,
+        "direction": "front",
+        "action": "stand",
+        "key": 2,
+        "source": "18-Dark-fronts.png",
+        "sourceBox": [
+          750,
+          0,
+          1056,
+          210
+        ],
+        "sourceCrop": [
+          764,
+          26,
+          973,
+          198
+        ],
+        "anchorX": 109,
+        "anchorY": 168,
+        "height": 182
+      },
+      {
+        "x": 635,
+        "y": 4,
+        "w": 208,
+        "h": 184,
+        "direction": "front",
+        "action": "stand",
+        "key": 3,
+        "source": "18-Dark-fronts.png",
+        "sourceBox": [
+          1056,
+          0,
+          1446,
+          210
+        ],
+        "sourceCrop": [
+          1078,
+          14,
+          1286,
+          198
+        ],
+        "anchorX": 93,
+        "anchorY": 180,
+        "height": 182
+      },
+      {
+        "x": 851,
+        "y": 4,
+        "w": 208,
+        "h": 183,
+        "direction": "front",
+        "action": "run",
+        "key": 0,
+        "source": "18-Dark-fronts.png",
+        "sourceBox": [
+          181,
+          210,
+          455,
+          414
+        ],
+        "sourceCrop": [
+          189,
+          220,
+          397,
+          403
+        ],
+        "anchorX": 96,
+        "anchorY": 181,
+        "height": 182
+      },
+      {
+        "x": 1067,
+        "y": 4,
+        "w": 206,
+        "h": 177,
+        "direction": "front",
+        "action": "run",
+        "key": 1,
+        "source": "18-Dark-fronts.png",
+        "sourceBox": [
+          455,
+          210,
+          750,
+          414
+        ],
+        "sourceCrop": [
+          477,
+          224,
+          683,
+          401
+        ],
+        "anchorX": 97,
+        "anchorY": 177,
+        "height": 182
+      },
+      {
+        "x": 1281,
+        "y": 4,
+        "w": 214,
+        "h": 171,
+        "direction": "front",
+        "action": "run",
+        "key": 2,
+        "source": "18-Dark-fronts.png",
+        "sourceBox": [
+          750,
+          210,
+          1056,
+          414
+        ],
+        "sourceCrop": [
+          775,
+          221,
+          989,
+          392
+        ],
+        "anchorX": 98,
+        "anchorY": 180,
+        "height": 182
+      },
+      {
+        "x": 1503,
+        "y": 4,
+        "w": 217,
+        "h": 172,
+        "direction": "front",
+        "action": "run",
+        "key": 3,
+        "source": "18-Dark-fronts.png",
+        "sourceBox": [
+          1056,
+          210,
+          1446,
+          414
+        ],
+        "sourceCrop": [
+          1085,
+          223,
+          1302,
+          395
+        ],
+        "anchorX": 86,
+        "anchorY": 178,
+        "height": 182
+      },
+      {
+        "x": 1728,
+        "y": 4,
+        "w": 205,
+        "h": 176,
+        "direction": "front",
+        "action": "damaged",
+        "key": 0,
+        "source": "18-Dark-fronts.png",
+        "sourceBox": [
+          181,
+          414,
+          455,
+          616
+        ],
+        "sourceCrop": [
+          201,
+          432,
+          406,
+          608
+        ],
+        "anchorX": 84,
+        "anchorY": 174,
+        "height": 182
+      },
+      {
+        "x": 4,
+        "y": 196,
+        "w": 182,
+        "h": 187,
+        "direction": "front",
+        "action": "damaged",
+        "key": 1,
+        "source": "18-Dark-fronts.png",
+        "sourceBox": [
+          455,
+          414,
+          750,
+          616
+        ],
+        "sourceCrop": [
+          483,
+          416,
+          665,
+          603
+        ],
+        "anchorX": 91,
+        "anchorY": 190,
+        "height": 182
+      },
+      {
+        "x": 194,
+        "y": 196,
+        "w": 210,
+        "h": 160,
+        "direction": "front",
+        "action": "damaged",
+        "key": 2,
+        "source": "18-Dark-fronts.png",
+        "sourceBox": [
+          750,
+          414,
+          1056,
+          616
+        ],
+        "sourceCrop": [
+          782,
+          447,
+          992,
+          607
+        ],
+        "anchorX": 91,
+        "anchorY": 159,
+        "height": 182
+      },
+      {
+        "x": 412,
+        "y": 196,
+        "w": 210,
+        "h": 173,
+        "direction": "front",
+        "action": "damaged",
+        "key": 3,
+        "source": "18-Dark-fronts.png",
+        "sourceBox": [
+          1056,
+          414,
+          1446,
+          616
+        ],
+        "sourceCrop": [
+          1093,
+          435,
+          1303,
+          608
+        ],
+        "anchorX": 78,
+        "anchorY": 171,
+        "height": 182
+      },
+      {
+        "x": 630,
+        "y": 196,
+        "w": 209,
+        "h": 176,
+        "direction": "front",
+        "action": "strike",
+        "key": 0,
+        "source": "18-Dark-fronts.png",
+        "sourceBox": [
+          181,
+          616,
+          455,
+          818
+        ],
+        "sourceCrop": [
+          195,
+          627,
+          404,
+          803
+        ],
+        "anchorX": 90,
+        "anchorY": 173,
+        "height": 182
+      },
+      {
+        "x": 847,
+        "y": 196,
+        "w": 197,
+        "h": 177,
+        "direction": "front",
+        "action": "strike",
+        "key": 1,
+        "source": "18-Dark-fronts.png",
+        "sourceBox": [
+          455,
+          616,
+          750,
+          818
+        ],
+        "sourceCrop": [
+          487,
+          626,
+          684,
+          803
+        ],
+        "anchorX": 87,
+        "anchorY": 174,
+        "height": 182
+      },
+      {
+        "x": 1052,
+        "y": 196,
+        "w": 217,
+        "h": 182,
+        "direction": "front",
+        "action": "strike",
+        "key": 2,
+        "source": "18-Dark-fronts.png",
+        "sourceBox": [
+          750,
+          616,
+          1056,
+          818
+        ],
+        "sourceCrop": [
+          778,
+          632,
+          995,
+          814
+        ],
+        "anchorX": 95,
+        "anchorY": 168,
+        "height": 182
+      },
+      {
+        "x": 1277,
+        "y": 196,
+        "w": 223,
+        "h": 182,
+        "direction": "front",
+        "action": "strike",
+        "key": 3,
+        "source": "18-Dark-fronts.png",
+        "sourceBox": [
+          1056,
+          616,
+          1446,
+          818
+        ],
+        "sourceCrop": [
+          1098,
+          628,
+          1321,
+          810
+        ],
+        "anchorX": 73,
+        "anchorY": 172,
+        "height": 182
+      },
+      {
+        "x": 1508,
+        "y": 196,
+        "w": 217,
+        "h": 186,
+        "direction": "front",
+        "action": "throw",
+        "key": 0,
+        "source": "18-Dark-fronts.png",
+        "sourceBox": [
+          181,
+          818,
+          455,
+          1087
+        ],
+        "sourceCrop": [
+          192,
+          837,
+          409,
+          1023
+        ],
+        "anchorX": 93,
+        "anchorY": 181,
+        "height": 182
+      },
+      {
+        "x": 1733,
+        "y": 196,
+        "w": 211,
+        "h": 182,
+        "direction": "front",
+        "action": "throw",
+        "key": 1,
+        "source": "18-Dark-fronts.png",
+        "sourceBox": [
+          455,
+          818,
+          750,
+          1087
+        ],
+        "sourceCrop": [
+          476,
+          840,
+          687,
+          1022
+        ],
+        "anchorX": 98,
+        "anchorY": 178,
+        "height": 182
+      },
+      {
+        "x": 4,
+        "y": 391,
+        "w": 197,
+        "h": 217,
+        "direction": "front",
+        "action": "throw",
+        "key": 2,
+        "source": "18-Dark-fronts.png",
+        "sourceBox": [
+          750,
+          818,
+          1056,
+          1087
+        ],
+        "sourceCrop": [
+          773,
+          841,
+          970,
+          1058
+        ],
+        "anchorX": 100,
+        "anchorY": 177,
+        "height": 182
+      },
+      {
+        "x": 209,
+        "y": 391,
+        "w": 206,
+        "h": 225,
+        "direction": "front",
+        "action": "throw",
+        "key": 3,
+        "source": "18-Dark-fronts.png",
+        "sourceBox": [
+          1056,
+          818,
+          1446,
+          1087
+        ],
+        "sourceCrop": [
+          1079,
+          839,
+          1285,
+          1064
+        ],
+        "anchorX": 92,
+        "anchorY": 179,
+        "height": 182
+      },
+      {
+        "x": 423,
+        "y": 391,
+        "w": 223,
+        "h": 184,
+        "direction": "side",
+        "action": "stand",
+        "key": 0,
+        "source": "15-Dark-sides.png",
+        "sourceBox": [
+          192,
+          0,
+          468,
+          215
+        ],
+        "sourceCrop": [
+          203,
+          13,
+          426,
+          197
+        ],
+        "anchorX": 107,
+        "anchorY": 179,
+        "height": 184
+      },
+      {
+        "x": 654,
+        "y": 391,
+        "w": 218,
+        "h": 179,
+        "direction": "side",
+        "action": "stand",
+        "key": 1,
+        "source": "15-Dark-sides.png",
+        "sourceBox": [
+          468,
+          0,
+          788,
+          215
+        ],
+        "sourceCrop": [
+          528,
+          16,
+          746,
+          195
+        ],
+        "anchorX": 99,
+        "anchorY": 176,
+        "height": 184
+      },
+      {
+        "x": 880,
+        "y": 391,
+        "w": 234,
+        "h": 166,
+        "direction": "side",
+        "action": "stand",
+        "key": 2,
+        "source": "15-Dark-sides.png",
+        "sourceBox": [
+          788,
+          0,
+          1149,
+          215
+        ],
+        "sourceCrop": [
+          836,
+          30,
+          1070,
+          196
+        ],
+        "anchorX": 101,
+        "anchorY": 162,
+        "height": 184
+      },
+      {
+        "x": 1122,
+        "y": 391,
+        "w": 230,
+        "h": 173,
+        "direction": "side",
+        "action": "stand",
+        "key": 3,
+        "source": "15-Dark-sides.png",
+        "sourceBox": [
+          1149,
+          0,
+          1536,
+          215
+        ],
+        "sourceCrop": [
+          1166,
+          21,
+          1396,
+          194
+        ],
+        "anchorX": 103,
+        "anchorY": 171,
+        "height": 184
+      },
+      {
+        "x": 1360,
+        "y": 391,
+        "w": 202,
+        "h": 175,
+        "direction": "side",
+        "action": "run",
+        "key": 0,
+        "source": "15-Dark-sides.png",
+        "sourceBox": [
+          192,
+          215,
+          468,
+          418
+        ],
+        "sourceCrop": [
+          219,
+          224,
+          421,
+          399
+        ],
+        "anchorX": 113,
+        "anchorY": 172,
+        "height": 184
+      },
+      {
+        "x": 1570,
+        "y": 391,
+        "w": 211,
+        "h": 157,
+        "direction": "side",
+        "action": "run",
+        "key": 1,
+        "source": "15-Dark-sides.png",
+        "sourceBox": [
+          468,
+          215,
+          788,
+          418
+        ],
+        "sourceCrop": [
+          538,
+          230,
+          749,
+          387
+        ],
+        "anchorX": 118,
+        "anchorY": 166,
+        "height": 184
+      },
+      {
+        "x": 1789,
+        "y": 391,
+        "w": 204,
+        "h": 171,
+        "direction": "side",
+        "action": "run",
+        "key": 2,
+        "source": "15-Dark-sides.png",
+        "sourceBox": [
+          788,
+          215,
+          1149,
+          418
+        ],
+        "sourceCrop": [
+          867,
+          232,
+          1071,
+          403
+        ],
+        "anchorX": 108,
+        "anchorY": 164,
+        "height": 184
+      },
+      {
+        "x": 4,
+        "y": 624,
+        "w": 207,
+        "h": 174,
+        "direction": "side",
+        "action": "run",
+        "key": 3,
+        "source": "15-Dark-sides.png",
+        "sourceBox": [
+          1149,
+          215,
+          1536,
+          418
+        ],
+        "sourceCrop": [
+          1187,
+          233,
+          1394,
+          407
+        ],
+        "anchorX": 109,
+        "anchorY": 163,
+        "height": 184
+      },
+      {
+        "x": 219,
+        "y": 624,
+        "w": 213,
+        "h": 176,
+        "direction": "side",
+        "action": "damaged",
+        "key": 0,
+        "source": "15-Dark-sides.png",
+        "sourceBox": [
+          192,
+          418,
+          468,
+          625
+        ],
+        "sourceCrop": [
+          202,
+          436,
+          415,
+          612
+        ],
+        "anchorX": 108,
+        "anchorY": 172,
+        "height": 184
+      },
+      {
+        "x": 440,
+        "y": 624,
+        "w": 212,
+        "h": 189,
+        "direction": "side",
+        "action": "damaged",
+        "key": 1,
+        "source": "15-Dark-sides.png",
+        "sourceBox": [
+          468,
+          418,
+          788,
+          625
+        ],
+        "sourceCrop": [
+          513,
+          425,
+          725,
+          614
+        ],
+        "anchorX": 114,
+        "anchorY": 183,
+        "height": 184
+      },
+      {
+        "x": 660,
+        "y": 624,
+        "w": 192,
+        "h": 159,
+        "direction": "side",
+        "action": "damaged",
+        "key": 2,
+        "source": "15-Dark-sides.png",
+        "sourceBox": [
+          788,
+          418,
+          1149,
+          625
+        ],
+        "sourceCrop": [
+          851,
+          454,
+          1043,
+          613
+        ],
+        "anchorX": 86,
+        "anchorY": 154,
+        "height": 184
+      },
+      {
+        "x": 860,
+        "y": 624,
+        "w": 214,
+        "h": 164,
+        "direction": "side",
+        "action": "damaged",
+        "key": 3,
+        "source": "15-Dark-sides.png",
+        "sourceBox": [
+          1149,
+          418,
+          1536,
+          625
+        ],
+        "sourceCrop": [
+          1163,
+          449,
+          1377,
+          613
+        ],
+        "anchorX": 106,
+        "anchorY": 159,
+        "height": 184
+      },
+      {
+        "x": 1082,
+        "y": 624,
+        "w": 208,
+        "h": 162,
+        "direction": "side",
+        "action": "strike",
+        "key": 0,
+        "source": "15-Dark-sides.png",
+        "sourceBox": [
+          192,
+          625,
+          468,
+          822
+        ],
+        "sourceCrop": [
+          195,
+          639,
+          403,
+          801
+        ],
+        "anchorX": 115,
+        "anchorY": 160,
+        "height": 184
+      },
+      {
+        "x": 1298,
+        "y": 624,
+        "w": 245,
+        "h": 162,
+        "direction": "side",
+        "action": "strike",
+        "key": 1,
+        "source": "15-Dark-sides.png",
+        "sourceBox": [
+          468,
+          625,
+          788,
+          822
+        ],
+        "sourceCrop": [
+          497,
+          638,
+          742,
+          800
+        ],
+        "anchorX": 130,
+        "anchorY": 161,
+        "height": 184
+      },
+      {
+        "x": 1551,
+        "y": 624,
+        "w": 312,
+        "h": 160,
+        "direction": "side",
+        "action": "strike",
+        "key": 2,
+        "source": "15-Dark-sides.png",
+        "sourceBox": [
+          788,
+          625,
+          1149,
+          822
+        ],
+        "sourceCrop": [
+          829,
+          641,
+          1141,
+          801
+        ],
+        "anchorX": 108,
+        "anchorY": 158,
+        "height": 184
+      },
+      {
+        "x": 4,
+        "y": 821,
+        "w": 272,
+        "h": 157,
+        "direction": "side",
+        "action": "strike",
+        "key": 3,
+        "source": "15-Dark-sides.png",
+        "sourceBox": [
+          1149,
+          625,
+          1536,
+          822
+        ],
+        "sourceCrop": [
+          1218,
+          643,
+          1490,
+          800
+        ],
+        "anchorX": 51,
+        "anchorY": 156,
+        "height": 184
+      },
+      {
+        "x": 284,
+        "y": 821,
+        "w": 197,
+        "h": 174,
+        "direction": "side",
+        "action": "throw",
+        "key": 0,
+        "source": "15-Dark-sides.png",
+        "sourceBox": [
+          192,
+          822,
+          468,
+          1025
+        ],
+        "sourceCrop": [
+          196,
+          839,
+          393,
+          1013
+        ],
+        "anchorX": 114,
+        "anchorY": 172,
+        "height": 184
+      },
+      {
+        "x": 489,
+        "y": 821,
+        "w": 246,
+        "h": 173,
+        "direction": "side",
+        "action": "throw",
+        "key": 1,
+        "source": "15-Dark-sides.png",
+        "sourceBox": [
+          470,
+          822,
+          788,
+          1025
+        ],
+        "sourceCrop": [
+          475,
+          840,
+          721,
+          1013
+        ],
+        "anchorX": 152,
+        "anchorY": 171,
+        "height": 184
+      },
+      {
+        "x": 743,
+        "y": 821,
+        "w": 327,
+        "h": 174,
+        "direction": "side",
+        "action": "throw",
+        "key": 2,
+        "source": "15-Dark-sides.png",
+        "sourceBox": [
+          782,
+          822,
+          1149,
+          1025
+        ],
+        "sourceCrop": [
+          798,
+          839,
+          1125,
+          1013
+        ],
+        "anchorX": 139,
+        "anchorY": 172,
+        "height": 184
+      },
+      {
+        "x": 1078,
+        "y": 821,
+        "w": 346,
+        "h": 168,
+        "direction": "side",
+        "action": "throw",
+        "key": 3,
+        "source": "15-Dark-sides.png",
+        "sourceBox": [
+          1147,
+          822,
+          1536,
+          1025
+        ],
+        "sourceCrop": [
+          1162,
+          845,
+          1508,
+          1013
+        ],
+        "anchorX": 107,
+        "anchorY": 166,
+        "height": 184
+      },
+      {
+        "x": 1432,
+        "y": 821,
+        "w": 207,
+        "h": 189,
+        "direction": "back",
+        "action": "stand",
+        "key": 0,
+        "source": "7-Dark-backs.png",
+        "sourceBox": [
+          200,
+          0,
+          487,
+          224
+        ],
+        "sourceCrop": [
+          211,
+          21,
+          418,
+          210
+        ],
+        "anchorX": 96,
+        "anchorY": 187,
+        "height": 187
+      },
+      {
+        "x": 1647,
+        "y": 821,
+        "w": 214,
+        "h": 186,
+        "direction": "back",
+        "action": "stand",
+        "key": 1,
+        "source": "7-Dark-backs.png",
+        "sourceBox": [
+          487,
+          0,
+          800,
+          224
+        ],
+        "sourceCrop": [
+          514,
+          24,
+          728,
+          210
+        ],
+        "anchorX": 91,
+        "anchorY": 184,
+        "height": 187
+      },
+      {
+        "x": 4,
+        "y": 1018,
+        "w": 219,
+        "h": 179,
+        "direction": "back",
+        "action": "stand",
+        "key": 2,
+        "source": "7-Dark-backs.png",
+        "sourceBox": [
+          800,
+          0,
+          1120,
+          224
+        ],
+        "sourceCrop": [
+          825,
+          31,
+          1044,
+          210
+        ],
+        "anchorX": 100,
+        "anchorY": 177,
+        "height": 187
+      },
+      {
+        "x": 231,
+        "y": 1018,
+        "w": 218,
+        "h": 186,
+        "direction": "back",
+        "action": "stand",
+        "key": 3,
+        "source": "7-Dark-backs.png",
+        "sourceBox": [
+          1120,
+          0,
+          1484,
+          224
+        ],
+        "sourceCrop": [
+          1145,
+          24,
+          1363,
+          210
+        ],
+        "anchorX": 94,
+        "anchorY": 184,
+        "height": 187
+      },
+      {
+        "x": 457,
+        "y": 1018,
+        "w": 202,
+        "h": 183,
+        "direction": "back",
+        "action": "run",
+        "key": 0,
+        "source": "7-Dark-backs.png",
+        "sourceBox": [
+          200,
+          224,
+          487,
+          429
+        ],
+        "sourceCrop": [
+          235,
+          238,
+          437,
+          421
+        ],
+        "anchorX": 72,
+        "anchorY": 179,
+        "height": 187
+      },
+      {
+        "x": 667,
+        "y": 1018,
+        "w": 208,
+        "h": 185,
+        "direction": "back",
+        "action": "run",
+        "key": 1,
+        "source": "7-Dark-backs.png",
+        "sourceBox": [
+          487,
+          224,
+          800,
+          429
+        ],
+        "sourceCrop": [
+          528,
+          238,
+          736,
+          423
+        ],
+        "anchorX": 77,
+        "anchorY": 179,
+        "height": 187
+      },
+      {
+        "x": 883,
+        "y": 1018,
+        "w": 209,
+        "h": 182,
+        "direction": "back",
+        "action": "run",
+        "key": 2,
+        "source": "7-Dark-backs.png",
+        "sourceBox": [
+          800,
+          224,
+          1120,
+          429
+        ],
+        "sourceCrop": [
+          837,
+          241,
+          1046,
+          423
+        ],
+        "anchorX": 88,
+        "anchorY": 176,
+        "height": 187
+      },
+      {
+        "x": 1100,
+        "y": 1018,
+        "w": 211,
+        "h": 183,
+        "direction": "back",
+        "action": "run",
+        "key": 3,
+        "source": "7-Dark-backs.png",
+        "sourceBox": [
+          1120,
+          224,
+          1484,
+          429
+        ],
+        "sourceCrop": [
+          1144,
+          240,
+          1355,
+          423
+        ],
+        "anchorX": 95,
+        "anchorY": 177,
+        "height": 187
+      },
+      {
+        "x": 1319,
+        "y": 1018,
+        "w": 216,
+        "h": 182,
+        "direction": "back",
+        "action": "damaged",
+        "key": 0,
+        "source": "7-Dark-backs.png",
+        "sourceBox": [
+          200,
+          429,
+          487,
+          643
+        ],
+        "sourceCrop": [
+          209,
+          449,
+          425,
+          631
+        ],
+        "anchorX": 98,
+        "anchorY": 179,
+        "height": 187
+      },
+      {
+        "x": 1543,
+        "y": 1018,
+        "w": 190,
+        "h": 199,
+        "direction": "back",
+        "action": "damaged",
+        "key": 1,
+        "source": "7-Dark-backs.png",
+        "sourceBox": [
+          487,
+          429,
+          800,
+          643
+        ],
+        "sourceCrop": [
+          521,
+          431,
+          711,
+          630
+        ],
+        "anchorX": 84,
+        "anchorY": 197,
+        "height": 187
+      },
+      {
+        "x": 1741,
+        "y": 1018,
+        "w": 207,
+        "h": 166,
+        "direction": "back",
+        "action": "damaged",
+        "key": 2,
+        "source": "7-Dark-backs.png",
+        "sourceBox": [
+          800,
+          429,
+          1120,
+          643
+        ],
+        "sourceCrop": [
+          842,
+          465,
+          1049,
+          631
+        ],
+        "anchorX": 83,
+        "anchorY": 163,
+        "height": 187
+      },
+      {
+        "x": 4,
+        "y": 1225,
+        "w": 219,
+        "h": 181,
+        "direction": "back",
+        "action": "damaged",
+        "key": 3,
+        "source": "7-Dark-backs.png",
+        "sourceBox": [
+          1120,
+          429,
+          1484,
+          643
+        ],
+        "sourceCrop": [
+          1145,
+          451,
+          1364,
+          632
+        ],
+        "anchorX": 94,
+        "anchorY": 177,
+        "height": 187
+      },
+      {
+        "x": 231,
+        "y": 1225,
+        "w": 191,
+        "h": 175,
+        "direction": "back",
+        "action": "strike",
+        "key": 0,
+        "source": "7-Dark-backs.png",
+        "sourceBox": [
+          200,
+          643,
+          487,
+          835
+        ],
+        "sourceCrop": [
+          207,
+          659,
+          398,
+          834
+        ],
+        "anchorX": 100,
+        "anchorY": 174,
+        "height": 187
+      },
+      {
+        "x": 430,
+        "y": 1225,
+        "w": 166,
+        "h": 170,
+        "direction": "back",
+        "action": "strike",
+        "key": 1,
+        "source": "7-Dark-backs.png",
+        "sourceBox": [
+          487,
+          643,
+          800,
+          835
+        ],
+        "sourceCrop": [
+          521,
+          663,
+          687,
+          833
+        ],
+        "anchorX": 84,
+        "anchorY": 170,
+        "height": 187
+      },
+      {
+        "x": 604,
+        "y": 1225,
+        "w": 233,
+        "h": 191,
+        "direction": "back",
+        "action": "strike",
+        "key": 2,
+        "source": "7-Dark-backs.png",
+        "sourceBox": [
+          800,
+          643,
+          1120,
+          835
+        ],
+        "sourceCrop": [
+          811,
+          643,
+          1044,
+          834
+        ],
+        "anchorX": 114,
+        "anchorY": 190,
+        "height": 187
+      },
+      {
+        "x": 845,
+        "y": 1225,
+        "w": 176,
+        "h": 184,
+        "direction": "back",
+        "action": "strike",
+        "key": 3,
+        "source": "7-Dark-backs.png",
+        "sourceBox": [
+          1120,
+          643,
+          1484,
+          835
+        ],
+        "sourceCrop": [
+          1153,
+          650,
+          1329,
+          834
+        ],
+        "anchorX": 86,
+        "anchorY": 183,
+        "height": 187
+      },
+      {
+        "x": 1029,
+        "y": 1225,
+        "w": 198,
+        "h": 177,
+        "direction": "back",
+        "action": "throw",
+        "key": 0,
+        "source": "7-Dark-backs.png",
+        "sourceBox": [
+          200,
+          835,
+          487,
+          1046
+        ],
+        "sourceCrop": [
+          206,
+          858,
+          404,
+          1035
+        ],
+        "anchorX": 101,
+        "anchorY": 175,
+        "height": 187
+      },
+      {
+        "x": 1235,
+        "y": 1225,
+        "w": 171,
+        "h": 183,
+        "direction": "back",
+        "action": "throw",
+        "key": 1,
+        "source": "7-Dark-backs.png",
+        "sourceBox": [
+          487,
+          835,
+          800,
+          1046
+        ],
+        "sourceCrop": [
+          500,
+          852,
+          671,
+          1035
+        ],
+        "anchorX": 105,
+        "anchorY": 181,
+        "height": 187
+      },
+      {
+        "x": 1414,
+        "y": 1225,
+        "w": 175,
+        "h": 193,
+        "direction": "back",
+        "action": "throw",
+        "key": 2,
+        "source": "7-Dark-backs.png",
+        "sourceBox": [
+          800,
+          835,
+          1120,
+          1046
+        ],
+        "sourceCrop": [
+          801,
+          841,
+          976,
+          1034
+        ],
+        "anchorX": 124,
+        "anchorY": 192,
+        "height": 187
+      },
+      {
+        "x": 1597,
+        "y": 1225,
+        "w": 175,
+        "h": 194,
+        "direction": "back",
+        "action": "throw",
+        "key": 3,
+        "source": "7-Dark-backs.png",
+        "sourceBox": [
+          1120,
+          835,
+          1484,
+          1046
+        ],
+        "sourceCrop": [
+          1132,
+          840,
+          1307,
+          1034
+        ],
+        "anchorX": 107,
+        "anchorY": 193,
+        "height": 187
+      },
+      {
+        "x": 1780,
+        "y": 1225,
+        "w": 237,
+        "h": 285,
+        "direction": "front",
+        "action": "victory",
+        "key": 0,
+        "source": "8-Dark-victory-.png",
+        "sourceBox": [
+          0,
+          0,
+          1254,
+          1254
+        ],
+        "anchorX": 127.02857622525214,
+        "anchorY": 281.873103812162,
+        "height": 200
+      }
+    ]
+  },
+  "sources": [
+    {
+      "file": "18-Dark-fronts.png",
+      "sha256": "2a49d9f35140743a35b11f37e0fdb39a4b412796488e030336e9cb396b129c66"
+    },
+    {
+      "file": "15-Dark-sides.png",
+      "sha256": "a2beef46ae58fa8a05d2b142c2b9efdf263e2b77bc4c0611dbd2d9f0ce93d4de"
+    },
+    {
+      "file": "7-Dark-backs.png",
+      "sha256": "0b3e645f8aeb1f5503353fd581d7fb3e9298c0994185b196ee6e2630e10a516f"
+    },
+    {
+      "file": "8-Dark-victory-.png",
+      "sha256": "b13c313c04d3bab997fafe56999b905ddacf1ace4e17a80ddc7bd2f2f4675af7"
+    }
+  ]
+}

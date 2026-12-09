@@ -1023,6 +1023,17 @@ export function createApp(api) {
       friends,
       user: account.user,
       onDefault: showDefaultPicker,
+      onSignOut: async () => {
+        await account.signOut();
+        show("home");
+      },
+      onSwitchAccount: async () => {
+        // Switching this browser must not sign the account out on other devices.
+        await account.signOut({ scope: "local" });
+        show("account");
+        const status = $("account-message");
+        if (status) status.textContent = "Sign in to another account.";
+      },
       onTab: (tab) => {
         accountSection = tab;
       },

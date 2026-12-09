@@ -1,5 +1,5 @@
 import { drawCosmeticAura } from "./cosmetic-effects.js";
-import { lightAnimationFrame } from "./light-animation.js";
+import { approvedAnimationFrame } from "./approved-animation.js";
 import { drawZombies } from "./zombies.js";
 import { drawEventObjects } from "./event-render.js";
 import { clearAllyHealth } from "./battle-awareness.js";
@@ -19,6 +19,7 @@ import { paintCorruptionMap, drawMazeMap } from "./corruption-map-render.js";
 import { cameraView } from "./camera.js";
 import { inWorld, visibility, viewerVisibility } from "./combat.js";
 import {
+  ORIGINS,
   drawCharacter,
   drawDivineOutlineBody,
   drawFallenCharacter,
@@ -324,7 +325,7 @@ export class Renderer {
     const pose = characterPose(a);
     const key = [
       a.element,
-      a.element === "light" ? lightAnimationFrame(a, pose, time) : null,
+      ORIGINS.includes(a.element) ? approvedAnimationFrame(a, pose, time) : null,
       pose.facing,
       pose.flip,
       pose.flyingMoving,
@@ -410,7 +411,7 @@ export class Renderer {
       ? Math.sin(time * 3) * 2 - 8
       : pose.dashing
         ? 0
-        : 6 - (walking && a.element !== "light" ? pose.bob : 0);
+        : 6 - (walking && !ORIGINS.includes(a.element) ? pose.bob : 0);
     const color = a.blind > 0 ? shade(fighterColor(a), 0.35) : fighterColor(a);
     c.save();
     c.translate(a.x, a.y);

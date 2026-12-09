@@ -1,0 +1,1544 @@
+{
+  "earth": {
+    "height": 200,
+    "frames": [
+      {
+        "x": 4,
+        "y": 4,
+        "w": 252,
+        "h": 238,
+        "direction": "front",
+        "action": "stand",
+        "key": 0,
+        "source": "1-Earth-fronts.png",
+        "sourceBox": [
+          240,
+          0,
+          529,
+          246
+        ],
+        "sourceCrop": [
+          255,
+          5,
+          507,
+          243
+        ],
+        "anchorX": 124,
+        "anchorY": 227,
+        "height": 224
+      },
+      {
+        "x": 264,
+        "y": 4,
+        "w": 249,
+        "h": 246,
+        "direction": "front",
+        "action": "stand",
+        "key": 1,
+        "source": "1-Earth-fronts.png",
+        "sourceBox": [
+          529,
+          0,
+          830,
+          246
+        ],
+        "sourceCrop": [
+          559,
+          0,
+          808,
+          246
+        ],
+        "anchorX": 117,
+        "anchorY": 232,
+        "height": 224
+      },
+      {
+        "x": 521,
+        "y": 4,
+        "w": 248,
+        "h": 243,
+        "direction": "front",
+        "action": "stand",
+        "key": 2,
+        "source": "1-Earth-fronts.png",
+        "sourceBox": [
+          830,
+          0,
+          1137,
+          246
+        ],
+        "sourceCrop": [
+          860,
+          0,
+          1108,
+          243
+        ],
+        "anchorX": 113,
+        "anchorY": 232,
+        "height": 224
+      },
+      {
+        "x": 777,
+        "y": 4,
+        "w": 252,
+        "h": 246,
+        "direction": "front",
+        "action": "stand",
+        "key": 3,
+        "source": "1-Earth-fronts.png",
+        "sourceBox": [
+          1137,
+          0,
+          1448,
+          246
+        ],
+        "sourceCrop": [
+          1163,
+          0,
+          1415,
+          246
+        ],
+        "anchorX": 118,
+        "anchorY": 232,
+        "height": 224
+      },
+      {
+        "x": 1037,
+        "y": 4,
+        "w": 259,
+        "h": 171,
+        "direction": "front",
+        "action": "run",
+        "key": 0,
+        "source": "1-Earth-fronts.png",
+        "sourceBox": [
+          240,
+          246,
+          529,
+          424
+        ],
+        "sourceCrop": [
+          258,
+          253,
+          517,
+          424
+        ],
+        "anchorX": 121,
+        "anchorY": 160,
+        "height": 224
+      },
+      {
+        "x": 1304,
+        "y": 4,
+        "w": 237,
+        "h": 178,
+        "direction": "front",
+        "action": "run",
+        "key": 1,
+        "source": "1-Earth-fronts.png",
+        "sourceBox": [
+          529,
+          246,
+          830,
+          424
+        ],
+        "sourceCrop": [
+          568,
+          246,
+          805,
+          424
+        ],
+        "anchorX": 108,
+        "anchorY": 167,
+        "height": 224
+      },
+      {
+        "x": 1549,
+        "y": 4,
+        "w": 235,
+        "h": 168,
+        "direction": "front",
+        "action": "run",
+        "key": 2,
+        "source": "1-Earth-fronts.png",
+        "sourceBox": [
+          830,
+          246,
+          1137,
+          424
+        ],
+        "sourceCrop": [
+          862,
+          256,
+          1097,
+          424
+        ],
+        "anchorX": 111,
+        "anchorY": 157,
+        "height": 224
+      },
+      {
+        "x": 1792,
+        "y": 4,
+        "w": 238,
+        "h": 178,
+        "direction": "front",
+        "action": "run",
+        "key": 3,
+        "source": "1-Earth-fronts.png",
+        "sourceBox": [
+          1137,
+          246,
+          1448,
+          424
+        ],
+        "sourceCrop": [
+          1169,
+          246,
+          1407,
+          424
+        ],
+        "anchorX": 112,
+        "anchorY": 167,
+        "height": 224
+      },
+      {
+        "x": 4,
+        "y": 258,
+        "w": 235,
+        "h": 209,
+        "direction": "front",
+        "action": "damaged",
+        "key": 0,
+        "source": "1-Earth-fronts.png",
+        "sourceBox": [
+          240,
+          424,
+          529,
+          633
+        ],
+        "sourceCrop": [
+          268,
+          424,
+          503,
+          633
+        ],
+        "anchorX": 111,
+        "anchorY": 199,
+        "height": 224
+      },
+      {
+        "x": 247,
+        "y": 258,
+        "w": 259,
+        "h": 209,
+        "direction": "front",
+        "action": "damaged",
+        "key": 1,
+        "source": "1-Earth-fronts.png",
+        "sourceBox": [
+          529,
+          424,
+          830,
+          633
+        ],
+        "sourceCrop": [
+          560,
+          424,
+          819,
+          633
+        ],
+        "anchorX": 116,
+        "anchorY": 199,
+        "height": 224
+      },
+      {
+        "x": 514,
+        "y": 258,
+        "w": 236,
+        "h": 180,
+        "direction": "front",
+        "action": "damaged",
+        "key": 2,
+        "source": "1-Earth-fronts.png",
+        "sourceBox": [
+          830,
+          424,
+          1137,
+          633
+        ],
+        "sourceCrop": [
+          869,
+          453,
+          1105,
+          633
+        ],
+        "anchorX": 104,
+        "anchorY": 170,
+        "height": 224
+      },
+      {
+        "x": 758,
+        "y": 258,
+        "w": 245,
+        "h": 208,
+        "direction": "front",
+        "action": "damaged",
+        "key": 3,
+        "source": "1-Earth-fronts.png",
+        "sourceBox": [
+          1137,
+          424,
+          1448,
+          633
+        ],
+        "sourceCrop": [
+          1169,
+          424,
+          1414,
+          632
+        ],
+        "anchorX": 112,
+        "anchorY": 199,
+        "height": 224
+      },
+      {
+        "x": 1011,
+        "y": 258,
+        "w": 252,
+        "h": 210,
+        "direction": "front",
+        "action": "strike",
+        "key": 0,
+        "source": "1-Earth-fronts.png",
+        "sourceBox": [
+          240,
+          633,
+          529,
+          843
+        ],
+        "sourceCrop": [
+          259,
+          633,
+          511,
+          843
+        ],
+        "anchorX": 120,
+        "anchorY": 202,
+        "height": 224
+      },
+      {
+        "x": 1271,
+        "y": 258,
+        "w": 252,
+        "h": 210,
+        "direction": "front",
+        "action": "strike",
+        "key": 1,
+        "source": "1-Earth-fronts.png",
+        "sourceBox": [
+          529,
+          633,
+          830,
+          843
+        ],
+        "sourceCrop": [
+          556,
+          633,
+          808,
+          843
+        ],
+        "anchorX": 120,
+        "anchorY": 202,
+        "height": 224
+      },
+      {
+        "x": 1531,
+        "y": 258,
+        "w": 282,
+        "h": 191,
+        "direction": "front",
+        "action": "strike",
+        "key": 2,
+        "source": "1-Earth-fronts.png",
+        "sourceBox": [
+          830,
+          633,
+          1137,
+          843
+        ],
+        "sourceCrop": [
+          830,
+          652,
+          1112,
+          843
+        ],
+        "anchorX": 143,
+        "anchorY": 183,
+        "height": 224
+      },
+      {
+        "x": 4,
+        "y": 476,
+        "w": 306,
+        "h": 210,
+        "direction": "front",
+        "action": "strike",
+        "key": 3,
+        "source": "1-Earth-fronts.png",
+        "sourceBox": [
+          1137,
+          633,
+          1448,
+          843
+        ],
+        "sourceCrop": [
+          1141,
+          633,
+          1447,
+          843
+        ],
+        "anchorX": 140,
+        "anchorY": 202,
+        "height": 224
+      },
+      {
+        "x": 318,
+        "y": 476,
+        "w": 231,
+        "h": 229,
+        "direction": "front",
+        "action": "throw",
+        "key": 0,
+        "source": "1-Earth-fronts.png",
+        "sourceBox": [
+          240,
+          843,
+          529,
+          1086
+        ],
+        "sourceCrop": [
+          267,
+          843,
+          498,
+          1072
+        ],
+        "anchorX": 112,
+        "anchorY": 217,
+        "height": 224
+      },
+      {
+        "x": 557,
+        "y": 476,
+        "w": 234,
+        "h": 229,
+        "direction": "front",
+        "action": "throw",
+        "key": 1,
+        "source": "1-Earth-fronts.png",
+        "sourceBox": [
+          529,
+          843,
+          830,
+          1086
+        ],
+        "sourceCrop": [
+          565,
+          843,
+          799,
+          1072
+        ],
+        "anchorX": 111,
+        "anchorY": 217,
+        "height": 224
+      },
+      {
+        "x": 799,
+        "y": 476,
+        "w": 237,
+        "h": 229,
+        "direction": "front",
+        "action": "throw",
+        "key": 2,
+        "source": "1-Earth-fronts.png",
+        "sourceBox": [
+          830,
+          843,
+          1137,
+          1086
+        ],
+        "sourceCrop": [
+          863,
+          843,
+          1100,
+          1072
+        ],
+        "anchorX": 110,
+        "anchorY": 217,
+        "height": 224
+      },
+      {
+        "x": 1044,
+        "y": 476,
+        "w": 243,
+        "h": 243,
+        "direction": "front",
+        "action": "throw",
+        "key": 3,
+        "source": "1-Earth-fronts.png",
+        "sourceBox": [
+          1137,
+          843,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1169,
+          843,
+          1412,
+          1086
+        ],
+        "anchorX": 112,
+        "anchorY": 217,
+        "height": 224
+      },
+      {
+        "x": 1295,
+        "y": 476,
+        "w": 239,
+        "h": 234,
+        "direction": "side",
+        "action": "stand",
+        "key": 0,
+        "source": "9-Earth-sides.png",
+        "sourceBox": [
+          239,
+          0,
+          507,
+          246
+        ],
+        "sourceCrop": [
+          254,
+          8,
+          493,
+          242
+        ],
+        "anchorX": 122,
+        "anchorY": 224,
+        "height": 224
+      },
+      {
+        "x": 1542,
+        "y": 476,
+        "w": 234,
+        "h": 236,
+        "direction": "side",
+        "action": "stand",
+        "key": 1,
+        "source": "9-Earth-sides.png",
+        "sourceBox": [
+          507,
+          0,
+          811,
+          246
+        ],
+        "sourceCrop": [
+          549,
+          6,
+          783,
+          242
+        ],
+        "anchorX": 114,
+        "anchorY": 226,
+        "height": 224
+      },
+      {
+        "x": 1784,
+        "y": 476,
+        "w": 233,
+        "h": 235,
+        "direction": "side",
+        "action": "stand",
+        "key": 2,
+        "source": "9-Earth-sides.png",
+        "sourceBox": [
+          811,
+          0,
+          1085,
+          246
+        ],
+        "sourceCrop": [
+          843,
+          7,
+          1076,
+          242
+        ],
+        "anchorX": 103,
+        "anchorY": 225,
+        "height": 224
+      },
+      {
+        "x": 4,
+        "y": 727,
+        "w": 239,
+        "h": 232,
+        "direction": "side",
+        "action": "stand",
+        "key": 3,
+        "source": "9-Earth-sides.png",
+        "sourceBox": [
+          1085,
+          0,
+          1448,
+          246
+        ],
+        "sourceCrop": [
+          1123,
+          10,
+          1362,
+          242
+        ],
+        "anchorX": 103,
+        "anchorY": 222,
+        "height": 224
+      },
+      {
+        "x": 251,
+        "y": 727,
+        "w": 309,
+        "h": 167,
+        "direction": "side",
+        "action": "run",
+        "key": 0,
+        "source": "9-Earth-sides.png",
+        "sourceBox": [
+          240,
+          246,
+          563,
+          430
+        ],
+        "sourceCrop": [
+          252,
+          259,
+          561,
+          426
+        ],
+        "anchorX": 149,
+        "anchorY": 149,
+        "height": 224
+      },
+      {
+        "x": 568,
+        "y": 727,
+        "w": 231,
+        "h": 163,
+        "direction": "side",
+        "action": "run",
+        "key": 1,
+        "source": "9-Earth-sides.png",
+        "sourceBox": [
+          563,
+          246,
+          812,
+          430
+        ],
+        "sourceCrop": [
+          565,
+          260,
+          796,
+          423
+        ],
+        "anchorX": 117,
+        "anchorY": 148,
+        "height": 224
+      },
+      {
+        "x": 807,
+        "y": 727,
+        "w": 301,
+        "h": 162,
+        "direction": "side",
+        "action": "run",
+        "key": 2,
+        "source": "9-Earth-sides.png",
+        "sourceBox": [
+          820,
+          246,
+          1138,
+          430
+        ],
+        "sourceCrop": [
+          820,
+          263,
+          1121,
+          425
+        ],
+        "anchorX": 160,
+        "anchorY": 145,
+        "height": 224
+      },
+      {
+        "x": 1116,
+        "y": 727,
+        "w": 229,
+        "h": 159,
+        "direction": "side",
+        "action": "run",
+        "key": 3,
+        "source": "9-Earth-sides.png",
+        "sourceBox": [
+          1138,
+          246,
+          1448,
+          430
+        ],
+        "sourceCrop": [
+          1157,
+          265,
+          1386,
+          424
+        ],
+        "anchorX": 109,
+        "anchorY": 143,
+        "height": 224
+      },
+      {
+        "x": 1353,
+        "y": 727,
+        "w": 229,
+        "h": 224,
+        "direction": "side",
+        "action": "damaged",
+        "key": 0,
+        "source": "9-Earth-sides.png",
+        "sourceBox": [
+          239,
+          430,
+          507,
+          656
+        ],
+        "sourceCrop": [
+          268,
+          431,
+          497,
+          655
+        ],
+        "anchorX": 108,
+        "anchorY": 215,
+        "height": 224
+      },
+      {
+        "x": 1590,
+        "y": 727,
+        "w": 240,
+        "h": 216,
+        "direction": "side",
+        "action": "damaged",
+        "key": 1,
+        "source": "9-Earth-sides.png",
+        "sourceBox": [
+          507,
+          430,
+          811,
+          656
+        ],
+        "sourceCrop": [
+          548,
+          440,
+          788,
+          656
+        ],
+        "anchorX": 115,
+        "anchorY": 206,
+        "height": 224
+      },
+      {
+        "x": 4,
+        "y": 967,
+        "w": 236,
+        "h": 185,
+        "direction": "side",
+        "action": "damaged",
+        "key": 2,
+        "source": "9-Earth-sides.png",
+        "sourceBox": [
+          811,
+          430,
+          1085,
+          656
+        ],
+        "sourceCrop": [
+          838,
+          471,
+          1074,
+          656
+        ],
+        "anchorX": 108,
+        "anchorY": 175,
+        "height": 224
+      },
+      {
+        "x": 248,
+        "y": 967,
+        "w": 233,
+        "h": 213,
+        "direction": "side",
+        "action": "damaged",
+        "key": 3,
+        "source": "9-Earth-sides.png",
+        "sourceBox": [
+          1085,
+          430,
+          1448,
+          656
+        ],
+        "sourceCrop": [
+          1133,
+          443,
+          1366,
+          656
+        ],
+        "anchorX": 93,
+        "anchorY": 203,
+        "height": 224
+      },
+      {
+        "x": 489,
+        "y": 967,
+        "w": 241,
+        "h": 195,
+        "direction": "side",
+        "action": "strike",
+        "key": 0,
+        "source": "9-Earth-sides.png",
+        "sourceBox": [
+          239,
+          656,
+          498,
+          869
+        ],
+        "sourceCrop": [
+          239,
+          663,
+          480,
+          858
+        ],
+        "anchorX": 137,
+        "anchorY": 188,
+        "height": 224
+      },
+      {
+        "x": 738,
+        "y": 967,
+        "w": 245,
+        "h": 194,
+        "direction": "side",
+        "action": "strike",
+        "key": 1,
+        "source": "9-Earth-sides.png",
+        "sourceBox": [
+          498,
+          656,
+          757,
+          869
+        ],
+        "sourceCrop": [
+          502,
+          664,
+          747,
+          858
+        ],
+        "anchorX": 161,
+        "anchorY": 187,
+        "height": 224
+      },
+      {
+        "x": 991,
+        "y": 967,
+        "w": 305,
+        "h": 208,
+        "direction": "side",
+        "action": "strike",
+        "key": 2,
+        "source": "9-Earth-sides.png",
+        "sourceBox": [
+          757,
+          656,
+          1077,
+          869
+        ],
+        "sourceCrop": [
+          761,
+          656,
+          1066,
+          864
+        ],
+        "anchorX": 185,
+        "anchorY": 195,
+        "height": 224
+      },
+      {
+        "x": 1304,
+        "y": 967,
+        "w": 335,
+        "h": 175,
+        "direction": "side",
+        "action": "strike",
+        "key": 3,
+        "source": "9-Earth-sides.png",
+        "sourceBox": [
+          1077,
+          656,
+          1448,
+          869
+        ],
+        "sourceCrop": [
+          1083,
+          687,
+          1418,
+          862
+        ],
+        "anchorX": 143,
+        "anchorY": 164,
+        "height": 224
+      },
+      {
+        "x": 1647,
+        "y": 967,
+        "w": 224,
+        "h": 209,
+        "direction": "side",
+        "action": "throw",
+        "key": 0,
+        "source": "9-Earth-sides.png",
+        "sourceBox": [
+          239,
+          869,
+          487,
+          1086
+        ],
+        "sourceCrop": [
+          253,
+          869,
+          477,
+          1078
+        ],
+        "anchorX": 110,
+        "anchorY": 198,
+        "height": 224
+      },
+      {
+        "x": 4,
+        "y": 1188,
+        "w": 251,
+        "h": 206,
+        "direction": "side",
+        "action": "throw",
+        "key": 1,
+        "source": "9-Earth-sides.png",
+        "sourceBox": [
+          487,
+          869,
+          747,
+          1086
+        ],
+        "sourceCrop": [
+          496,
+          872,
+          747,
+          1078
+        ],
+        "anchorX": 128,
+        "anchorY": 195,
+        "height": 224
+      },
+      {
+        "x": 263,
+        "y": 1188,
+        "w": 286,
+        "h": 201,
+        "direction": "side",
+        "action": "throw",
+        "key": 2,
+        "source": "9-Earth-sides.png",
+        "sourceBox": [
+          749,
+          869,
+          1035,
+          1086
+        ],
+        "sourceCrop": [
+          749,
+          885,
+          1035,
+          1086
+        ],
+        "anchorX": 126,
+        "anchorY": 182,
+        "height": 224
+      },
+      {
+        "x": 557,
+        "y": 1188,
+        "w": 404,
+        "h": 193,
+        "direction": "side",
+        "action": "throw",
+        "key": 3,
+        "source": "9-Earth-sides.png",
+        "sourceBox": [
+          1031,
+          869,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1031,
+          885,
+          1435,
+          1078
+        ],
+        "anchorX": 120,
+        "anchorY": 182,
+        "height": 224
+      },
+      {
+        "x": 969,
+        "y": 1188,
+        "w": 233,
+        "h": 226,
+        "direction": "back",
+        "action": "stand",
+        "key": 0,
+        "source": "3-Earth-backs.png",
+        "sourceBox": [
+          239,
+          0,
+          508,
+          235
+        ],
+        "sourceCrop": [
+          239,
+          0,
+          472,
+          226
+        ],
+        "anchorX": 123,
+        "anchorY": 217,
+        "height": 210
+      },
+      {
+        "x": 1210,
+        "y": 1188,
+        "w": 231,
+        "h": 227,
+        "direction": "back",
+        "action": "stand",
+        "key": 1,
+        "source": "3-Earth-backs.png",
+        "sourceBox": [
+          508,
+          0,
+          801,
+          235
+        ],
+        "sourceCrop": [
+          535,
+          1,
+          766,
+          228
+        ],
+        "anchorX": 124,
+        "anchorY": 216,
+        "height": 210
+      },
+      {
+        "x": 1449,
+        "y": 1188,
+        "w": 229,
+        "h": 222,
+        "direction": "back",
+        "action": "stand",
+        "key": 2,
+        "source": "3-Earth-backs.png",
+        "sourceBox": [
+          801,
+          0,
+          1098,
+          235
+        ],
+        "sourceCrop": [
+          833,
+          4,
+          1062,
+          226
+        ],
+        "anchorX": 120,
+        "anchorY": 213,
+        "height": 210
+      },
+      {
+        "x": 1686,
+        "y": 1188,
+        "w": 228,
+        "h": 226,
+        "direction": "back",
+        "action": "stand",
+        "key": 3,
+        "source": "3-Earth-backs.png",
+        "sourceBox": [
+          1098,
+          0,
+          1448,
+          235
+        ],
+        "sourceCrop": [
+          1128,
+          0,
+          1356,
+          226
+        ],
+        "anchorX": 120,
+        "anchorY": 217,
+        "height": 210
+      },
+      {
+        "x": 4,
+        "y": 1423,
+        "w": 256,
+        "h": 175,
+        "direction": "back",
+        "action": "run",
+        "key": 0,
+        "source": "3-Earth-backs.png",
+        "sourceBox": [
+          239,
+          235,
+          508,
+          416
+        ],
+        "sourceCrop": [
+          248,
+          241,
+          504,
+          416
+        ],
+        "anchorX": 114,
+        "anchorY": 162,
+        "height": 210
+      },
+      {
+        "x": 268,
+        "y": 1423,
+        "w": 248,
+        "h": 181,
+        "direction": "back",
+        "action": "run",
+        "key": 1,
+        "source": "3-Earth-backs.png",
+        "sourceBox": [
+          508,
+          235,
+          801,
+          416
+        ],
+        "sourceCrop": [
+          546,
+          235,
+          794,
+          416
+        ],
+        "anchorX": 113,
+        "anchorY": 168,
+        "height": 210
+      },
+      {
+        "x": 524,
+        "y": 1423,
+        "w": 257,
+        "h": 170,
+        "direction": "back",
+        "action": "run",
+        "key": 2,
+        "source": "3-Earth-backs.png",
+        "sourceBox": [
+          801,
+          235,
+          1098,
+          416
+        ],
+        "sourceCrop": [
+          841,
+          245,
+          1098,
+          415
+        ],
+        "anchorX": 112,
+        "anchorY": 158,
+        "height": 210
+      },
+      {
+        "x": 789,
+        "y": 1423,
+        "w": 303,
+        "h": 170,
+        "direction": "back",
+        "action": "run",
+        "key": 3,
+        "source": "3-Earth-backs.png",
+        "sourceBox": [
+          1098,
+          235,
+          1448,
+          416
+        ],
+        "sourceCrop": [
+          1098,
+          246,
+          1401,
+          416
+        ],
+        "anchorX": 150,
+        "anchorY": 157,
+        "height": 210
+      },
+      {
+        "x": 1100,
+        "y": 1423,
+        "w": 233,
+        "h": 201,
+        "direction": "back",
+        "action": "damaged",
+        "key": 0,
+        "source": "3-Earth-backs.png",
+        "sourceBox": [
+          239,
+          416,
+          508,
+          621
+        ],
+        "sourceCrop": [
+          242,
+          416,
+          475,
+          617
+        ],
+        "anchorX": 120,
+        "anchorY": 195,
+        "height": 210
+      },
+      {
+        "x": 1341,
+        "y": 1423,
+        "w": 243,
+        "h": 205,
+        "direction": "back",
+        "action": "damaged",
+        "key": 1,
+        "source": "3-Earth-backs.png",
+        "sourceBox": [
+          508,
+          416,
+          801,
+          621
+        ],
+        "sourceCrop": [
+          529,
+          416,
+          772,
+          621
+        ],
+        "anchorX": 130,
+        "anchorY": 195,
+        "height": 210
+      },
+      {
+        "x": 1592,
+        "y": 1423,
+        "w": 253,
+        "h": 168,
+        "direction": "back",
+        "action": "damaged",
+        "key": 2,
+        "source": "3-Earth-backs.png",
+        "sourceBox": [
+          801,
+          416,
+          1098,
+          621
+        ],
+        "sourceCrop": [
+          831,
+          450,
+          1084,
+          618
+        ],
+        "anchorX": 122,
+        "anchorY": 161,
+        "height": 210
+      },
+      {
+        "x": 4,
+        "y": 1636,
+        "w": 235,
+        "h": 202,
+        "direction": "back",
+        "action": "damaged",
+        "key": 3,
+        "source": "3-Earth-backs.png",
+        "sourceBox": [
+          1098,
+          416,
+          1448,
+          621
+        ],
+        "sourceCrop": [
+          1134,
+          416,
+          1369,
+          618
+        ],
+        "anchorX": 114,
+        "anchorY": 195,
+        "height": 210
+      },
+      {
+        "x": 247,
+        "y": 1636,
+        "w": 230,
+        "h": 192,
+        "direction": "back",
+        "action": "strike",
+        "key": 0,
+        "source": "3-Earth-backs.png",
+        "sourceBox": [
+          239,
+          621,
+          507,
+          820
+        ],
+        "sourceCrop": [
+          239,
+          624,
+          469,
+          816
+        ],
+        "anchorX": 123,
+        "anchorY": 181,
+        "height": 210
+      },
+      {
+        "x": 485,
+        "y": 1636,
+        "w": 220,
+        "h": 199,
+        "direction": "back",
+        "action": "strike",
+        "key": 1,
+        "source": "3-Earth-backs.png",
+        "sourceBox": [
+          507,
+          621,
+          760,
+          820
+        ],
+        "sourceCrop": [
+          525,
+          621,
+          745,
+          820
+        ],
+        "anchorX": 134,
+        "anchorY": 184,
+        "height": 210
+      },
+      {
+        "x": 713,
+        "y": 1636,
+        "w": 315,
+        "h": 188,
+        "direction": "back",
+        "action": "strike",
+        "key": 2,
+        "source": "3-Earth-backs.png",
+        "sourceBox": [
+          760,
+          621,
+          1092,
+          811
+        ],
+        "sourceCrop": [
+          765,
+          623,
+          1080,
+          811
+        ],
+        "anchorX": 188,
+        "anchorY": 182,
+        "height": 210
+      },
+      {
+        "x": 1036,
+        "y": 1636,
+        "w": 344,
+        "h": 178,
+        "direction": "back",
+        "action": "strike",
+        "key": 3,
+        "source": "3-Earth-backs.png",
+        "sourceBox": [
+          1092,
+          621,
+          1448,
+          820
+        ],
+        "sourceCrop": [
+          1095,
+          642,
+          1439,
+          820
+        ],
+        "anchorX": 153,
+        "anchorY": 163,
+        "height": 210
+      },
+      {
+        "x": 1388,
+        "y": 1636,
+        "w": 248,
+        "h": 213,
+        "direction": "back",
+        "action": "throw",
+        "key": 0,
+        "source": "3-Earth-backs.png",
+        "sourceBox": [
+          239,
+          820,
+          508,
+          1086
+        ],
+        "sourceCrop": [
+          242,
+          852,
+          490,
+          1065
+        ],
+        "anchorX": 120,
+        "anchorY": 205,
+        "height": 210
+      },
+      {
+        "x": 1644,
+        "y": 1636,
+        "w": 216,
+        "h": 246,
+        "direction": "back",
+        "action": "throw",
+        "key": 1,
+        "source": "3-Earth-backs.png",
+        "sourceBox": [
+          508,
+          820,
+          801,
+          1086
+        ],
+        "sourceCrop": [
+          540,
+          820,
+          756,
+          1066
+        ],
+        "anchorX": 119,
+        "anchorY": 237,
+        "height": 210
+      },
+      {
+        "x": 4,
+        "y": 1890,
+        "w": 250,
+        "h": 255,
+        "direction": "back",
+        "action": "throw",
+        "key": 2,
+        "source": "3-Earth-backs.png",
+        "sourceBox": [
+          801,
+          811,
+          1098,
+          1086
+        ],
+        "sourceCrop": [
+          815,
+          811,
+          1065,
+          1066
+        ],
+        "anchorX": 138,
+        "anchorY": 246,
+        "height": 210
+      },
+      {
+        "x": 262,
+        "y": 1890,
+        "w": 265,
+        "h": 241,
+        "direction": "back",
+        "action": "throw",
+        "key": 3,
+        "source": "3-Earth-backs.png",
+        "sourceBox": [
+          1098,
+          820,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1112,
+          825,
+          1377,
+          1066
+        ],
+        "anchorX": 136,
+        "anchorY": 232,
+        "height": 210
+      },
+      {
+        "x": 535,
+        "y": 1890,
+        "w": 201,
+        "h": 209,
+        "direction": "front",
+        "action": "victory",
+        "key": 0,
+        "source": "6-Earth-victory.png",
+        "sourceBox": [
+          0,
+          0,
+          1254,
+          1254
+        ],
+        "anchorX": 101.41236930710615,
+        "anchorY": 200.19989367357792,
+        "height": 200
+      }
+    ]
+  },
+  "sources": [
+    {
+      "file": "1-Earth-fronts.png",
+      "sha256": "8d332cc1d7eb84dfb993f75224130c36be9f5500469316d2b9e9695adabf06ec"
+    },
+    {
+      "file": "9-Earth-sides.png",
+      "sha256": "73c402e0a5d5ad16e954337b894df7ff0bf6373dee62074a35b9dcf3696b8266"
+    },
+    {
+      "file": "3-Earth-backs.png",
+      "sha256": "993792e15e672ec59ba2269e202aace01f2ab01f42bbe98d28288bbadc0d9e33"
+    },
+    {
+      "file": "6-Earth-victory.png",
+      "sha256": "fb1228d5638fd2b31b0a039090bcad6c7e088bc85d2cb2fcec9e479a50303b6a"
+    }
+  ]
+}

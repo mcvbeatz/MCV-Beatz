@@ -45,8 +45,8 @@ test("grounded strides and airborne travel both animate in every direction", asy
     return { grounded, flying };
   });
   expect(result.grounded).toBe(45);
-  // Wind's sideways glide intentionally holds its arms steady.
-  expect(result.flying).toBe(29);
+  // The approved Air sheet now has a four-frame side glide too.
+  expect(result.flying).toBe(30);
 });
 
 test("an unavailable sprite atlas leaves combat playable with the procedural avatar", async ({
@@ -87,25 +87,25 @@ test("all six concepts have populated, distinct turnaround previews", async ({
   ).toBe(true);
   for (const element of origins) {
     await page.locator(`[data-element="${element}"]`).click();
-    await expect(page.locator("#character-views canvas")).toHaveCount(3);
-    const images = await page
-      .locator("#character-views canvas")
-      .evaluateAll((canvases) =>
-        canvases.map((c) => {
-          const data = c
-            .getContext("2d")
-            .getImageData(0, 0, c.width, c.height).data;
-          return {
-            image: c.toDataURL(),
-            pixels: data.filter((v, i) => i % 4 === 3 && v > 20).length,
-          };
-        }),
-      );
+    await expect(page.locator(`.setup-champion canvas[data-character="${element}"]`)).toBeVisible();
+    // Battle Setup now has one large champion instead of the retired turnaround
+    // strip. Exercise the same production portrait renderer in all three views.
+    const images = await page.evaluate(async element => {
+      const {paintPortraits, portraitMarkup}=await import('/src/characters.js');
+      const host=document.createElement('div');
+      host.innerHTML=[0,1,2].map(view=>portraitMarkup(element,view)).join('');
+      paintPortraits(host);
+      return [...host.children].map(c=>({
+        image:c.toDataURL(),
+        pixels:c.getContext('2d').getImageData(0,0,c.width,c.height).data.filter((v,i)=>i%4===3&&v>20).length,
+      }));
+    },element);
     expect(new Set(images.map((i) => i.image)).size).toBe(3);
     for (const i of images) expect(i.pixels).toBeGreaterThan(350);
   }
   await page.evaluate(() => __app.chooseMode("fused"));
-  await expect(page.locator("#character-views")).toBeVisible();
+  await expect(page.locator("#begin-btn")).toBeDisabled();
+  await expect(page.locator("#element-grid [data-element]")).toHaveCount(0);
 });
 
 test("every elemental draws four directions and distinct attack frames without mutating combat", async ({

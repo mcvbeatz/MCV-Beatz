@@ -95,8 +95,8 @@ export class AccountService {
     if (error) throw error;
     this.recovery = false;
   }
-  async signOut() {
-    const { error } = await this.require().auth.signOut();
+  async signOut(options) {
+    const { error } = await this.require().auth.signOut(options);
     if (error) throw error;
   }
   async deleteAccount() {

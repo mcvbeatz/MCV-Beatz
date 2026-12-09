@@ -1,0 +1,1544 @@
+{
+  "fire": {
+    "height": 200,
+    "frames": [
+      {
+        "x": 4,
+        "y": 4,
+        "w": 152,
+        "h": 200,
+        "direction": "front",
+        "action": "stand",
+        "key": 0,
+        "source": "16-Fire-fronts.png",
+        "sourceBox": [
+          178,
+          0,
+          475,
+          207
+        ],
+        "sourceCrop": [
+          217,
+          5,
+          369,
+          205
+        ],
+        "anchorX": 83,
+        "anchorY": 192,
+        "height": 191
+      },
+      {
+        "x": 164,
+        "y": 4,
+        "w": 182,
+        "h": 195,
+        "direction": "front",
+        "action": "stand",
+        "key": 1,
+        "source": "16-Fire-fronts.png",
+        "sourceBox": [
+          475,
+          0,
+          782,
+          207
+        ],
+        "sourceCrop": [
+          500,
+          7,
+          682,
+          202
+        ],
+        "anchorX": 105,
+        "anchorY": 190,
+        "height": 191
+      },
+      {
+        "x": 354,
+        "y": 4,
+        "w": 180,
+        "h": 189,
+        "direction": "front",
+        "action": "stand",
+        "key": 2,
+        "source": "16-Fire-fronts.png",
+        "sourceBox": [
+          782,
+          0,
+          1086,
+          207
+        ],
+        "sourceCrop": [
+          802,
+          13,
+          982,
+          202
+        ],
+        "anchorX": 107,
+        "anchorY": 184,
+        "height": 191
+      },
+      {
+        "x": 542,
+        "y": 4,
+        "w": 186,
+        "h": 190,
+        "direction": "front",
+        "action": "stand",
+        "key": 3,
+        "source": "16-Fire-fronts.png",
+        "sourceBox": [
+          1086,
+          0,
+          1448,
+          207
+        ],
+        "sourceCrop": [
+          1101,
+          10,
+          1287,
+          200
+        ],
+        "anchorX": 112,
+        "anchorY": 187,
+        "height": 191
+      },
+      {
+        "x": 736,
+        "y": 4,
+        "w": 142,
+        "h": 185,
+        "direction": "front",
+        "action": "run",
+        "key": 0,
+        "source": "16-Fire-fronts.png",
+        "sourceBox": [
+          178,
+          207,
+          475,
+          408
+        ],
+        "sourceCrop": [
+          226,
+          213,
+          368,
+          398
+        ],
+        "anchorX": 74,
+        "anchorY": 179,
+        "height": 191
+      },
+      {
+        "x": 886,
+        "y": 4,
+        "w": 156,
+        "h": 165,
+        "direction": "front",
+        "action": "run",
+        "key": 1,
+        "source": "16-Fire-fronts.png",
+        "sourceBox": [
+          475,
+          207,
+          782,
+          408
+        ],
+        "sourceCrop": [
+          523,
+          215,
+          679,
+          380
+        ],
+        "anchorX": 82,
+        "anchorY": 177,
+        "height": 191
+      },
+      {
+        "x": 1050,
+        "y": 4,
+        "w": 152,
+        "h": 180,
+        "direction": "front",
+        "action": "run",
+        "key": 2,
+        "source": "16-Fire-fronts.png",
+        "sourceBox": [
+          782,
+          207,
+          1086,
+          408
+        ],
+        "sourceCrop": [
+          838,
+          217,
+          990,
+          397
+        ],
+        "anchorX": 71,
+        "anchorY": 175,
+        "height": 191
+      },
+      {
+        "x": 1210,
+        "y": 4,
+        "w": 154,
+        "h": 165,
+        "direction": "front",
+        "action": "run",
+        "key": 3,
+        "source": "16-Fire-fronts.png",
+        "sourceBox": [
+          1086,
+          207,
+          1448,
+          408
+        ],
+        "sourceCrop": [
+          1137,
+          215,
+          1291,
+          380
+        ],
+        "anchorX": 76,
+        "anchorY": 177,
+        "height": 191
+      },
+      {
+        "x": 1372,
+        "y": 4,
+        "w": 168,
+        "h": 180,
+        "direction": "front",
+        "action": "damaged",
+        "key": 0,
+        "source": "16-Fire-fronts.png",
+        "sourceBox": [
+          178,
+          408,
+          475,
+          610
+        ],
+        "sourceCrop": [
+          206,
+          420,
+          374,
+          600
+        ],
+        "anchorX": 94,
+        "anchorY": 174,
+        "height": 191
+      },
+      {
+        "x": 1548,
+        "y": 4,
+        "w": 203,
+        "h": 185,
+        "direction": "front",
+        "action": "damaged",
+        "key": 1,
+        "source": "16-Fire-fronts.png",
+        "sourceBox": [
+          475,
+          408,
+          782,
+          610
+        ],
+        "sourceCrop": [
+          504,
+          412,
+          707,
+          597
+        ],
+        "anchorX": 101,
+        "anchorY": 182,
+        "height": 191
+      },
+      {
+        "x": 1759,
+        "y": 4,
+        "w": 163,
+        "h": 171,
+        "direction": "front",
+        "action": "damaged",
+        "key": 2,
+        "source": "16-Fire-fronts.png",
+        "sourceBox": [
+          782,
+          408,
+          1086,
+          610
+        ],
+        "sourceCrop": [
+          821,
+          427,
+          984,
+          598
+        ],
+        "anchorX": 88,
+        "anchorY": 167,
+        "height": 191
+      },
+      {
+        "x": 4,
+        "y": 212,
+        "w": 172,
+        "h": 179,
+        "direction": "front",
+        "action": "damaged",
+        "key": 3,
+        "source": "16-Fire-fronts.png",
+        "sourceBox": [
+          1086,
+          408,
+          1448,
+          610
+        ],
+        "sourceCrop": [
+          1131,
+          419,
+          1303,
+          598
+        ],
+        "anchorX": 82,
+        "anchorY": 175,
+        "height": 191
+      },
+      {
+        "x": 184,
+        "y": 212,
+        "w": 160,
+        "h": 182,
+        "direction": "front",
+        "action": "strike",
+        "key": 0,
+        "source": "16-Fire-fronts.png",
+        "sourceBox": [
+          178,
+          610,
+          475,
+          808
+        ],
+        "sourceCrop": [
+          214,
+          613,
+          374,
+          795
+        ],
+        "anchorX": 86,
+        "anchorY": 175,
+        "height": 191
+      },
+      {
+        "x": 352,
+        "y": 212,
+        "w": 171,
+        "h": 191,
+        "direction": "front",
+        "action": "strike",
+        "key": 1,
+        "source": "16-Fire-fronts.png",
+        "sourceBox": [
+          475,
+          610,
+          782,
+          812
+        ],
+        "sourceCrop": [
+          517,
+          613,
+          688,
+          804
+        ],
+        "anchorX": 88,
+        "anchorY": 175,
+        "height": 191
+      },
+      {
+        "x": 531,
+        "y": 212,
+        "w": 202,
+        "h": 195,
+        "direction": "front",
+        "action": "strike",
+        "key": 2,
+        "source": "16-Fire-fronts.png",
+        "sourceBox": [
+          782,
+          610,
+          1086,
+          812
+        ],
+        "sourceCrop": [
+          813,
+          615,
+          1015,
+          810
+        ],
+        "anchorX": 96,
+        "anchorY": 173,
+        "height": 191
+      },
+      {
+        "x": 741,
+        "y": 212,
+        "w": 197,
+        "h": 196,
+        "direction": "front",
+        "action": "strike",
+        "key": 3,
+        "source": "16-Fire-fronts.png",
+        "sourceBox": [
+          1086,
+          610,
+          1448,
+          812
+        ],
+        "sourceCrop": [
+          1139,
+          614,
+          1336,
+          810
+        ],
+        "anchorX": 74,
+        "anchorY": 174,
+        "height": 191
+      },
+      {
+        "x": 946,
+        "y": 212,
+        "w": 188,
+        "h": 199,
+        "direction": "front",
+        "action": "throw",
+        "key": 0,
+        "source": "16-Fire-fronts.png",
+        "sourceBox": [
+          178,
+          808,
+          475,
+          1086
+        ],
+        "sourceCrop": [
+          216,
+          808,
+          404,
+          1007
+        ],
+        "anchorX": 84,
+        "anchorY": 193,
+        "height": 191
+      },
+      {
+        "x": 1142,
+        "y": 212,
+        "w": 202,
+        "h": 185,
+        "direction": "front",
+        "action": "throw",
+        "key": 1,
+        "source": "16-Fire-fronts.png",
+        "sourceBox": [
+          475,
+          812,
+          782,
+          1086
+        ],
+        "sourceCrop": [
+          512,
+          821,
+          714,
+          1006
+        ],
+        "anchorX": 93,
+        "anchorY": 180,
+        "height": 191
+      },
+      {
+        "x": 1352,
+        "y": 212,
+        "w": 162,
+        "h": 240,
+        "direction": "front",
+        "action": "throw",
+        "key": 2,
+        "source": "16-Fire-fronts.png",
+        "sourceBox": [
+          782,
+          812,
+          1086,
+          1086
+        ],
+        "sourceCrop": [
+          828,
+          822,
+          990,
+          1062
+        ],
+        "anchorX": 81,
+        "anchorY": 179,
+        "height": 191
+      },
+      {
+        "x": 1522,
+        "y": 212,
+        "w": 169,
+        "h": 255,
+        "direction": "front",
+        "action": "throw",
+        "key": 3,
+        "source": "16-Fire-fronts.png",
+        "sourceBox": [
+          1086,
+          812,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1150,
+          821,
+          1319,
+          1076
+        ],
+        "anchorX": 63,
+        "anchorY": 180,
+        "height": 191
+      },
+      {
+        "x": 1699,
+        "y": 212,
+        "w": 182,
+        "h": 198,
+        "direction": "side",
+        "action": "stand",
+        "key": 0,
+        "source": "14-Fire-sides.png",
+        "sourceBox": [
+          174,
+          0,
+          468,
+          211
+        ],
+        "sourceCrop": [
+          179,
+          4,
+          361,
+          202
+        ],
+        "anchorX": 99,
+        "anchorY": 193,
+        "height": 191
+      },
+      {
+        "x": 4,
+        "y": 475,
+        "w": 194,
+        "h": 195,
+        "direction": "side",
+        "action": "stand",
+        "key": 1,
+        "source": "14-Fire-sides.png",
+        "sourceBox": [
+          468,
+          0,
+          763,
+          211
+        ],
+        "sourceCrop": [
+          474,
+          7,
+          668,
+          202
+        ],
+        "anchorX": 110,
+        "anchorY": 190,
+        "height": 191
+      },
+      {
+        "x": 206,
+        "y": 475,
+        "w": 208,
+        "h": 187,
+        "direction": "side",
+        "action": "stand",
+        "key": 2,
+        "source": "14-Fire-sides.png",
+        "sourceBox": [
+          763,
+          0,
+          1074,
+          211
+        ],
+        "sourceCrop": [
+          773,
+          15,
+          981,
+          202
+        ],
+        "anchorX": 110,
+        "anchorY": 182,
+        "height": 191
+      },
+      {
+        "x": 422,
+        "y": 475,
+        "w": 210,
+        "h": 194,
+        "direction": "side",
+        "action": "stand",
+        "key": 3,
+        "source": "14-Fire-sides.png",
+        "sourceBox": [
+          1074,
+          0,
+          1448,
+          211
+        ],
+        "sourceCrop": [
+          1090,
+          9,
+          1300,
+          203
+        ],
+        "anchorX": 110,
+        "anchorY": 188,
+        "height": 191
+      },
+      {
+        "x": 640,
+        "y": 475,
+        "w": 195,
+        "h": 179,
+        "direction": "side",
+        "action": "run",
+        "key": 0,
+        "source": "14-Fire-sides.png",
+        "sourceBox": [
+          174,
+          211,
+          468,
+          397
+        ],
+        "sourceCrop": [
+          203,
+          211,
+          398,
+          390
+        ],
+        "anchorX": 75,
+        "anchorY": 173,
+        "height": 191
+      },
+      {
+        "x": 843,
+        "y": 475,
+        "w": 213,
+        "h": 176,
+        "direction": "side",
+        "action": "run",
+        "key": 1,
+        "source": "14-Fire-sides.png",
+        "sourceBox": [
+          468,
+          211,
+          763,
+          397
+        ],
+        "sourceCrop": [
+          492,
+          212,
+          705,
+          388
+        ],
+        "anchorX": 92,
+        "anchorY": 172,
+        "height": 191
+      },
+      {
+        "x": 1064,
+        "y": 475,
+        "w": 217,
+        "h": 165,
+        "direction": "side",
+        "action": "run",
+        "key": 2,
+        "source": "14-Fire-sides.png",
+        "sourceBox": [
+          763,
+          211,
+          1074,
+          397
+        ],
+        "sourceCrop": [
+          795,
+          216,
+          1012,
+          381
+        ],
+        "anchorX": 88,
+        "anchorY": 168,
+        "height": 191
+      },
+      {
+        "x": 1289,
+        "y": 475,
+        "w": 222,
+        "h": 168,
+        "direction": "side",
+        "action": "run",
+        "key": 3,
+        "source": "14-Fire-sides.png",
+        "sourceBox": [
+          1074,
+          211,
+          1448,
+          397
+        ],
+        "sourceCrop": [
+          1103,
+          220,
+          1325,
+          388
+        ],
+        "anchorX": 97,
+        "anchorY": 164,
+        "height": 191
+      },
+      {
+        "x": 1519,
+        "y": 475,
+        "w": 191,
+        "h": 185,
+        "direction": "side",
+        "action": "damaged",
+        "key": 0,
+        "source": "14-Fire-sides.png",
+        "sourceBox": [
+          174,
+          397,
+          468,
+          589
+        ],
+        "sourceCrop": [
+          191,
+          399,
+          382,
+          584
+        ],
+        "anchorX": 87,
+        "anchorY": 177,
+        "height": 191
+      },
+      {
+        "x": 1718,
+        "y": 475,
+        "w": 200,
+        "h": 180,
+        "direction": "side",
+        "action": "damaged",
+        "key": 1,
+        "source": "14-Fire-sides.png",
+        "sourceBox": [
+          468,
+          397,
+          763,
+          589
+        ],
+        "sourceCrop": [
+          482,
+          400,
+          682,
+          580
+        ],
+        "anchorX": 102,
+        "anchorY": 176,
+        "height": 191
+      },
+      {
+        "x": 4,
+        "y": 678,
+        "w": 198,
+        "h": 163,
+        "direction": "side",
+        "action": "damaged",
+        "key": 2,
+        "source": "14-Fire-sides.png",
+        "sourceBox": [
+          763,
+          397,
+          1074,
+          589
+        ],
+        "sourceCrop": [
+          782,
+          419,
+          980,
+          582
+        ],
+        "anchorX": 101,
+        "anchorY": 157,
+        "height": 191
+      },
+      {
+        "x": 210,
+        "y": 678,
+        "w": 198,
+        "h": 165,
+        "direction": "side",
+        "action": "damaged",
+        "key": 3,
+        "source": "14-Fire-sides.png",
+        "sourceBox": [
+          1074,
+          397,
+          1448,
+          589
+        ],
+        "sourceCrop": [
+          1087,
+          418,
+          1285,
+          583
+        ],
+        "anchorX": 113,
+        "anchorY": 158,
+        "height": 191
+      },
+      {
+        "x": 416,
+        "y": 678,
+        "w": 182,
+        "h": 177,
+        "direction": "side",
+        "action": "strike",
+        "key": 0,
+        "source": "14-Fire-sides.png",
+        "sourceBox": [
+          174,
+          589,
+          468,
+          775
+        ],
+        "sourceCrop": [
+          201,
+          593,
+          383,
+          770
+        ],
+        "anchorX": 77,
+        "anchorY": 172,
+        "height": 191
+      },
+      {
+        "x": 606,
+        "y": 678,
+        "w": 182,
+        "h": 164,
+        "direction": "side",
+        "action": "strike",
+        "key": 1,
+        "source": "14-Fire-sides.png",
+        "sourceBox": [
+          468,
+          589,
+          763,
+          775
+        ],
+        "sourceCrop": [
+          497,
+          605,
+          679,
+          769
+        ],
+        "anchorX": 87,
+        "anchorY": 160,
+        "height": 191
+      },
+      {
+        "x": 796,
+        "y": 678,
+        "w": 271,
+        "h": 170,
+        "direction": "side",
+        "action": "strike",
+        "key": 2,
+        "source": "14-Fire-sides.png",
+        "sourceBox": [
+          763,
+          589,
+          1074,
+          775
+        ],
+        "sourceCrop": [
+          783,
+          600,
+          1054,
+          770
+        ],
+        "anchorX": 100,
+        "anchorY": 165,
+        "height": 191
+      },
+      {
+        "x": 1075,
+        "y": 678,
+        "w": 229,
+        "h": 167,
+        "direction": "side",
+        "action": "strike",
+        "key": 3,
+        "source": "14-Fire-sides.png",
+        "sourceBox": [
+          1074,
+          589,
+          1448,
+          775
+        ],
+        "sourceCrop": [
+          1125,
+          603,
+          1354,
+          770
+        ],
+        "anchorX": 75,
+        "anchorY": 162,
+        "height": 191
+      },
+      {
+        "x": 1312,
+        "y": 678,
+        "w": 228,
+        "h": 177,
+        "direction": "side",
+        "action": "throw",
+        "key": 0,
+        "source": "14-Fire-sides.png",
+        "sourceBox": [
+          174,
+          775,
+          452,
+          1086
+        ],
+        "sourceCrop": [
+          174,
+          775,
+          402,
+          952
+        ],
+        "anchorX": 104,
+        "anchorY": 173,
+        "height": 191
+      },
+      {
+        "x": 1548,
+        "y": 678,
+        "w": 245,
+        "h": 166,
+        "direction": "side",
+        "action": "throw",
+        "key": 1,
+        "source": "14-Fire-sides.png",
+        "sourceBox": [
+          452,
+          775,
+          752,
+          1086
+        ],
+        "sourceCrop": [
+          459,
+          786,
+          704,
+          952
+        ],
+        "anchorX": 125,
+        "anchorY": 162,
+        "height": 191
+      },
+      {
+        "x": 4,
+        "y": 863,
+        "w": 294,
+        "h": 166,
+        "direction": "side",
+        "action": "throw",
+        "key": 2,
+        "source": "14-Fire-sides.png",
+        "sourceBox": [
+          752,
+          775,
+          1070,
+          1086
+        ],
+        "sourceCrop": [
+          752,
+          786,
+          1046,
+          952
+        ],
+        "anchorX": 131,
+        "anchorY": 162,
+        "height": 191
+      },
+      {
+        "x": 306,
+        "y": 863,
+        "w": 352,
+        "h": 165,
+        "direction": "side",
+        "action": "throw",
+        "key": 3,
+        "source": "14-Fire-sides.png",
+        "sourceBox": [
+          1070,
+          775,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1074,
+          788,
+          1426,
+          953
+        ],
+        "anchorX": 126,
+        "anchorY": 160,
+        "height": 191
+      },
+      {
+        "x": 666,
+        "y": 863,
+        "w": 146,
+        "h": 194,
+        "direction": "back",
+        "action": "stand",
+        "key": 0,
+        "source": "10-Fire-backs.png",
+        "sourceBox": [
+          190,
+          0,
+          487,
+          211
+        ],
+        "sourceCrop": [
+          210,
+          8,
+          356,
+          202
+        ],
+        "anchorX": 75,
+        "anchorY": 187,
+        "height": 191
+      },
+      {
+        "x": 820,
+        "y": 863,
+        "w": 169,
+        "h": 194,
+        "direction": "back",
+        "action": "stand",
+        "key": 1,
+        "source": "10-Fire-backs.png",
+        "sourceBox": [
+          487,
+          0,
+          796,
+          211
+        ],
+        "sourceCrop": [
+          514,
+          8,
+          683,
+          202
+        ],
+        "anchorX": 78,
+        "anchorY": 187,
+        "height": 191
+      },
+      {
+        "x": 997,
+        "y": 863,
+        "w": 190,
+        "h": 192,
+        "direction": "back",
+        "action": "stand",
+        "key": 2,
+        "source": "10-Fire-backs.png",
+        "sourceBox": [
+          796,
+          0,
+          1102,
+          211
+        ],
+        "sourceCrop": [
+          817,
+          10,
+          1007,
+          202
+        ],
+        "anchorX": 85,
+        "anchorY": 185,
+        "height": 191
+      },
+      {
+        "x": 1195,
+        "y": 863,
+        "w": 198,
+        "h": 189,
+        "direction": "back",
+        "action": "stand",
+        "key": 3,
+        "source": "10-Fire-backs.png",
+        "sourceBox": [
+          1102,
+          0,
+          1448,
+          211
+        ],
+        "sourceCrop": [
+          1120,
+          13,
+          1318,
+          202
+        ],
+        "anchorX": 92,
+        "anchorY": 182,
+        "height": 191
+      },
+      {
+        "x": 1401,
+        "y": 863,
+        "w": 152,
+        "h": 174,
+        "direction": "back",
+        "action": "run",
+        "key": 0,
+        "source": "10-Fire-backs.png",
+        "sourceBox": [
+          190,
+          211,
+          487,
+          400
+        ],
+        "sourceCrop": [
+          226,
+          211,
+          378,
+          385
+        ],
+        "anchorX": 59,
+        "anchorY": 173,
+        "height": 191
+      },
+      {
+        "x": 1561,
+        "y": 863,
+        "w": 161,
+        "h": 163,
+        "direction": "back",
+        "action": "run",
+        "key": 1,
+        "source": "10-Fire-backs.png",
+        "sourceBox": [
+          487,
+          211,
+          796,
+          400
+        ],
+        "sourceCrop": [
+          531,
+          217,
+          692,
+          380
+        ],
+        "anchorX": 61,
+        "anchorY": 167,
+        "height": 191
+      },
+      {
+        "x": 1730,
+        "y": 863,
+        "w": 155,
+        "h": 172,
+        "direction": "back",
+        "action": "run",
+        "key": 2,
+        "source": "10-Fire-backs.png",
+        "sourceBox": [
+          796,
+          211,
+          1102,
+          400
+        ],
+        "sourceCrop": [
+          829,
+          211,
+          984,
+          383
+        ],
+        "anchorX": 73,
+        "anchorY": 173,
+        "height": 191
+      },
+      {
+        "x": 4,
+        "y": 1065,
+        "w": 159,
+        "h": 170,
+        "direction": "back",
+        "action": "run",
+        "key": 3,
+        "source": "10-Fire-backs.png",
+        "sourceBox": [
+          1102,
+          211,
+          1448,
+          400
+        ],
+        "sourceCrop": [
+          1138,
+          218,
+          1297,
+          388
+        ],
+        "anchorX": 74,
+        "anchorY": 166,
+        "height": 191
+      },
+      {
+        "x": 171,
+        "y": 1065,
+        "w": 165,
+        "h": 177,
+        "direction": "back",
+        "action": "damaged",
+        "key": 0,
+        "source": "10-Fire-backs.png",
+        "sourceBox": [
+          190,
+          400,
+          487,
+          589
+        ],
+        "sourceCrop": [
+          212,
+          406,
+          377,
+          583
+        ],
+        "anchorX": 73,
+        "anchorY": 170,
+        "height": 191
+      },
+      {
+        "x": 344,
+        "y": 1065,
+        "w": 164,
+        "h": 163,
+        "direction": "back",
+        "action": "damaged",
+        "key": 1,
+        "source": "10-Fire-backs.png",
+        "sourceBox": [
+          487,
+          400,
+          796,
+          597
+        ],
+        "sourceCrop": [
+          509,
+          413,
+          673,
+          576
+        ],
+        "anchorX": 83,
+        "anchorY": 163,
+        "height": 191
+      },
+      {
+        "x": 516,
+        "y": 1065,
+        "w": 175,
+        "h": 168,
+        "direction": "back",
+        "action": "damaged",
+        "key": 2,
+        "source": "10-Fire-backs.png",
+        "sourceBox": [
+          796,
+          400,
+          1102,
+          584
+        ],
+        "sourceCrop": [
+          818,
+          415,
+          993,
+          583
+        ],
+        "anchorX": 84,
+        "anchorY": 161,
+        "height": 191
+      },
+      {
+        "x": 699,
+        "y": 1065,
+        "w": 171,
+        "h": 169,
+        "direction": "back",
+        "action": "damaged",
+        "key": 3,
+        "source": "10-Fire-backs.png",
+        "sourceBox": [
+          1102,
+          400,
+          1448,
+          584
+        ],
+        "sourceCrop": [
+          1130,
+          415,
+          1301,
+          584
+        ],
+        "anchorX": 82,
+        "anchorY": 161,
+        "height": 191
+      },
+      {
+        "x": 878,
+        "y": 1065,
+        "w": 133,
+        "h": 183,
+        "direction": "back",
+        "action": "strike",
+        "key": 0,
+        "source": "10-Fire-backs.png",
+        "sourceBox": [
+          190,
+          589,
+          487,
+          788
+        ],
+        "sourceCrop": [
+          221,
+          594,
+          354,
+          777
+        ],
+        "anchorX": 64,
+        "anchorY": 181,
+        "height": 191
+      },
+      {
+        "x": 1019,
+        "y": 1065,
+        "w": 149,
+        "h": 180,
+        "direction": "back",
+        "action": "strike",
+        "key": 1,
+        "source": "10-Fire-backs.png",
+        "sourceBox": [
+          487,
+          597,
+          796,
+          788
+        ],
+        "sourceCrop": [
+          515,
+          597,
+          664,
+          777
+        ],
+        "anchorX": 77,
+        "anchorY": 178,
+        "height": 191
+      },
+      {
+        "x": 1176,
+        "y": 1065,
+        "w": 196,
+        "h": 202,
+        "direction": "back",
+        "action": "strike",
+        "key": 2,
+        "source": "10-Fire-backs.png",
+        "sourceBox": [
+          796,
+          584,
+          1102,
+          789
+        ],
+        "sourceCrop": [
+          803,
+          587,
+          999,
+          789
+        ],
+        "anchorX": 99,
+        "anchorY": 188,
+        "height": 191
+      },
+      {
+        "x": 1380,
+        "y": 1065,
+        "w": 166,
+        "h": 177,
+        "direction": "back",
+        "action": "strike",
+        "key": 3,
+        "source": "10-Fire-backs.png",
+        "sourceBox": [
+          1102,
+          584,
+          1448,
+          780
+        ],
+        "sourceCrop": [
+          1115,
+          599,
+          1281,
+          776
+        ],
+        "anchorX": 97,
+        "anchorY": 176,
+        "height": 191
+      },
+      {
+        "x": 1554,
+        "y": 1065,
+        "w": 173,
+        "h": 210,
+        "direction": "back",
+        "action": "throw",
+        "key": 0,
+        "source": "10-Fire-backs.png",
+        "sourceBox": [
+          190,
+          788,
+          487,
+          1086
+        ],
+        "sourceCrop": [
+          195,
+          802,
+          368,
+          1012
+        ],
+        "anchorX": 90,
+        "anchorY": 204,
+        "height": 191
+      },
+      {
+        "x": 1735,
+        "y": 1065,
+        "w": 161,
+        "h": 216,
+        "direction": "back",
+        "action": "throw",
+        "key": 1,
+        "source": "10-Fire-backs.png",
+        "sourceBox": [
+          487,
+          788,
+          796,
+          1086
+        ],
+        "sourceCrop": [
+          493,
+          796,
+          654,
+          1012
+        ],
+        "anchorX": 99,
+        "anchorY": 210,
+        "height": 191
+      },
+      {
+        "x": 4,
+        "y": 1289,
+        "w": 322,
+        "h": 223,
+        "direction": "back",
+        "action": "throw",
+        "key": 2,
+        "source": "10-Fire-backs.png",
+        "sourceBox": [
+          796,
+          789,
+          1118,
+          1086
+        ],
+        "sourceCrop": [
+          796,
+          789,
+          1118,
+          1012
+        ],
+        "anchorX": 106,
+        "anchorY": 217,
+        "height": 191
+      },
+      {
+        "x": 334,
+        "y": 1289,
+        "w": 143,
+        "h": 230,
+        "direction": "back",
+        "action": "throw",
+        "key": 3,
+        "source": "10-Fire-backs.png",
+        "sourceBox": [
+          1118,
+          780,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1118,
+          781,
+          1261,
+          1011
+        ],
+        "anchorX": 94,
+        "anchorY": 225,
+        "height": 191
+      },
+      {
+        "x": 485,
+        "y": 1289,
+        "w": 156,
+        "h": 207,
+        "direction": "front",
+        "action": "victory",
+        "key": 0,
+        "source": "17-Fire-victory.png",
+        "sourceBox": [
+          0,
+          0,
+          1254,
+          1254
+        ],
+        "anchorX": 87.19075926731429,
+        "anchorY": 199.6872069982118,
+        "height": 200
+      }
+    ]
+  },
+  "sources": [
+    {
+      "file": "16-Fire-fronts.png",
+      "sha256": "f011cb8f72c13ddc2802a9351c0b1cb9ed15196968a90a56d51dedfe3abf6718"
+    },
+    {
+      "file": "14-Fire-sides.png",
+      "sha256": "828ed6797a515faaa35c6dcac0ad10a04c5e80fc523d7d1dd9e6a1f574030591"
+    },
+    {
+      "file": "10-Fire-backs.png",
+      "sha256": "beebeb1cc5993a4c718083ebf7f7a0fa0ce00342b7301c9b8e2d5872a79563e2"
+    },
+    {
+      "file": "17-Fire-victory.png",
+      "sha256": "6bba11f0e2f618888aebc90de251e41d6625ffe9f479297ac901a595e5378fda"
+    }
+  ]
+}

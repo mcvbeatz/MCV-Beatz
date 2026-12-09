@@ -5,6 +5,8 @@ export function viewportGeometry({
   visual,
   preference = "auto",
   editing = false,
+  layoutWidth = width,
+  layoutHeight = height,
 }) {
   const usable =
     visual &&
@@ -16,15 +18,16 @@ export function viewportGeometry({
   const landscape =
     preference === "auto"
       ? editing
-        ? width >= height
+        ? layoutWidth >= layoutHeight
         : w >= h
       : preference === "landscape";
+  const physicalLandscape = editing ? layoutWidth >= layoutHeight : w >= h;
   const angle =
     preference === "auto"
       ? 0
-      : landscape && h > w
+      : landscape && !physicalLandscape
         ? 90
-        : !landscape && w > h
+        : !landscape && physicalLandscape
           ? -90
           : 0;
   return {
@@ -34,5 +37,36 @@ export function viewportGeometry({
     landscape,
     left: w / 2 + (usable ? visual.offsetLeft || 0 : 0),
     top: h / 2 + (usable ? visual.offsetTop || 0 : 0),
+  };
+}
+
+// A software keyboard can shorten BOTH innerHeight and visualViewport.height.
+// Remember the pre-focus geometry until the keyboard finishes closing. It is
+// presentation-only state: no game resets, reconnections or preference changes.
+export function createViewportTracker() {
+  let resting = null, keyboardSession = false, orientationKey;
+  return (input) => {
+    const { width, height, visual, editing = false } = input;
+    const physicalChange = orientationKey !== undefined &&
+      input.orientationKey !== undefined && input.orientationKey !== orientationKey;
+    if (!resting || physicalChange || Math.abs(width - resting.width) > 64) {
+      resting = { width, height };
+      keyboardSession = false;
+    }
+    if (input.orientationKey !== undefined) orientationKey = input.orientationKey;
+    if (editing) keyboardSession = true;
+    const visibleHeight = visual && Math.abs((visual.scale || 1) - 1) < .02
+      ? visual.height : height;
+    const keyboardStillClosing = keyboardSession && visibleHeight < resting.height * .82;
+    if (!editing && !keyboardStillClosing) {
+      resting = { width, height };
+      keyboardSession = false;
+    }
+    return viewportGeometry({
+      ...input,
+      editing: editing || keyboardStillClosing,
+      layoutWidth: resting.width,
+      layoutHeight: resting.height,
+    });
   };
 }

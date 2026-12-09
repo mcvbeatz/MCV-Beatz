@@ -1,4 +1,5 @@
-import { viewportGeometry } from "./viewport.js";
+import { createViewportTracker } from "./viewport.js";
+const measureViewport = createViewportTracker();
 let preference = "landscape",
   angle = 0,
   geometryKey = "";
@@ -9,11 +10,12 @@ for (const child of [...document.body.children])
 document.body.prepend(root);
 export function setOrientation(value = preference) {
   preference = value;
-  const v = viewportGeometry({
+  const v = measureViewport({
     width: innerWidth,
     height: innerHeight,
     visual: window.visualViewport,
     preference,
+    orientationKey: window.screen.orientation?.angle ?? window.orientation,
     editing: !!document.activeElement?.matches(
       "input, textarea, [contenteditable=true]",
     ),
@@ -60,6 +62,10 @@ function settleViewport() {
   clearTimeout(settled);
   settled = setTimeout(refreshViewport, 250);
 }
+// Focus arrives before native keyboard resize, giving us the unshortened layout.
+// Defer focusout measurement so moving between inputs never unlocks the axes.
+document.addEventListener("focusin", () => setOrientation());
+document.addEventListener("focusout", settleViewport);
 window.addEventListener("resize", settleViewport);
 window.addEventListener("orientationchange", settleViewport);
 window.screen.orientation?.addEventListener("change", settleViewport);

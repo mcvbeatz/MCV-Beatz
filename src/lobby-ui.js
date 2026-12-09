@@ -87,7 +87,7 @@ export function renderLobbyPanel(
     let content = "";
     if (tab === "players") {
       const sizes = lobbySizes(s.mode);
-      content = `<button data-friends>Friends & Invitations</button><p>${captain ? "Choose the lobby’s player limit." : "Only the captain can change the player limit."}${sizes.length === 1 ? " This mode requires eight players." : ""}</p><label>Players<select data-size ${!captain || !waiting || sizes.length === 1 ? "disabled" : ""}>${sizes.map((n) => `<option ${n === (draft?.size ?? s.capacity) ? "selected" : ""}>${n}</option>`).join("")}</select></label>${
+      content = `<button data-friends class="lobby-friends-action">${icon("team")}<strong>Friends &amp; Invitations</strong><span aria-hidden="true">→</span></button><p>${captain ? "Choose the lobby’s player limit." : "Only the captain can change the player limit."}${sizes.length === 1 ? " This mode requires eight players." : ""}</p><label>Players<select data-size ${!captain || !waiting || sizes.length === 1 ? "disabled" : ""}>${sizes.map((n) => `<option ${n === (draft?.size ?? s.capacity) ? "selected" : ""}>${n}</option>`).join("")}</select></label>${
         draft
           ? `<fieldset class="lobby-kick-picker"><legend>Choose ${excess} player${excess === 1 ? "" : "s"} to remove</legend><p>The limit stays at ${s.capacity} until you confirm. Choose a higher limit above to keep everyone.</p>${s.members
               .filter((m) => m.id !== s.captain)

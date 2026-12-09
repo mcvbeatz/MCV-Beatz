@@ -93,7 +93,7 @@ test("lobby has four controls beside movement, hidden player-settings panel, max
     __app.account.client.auth.updateUser = async () => ({ error: null });
   });
   await page.evaluate(() => __app.show("account"));
-  await page.locator(".profile-name").click();
+  await page.locator("[data-favorite]").click();
   await page.locator('[data-default="earth"]').click();
   await expect(page.locator(".default-picker [role=status]")).toContainText(
     "Favorite Elemental saved",
