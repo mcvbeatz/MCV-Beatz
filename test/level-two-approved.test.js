@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { makeFighter } from './combat-fixture.js';
 import { characterPose } from '../src/characters.js';
 import { approvedAnimationFrame, APPROVED_FRAME_COUNT } from '../src/approved-animation.js';
-const elements=['mirror'];
+const elements=['mirror','sun','spirit','apparition','smoke','gravity','mud','cloud','blaze'];
 const frame=a=>approvedAnimationFrame(a,characterPose(a),0);
 for(const element of elements) {
   const atlas=JSON.parse(readFileSync(new URL(`../src/assets/${element}-approved.json`,import.meta.url)));
@@ -68,7 +68,7 @@ test('Level II source inventory records every supplied original and exact missin
     }
     missing+=item.missing.length;
   }
-  assert.equal(originals,23);assert.equal(missing,13);
+  assert.equal(originals,36);assert.equal(missing,0);
   assert.deepEqual(inventory.mirror.missing,[]);
   assert.equal(inventory.gravity.sources.victory.file,'8-ChatGPT-Image-Dec-11-2026-at-12_31_09-AM.png');
 });

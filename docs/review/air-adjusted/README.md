@@ -96,3 +96,6 @@ No new Ice art was supplied.
 Nothing has been published or deployed. After approval, only the GitHub Pages
 client needs republishing. Render and Supabase require no updates for this art
 change. A local browser preview can be opened for review before publication.
+
+The remaining Level II sheets have since arrived and are integrated; see the
+[completed Level II report](../level-two-approved/README.md). Air victory is unchanged.

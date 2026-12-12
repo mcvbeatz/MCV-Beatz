@@ -1,0 +1,1551 @@
+{
+  "spirit": {
+    "height": 200,
+    "frames": [
+      {
+        "x": 4,
+        "y": 4,
+        "w": 210,
+        "h": 203,
+        "direction": "front",
+        "action": "stand",
+        "key": 0,
+        "source": "33-Spirit-front.png",
+        "sourceBox": [
+          311,
+          0,
+          586,
+          223
+        ],
+        "sourceCrop": [
+          345,
+          6,
+          555,
+          209
+        ],
+        "anchorX": 103.88,
+        "anchorY": 208.304,
+        "height": 202.72
+      },
+      {
+        "x": 222,
+        "y": 4,
+        "w": 216,
+        "h": 222,
+        "direction": "front",
+        "action": "stand",
+        "key": 1,
+        "source": "33-Spirit-front.png",
+        "sourceBox": [
+          586,
+          0,
+          864,
+          223
+        ],
+        "sourceCrop": [
+          620,
+          1,
+          836,
+          223
+        ],
+        "anchorX": 104.0,
+        "anchorY": 213.304,
+        "height": 202.72
+      },
+      {
+        "x": 446,
+        "y": 4,
+        "w": 229,
+        "h": 199,
+        "direction": "front",
+        "action": "stand",
+        "key": 2,
+        "source": "33-Spirit-front.png",
+        "sourceBox": [
+          864,
+          0,
+          1151,
+          223
+        ],
+        "sourceCrop": [
+          893,
+          1,
+          1122,
+          200
+        ],
+        "anchorX": 106.12,
+        "anchorY": 213.304,
+        "height": 202.72
+      },
+      {
+        "x": 683,
+        "y": 4,
+        "w": 201,
+        "h": 191,
+        "direction": "front",
+        "action": "stand",
+        "key": 3,
+        "source": "33-Spirit-front.png",
+        "sourceBox": [
+          1151,
+          0,
+          1448,
+          223
+        ],
+        "sourceCrop": [
+          1179,
+          10,
+          1380,
+          201
+        ],
+        "anchorX": 98.13599999999997,
+        "anchorY": 204.304,
+        "height": 202.72
+      },
+      {
+        "x": 892,
+        "y": 4,
+        "w": 236,
+        "h": 198,
+        "direction": "front",
+        "action": "run",
+        "key": 0,
+        "source": "33-Spirit-front.png",
+        "sourceBox": [
+          311,
+          223,
+          586,
+          432
+        ],
+        "sourceCrop": [
+          337,
+          226,
+          573,
+          424
+        ],
+        "anchorX": 111.88,
+        "anchorY": 198.264,
+        "height": 202.72
+      },
+      {
+        "x": 1136,
+        "y": 4,
+        "w": 231,
+        "h": 196,
+        "direction": "front",
+        "action": "run",
+        "key": 1,
+        "source": "33-Spirit-front.png",
+        "sourceBox": [
+          586,
+          223,
+          864,
+          432
+        ],
+        "sourceCrop": [
+          608,
+          223,
+          839,
+          419
+        ],
+        "anchorX": 116.0,
+        "anchorY": 201.264,
+        "height": 202.72
+      },
+      {
+        "x": 1375,
+        "y": 4,
+        "w": 230,
+        "h": 195,
+        "direction": "front",
+        "action": "run",
+        "key": 2,
+        "source": "33-Spirit-front.png",
+        "sourceBox": [
+          864,
+          223,
+          1151,
+          432
+        ],
+        "sourceCrop": [
+          882,
+          229,
+          1112,
+          424
+        ],
+        "anchorX": 117.12,
+        "anchorY": 195.264,
+        "height": 202.72
+      },
+      {
+        "x": 1613,
+        "y": 4,
+        "w": 230,
+        "h": 185,
+        "direction": "front",
+        "action": "run",
+        "key": 3,
+        "source": "33-Spirit-front.png",
+        "sourceBox": [
+          1151,
+          223,
+          1448,
+          432
+        ],
+        "sourceCrop": [
+          1165,
+          230,
+          1395,
+          415
+        ],
+        "anchorX": 112.13599999999997,
+        "anchorY": 194.264,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 234,
+        "w": 217,
+        "h": 184,
+        "direction": "front",
+        "action": "damaged",
+        "key": 0,
+        "source": "33-Spirit-front.png",
+        "sourceBox": [
+          311,
+          432,
+          586,
+          637
+        ],
+        "sourceCrop": [
+          345,
+          435,
+          562,
+          619
+        ],
+        "anchorX": 103.88,
+        "anchorY": 194.88,
+        "height": 202.72
+      },
+      {
+        "x": 229,
+        "y": 234,
+        "w": 216,
+        "h": 191,
+        "direction": "front",
+        "action": "damaged",
+        "key": 1,
+        "source": "33-Spirit-front.png",
+        "sourceBox": [
+          586,
+          432,
+          864,
+          637
+        ],
+        "sourceCrop": [
+          617,
+          443,
+          833,
+          634
+        ],
+        "anchorX": 107.0,
+        "anchorY": 186.88,
+        "height": 202.72
+      },
+      {
+        "x": 453,
+        "y": 234,
+        "w": 210,
+        "h": 176,
+        "direction": "front",
+        "action": "damaged",
+        "key": 2,
+        "source": "33-Spirit-front.png",
+        "sourceBox": [
+          864,
+          432,
+          1151,
+          637
+        ],
+        "sourceCrop": [
+          898,
+          458,
+          1108,
+          634
+        ],
+        "anchorX": 101.12,
+        "anchorY": 171.88,
+        "height": 202.72
+      },
+      {
+        "x": 671,
+        "y": 234,
+        "w": 232,
+        "h": 196,
+        "direction": "front",
+        "action": "damaged",
+        "key": 3,
+        "source": "33-Spirit-front.png",
+        "sourceBox": [
+          1151,
+          432,
+          1448,
+          637
+        ],
+        "sourceCrop": [
+          1168,
+          437,
+          1400,
+          633
+        ],
+        "anchorX": 109.13599999999997,
+        "anchorY": 192.88,
+        "height": 202.72
+      },
+      {
+        "x": 911,
+        "y": 234,
+        "w": 213,
+        "h": 199,
+        "direction": "front",
+        "action": "strike",
+        "key": 0,
+        "source": "33-Spirit-front.png",
+        "sourceBox": [
+          311,
+          637,
+          586,
+          847
+        ],
+        "sourceCrop": [
+          342,
+          645,
+          555,
+          844
+        ],
+        "anchorX": 106.88,
+        "anchorY": 196.288,
+        "height": 202.72
+      },
+      {
+        "x": 1132,
+        "y": 234,
+        "w": 216,
+        "h": 196,
+        "direction": "front",
+        "action": "strike",
+        "key": 1,
+        "source": "33-Spirit-front.png",
+        "sourceBox": [
+          586,
+          637,
+          864,
+          847
+        ],
+        "sourceCrop": [
+          611,
+          647,
+          827,
+          843
+        ],
+        "anchorX": 113.0,
+        "anchorY": 194.288,
+        "height": 202.72
+      },
+      {
+        "x": 1356,
+        "y": 234,
+        "w": 229,
+        "h": 200,
+        "direction": "front",
+        "action": "strike",
+        "key": 2,
+        "source": "33-Spirit-front.png",
+        "sourceBox": [
+          864,
+          637,
+          1151,
+          847
+        ],
+        "sourceCrop": [
+          885,
+          647,
+          1114,
+          847
+        ],
+        "anchorX": 114.12,
+        "anchorY": 194.288,
+        "height": 202.72
+      },
+      {
+        "x": 1593,
+        "y": 234,
+        "w": 235,
+        "h": 185,
+        "direction": "front",
+        "action": "strike",
+        "key": 3,
+        "source": "33-Spirit-front.png",
+        "sourceBox": [
+          1151,
+          637,
+          1448,
+          847
+        ],
+        "sourceCrop": [
+          1161,
+          647,
+          1396,
+          832
+        ],
+        "anchorX": 116.13599999999997,
+        "anchorY": 194.288,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 442,
+        "w": 215,
+        "h": 199,
+        "direction": "front",
+        "action": "throw",
+        "key": 0,
+        "source": "33-Spirit-front.png",
+        "sourceBox": [
+          311,
+          847,
+          586,
+          1086
+        ],
+        "sourceCrop": [
+          334,
+          856,
+          549,
+          1055
+        ],
+        "anchorX": 114.88,
+        "anchorY": 214.0719999999999,
+        "height": 202.72
+      },
+      {
+        "x": 227,
+        "y": 442,
+        "w": 267,
+        "h": 203,
+        "direction": "front",
+        "action": "throw",
+        "key": 1,
+        "source": "33-Spirit-front.png",
+        "sourceBox": [
+          586,
+          847,
+          864,
+          1086
+        ],
+        "sourceCrop": [
+          597,
+          851,
+          864,
+          1054
+        ],
+        "anchorX": 127.0,
+        "anchorY": 219.0719999999999,
+        "height": 202.72
+      },
+      {
+        "x": 502,
+        "y": 442,
+        "w": 264,
+        "h": 226,
+        "direction": "front",
+        "action": "throw",
+        "key": 2,
+        "source": "33-Spirit-front.png",
+        "sourceBox": [
+          864,
+          847,
+          1151,
+          1086
+        ],
+        "sourceCrop": [
+          864,
+          850,
+          1128,
+          1076
+        ],
+        "anchorX": 135.12,
+        "anchorY": 220.0719999999999,
+        "height": 202.72
+      },
+      {
+        "x": 774,
+        "y": 442,
+        "w": 231,
+        "h": 201,
+        "direction": "front",
+        "action": "throw",
+        "key": 3,
+        "source": "33-Spirit-front.png",
+        "sourceBox": [
+          1151,
+          847,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1158,
+          855,
+          1389,
+          1056
+        ],
+        "anchorX": 119.13599999999997,
+        "anchorY": 215.0719999999999,
+        "height": 202.72
+      },
+      {
+        "x": 1013,
+        "y": 442,
+        "w": 189,
+        "h": 207,
+        "direction": "side",
+        "action": "stand",
+        "key": 0,
+        "source": "16-Spirit-side.png",
+        "sourceBox": [
+          311,
+          0,
+          589,
+          223
+        ],
+        "sourceCrop": [
+          339,
+          8,
+          528,
+          215
+        ],
+        "anchorX": 117.12,
+        "anchorY": 204.856,
+        "height": 202.72
+      },
+      {
+        "x": 1210,
+        "y": 442,
+        "w": 190,
+        "h": 207,
+        "direction": "side",
+        "action": "stand",
+        "key": 1,
+        "source": "16-Spirit-side.png",
+        "sourceBox": [
+          589,
+          0,
+          867,
+          223
+        ],
+        "sourceCrop": [
+          620,
+          8,
+          810,
+          215
+        ],
+        "anchorX": 118.48000000000002,
+        "anchorY": 204.856,
+        "height": 202.72
+      },
+      {
+        "x": 1408,
+        "y": 442,
+        "w": 199,
+        "h": 210,
+        "direction": "side",
+        "action": "stand",
+        "key": 2,
+        "source": "16-Spirit-side.png",
+        "sourceBox": [
+          867,
+          0,
+          1153,
+          223
+        ],
+        "sourceCrop": [
+          897,
+          5,
+          1096,
+          215
+        ],
+        "anchorX": 123.83999999999992,
+        "anchorY": 207.856,
+        "height": 202.72
+      },
+      {
+        "x": 1615,
+        "y": 442,
+        "w": 187,
+        "h": 198,
+        "direction": "side",
+        "action": "stand",
+        "key": 3,
+        "source": "16-Spirit-side.png",
+        "sourceBox": [
+          1153,
+          0,
+          1448,
+          223
+        ],
+        "sourceCrop": [
+          1188,
+          17,
+          1375,
+          215
+        ],
+        "anchorX": 107.96000000000004,
+        "anchorY": 195.856,
+        "height": 202.72
+      },
+      {
+        "x": 1810,
+        "y": 442,
+        "w": 208,
+        "h": 194,
+        "direction": "side",
+        "action": "run",
+        "key": 0,
+        "source": "16-Spirit-side.png",
+        "sourceBox": [
+          311,
+          223,
+          589,
+          430
+        ],
+        "sourceCrop": [
+          324,
+          230,
+          532,
+          424
+        ],
+        "anchorX": 132.12,
+        "anchorY": 188.47199999999998,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 676,
+        "w": 212,
+        "h": 193,
+        "direction": "side",
+        "action": "run",
+        "key": 1,
+        "source": "16-Spirit-side.png",
+        "sourceBox": [
+          589,
+          223,
+          867,
+          430
+        ],
+        "sourceCrop": [
+          606,
+          231,
+          818,
+          424
+        ],
+        "anchorX": 132.48000000000002,
+        "anchorY": 187.47199999999998,
+        "height": 202.72
+      },
+      {
+        "x": 224,
+        "y": 676,
+        "w": 212,
+        "h": 195,
+        "direction": "side",
+        "action": "run",
+        "key": 2,
+        "source": "16-Spirit-side.png",
+        "sourceBox": [
+          867,
+          223,
+          1153,
+          430
+        ],
+        "sourceCrop": [
+          885,
+          229,
+          1097,
+          424
+        ],
+        "anchorX": 135.83999999999992,
+        "anchorY": 189.47199999999998,
+        "height": 202.72
+      },
+      {
+        "x": 444,
+        "y": 676,
+        "w": 208,
+        "h": 187,
+        "direction": "side",
+        "action": "run",
+        "key": 3,
+        "source": "16-Spirit-side.png",
+        "sourceBox": [
+          1153,
+          223,
+          1448,
+          430
+        ],
+        "sourceCrop": [
+          1175,
+          237,
+          1383,
+          424
+        ],
+        "anchorX": 120.96000000000004,
+        "anchorY": 181.47199999999998,
+        "height": 202.72
+      },
+      {
+        "x": 660,
+        "y": 676,
+        "w": 199,
+        "h": 195,
+        "direction": "side",
+        "action": "damaged",
+        "key": 0,
+        "source": "16-Spirit-side.png",
+        "sourceBox": [
+          311,
+          430,
+          589,
+          637
+        ],
+        "sourceCrop": [
+          334,
+          437,
+          533,
+          632
+        ],
+        "anchorX": 122.12,
+        "anchorY": 192.88,
+        "height": 202.72
+      },
+      {
+        "x": 867,
+        "y": 676,
+        "w": 189,
+        "h": 189,
+        "direction": "side",
+        "action": "damaged",
+        "key": 1,
+        "source": "16-Spirit-side.png",
+        "sourceBox": [
+          589,
+          430,
+          867,
+          637
+        ],
+        "sourceCrop": [
+          620,
+          442,
+          809,
+          631
+        ],
+        "anchorX": 118.48000000000002,
+        "anchorY": 187.88,
+        "height": 202.72
+      },
+      {
+        "x": 1064,
+        "y": 676,
+        "w": 209,
+        "h": 177,
+        "direction": "side",
+        "action": "damaged",
+        "key": 2,
+        "source": "16-Spirit-side.png",
+        "sourceBox": [
+          867,
+          430,
+          1153,
+          637
+        ],
+        "sourceCrop": [
+          900,
+          455,
+          1109,
+          632
+        ],
+        "anchorX": 120.83999999999992,
+        "anchorY": 174.88,
+        "height": 202.72
+      },
+      {
+        "x": 1281,
+        "y": 676,
+        "w": 188,
+        "h": 187,
+        "direction": "side",
+        "action": "damaged",
+        "key": 3,
+        "source": "16-Spirit-side.png",
+        "sourceBox": [
+          1153,
+          430,
+          1448,
+          637
+        ],
+        "sourceCrop": [
+          1194,
+          445,
+          1382,
+          632
+        ],
+        "anchorX": 101.96000000000004,
+        "anchorY": 184.88,
+        "height": 202.72
+      },
+      {
+        "x": 1477,
+        "y": 676,
+        "w": 204,
+        "h": 199,
+        "direction": "side",
+        "action": "strike",
+        "key": 0,
+        "source": "16-Spirit-side.png",
+        "sourceBox": [
+          311,
+          637,
+          589,
+          843
+        ],
+        "sourceCrop": [
+          328,
+          643,
+          532,
+          842
+        ],
+        "anchorX": 128.12,
+        "anchorY": 191.048,
+        "height": 202.72
+      },
+      {
+        "x": 1689,
+        "y": 676,
+        "w": 239,
+        "h": 196,
+        "direction": "side",
+        "action": "strike",
+        "key": 1,
+        "source": "16-Spirit-side.png",
+        "sourceBox": [
+          589,
+          637,
+          867,
+          843
+        ],
+        "sourceCrop": [
+          596,
+          646,
+          835,
+          842
+        ],
+        "anchorX": 142.48000000000002,
+        "anchorY": 188.048,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 883,
+        "w": 260,
+        "h": 194,
+        "direction": "side",
+        "action": "strike",
+        "key": 2,
+        "source": "16-Spirit-side.png",
+        "sourceBox": [
+          867,
+          637,
+          1153,
+          843
+        ],
+        "sourceCrop": [
+          882,
+          648,
+          1142,
+          842
+        ],
+        "anchorX": 138.83999999999992,
+        "anchorY": 186.048,
+        "height": 202.72
+      },
+      {
+        "x": 272,
+        "y": 883,
+        "w": 266,
+        "h": 196,
+        "direction": "side",
+        "action": "strike",
+        "key": 3,
+        "source": "16-Spirit-side.png",
+        "sourceBox": [
+          1153,
+          637,
+          1448,
+          843
+        ],
+        "sourceCrop": [
+          1158,
+          646,
+          1424,
+          842
+        ],
+        "anchorX": 137.96000000000004,
+        "anchorY": 188.048,
+        "height": 202.72
+      },
+      {
+        "x": 546,
+        "y": 883,
+        "w": 204,
+        "h": 214,
+        "direction": "side",
+        "action": "throw",
+        "key": 0,
+        "source": "16-Spirit-side.png",
+        "sourceBox": [
+          311,
+          843,
+          589,
+          1086
+        ],
+        "sourceCrop": [
+          326,
+          859,
+          530,
+          1073
+        ],
+        "anchorX": 130.12,
+        "anchorY": 206.72800000000007,
+        "height": 202.72
+      },
+      {
+        "x": 758,
+        "y": 883,
+        "w": 222,
+        "h": 212,
+        "direction": "side",
+        "action": "throw",
+        "key": 1,
+        "source": "16-Spirit-side.png",
+        "sourceBox": [
+          589,
+          843,
+          867,
+          1086
+        ],
+        "sourceCrop": [
+          608,
+          861,
+          830,
+          1073
+        ],
+        "anchorX": 130.48000000000002,
+        "anchorY": 204.72800000000007,
+        "height": 202.72
+      },
+      {
+        "x": 988,
+        "y": 883,
+        "w": 264,
+        "h": 214,
+        "direction": "side",
+        "action": "throw",
+        "key": 2,
+        "source": "16-Spirit-side.png",
+        "sourceBox": [
+          867,
+          843,
+          1153,
+          1086
+        ],
+        "sourceCrop": [
+          874,
+          860,
+          1138,
+          1074
+        ],
+        "anchorX": 146.83999999999992,
+        "anchorY": 205.72800000000007,
+        "height": 202.72
+      },
+      {
+        "x": 1260,
+        "y": 883,
+        "w": 288,
+        "h": 212,
+        "direction": "side",
+        "action": "throw",
+        "key": 3,
+        "source": "16-Spirit-side.png",
+        "sourceBox": [
+          1153,
+          843,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1155,
+          862,
+          1443,
+          1074
+        ],
+        "anchorX": 140.96000000000004,
+        "anchorY": 203.72800000000007,
+        "height": 202.72
+      },
+      {
+        "x": 1556,
+        "y": 883,
+        "w": 221,
+        "h": 217,
+        "direction": "back",
+        "action": "stand",
+        "key": 0,
+        "source": "2-Spirit-back.png",
+        "sourceBox": [
+          311,
+          0,
+          586,
+          223
+        ],
+        "sourceCrop": [
+          339,
+          6,
+          560,
+          223
+        ],
+        "anchorX": 109.88,
+        "anchorY": 206.856,
+        "height": 202.72
+      },
+      {
+        "x": 1785,
+        "y": 883,
+        "w": 235,
+        "h": 223,
+        "direction": "back",
+        "action": "stand",
+        "key": 1,
+        "source": "2-Spirit-back.png",
+        "sourceBox": [
+          586,
+          0,
+          864,
+          223
+        ],
+        "sourceCrop": [
+          612,
+          0,
+          847,
+          223
+        ],
+        "anchorX": 119.24000000000001,
+        "anchorY": 212.856,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 1114,
+        "w": 242,
+        "h": 223,
+        "direction": "back",
+        "action": "stand",
+        "key": 2,
+        "source": "2-Spirit-back.png",
+        "sourceBox": [
+          864,
+          0,
+          1151,
+          223
+        ],
+        "sourceCrop": [
+          884,
+          0,
+          1126,
+          223
+        ],
+        "anchorX": 126.70399999999995,
+        "anchorY": 212.856,
+        "height": 202.72
+      },
+      {
+        "x": 254,
+        "y": 1114,
+        "w": 230,
+        "h": 217,
+        "direction": "back",
+        "action": "stand",
+        "key": 3,
+        "source": "2-Spirit-back.png",
+        "sourceBox": [
+          1151,
+          0,
+          1448,
+          223
+        ],
+        "sourceCrop": [
+          1174,
+          6,
+          1404,
+          223
+        ],
+        "anchorX": 121.96000000000004,
+        "anchorY": 206.856,
+        "height": 202.72
+      },
+      {
+        "x": 492,
+        "y": 1114,
+        "w": 227,
+        "h": 207,
+        "direction": "back",
+        "action": "run",
+        "key": 0,
+        "source": "2-Spirit-back.png",
+        "sourceBox": [
+          311,
+          223,
+          586,
+          430
+        ],
+        "sourceCrop": [
+          336,
+          223,
+          563,
+          430
+        ],
+        "anchorX": 112.88,
+        "anchorY": 195.47199999999998,
+        "height": 202.72
+      },
+      {
+        "x": 727,
+        "y": 1114,
+        "w": 227,
+        "h": 205,
+        "direction": "back",
+        "action": "run",
+        "key": 1,
+        "source": "2-Spirit-back.png",
+        "sourceBox": [
+          586,
+          223,
+          864,
+          430
+        ],
+        "sourceCrop": [
+          615,
+          223,
+          842,
+          428
+        ],
+        "anchorX": 116.24000000000001,
+        "anchorY": 195.47199999999998,
+        "height": 202.72
+      },
+      {
+        "x": 962,
+        "y": 1114,
+        "w": 230,
+        "h": 204,
+        "direction": "back",
+        "action": "run",
+        "key": 2,
+        "source": "2-Spirit-back.png",
+        "sourceBox": [
+          864,
+          223,
+          1151,
+          430
+        ],
+        "sourceCrop": [
+          886,
+          223,
+          1116,
+          427
+        ],
+        "anchorX": 124.70399999999995,
+        "anchorY": 195.47199999999998,
+        "height": 202.72
+      },
+      {
+        "x": 1200,
+        "y": 1114,
+        "w": 231,
+        "h": 207,
+        "direction": "back",
+        "action": "run",
+        "key": 3,
+        "source": "2-Spirit-back.png",
+        "sourceBox": [
+          1151,
+          223,
+          1448,
+          430
+        ],
+        "sourceCrop": [
+          1176,
+          223,
+          1407,
+          430
+        ],
+        "anchorX": 119.96000000000004,
+        "anchorY": 195.47199999999998,
+        "height": 202.72
+      },
+      {
+        "x": 1439,
+        "y": 1114,
+        "w": 221,
+        "h": 207,
+        "direction": "back",
+        "action": "damaged",
+        "key": 0,
+        "source": "2-Spirit-back.png",
+        "sourceBox": [
+          311,
+          430,
+          586,
+          637
+        ],
+        "sourceCrop": [
+          344,
+          430,
+          565,
+          637
+        ],
+        "anchorX": 104.88,
+        "anchorY": 199.88,
+        "height": 202.72
+      },
+      {
+        "x": 1668,
+        "y": 1114,
+        "w": 220,
+        "h": 201,
+        "direction": "back",
+        "action": "damaged",
+        "key": 1,
+        "source": "2-Spirit-back.png",
+        "sourceBox": [
+          586,
+          430,
+          864,
+          637
+        ],
+        "sourceCrop": [
+          617,
+          436,
+          837,
+          637
+        ],
+        "anchorX": 114.24000000000001,
+        "anchorY": 193.88,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 1345,
+        "w": 227,
+        "h": 184,
+        "direction": "back",
+        "action": "damaged",
+        "key": 2,
+        "source": "2-Spirit-back.png",
+        "sourceBox": [
+          864,
+          430,
+          1151,
+          637
+        ],
+        "sourceCrop": [
+          894,
+          453,
+          1121,
+          637
+        ],
+        "anchorX": 116.70399999999995,
+        "anchorY": 176.88,
+        "height": 202.72
+      },
+      {
+        "x": 239,
+        "y": 1345,
+        "w": 229,
+        "h": 207,
+        "direction": "back",
+        "action": "damaged",
+        "key": 3,
+        "source": "2-Spirit-back.png",
+        "sourceBox": [
+          1151,
+          430,
+          1448,
+          637
+        ],
+        "sourceCrop": [
+          1180,
+          430,
+          1409,
+          637
+        ],
+        "anchorX": 115.96000000000004,
+        "anchorY": 199.88,
+        "height": 202.72
+      },
+      {
+        "x": 476,
+        "y": 1345,
+        "w": 220,
+        "h": 206,
+        "direction": "back",
+        "action": "strike",
+        "key": 0,
+        "source": "2-Spirit-back.png",
+        "sourceBox": [
+          311,
+          637,
+          586,
+          843
+        ],
+        "sourceCrop": [
+          342,
+          637,
+          562,
+          843
+        ],
+        "anchorX": 106.88,
+        "anchorY": 197.048,
+        "height": 202.72
+      },
+      {
+        "x": 704,
+        "y": 1345,
+        "w": 234,
+        "h": 206,
+        "direction": "back",
+        "action": "strike",
+        "key": 1,
+        "source": "2-Spirit-back.png",
+        "sourceBox": [
+          586,
+          637,
+          864,
+          843
+        ],
+        "sourceCrop": [
+          612,
+          637,
+          846,
+          843
+        ],
+        "anchorX": 119.24000000000001,
+        "anchorY": 197.048,
+        "height": 202.72
+      },
+      {
+        "x": 946,
+        "y": 1345,
+        "w": 236,
+        "h": 206,
+        "direction": "back",
+        "action": "strike",
+        "key": 2,
+        "source": "2-Spirit-back.png",
+        "sourceBox": [
+          864,
+          637,
+          1151,
+          843
+        ],
+        "sourceCrop": [
+          889,
+          637,
+          1125,
+          843
+        ],
+        "anchorX": 121.70399999999995,
+        "anchorY": 197.048,
+        "height": 202.72
+      },
+      {
+        "x": 1190,
+        "y": 1345,
+        "w": 237,
+        "h": 206,
+        "direction": "back",
+        "action": "strike",
+        "key": 3,
+        "source": "2-Spirit-back.png",
+        "sourceBox": [
+          1151,
+          637,
+          1448,
+          843
+        ],
+        "sourceCrop": [
+          1171,
+          637,
+          1408,
+          843
+        ],
+        "anchorX": 124.96000000000004,
+        "anchorY": 197.048,
+        "height": 202.72
+      },
+      {
+        "x": 1435,
+        "y": 1345,
+        "w": 225,
+        "h": 228,
+        "direction": "back",
+        "action": "throw",
+        "key": 0,
+        "source": "2-Spirit-back.png",
+        "sourceBox": [
+          311,
+          843,
+          586,
+          1086
+        ],
+        "sourceCrop": [
+          338,
+          843,
+          563,
+          1071
+        ],
+        "anchorX": 110.88,
+        "anchorY": 222.72800000000007,
+        "height": 202.72
+      },
+      {
+        "x": 1668,
+        "y": 1345,
+        "w": 243,
+        "h": 229,
+        "direction": "back",
+        "action": "throw",
+        "key": 1,
+        "source": "2-Spirit-back.png",
+        "sourceBox": [
+          586,
+          843,
+          864,
+          1086
+        ],
+        "sourceCrop": [
+          604,
+          843,
+          847,
+          1072
+        ],
+        "anchorX": 127.24000000000001,
+        "anchorY": 222.72800000000007,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 1582,
+        "w": 252,
+        "h": 238,
+        "direction": "back",
+        "action": "throw",
+        "key": 2,
+        "source": "2-Spirit-back.png",
+        "sourceBox": [
+          864,
+          843,
+          1151,
+          1086
+        ],
+        "sourceCrop": [
+          876,
+          843,
+          1128,
+          1081
+        ],
+        "anchorX": 134.70399999999995,
+        "anchorY": 222.72800000000007,
+        "height": 202.72
+      },
+      {
+        "x": 264,
+        "y": 1582,
+        "w": 237,
+        "h": 228,
+        "direction": "back",
+        "action": "throw",
+        "key": 3,
+        "source": "2-Spirit-back.png",
+        "sourceBox": [
+          1151,
+          843,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1175,
+          843,
+          1412,
+          1071
+        ],
+        "anchorX": 120.96000000000004,
+        "anchorY": 222.72800000000007,
+        "height": 202.72
+      },
+      {
+        "x": 509,
+        "y": 1582,
+        "w": 208,
+        "h": 273,
+        "direction": "front",
+        "action": "victory",
+        "key": 0,
+        "source": "22-Spirit-victory.png",
+        "sourceBox": [
+          0,
+          0,
+          1122,
+          1402
+        ],
+        "sourceCrop": [
+          42,
+          4,
+          1088,
+          1374
+        ],
+        "anchorX": 103.33940152463305,
+        "anchorY": 249.41631584935715,
+        "height": 210.0
+      }
+    ]
+  },
+  "sources": [
+    {
+      "file": "2-Spirit-back.png",
+      "sha256": "01f9f91946fd7138cc15838ae8f4cd1e257d96f21c72aaaf6baaec41b388ff0a"
+    },
+    {
+      "file": "16-Spirit-side.png",
+      "sha256": "9b0bd777a8c1ec4c3764989bfad005d68292664745d1825204d5d635df4ace74"
+    },
+    {
+      "file": "22-Spirit-victory.png",
+      "sha256": "a2c0bd193e403c710abc8ea6fabc3747cc34049fc38e2132eb9a5c79cb217977"
+    },
+    {
+      "file": "33-Spirit-front.png",
+      "sha256": "213c6360e73b40e30981b170226e15de248be0182b9f95a368508eae9c40bf8c"
+    }
+  ],
+  "missing": []
+}

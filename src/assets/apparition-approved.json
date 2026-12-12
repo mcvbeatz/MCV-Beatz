@@ -1,0 +1,1551 @@
+{
+  "apparition": {
+    "height": 200,
+    "frames": [
+      {
+        "x": 4,
+        "y": 4,
+        "w": 219,
+        "h": 204,
+        "direction": "front",
+        "action": "stand",
+        "key": 0,
+        "source": "32-Apparition-front.png",
+        "sourceBox": [
+          216,
+          0,
+          498,
+          222
+        ],
+        "sourceCrop": [
+          250,
+          9,
+          469,
+          213
+        ],
+        "anchorX": 104.75999999999999,
+        "anchorY": 199.512,
+        "height": 202.72
+      },
+      {
+        "x": 231,
+        "y": 4,
+        "w": 220,
+        "h": 205,
+        "direction": "front",
+        "action": "stand",
+        "key": 1,
+        "source": "32-Apparition-front.png",
+        "sourceBox": [
+          498,
+          0,
+          792,
+          222
+        ],
+        "sourceCrop": [
+          535,
+          8,
+          755,
+          213
+        ],
+        "anchorX": 109.36000000000001,
+        "anchorY": 200.512,
+        "height": 202.72
+      },
+      {
+        "x": 459,
+        "y": 4,
+        "w": 218,
+        "h": 205,
+        "direction": "front",
+        "action": "stand",
+        "key": 2,
+        "source": "32-Apparition-front.png",
+        "sourceBox": [
+          792,
+          0,
+          1082,
+          222
+        ],
+        "sourceCrop": [
+          821,
+          8,
+          1039,
+          213
+        ],
+        "anchorX": 112.95999999999992,
+        "anchorY": 200.512,
+        "height": 202.72
+      },
+      {
+        "x": 685,
+        "y": 4,
+        "w": 221,
+        "h": 205,
+        "direction": "front",
+        "action": "stand",
+        "key": 3,
+        "source": "32-Apparition-front.png",
+        "sourceBox": [
+          1082,
+          0,
+          1448,
+          222
+        ],
+        "sourceCrop": [
+          1107,
+          8,
+          1328,
+          213
+        ],
+        "anchorX": 116.55999999999995,
+        "anchorY": 200.512,
+        "height": 202.72
+      },
+      {
+        "x": 914,
+        "y": 4,
+        "w": 209,
+        "h": 200,
+        "direction": "front",
+        "action": "run",
+        "key": 0,
+        "source": "32-Apparition-front.png",
+        "sourceBox": [
+          216,
+          222,
+          498,
+          440
+        ],
+        "sourceCrop": [
+          255,
+          230,
+          464,
+          430
+        ],
+        "anchorX": 99.75999999999999,
+        "anchorY": 195.712,
+        "height": 202.72
+      },
+      {
+        "x": 1131,
+        "y": 4,
+        "w": 207,
+        "h": 195,
+        "direction": "front",
+        "action": "run",
+        "key": 1,
+        "source": "32-Apparition-front.png",
+        "sourceBox": [
+          498,
+          222,
+          792,
+          440
+        ],
+        "sourceCrop": [
+          541,
+          235,
+          748,
+          430
+        ],
+        "anchorX": 103.36000000000001,
+        "anchorY": 190.712,
+        "height": 202.72
+      },
+      {
+        "x": 1346,
+        "y": 4,
+        "w": 203,
+        "h": 201,
+        "direction": "front",
+        "action": "run",
+        "key": 2,
+        "source": "32-Apparition-front.png",
+        "sourceBox": [
+          792,
+          222,
+          1082,
+          440
+        ],
+        "sourceCrop": [
+          831,
+          229,
+          1034,
+          430
+        ],
+        "anchorX": 102.95999999999992,
+        "anchorY": 196.712,
+        "height": 202.72
+      },
+      {
+        "x": 1557,
+        "y": 4,
+        "w": 210,
+        "h": 195,
+        "direction": "front",
+        "action": "run",
+        "key": 3,
+        "source": "32-Apparition-front.png",
+        "sourceBox": [
+          1082,
+          222,
+          1448,
+          440
+        ],
+        "sourceCrop": [
+          1112,
+          235,
+          1322,
+          430
+        ],
+        "anchorX": 111.55999999999995,
+        "anchorY": 190.712,
+        "height": 202.72
+      },
+      {
+        "x": 1775,
+        "y": 4,
+        "w": 210,
+        "h": 197,
+        "direction": "front",
+        "action": "damaged",
+        "key": 0,
+        "source": "32-Apparition-front.png",
+        "sourceBox": [
+          216,
+          440,
+          498,
+          660
+        ],
+        "sourceCrop": [
+          255,
+          448,
+          465,
+          645
+        ],
+        "anchorX": 99.75999999999999,
+        "anchorY": 194.91200000000003,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 217,
+        "w": 215,
+        "h": 185,
+        "direction": "front",
+        "action": "damaged",
+        "key": 1,
+        "source": "32-Apparition-front.png",
+        "sourceBox": [
+          498,
+          440,
+          792,
+          660
+        ],
+        "sourceCrop": [
+          537,
+          460,
+          752,
+          645
+        ],
+        "anchorX": 107.36000000000001,
+        "anchorY": 182.91200000000003,
+        "height": 202.72
+      },
+      {
+        "x": 227,
+        "y": 217,
+        "w": 203,
+        "h": 188,
+        "direction": "front",
+        "action": "damaged",
+        "key": 2,
+        "source": "32-Apparition-front.png",
+        "sourceBox": [
+          792,
+          440,
+          1082,
+          660
+        ],
+        "sourceCrop": [
+          832,
+          457,
+          1035,
+          645
+        ],
+        "anchorX": 101.95999999999992,
+        "anchorY": 185.91200000000003,
+        "height": 202.72
+      },
+      {
+        "x": 438,
+        "y": 217,
+        "w": 211,
+        "h": 198,
+        "direction": "front",
+        "action": "damaged",
+        "key": 3,
+        "source": "32-Apparition-front.png",
+        "sourceBox": [
+          1082,
+          440,
+          1448,
+          660
+        ],
+        "sourceCrop": [
+          1111,
+          447,
+          1322,
+          645
+        ],
+        "anchorX": 112.55999999999995,
+        "anchorY": 195.91200000000003,
+        "height": 202.72
+      },
+      {
+        "x": 657,
+        "y": 217,
+        "w": 204,
+        "h": 191,
+        "direction": "front",
+        "action": "strike",
+        "key": 0,
+        "source": "32-Apparition-front.png",
+        "sourceBox": [
+          216,
+          660,
+          498,
+          875
+        ],
+        "sourceCrop": [
+          258,
+          670,
+          462,
+          861
+        ],
+        "anchorX": 96.75999999999999,
+        "anchorY": 187.216,
+        "height": 202.72
+      },
+      {
+        "x": 869,
+        "y": 217,
+        "w": 213,
+        "h": 193,
+        "direction": "front",
+        "action": "strike",
+        "key": 1,
+        "source": "32-Apparition-front.png",
+        "sourceBox": [
+          498,
+          660,
+          792,
+          875
+        ],
+        "sourceCrop": [
+          531,
+          668,
+          744,
+          861
+        ],
+        "anchorX": 113.36000000000001,
+        "anchorY": 189.216,
+        "height": 202.72
+      },
+      {
+        "x": 1090,
+        "y": 217,
+        "w": 238,
+        "h": 192,
+        "direction": "front",
+        "action": "strike",
+        "key": 2,
+        "source": "32-Apparition-front.png",
+        "sourceBox": [
+          792,
+          660,
+          1082,
+          875
+        ],
+        "sourceCrop": [
+          806,
+          669,
+          1044,
+          861
+        ],
+        "anchorX": 127.95999999999992,
+        "anchorY": 188.216,
+        "height": 202.72
+      },
+      {
+        "x": 1336,
+        "y": 217,
+        "w": 212,
+        "h": 192,
+        "direction": "front",
+        "action": "strike",
+        "key": 3,
+        "source": "32-Apparition-front.png",
+        "sourceBox": [
+          1082,
+          660,
+          1448,
+          875
+        ],
+        "sourceCrop": [
+          1110,
+          669,
+          1322,
+          861
+        ],
+        "anchorX": 113.55999999999995,
+        "anchorY": 188.216,
+        "height": 202.72
+      },
+      {
+        "x": 1556,
+        "y": 217,
+        "w": 198,
+        "h": 192,
+        "direction": "front",
+        "action": "throw",
+        "key": 0,
+        "source": "32-Apparition-front.png",
+        "sourceBox": [
+          216,
+          875,
+          498,
+          1086
+        ],
+        "sourceCrop": [
+          261,
+          889,
+          459,
+          1081
+        ],
+        "anchorX": 93.75999999999999,
+        "anchorY": 188.3119999999999,
+        "height": 202.72
+      },
+      {
+        "x": 1762,
+        "y": 217,
+        "w": 189,
+        "h": 192,
+        "direction": "front",
+        "action": "throw",
+        "key": 1,
+        "source": "32-Apparition-front.png",
+        "sourceBox": [
+          498,
+          875,
+          792,
+          1086
+        ],
+        "sourceCrop": [
+          552,
+          889,
+          741,
+          1081
+        ],
+        "anchorX": 92.36000000000001,
+        "anchorY": 188.3119999999999,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 423,
+        "w": 187,
+        "h": 191,
+        "direction": "front",
+        "action": "throw",
+        "key": 2,
+        "source": "32-Apparition-front.png",
+        "sourceBox": [
+          792,
+          875,
+          1082,
+          1086
+        ],
+        "sourceCrop": [
+          837,
+          890,
+          1024,
+          1081
+        ],
+        "anchorX": 96.95999999999992,
+        "anchorY": 187.3119999999999,
+        "height": 202.72
+      },
+      {
+        "x": 199,
+        "y": 423,
+        "w": 186,
+        "h": 194,
+        "direction": "front",
+        "action": "throw",
+        "key": 3,
+        "source": "32-Apparition-front.png",
+        "sourceBox": [
+          1082,
+          875,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1123,
+          890,
+          1309,
+          1084
+        ],
+        "anchorX": 100.55999999999995,
+        "anchorY": 187.3119999999999,
+        "height": 202.72
+      },
+      {
+        "x": 393,
+        "y": 423,
+        "w": 167,
+        "h": 199,
+        "direction": "side",
+        "action": "stand",
+        "key": 0,
+        "source": "3-Apparition-side.png",
+        "sourceBox": [
+          210,
+          0,
+          478,
+          223
+        ],
+        "sourceCrop": [
+          244,
+          8,
+          411,
+          207
+        ],
+        "anchorX": 106.416,
+        "anchorY": 207.75199999999998,
+        "height": 202.72
+      },
+      {
+        "x": 568,
+        "y": 423,
+        "w": 164,
+        "h": 205,
+        "direction": "side",
+        "action": "stand",
+        "key": 1,
+        "source": "3-Apparition-side.png",
+        "sourceBox": [
+          478,
+          0,
+          772,
+          223
+        ],
+        "sourceCrop": [
+          531,
+          8,
+          695,
+          213
+        ],
+        "anchorX": 106.12,
+        "anchorY": 207.75199999999998,
+        "height": 202.72
+      },
+      {
+        "x": 740,
+        "y": 423,
+        "w": 164,
+        "h": 207,
+        "direction": "side",
+        "action": "stand",
+        "key": 2,
+        "source": "3-Apparition-side.png",
+        "sourceBox": [
+          772,
+          0,
+          1080,
+          223
+        ],
+        "sourceCrop": [
+          817,
+          8,
+          981,
+          215
+        ],
+        "anchorX": 106.82399999999996,
+        "anchorY": 207.75199999999998,
+        "height": 202.72
+      },
+      {
+        "x": 912,
+        "y": 423,
+        "w": 174,
+        "h": 206,
+        "direction": "side",
+        "action": "stand",
+        "key": 3,
+        "source": "3-Apparition-side.png",
+        "sourceBox": [
+          1080,
+          0,
+          1448,
+          223
+        ],
+        "sourceCrop": [
+          1095,
+          11,
+          1269,
+          217
+        ],
+        "anchorX": 121.31999999999994,
+        "anchorY": 204.75199999999998,
+        "height": 202.72
+      },
+      {
+        "x": 1094,
+        "y": 423,
+        "w": 217,
+        "h": 187,
+        "direction": "side",
+        "action": "run",
+        "key": 0,
+        "source": "3-Apparition-side.png",
+        "sourceBox": [
+          210,
+          223,
+          478,
+          434
+        ],
+        "sourceCrop": [
+          223,
+          236,
+          440,
+          423
+        ],
+        "anchorX": 127.416,
+        "anchorY": 188.264,
+        "height": 202.72
+      },
+      {
+        "x": 1319,
+        "y": 423,
+        "w": 237,
+        "h": 190,
+        "direction": "side",
+        "action": "run",
+        "key": 1,
+        "source": "3-Apparition-side.png",
+        "sourceBox": [
+          478,
+          223,
+          772,
+          434
+        ],
+        "sourceCrop": [
+          501,
+          232,
+          738,
+          422
+        ],
+        "anchorX": 136.12,
+        "anchorY": 192.264,
+        "height": 202.72
+      },
+      {
+        "x": 1564,
+        "y": 423,
+        "w": 248,
+        "h": 184,
+        "direction": "side",
+        "action": "run",
+        "key": 2,
+        "source": "3-Apparition-side.png",
+        "sourceBox": [
+          772,
+          223,
+          1080,
+          434
+        ],
+        "sourceCrop": [
+          787,
+          240,
+          1035,
+          424
+        ],
+        "anchorX": 136.82399999999996,
+        "anchorY": 184.264,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 638,
+        "w": 250,
+        "h": 184,
+        "direction": "side",
+        "action": "run",
+        "key": 3,
+        "source": "3-Apparition-side.png",
+        "sourceBox": [
+          1080,
+          223,
+          1448,
+          434
+        ],
+        "sourceCrop": [
+          1082,
+          240,
+          1332,
+          424
+        ],
+        "anchorX": 134.31999999999994,
+        "anchorY": 184.264,
+        "height": 202.72
+      },
+      {
+        "x": 262,
+        "y": 638,
+        "w": 204,
+        "h": 185,
+        "direction": "side",
+        "action": "damaged",
+        "key": 0,
+        "source": "3-Apparition-side.png",
+        "sourceBox": [
+          210,
+          434,
+          478,
+          644
+        ],
+        "sourceCrop": [
+          240,
+          450,
+          444,
+          635
+        ],
+        "anchorX": 110.416,
+        "anchorY": 185.67200000000003,
+        "height": 202.72
+      },
+      {
+        "x": 474,
+        "y": 638,
+        "w": 212,
+        "h": 188,
+        "direction": "side",
+        "action": "damaged",
+        "key": 1,
+        "source": "3-Apparition-side.png",
+        "sourceBox": [
+          478,
+          434,
+          772,
+          644
+        ],
+        "sourceCrop": [
+          517,
+          445,
+          729,
+          633
+        ],
+        "anchorX": 120.12,
+        "anchorY": 190.67200000000003,
+        "height": 202.72
+      },
+      {
+        "x": 694,
+        "y": 638,
+        "w": 221,
+        "h": 186,
+        "direction": "side",
+        "action": "damaged",
+        "key": 2,
+        "source": "3-Apparition-side.png",
+        "sourceBox": [
+          772,
+          434,
+          1080,
+          644
+        ],
+        "sourceCrop": [
+          807,
+          448,
+          1028,
+          634
+        ],
+        "anchorX": 116.82399999999996,
+        "anchorY": 187.67200000000003,
+        "height": 202.72
+      },
+      {
+        "x": 923,
+        "y": 638,
+        "w": 208,
+        "h": 186,
+        "direction": "side",
+        "action": "damaged",
+        "key": 3,
+        "source": "3-Apparition-side.png",
+        "sourceBox": [
+          1080,
+          434,
+          1448,
+          644
+        ],
+        "sourceCrop": [
+          1128,
+          450,
+          1336,
+          636
+        ],
+        "anchorX": 88.31999999999994,
+        "anchorY": 185.67200000000003,
+        "height": 202.72
+      },
+      {
+        "x": 1139,
+        "y": 638,
+        "w": 194,
+        "h": 180,
+        "direction": "side",
+        "action": "strike",
+        "key": 0,
+        "source": "3-Apparition-side.png",
+        "sourceBox": [
+          210,
+          644,
+          478,
+          856
+        ],
+        "sourceCrop": [
+          241,
+          661,
+          435,
+          841
+        ],
+        "anchorX": 109.416,
+        "anchorY": 186.07999999999993,
+        "height": 202.72
+      },
+      {
+        "x": 1341,
+        "y": 638,
+        "w": 237,
+        "h": 180,
+        "direction": "side",
+        "action": "strike",
+        "key": 1,
+        "source": "3-Apparition-side.png",
+        "sourceBox": [
+          478,
+          644,
+          772,
+          856
+        ],
+        "sourceCrop": [
+          503,
+          661,
+          740,
+          841
+        ],
+        "anchorX": 134.12,
+        "anchorY": 186.07999999999993,
+        "height": 202.72
+      },
+      {
+        "x": 1586,
+        "y": 638,
+        "w": 284,
+        "h": 180,
+        "direction": "side",
+        "action": "strike",
+        "key": 2,
+        "source": "3-Apparition-side.png",
+        "sourceBox": [
+          772,
+          644,
+          1080,
+          856
+        ],
+        "sourceCrop": [
+          774,
+          661,
+          1058,
+          841
+        ],
+        "anchorX": 149.82399999999996,
+        "anchorY": 186.07999999999993,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 834,
+        "w": 290,
+        "h": 183,
+        "direction": "side",
+        "action": "strike",
+        "key": 3,
+        "source": "3-Apparition-side.png",
+        "sourceBox": [
+          1080,
+          644,
+          1448,
+          856
+        ],
+        "sourceCrop": [
+          1096,
+          658,
+          1386,
+          841
+        ],
+        "anchorX": 120.31999999999994,
+        "anchorY": 189.07999999999993,
+        "height": 202.72
+      },
+      {
+        "x": 302,
+        "y": 834,
+        "w": 188,
+        "h": 190,
+        "direction": "side",
+        "action": "throw",
+        "key": 0,
+        "source": "3-Apparition-side.png",
+        "sourceBox": [
+          210,
+          856,
+          478,
+          1086
+        ],
+        "sourceCrop": [
+          246,
+          866,
+          434,
+          1056
+        ],
+        "anchorX": 104.416,
+        "anchorY": 201.17599999999993,
+        "height": 202.72
+      },
+      {
+        "x": 498,
+        "y": 834,
+        "w": 228,
+        "h": 192,
+        "direction": "side",
+        "action": "throw",
+        "key": 1,
+        "source": "3-Apparition-side.png",
+        "sourceBox": [
+          478,
+          856,
+          772,
+          1086
+        ],
+        "sourceCrop": [
+          500,
+          865,
+          728,
+          1057
+        ],
+        "anchorX": 137.12,
+        "anchorY": 202.17599999999993,
+        "height": 202.72
+      },
+      {
+        "x": 734,
+        "y": 834,
+        "w": 271,
+        "h": 189,
+        "direction": "side",
+        "action": "throw",
+        "key": 2,
+        "source": "3-Apparition-side.png",
+        "sourceBox": [
+          772,
+          856,
+          1080,
+          1086
+        ],
+        "sourceCrop": [
+          781,
+          868,
+          1052,
+          1057
+        ],
+        "anchorX": 142.82399999999996,
+        "anchorY": 199.17599999999993,
+        "height": 202.72
+      },
+      {
+        "x": 1013,
+        "y": 834,
+        "w": 330,
+        "h": 191,
+        "direction": "side",
+        "action": "throw",
+        "key": 3,
+        "source": "3-Apparition-side.png",
+        "sourceBox": [
+          1080,
+          856,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1090,
+          868,
+          1420,
+          1059
+        ],
+        "anchorX": 126.31999999999994,
+        "anchorY": 199.17599999999993,
+        "height": 202.72
+      },
+      {
+        "x": 1351,
+        "y": 834,
+        "w": 183,
+        "h": 220,
+        "direction": "back",
+        "action": "stand",
+        "key": 0,
+        "source": "28-Apparition-back.png",
+        "sourceBox": [
+          217,
+          0,
+          495,
+          229
+        ],
+        "sourceCrop": [
+          263,
+          5,
+          446,
+          225
+        ],
+        "anchorX": 103.344,
+        "anchorY": 212.2,
+        "height": 202.72
+      },
+      {
+        "x": 1542,
+        "y": 834,
+        "w": 175,
+        "h": 221,
+        "direction": "back",
+        "action": "stand",
+        "key": 1,
+        "source": "28-Apparition-back.png",
+        "sourceBox": [
+          495,
+          0,
+          794,
+          229
+        ],
+        "sourceCrop": [
+          563,
+          3,
+          738,
+          224
+        ],
+        "anchorX": 95.84000000000003,
+        "anchorY": 214.2,
+        "height": 202.72
+      },
+      {
+        "x": 1725,
+        "y": 834,
+        "w": 183,
+        "h": 212,
+        "direction": "back",
+        "action": "stand",
+        "key": 2,
+        "source": "28-Apparition-back.png",
+        "sourceBox": [
+          794,
+          0,
+          1095,
+          229
+        ],
+        "sourceCrop": [
+          852,
+          13,
+          1035,
+          225
+        ],
+        "anchorX": 96.43999999999994,
+        "anchorY": 204.2,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 1063,
+        "w": 178,
+        "h": 212,
+        "direction": "back",
+        "action": "stand",
+        "key": 3,
+        "source": "28-Apparition-back.png",
+        "sourceBox": [
+          1095,
+          0,
+          1448,
+          229
+        ],
+        "sourceCrop": [
+          1151,
+          13,
+          1329,
+          225
+        ],
+        "anchorX": 98.62400000000002,
+        "anchorY": 204.2,
+        "height": 202.72
+      },
+      {
+        "x": 190,
+        "y": 1063,
+        "w": 187,
+        "h": 198,
+        "direction": "back",
+        "action": "run",
+        "key": 0,
+        "source": "28-Apparition-back.png",
+        "sourceBox": [
+          217,
+          229,
+          495,
+          440
+        ],
+        "sourceCrop": [
+          249,
+          233,
+          436,
+          431
+        ],
+        "anchorX": 117.344,
+        "anchorY": 199.952,
+        "height": 202.72
+      },
+      {
+        "x": 385,
+        "y": 1063,
+        "w": 194,
+        "h": 185,
+        "direction": "back",
+        "action": "run",
+        "key": 1,
+        "source": "28-Apparition-back.png",
+        "sourceBox": [
+          495,
+          229,
+          794,
+          440
+        ],
+        "sourceCrop": [
+          543,
+          237,
+          737,
+          422
+        ],
+        "anchorX": 115.84000000000003,
+        "anchorY": 195.952,
+        "height": 202.72
+      },
+      {
+        "x": 587,
+        "y": 1063,
+        "w": 196,
+        "h": 194,
+        "direction": "back",
+        "action": "run",
+        "key": 2,
+        "source": "28-Apparition-back.png",
+        "sourceBox": [
+          794,
+          229,
+          1095,
+          440
+        ],
+        "sourceCrop": [
+          836,
+          239,
+          1032,
+          433
+        ],
+        "anchorX": 112.43999999999994,
+        "anchorY": 193.952,
+        "height": 202.72
+      },
+      {
+        "x": 791,
+        "y": 1063,
+        "w": 205,
+        "h": 189,
+        "direction": "back",
+        "action": "run",
+        "key": 3,
+        "source": "28-Apparition-back.png",
+        "sourceBox": [
+          1095,
+          229,
+          1448,
+          440
+        ],
+        "sourceCrop": [
+          1130,
+          238,
+          1335,
+          427
+        ],
+        "anchorX": 119.62400000000002,
+        "anchorY": 194.952,
+        "height": 202.72
+      },
+      {
+        "x": 1004,
+        "y": 1063,
+        "w": 184,
+        "h": 183,
+        "direction": "back",
+        "action": "damaged",
+        "key": 0,
+        "source": "28-Apparition-back.png",
+        "sourceBox": [
+          217,
+          440,
+          495,
+          641
+        ],
+        "sourceCrop": [
+          262,
+          450,
+          446,
+          633
+        ],
+        "anchorX": 104.344,
+        "anchorY": 201.60000000000002,
+        "height": 202.72
+      },
+      {
+        "x": 1196,
+        "y": 1063,
+        "w": 206,
+        "h": 182,
+        "direction": "back",
+        "action": "damaged",
+        "key": 1,
+        "source": "28-Apparition-back.png",
+        "sourceBox": [
+          495,
+          440,
+          794,
+          641
+        ],
+        "sourceCrop": [
+          545,
+          445,
+          751,
+          627
+        ],
+        "anchorX": 113.84000000000003,
+        "anchorY": 206.60000000000002,
+        "height": 202.72
+      },
+      {
+        "x": 1410,
+        "y": 1063,
+        "w": 209,
+        "h": 176,
+        "direction": "back",
+        "action": "damaged",
+        "key": 2,
+        "source": "28-Apparition-back.png",
+        "sourceBox": [
+          794,
+          440,
+          1095,
+          641
+        ],
+        "sourceCrop": [
+          820,
+          451,
+          1029,
+          627
+        ],
+        "anchorX": 128.43999999999994,
+        "anchorY": 200.60000000000002,
+        "height": 202.72
+      },
+      {
+        "x": 1627,
+        "y": 1063,
+        "w": 184,
+        "h": 180,
+        "direction": "back",
+        "action": "damaged",
+        "key": 3,
+        "source": "28-Apparition-back.png",
+        "sourceBox": [
+          1095,
+          440,
+          1448,
+          641
+        ],
+        "sourceCrop": [
+          1146,
+          452,
+          1330,
+          632
+        ],
+        "anchorX": 103.62400000000002,
+        "anchorY": 199.60000000000002,
+        "height": 202.72
+      },
+      {
+        "x": 1819,
+        "y": 1063,
+        "w": 194,
+        "h": 220,
+        "direction": "back",
+        "action": "strike",
+        "key": 0,
+        "source": "28-Apparition-back.png",
+        "sourceBox": [
+          217,
+          641,
+          495,
+          864
+        ],
+        "sourceCrop": [
+          259,
+          642,
+          453,
+          862
+        ],
+        "anchorX": 107.344,
+        "anchorY": 215.216,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 1291,
+        "w": 231,
+        "h": 218,
+        "direction": "back",
+        "action": "strike",
+        "key": 1,
+        "source": "28-Apparition-back.png",
+        "sourceBox": [
+          495,
+          641,
+          794,
+          864
+        ],
+        "sourceCrop": [
+          532,
+          646,
+          763,
+          864
+        ],
+        "anchorX": 126.84000000000003,
+        "anchorY": 211.216,
+        "height": 202.72
+      },
+      {
+        "x": 243,
+        "y": 1291,
+        "w": 272,
+        "h": 212,
+        "direction": "back",
+        "action": "strike",
+        "key": 2,
+        "source": "28-Apparition-back.png",
+        "sourceBox": [
+          794,
+          641,
+          1095,
+          864
+        ],
+        "sourceCrop": [
+          805,
+          648,
+          1077,
+          860
+        ],
+        "anchorX": 143.43999999999994,
+        "anchorY": 209.216,
+        "height": 202.72
+      },
+      {
+        "x": 523,
+        "y": 1291,
+        "w": 228,
+        "h": 217,
+        "direction": "back",
+        "action": "strike",
+        "key": 3,
+        "source": "28-Apparition-back.png",
+        "sourceBox": [
+          1095,
+          641,
+          1448,
+          864
+        ],
+        "sourceCrop": [
+          1133,
+          643,
+          1361,
+          860
+        ],
+        "anchorX": 116.62400000000002,
+        "anchorY": 214.216,
+        "height": 202.72
+      },
+      {
+        "x": 759,
+        "y": 1291,
+        "w": 204,
+        "h": 184,
+        "direction": "back",
+        "action": "throw",
+        "key": 0,
+        "source": "28-Apparition-back.png",
+        "sourceBox": [
+          217,
+          864,
+          495,
+          1086
+        ],
+        "sourceCrop": [
+          251,
+          883,
+          455,
+          1067
+        ],
+        "anchorX": 115.344,
+        "anchorY": 194.3119999999999,
+        "height": 202.72
+      },
+      {
+        "x": 971,
+        "y": 1291,
+        "w": 186,
+        "h": 206,
+        "direction": "back",
+        "action": "throw",
+        "key": 1,
+        "source": "28-Apparition-back.png",
+        "sourceBox": [
+          495,
+          864,
+          794,
+          1086
+        ],
+        "sourceCrop": [
+          542,
+          864,
+          728,
+          1070
+        ],
+        "anchorX": 116.84000000000003,
+        "anchorY": 213.3119999999999,
+        "height": 202.72
+      },
+      {
+        "x": 1165,
+        "y": 1291,
+        "w": 166,
+        "h": 205,
+        "direction": "back",
+        "action": "throw",
+        "key": 2,
+        "source": "28-Apparition-back.png",
+        "sourceBox": [
+          794,
+          864,
+          1095,
+          1086
+        ],
+        "sourceCrop": [
+          844,
+          866,
+          1010,
+          1071
+        ],
+        "anchorX": 104.43999999999994,
+        "anchorY": 211.3119999999999,
+        "height": 202.72
+      },
+      {
+        "x": 1339,
+        "y": 1291,
+        "w": 156,
+        "h": 202,
+        "direction": "back",
+        "action": "throw",
+        "key": 3,
+        "source": "28-Apparition-back.png",
+        "sourceBox": [
+          1095,
+          864,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1157,
+          867,
+          1313,
+          1069
+        ],
+        "anchorX": 92.62400000000002,
+        "anchorY": 210.3119999999999,
+        "height": 202.72
+      },
+      {
+        "x": 1503,
+        "y": 1291,
+        "w": 209,
+        "h": 227,
+        "direction": "front",
+        "action": "victory",
+        "key": 0,
+        "source": "7-Apparition-victory.png",
+        "sourceBox": [
+          0,
+          0,
+          1199,
+          1312
+        ],
+        "sourceCrop": [
+          22,
+          24,
+          1154,
+          1254
+        ],
+        "anchorX": 106.47030420086915,
+        "anchorY": 221.048944295685,
+        "height": 210.0
+      }
+    ]
+  },
+  "sources": [
+    {
+      "file": "3-Apparition-side.png",
+      "sha256": "979d90c5cc94cf3106dd1a468b094c13674665f1a2d4fcb252c268cba2e6ffac"
+    },
+    {
+      "file": "7-Apparition-victory.png",
+      "sha256": "6949d20a3b23b778d99786e94e2a3b159bafe7abf10bf171ae57438e4ca398df"
+    },
+    {
+      "file": "32-Apparition-front.png",
+      "sha256": "69fc14aee75bc7594820f0fd0595e74c97a9b35c9e25e85afe0485666446fc07"
+    },
+    {
+      "file": "28-Apparition-back.png",
+      "sha256": "cc9514c83e5324d87af68e67c42625af4dbbdaf13a504ede570c318a8fe06f2f"
+    }
+  ],
+  "missing": []
+}

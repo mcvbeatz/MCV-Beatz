@@ -20,7 +20,7 @@ async function open(page,width=390,height=844){
   await page.waitForFunction(()=>window.__app?.screen==='home');
   expect(await page.evaluate(async()=>await(await import('/src/characters.js')).charactersReady)).toBe(true);
 }
-for(const element of ['mirror']) test(`${element}: every frame, direction, portrait and victory uses approved atlas`,async({page})=>{
+for(const element of ['mirror','sun','spirit','apparition','smoke','gravity','mud','cloud','blaze']) test(`${element}: every frame, direction, portrait and victory uses approved atlas`,async({page})=>{
   await open(page,1600,1000);
   const result=await page.evaluate(async(element)=>{
     const {drawCharacter,characterPose,drawFallenCharacter,paintPortraits}=await import('/src/characters.js');
@@ -69,14 +69,16 @@ for(const element of ['mirror']) test(`${element}: every frame, direction, portr
   await page.locator('#base-review').screenshot({path:`${shots}/${element}-runtime-all-directions.png`});
 });
 
-for(const [width,height] of [[390,844],[844,390]]) test(`Mirror setup, combat and victory ${width}x${height}`,async({page})=>{
+for(const [width,height] of [[390,844],[844,390]]) test(`Level II setup, combat and victory ${width}x${height}`,async({page})=>{
   await open(page,width,height);
   const {discoverTestForms}=await import('./local-lobby-service.js');
-  await discoverTestForms(page,['mirror']);
+  await discoverTestForms(page,['mirror','sun','spirit','apparition','smoke','gravity','mud','cloud','blaze']);
   await page.evaluate(()=>__app.chooseMode('fused'));
-  await page.locator('[data-element="mirror"]').click();
-  await expect(page.locator('.setup-champion canvas[data-character="mirror"]')).toBeVisible();
-  await page.screenshot({path:`${shots}/setup-mirror-${width}.png`});
+  for(const element of ['sun','spirit','apparition','smoke','gravity','mud','cloud','blaze','mirror']) {
+    await page.locator(`[data-element="${element}"]`).click();
+    await expect(page.locator(`.setup-champion canvas[data-character="${element}"]`)).toBeVisible();
+    await page.screenshot({path:`${shots}/setup-${element}-${width}.png`});
+  }
   await page.locator('#begin-btn').click();
   await page.waitForFunction(()=>__arena.started);
   await page.evaluate(()=>{__arena.game.ai=()=>{};__arena.game.countdown=0;});

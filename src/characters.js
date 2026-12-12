@@ -15,6 +15,14 @@ import approvedDivine from "./assets/divine-approved.json" with { type: "json" }
 import approvedInvincible from "./assets/invincible-approved.json" with { type: "json" };
 import approvedDimensional from "./assets/multi-dimensional-approved.json" with { type: "json" };
 import approvedPhoenix from "./assets/phoenix-approved.json" with { type: "json" };
+import approvedSun from "./assets/sun-approved.json" with { type: "json" };
+import approvedSpirit from "./assets/spirit-approved.json" with { type: "json" };
+import approvedApparition from "./assets/apparition-approved.json" with { type: "json" };
+import approvedSmoke from "./assets/smoke-approved.json" with { type: "json" };
+import approvedGravity from "./assets/gravity-approved.json" with { type: "json" };
+import approvedMud from "./assets/mud-approved.json" with { type: "json" };
+import approvedCloud from "./assets/cloud-approved.json" with { type: "json" };
+import approvedBlaze from "./assets/blaze-approved.json" with { type: "json" };
 import approvedMirror from "./assets/mirror-approved.json" with { type: "json" };
 import approvedTerraformer from "./assets/terraformer-approved.json" with { type: "json" };
 
@@ -154,6 +162,14 @@ const approvedLightAtlas = loadAtlas(
   new URL("./assets/light-approved.webp", import.meta.url).href,
 );
 const approvedAtlases = {
+  blaze: loadAtlas({ blaze: approvedBlaze.blaze }, new URL("./assets/blaze-approved.webp", import.meta.url).href),
+  cloud: loadAtlas({ cloud: approvedCloud.cloud }, new URL("./assets/cloud-approved.webp", import.meta.url).href),
+  mud: loadAtlas({ mud: approvedMud.mud }, new URL("./assets/mud-approved.webp", import.meta.url).href),
+  gravity: loadAtlas({ gravity: approvedGravity.gravity }, new URL("./assets/gravity-approved.webp", import.meta.url).href),
+  smoke: loadAtlas({ smoke: approvedSmoke.smoke }, new URL("./assets/smoke-approved.webp", import.meta.url).href),
+  apparition: loadAtlas({ apparition: approvedApparition.apparition }, new URL("./assets/apparition-approved.webp", import.meta.url).href),
+  spirit: loadAtlas({ spirit: approvedSpirit.spirit }, new URL("./assets/spirit-approved.webp", import.meta.url).href),
+  sun: loadAtlas({ sun: approvedSun.sun }, new URL("./assets/sun-approved.webp", import.meta.url).href),
   light: approvedLightAtlas,
   mirror: loadAtlas({ mirror: approvedMirror.mirror }, new URL("./assets/mirror-approved.webp", import.meta.url).href),
   terraformer: loadAtlas({ terraformer: approvedTerraformer.terraformer }, new URL("./assets/terraformer-approved.webp", import.meta.url).href),

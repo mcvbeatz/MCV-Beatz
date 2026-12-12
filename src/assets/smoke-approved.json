@@ -1,0 +1,1551 @@
+{
+  "smoke": {
+    "height": 200,
+    "frames": [
+      {
+        "x": 4,
+        "y": 4,
+        "w": 226,
+        "h": 199,
+        "direction": "front",
+        "action": "stand",
+        "key": 0,
+        "source": "35-Smoke-front.png",
+        "sourceBox": [
+          185,
+          0,
+          466,
+          210
+        ],
+        "sourceCrop": [
+          202,
+          3,
+          428,
+          202
+        ],
+        "anchorX": 102.07999999999998,
+        "anchorY": 196.82399999999998,
+        "height": 195.48
+      },
+      {
+        "x": 238,
+        "y": 4,
+        "w": 225,
+        "h": 196,
+        "direction": "front",
+        "action": "stand",
+        "key": 1,
+        "source": "35-Smoke-front.png",
+        "sourceBox": [
+          466,
+          0,
+          766,
+          210
+        ],
+        "sourceCrop": [
+          495,
+          4,
+          720,
+          200
+        ],
+        "anchorX": 105.91999999999996,
+        "anchorY": 195.82399999999998,
+        "height": 195.48
+      },
+      {
+        "x": 471,
+        "y": 4,
+        "w": 245,
+        "h": 187,
+        "direction": "front",
+        "action": "stand",
+        "key": 2,
+        "source": "35-Smoke-front.png",
+        "sourceBox": [
+          766,
+          0,
+          1070,
+          210
+        ],
+        "sourceCrop": [
+          786,
+          13,
+          1031,
+          200
+        ],
+        "anchorX": 111.75999999999999,
+        "anchorY": 186.82399999999998,
+        "height": 195.48
+      },
+      {
+        "x": 724,
+        "y": 4,
+        "w": 239,
+        "h": 196,
+        "direction": "front",
+        "action": "stand",
+        "key": 3,
+        "source": "35-Smoke-front.png",
+        "sourceBox": [
+          1070,
+          0,
+          1448,
+          210
+        ],
+        "sourceCrop": [
+          1101,
+          5,
+          1340,
+          201
+        ],
+        "anchorX": 115.31999999999994,
+        "anchorY": 194.82399999999998,
+        "height": 195.48
+      },
+      {
+        "x": 971,
+        "y": 4,
+        "w": 234,
+        "h": 196,
+        "direction": "front",
+        "action": "run",
+        "key": 0,
+        "source": "35-Smoke-front.png",
+        "sourceBox": [
+          185,
+          210,
+          466,
+          414
+        ],
+        "sourceCrop": [
+          207,
+          214,
+          441,
+          410
+        ],
+        "anchorX": 97.07999999999998,
+        "anchorY": 192.88799999999998,
+        "height": 195.48
+      },
+      {
+        "x": 1213,
+        "y": 4,
+        "w": 226,
+        "h": 198,
+        "direction": "front",
+        "action": "run",
+        "key": 1,
+        "source": "35-Smoke-front.png",
+        "sourceBox": [
+          466,
+          210,
+          766,
+          414
+        ],
+        "sourceCrop": [
+          498,
+          215,
+          724,
+          413
+        ],
+        "anchorX": 102.91999999999996,
+        "anchorY": 191.88799999999998,
+        "height": 195.48
+      },
+      {
+        "x": 1447,
+        "y": 4,
+        "w": 234,
+        "h": 197,
+        "direction": "front",
+        "action": "run",
+        "key": 2,
+        "source": "35-Smoke-front.png",
+        "sourceBox": [
+          766,
+          210,
+          1070,
+          414
+        ],
+        "sourceCrop": [
+          793,
+          214,
+          1027,
+          411
+        ],
+        "anchorX": 104.75999999999999,
+        "anchorY": 192.88799999999998,
+        "height": 195.48
+      },
+      {
+        "x": 1689,
+        "y": 4,
+        "w": 246,
+        "h": 199,
+        "direction": "front",
+        "action": "run",
+        "key": 3,
+        "source": "35-Smoke-front.png",
+        "sourceBox": [
+          1070,
+          210,
+          1448,
+          414
+        ],
+        "sourceCrop": [
+          1099,
+          213,
+          1345,
+          412
+        ],
+        "anchorX": 117.31999999999994,
+        "anchorY": 193.88799999999998,
+        "height": 195.48
+      },
+      {
+        "x": 4,
+        "y": 211,
+        "w": 229,
+        "h": 190,
+        "direction": "front",
+        "action": "damaged",
+        "key": 0,
+        "source": "35-Smoke-front.png",
+        "sourceBox": [
+          185,
+          414,
+          466,
+          621
+        ],
+        "sourceCrop": [
+          199,
+          422,
+          428,
+          612
+        ],
+        "anchorX": 105.07999999999998,
+        "anchorY": 189.05599999999993,
+        "height": 195.48
+      },
+      {
+        "x": 241,
+        "y": 211,
+        "w": 211,
+        "h": 185,
+        "direction": "front",
+        "action": "damaged",
+        "key": 1,
+        "source": "35-Smoke-front.png",
+        "sourceBox": [
+          466,
+          414,
+          766,
+          621
+        ],
+        "sourceCrop": [
+          487,
+          428,
+          698,
+          613
+        ],
+        "anchorX": 113.91999999999996,
+        "anchorY": 183.05599999999993,
+        "height": 195.48
+      },
+      {
+        "x": 460,
+        "y": 211,
+        "w": 225,
+        "h": 179,
+        "direction": "front",
+        "action": "damaged",
+        "key": 2,
+        "source": "35-Smoke-front.png",
+        "sourceBox": [
+          766,
+          414,
+          1070,
+          621
+        ],
+        "sourceCrop": [
+          793,
+          435,
+          1018,
+          614
+        ],
+        "anchorX": 104.75999999999999,
+        "anchorY": 176.05599999999993,
+        "height": 195.48
+      },
+      {
+        "x": 693,
+        "y": 211,
+        "w": 226,
+        "h": 190,
+        "direction": "front",
+        "action": "damaged",
+        "key": 3,
+        "source": "35-Smoke-front.png",
+        "sourceBox": [
+          1070,
+          414,
+          1448,
+          621
+        ],
+        "sourceCrop": [
+          1107,
+          424,
+          1333,
+          614
+        ],
+        "anchorX": 109.31999999999994,
+        "anchorY": 187.05599999999993,
+        "height": 195.48
+      },
+      {
+        "x": 927,
+        "y": 211,
+        "w": 228,
+        "h": 190,
+        "direction": "front",
+        "action": "strike",
+        "key": 0,
+        "source": "35-Smoke-front.png",
+        "sourceBox": [
+          185,
+          621,
+          466,
+          822
+        ],
+        "sourceCrop": [
+          195,
+          621,
+          423,
+          811
+        ],
+        "anchorX": 109.07999999999998,
+        "anchorY": 186.98399999999992,
+        "height": 195.48
+      },
+      {
+        "x": 1163,
+        "y": 211,
+        "w": 219,
+        "h": 185,
+        "direction": "front",
+        "action": "strike",
+        "key": 1,
+        "source": "35-Smoke-front.png",
+        "sourceBox": [
+          466,
+          621,
+          766,
+          822
+        ],
+        "sourceCrop": [
+          494,
+          626,
+          713,
+          811
+        ],
+        "anchorX": 106.91999999999996,
+        "anchorY": 181.98399999999992,
+        "height": 195.48
+      },
+      {
+        "x": 1390,
+        "y": 211,
+        "w": 235,
+        "h": 191,
+        "direction": "front",
+        "action": "strike",
+        "key": 2,
+        "source": "35-Smoke-front.png",
+        "sourceBox": [
+          766,
+          621,
+          1070,
+          822
+        ],
+        "sourceCrop": [
+          790,
+          626,
+          1025,
+          817
+        ],
+        "anchorX": 107.75999999999999,
+        "anchorY": 181.98399999999992,
+        "height": 195.48
+      },
+      {
+        "x": 1633,
+        "y": 211,
+        "w": 230,
+        "h": 191,
+        "direction": "front",
+        "action": "strike",
+        "key": 3,
+        "source": "35-Smoke-front.png",
+        "sourceBox": [
+          1070,
+          621,
+          1448,
+          822
+        ],
+        "sourceCrop": [
+          1113,
+          626,
+          1343,
+          817
+        ],
+        "anchorX": 103.31999999999994,
+        "anchorY": 181.98399999999992,
+        "height": 195.48
+      },
+      {
+        "x": 4,
+        "y": 410,
+        "w": 236,
+        "h": 196,
+        "direction": "front",
+        "action": "throw",
+        "key": 0,
+        "source": "35-Smoke-front.png",
+        "sourceBox": [
+          185,
+          822,
+          466,
+          1086
+        ],
+        "sourceCrop": [
+          199,
+          828,
+          435,
+          1024
+        ],
+        "anchorX": 105.07999999999998,
+        "anchorY": 194.288,
+        "height": 195.48
+      },
+      {
+        "x": 248,
+        "y": 410,
+        "w": 232,
+        "h": 196,
+        "direction": "front",
+        "action": "throw",
+        "key": 1,
+        "source": "35-Smoke-front.png",
+        "sourceBox": [
+          466,
+          822,
+          766,
+          1086
+        ],
+        "sourceCrop": [
+          489,
+          828,
+          721,
+          1024
+        ],
+        "anchorX": 111.91999999999996,
+        "anchorY": 194.288,
+        "height": 195.48
+      },
+      {
+        "x": 488,
+        "y": 410,
+        "w": 242,
+        "h": 235,
+        "direction": "front",
+        "action": "throw",
+        "key": 2,
+        "source": "35-Smoke-front.png",
+        "sourceBox": [
+          766,
+          822,
+          1070,
+          1086
+        ],
+        "sourceCrop": [
+          785,
+          828,
+          1027,
+          1063
+        ],
+        "anchorX": 112.75999999999999,
+        "anchorY": 194.288,
+        "height": 195.48
+      },
+      {
+        "x": 738,
+        "y": 410,
+        "w": 233,
+        "h": 253,
+        "direction": "front",
+        "action": "throw",
+        "key": 3,
+        "source": "35-Smoke-front.png",
+        "sourceBox": [
+          1070,
+          822,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1100,
+          829,
+          1333,
+          1082
+        ],
+        "anchorX": 116.31999999999994,
+        "anchorY": 193.288,
+        "height": 195.48
+      },
+      {
+        "x": 979,
+        "y": 410,
+        "w": 244,
+        "h": 209,
+        "direction": "side",
+        "action": "stand",
+        "key": 0,
+        "source": "24-Smoke-side.png",
+        "sourceBox": [
+          181,
+          0,
+          466,
+          219
+        ],
+        "sourceCrop": [
+          181,
+          7,
+          425,
+          216
+        ],
+        "anchorX": 152.03999999999996,
+        "anchorY": 202.95999999999998,
+        "height": 202.72
+      },
+      {
+        "x": 1231,
+        "y": 410,
+        "w": 250,
+        "h": 207,
+        "direction": "side",
+        "action": "stand",
+        "key": 1,
+        "source": "24-Smoke-side.png",
+        "sourceBox": [
+          466,
+          0,
+          779,
+          219
+        ],
+        "sourceCrop": [
+          486,
+          8,
+          736,
+          215
+        ],
+        "anchorX": 161.25599999999997,
+        "anchorY": 201.95999999999998,
+        "height": 202.72
+      },
+      {
+        "x": 1489,
+        "y": 410,
+        "w": 327,
+        "h": 207,
+        "direction": "side",
+        "action": "stand",
+        "key": 2,
+        "source": "24-Smoke-side.png",
+        "sourceBox": [
+          779,
+          0,
+          1128,
+          219
+        ],
+        "sourceCrop": [
+          799,
+          9,
+          1126,
+          216
+        ],
+        "anchorX": 171.15999999999997,
+        "anchorY": 200.95999999999998,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 671,
+        "w": 235,
+        "h": 212,
+        "direction": "side",
+        "action": "stand",
+        "key": 3,
+        "source": "24-Smoke-side.png",
+        "sourceBox": [
+          1128,
+          0,
+          1448,
+          219
+        ],
+        "sourceCrop": [
+          1128,
+          4,
+          1363,
+          216
+        ],
+        "anchorX": 153.48000000000002,
+        "anchorY": 205.95999999999998,
+        "height": 202.72
+      },
+      {
+        "x": 247,
+        "y": 671,
+        "w": 243,
+        "h": 204,
+        "direction": "side",
+        "action": "run",
+        "key": 0,
+        "source": "24-Smoke-side.png",
+        "sourceBox": [
+          181,
+          219,
+          466,
+          432
+        ],
+        "sourceCrop": [
+          187,
+          223,
+          430,
+          427
+        ],
+        "anchorX": 146.03999999999996,
+        "anchorY": 198.368,
+        "height": 202.72
+      },
+      {
+        "x": 498,
+        "y": 671,
+        "w": 238,
+        "h": 203,
+        "direction": "side",
+        "action": "run",
+        "key": 1,
+        "source": "24-Smoke-side.png",
+        "sourceBox": [
+          466,
+          219,
+          779,
+          432
+        ],
+        "sourceCrop": [
+          503,
+          223,
+          741,
+          426
+        ],
+        "anchorX": 144.25599999999997,
+        "anchorY": 198.368,
+        "height": 202.72
+      },
+      {
+        "x": 744,
+        "y": 671,
+        "w": 251,
+        "h": 199,
+        "direction": "side",
+        "action": "run",
+        "key": 2,
+        "source": "24-Smoke-side.png",
+        "sourceBox": [
+          779,
+          219,
+          1128,
+          432
+        ],
+        "sourceCrop": [
+          805,
+          228,
+          1056,
+          427
+        ],
+        "anchorX": 165.15999999999997,
+        "anchorY": 193.368,
+        "height": 202.72
+      },
+      {
+        "x": 1003,
+        "y": 671,
+        "w": 245,
+        "h": 198,
+        "direction": "side",
+        "action": "run",
+        "key": 3,
+        "source": "24-Smoke-side.png",
+        "sourceBox": [
+          1128,
+          219,
+          1448,
+          432
+        ],
+        "sourceCrop": [
+          1128,
+          228,
+          1373,
+          426
+        ],
+        "anchorX": 153.48000000000002,
+        "anchorY": 193.368,
+        "height": 202.72
+      },
+      {
+        "x": 1256,
+        "y": 671,
+        "w": 239,
+        "h": 200,
+        "direction": "side",
+        "action": "damaged",
+        "key": 0,
+        "source": "24-Smoke-side.png",
+        "sourceBox": [
+          181,
+          432,
+          466,
+          639
+        ],
+        "sourceCrop": [
+          181,
+          433,
+          420,
+          633
+        ],
+        "anchorX": 152.03999999999996,
+        "anchorY": 196.88,
+        "height": 202.72
+      },
+      {
+        "x": 1503,
+        "y": 671,
+        "w": 256,
+        "h": 198,
+        "direction": "side",
+        "action": "damaged",
+        "key": 1,
+        "source": "24-Smoke-side.png",
+        "sourceBox": [
+          466,
+          432,
+          779,
+          639
+        ],
+        "sourceCrop": [
+          483,
+          435,
+          739,
+          633
+        ],
+        "anchorX": 164.25599999999997,
+        "anchorY": 194.88,
+        "height": 202.72
+      },
+      {
+        "x": 1767,
+        "y": 671,
+        "w": 218,
+        "h": 191,
+        "direction": "side",
+        "action": "damaged",
+        "key": 2,
+        "source": "24-Smoke-side.png",
+        "sourceBox": [
+          779,
+          432,
+          1128,
+          639
+        ],
+        "sourceCrop": [
+          822,
+          442,
+          1040,
+          633
+        ],
+        "anchorX": 148.15999999999997,
+        "anchorY": 187.88,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 891,
+        "w": 236,
+        "h": 200,
+        "direction": "side",
+        "action": "damaged",
+        "key": 3,
+        "source": "24-Smoke-side.png",
+        "sourceBox": [
+          1128,
+          432,
+          1448,
+          639
+        ],
+        "sourceCrop": [
+          1131,
+          435,
+          1367,
+          635
+        ],
+        "anchorX": 150.48000000000002,
+        "anchorY": 194.88,
+        "height": 202.72
+      },
+      {
+        "x": 248,
+        "y": 891,
+        "w": 237,
+        "h": 204,
+        "direction": "side",
+        "action": "strike",
+        "key": 0,
+        "source": "24-Smoke-side.png",
+        "sourceBox": [
+          181,
+          639,
+          466,
+          847
+        ],
+        "sourceCrop": [
+          192,
+          643,
+          429,
+          847
+        ],
+        "anchorX": 141.03999999999996,
+        "anchorY": 192.49599999999998,
+        "height": 202.72
+      },
+      {
+        "x": 493,
+        "y": 891,
+        "w": 235,
+        "h": 195,
+        "direction": "side",
+        "action": "strike",
+        "key": 1,
+        "source": "24-Smoke-side.png",
+        "sourceBox": [
+          466,
+          639,
+          779,
+          847
+        ],
+        "sourceCrop": [
+          496,
+          644,
+          731,
+          839
+        ],
+        "anchorX": 151.25599999999997,
+        "anchorY": 191.49599999999998,
+        "height": 202.72
+      },
+      {
+        "x": 736,
+        "y": 891,
+        "w": 318,
+        "h": 200,
+        "direction": "side",
+        "action": "strike",
+        "key": 2,
+        "source": "24-Smoke-side.png",
+        "sourceBox": [
+          779,
+          639,
+          1128,
+          847
+        ],
+        "sourceCrop": [
+          810,
+          641,
+          1128,
+          841
+        ],
+        "anchorX": 160.15999999999997,
+        "anchorY": 194.49599999999998,
+        "height": 202.72
+      },
+      {
+        "x": 1062,
+        "y": 891,
+        "w": 305,
+        "h": 195,
+        "direction": "side",
+        "action": "strike",
+        "key": 3,
+        "source": "24-Smoke-side.png",
+        "sourceBox": [
+          1128,
+          639,
+          1448,
+          847
+        ],
+        "sourceCrop": [
+          1128,
+          645,
+          1433,
+          840
+        ],
+        "anchorX": 153.48000000000002,
+        "anchorY": 190.49599999999998,
+        "height": 202.72
+      },
+      {
+        "x": 1375,
+        "y": 891,
+        "w": 233,
+        "h": 211,
+        "direction": "side",
+        "action": "throw",
+        "key": 0,
+        "source": "24-Smoke-side.png",
+        "sourceBox": [
+          181,
+          847,
+          466,
+          1086
+        ],
+        "sourceCrop": [
+          184,
+          847,
+          417,
+          1058
+        ],
+        "anchorX": 149.03999999999996,
+        "anchorY": 208.59199999999987,
+        "height": 202.72
+      },
+      {
+        "x": 1616,
+        "y": 891,
+        "w": 279,
+        "h": 207,
+        "direction": "side",
+        "action": "throw",
+        "key": 1,
+        "source": "24-Smoke-side.png",
+        "sourceBox": [
+          466,
+          847,
+          779,
+          1086
+        ],
+        "sourceCrop": [
+          470,
+          851,
+          749,
+          1058
+        ],
+        "anchorX": 177.25599999999997,
+        "anchorY": 204.59199999999987,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 1110,
+        "w": 339,
+        "h": 204,
+        "direction": "side",
+        "action": "throw",
+        "key": 2,
+        "source": "24-Smoke-side.png",
+        "sourceBox": [
+          779,
+          847,
+          1128,
+          1086
+        ],
+        "sourceCrop": [
+          787,
+          854,
+          1126,
+          1058
+        ],
+        "anchorX": 183.15999999999997,
+        "anchorY": 201.59199999999987,
+        "height": 202.72
+      },
+      {
+        "x": 351,
+        "y": 1110,
+        "w": 315,
+        "h": 200,
+        "direction": "side",
+        "action": "throw",
+        "key": 3,
+        "source": "24-Smoke-side.png",
+        "sourceBox": [
+          1128,
+          847,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1128,
+          858,
+          1443,
+          1058
+        ],
+        "anchorX": 153.48000000000002,
+        "anchorY": 197.59199999999987,
+        "height": 202.72
+      },
+      {
+        "x": 674,
+        "y": 1110,
+        "w": 236,
+        "h": 203,
+        "direction": "back",
+        "action": "stand",
+        "key": 0,
+        "source": "4-Smoke-back.png",
+        "sourceBox": [
+          185,
+          0,
+          463,
+          211
+        ],
+        "sourceCrop": [
+          192,
+          5,
+          428,
+          208
+        ],
+        "anchorX": 119.32,
+        "anchorY": 197.72,
+        "height": 195.48
+      },
+      {
+        "x": 918,
+        "y": 1110,
+        "w": 234,
+        "h": 203,
+        "direction": "back",
+        "action": "stand",
+        "key": 1,
+        "source": "4-Smoke-back.png",
+        "sourceBox": [
+          463,
+          0,
+          762,
+          211
+        ],
+        "sourceCrop": [
+          490,
+          5,
+          724,
+          208
+        ],
+        "anchorX": 125.39999999999998,
+        "anchorY": 197.72,
+        "height": 195.48
+      },
+      {
+        "x": 1160,
+        "y": 1110,
+        "w": 239,
+        "h": 202,
+        "direction": "back",
+        "action": "stand",
+        "key": 2,
+        "source": "4-Smoke-back.png",
+        "sourceBox": [
+          762,
+          0,
+          1070,
+          211
+        ],
+        "sourceCrop": [
+          787,
+          6,
+          1026,
+          208
+        ],
+        "anchorX": 132.48000000000002,
+        "anchorY": 196.72,
+        "height": 195.48
+      },
+      {
+        "x": 1407,
+        "y": 1110,
+        "w": 239,
+        "h": 202,
+        "direction": "back",
+        "action": "stand",
+        "key": 3,
+        "source": "4-Smoke-back.png",
+        "sourceBox": [
+          1070,
+          0,
+          1448,
+          211
+        ],
+        "sourceCrop": [
+          1095,
+          5,
+          1334,
+          207
+        ],
+        "anchorX": 128.55999999999995,
+        "anchorY": 197.72,
+        "height": 195.48
+      },
+      {
+        "x": 1654,
+        "y": 1110,
+        "w": 228,
+        "h": 201,
+        "direction": "back",
+        "action": "run",
+        "key": 0,
+        "source": "4-Smoke-back.png",
+        "sourceBox": [
+          185,
+          211,
+          463,
+          414
+        ],
+        "sourceCrop": [
+          213,
+          211,
+          441,
+          412
+        ],
+        "anchorX": 98.32,
+        "anchorY": 195.88799999999998,
+        "height": 195.48
+      },
+      {
+        "x": 4,
+        "y": 1322,
+        "w": 235,
+        "h": 193,
+        "direction": "back",
+        "action": "run",
+        "key": 1,
+        "source": "4-Smoke-back.png",
+        "sourceBox": [
+          463,
+          211,
+          762,
+          414
+        ],
+        "sourceCrop": [
+          503,
+          219,
+          738,
+          412
+        ],
+        "anchorX": 112.39999999999998,
+        "anchorY": 187.88799999999998,
+        "height": 195.48
+      },
+      {
+        "x": 247,
+        "y": 1322,
+        "w": 237,
+        "h": 201,
+        "direction": "back",
+        "action": "run",
+        "key": 2,
+        "source": "4-Smoke-back.png",
+        "sourceBox": [
+          762,
+          211,
+          1070,
+          414
+        ],
+        "sourceCrop": [
+          804,
+          211,
+          1041,
+          412
+        ],
+        "anchorX": 115.48000000000002,
+        "anchorY": 195.88799999999998,
+        "height": 195.48
+      },
+      {
+        "x": 492,
+        "y": 1322,
+        "w": 239,
+        "h": 194,
+        "direction": "back",
+        "action": "run",
+        "key": 3,
+        "source": "4-Smoke-back.png",
+        "sourceBox": [
+          1070,
+          211,
+          1448,
+          414
+        ],
+        "sourceCrop": [
+          1102,
+          219,
+          1341,
+          413
+        ],
+        "anchorX": 121.55999999999995,
+        "anchorY": 187.88799999999998,
+        "height": 195.48
+      },
+      {
+        "x": 739,
+        "y": 1322,
+        "w": 237,
+        "h": 191,
+        "direction": "back",
+        "action": "damaged",
+        "key": 0,
+        "source": "4-Smoke-back.png",
+        "sourceBox": [
+          185,
+          414,
+          463,
+          620
+        ],
+        "sourceCrop": [
+          196,
+          425,
+          433,
+          616
+        ],
+        "anchorX": 115.32,
+        "anchorY": 186.05599999999993,
+        "height": 195.48
+      },
+      {
+        "x": 984,
+        "y": 1322,
+        "w": 212,
+        "h": 196,
+        "direction": "back",
+        "action": "damaged",
+        "key": 1,
+        "source": "4-Smoke-back.png",
+        "sourceBox": [
+          463,
+          414,
+          762,
+          620
+        ],
+        "sourceCrop": [
+          493,
+          418,
+          705,
+          614
+        ],
+        "anchorX": 122.39999999999998,
+        "anchorY": 193.05599999999993,
+        "height": 195.48
+      },
+      {
+        "x": 1204,
+        "y": 1322,
+        "w": 235,
+        "h": 186,
+        "direction": "back",
+        "action": "damaged",
+        "key": 2,
+        "source": "4-Smoke-back.png",
+        "sourceBox": [
+          762,
+          414,
+          1070,
+          620
+        ],
+        "sourceCrop": [
+          801,
+          429,
+          1036,
+          615
+        ],
+        "anchorX": 118.48000000000002,
+        "anchorY": 182.05599999999993,
+        "height": 195.48
+      },
+      {
+        "x": 1447,
+        "y": 1322,
+        "w": 236,
+        "h": 186,
+        "direction": "back",
+        "action": "damaged",
+        "key": 3,
+        "source": "4-Smoke-back.png",
+        "sourceBox": [
+          1070,
+          414,
+          1448,
+          620
+        ],
+        "sourceCrop": [
+          1104,
+          429,
+          1340,
+          615
+        ],
+        "anchorX": 119.55999999999995,
+        "anchorY": 182.05599999999993,
+        "height": 195.48
+      },
+      {
+        "x": 1691,
+        "y": 1322,
+        "w": 217,
+        "h": 199,
+        "direction": "back",
+        "action": "strike",
+        "key": 0,
+        "source": "4-Smoke-back.png",
+        "sourceBox": [
+          185,
+          620,
+          463,
+          827
+        ],
+        "sourceCrop": [
+          195,
+          626,
+          412,
+          825
+        ],
+        "anchorX": 116.32,
+        "anchorY": 193.56799999999998,
+        "height": 195.48
+      },
+      {
+        "x": 4,
+        "y": 1531,
+        "w": 244,
+        "h": 192,
+        "direction": "back",
+        "action": "strike",
+        "key": 1,
+        "source": "4-Smoke-back.png",
+        "sourceBox": [
+          463,
+          620,
+          762,
+          827
+        ],
+        "sourceCrop": [
+          489,
+          630,
+          733,
+          822
+        ],
+        "anchorX": 126.39999999999998,
+        "anchorY": 189.56799999999998,
+        "height": 195.48
+      },
+      {
+        "x": 256,
+        "y": 1531,
+        "w": 270,
+        "h": 201,
+        "direction": "back",
+        "action": "strike",
+        "key": 2,
+        "source": "4-Smoke-back.png",
+        "sourceBox": [
+          762,
+          620,
+          1070,
+          827
+        ],
+        "sourceCrop": [
+          775,
+          626,
+          1045,
+          827
+        ],
+        "anchorX": 144.48000000000002,
+        "anchorY": 193.56799999999998,
+        "height": 195.48
+      },
+      {
+        "x": 534,
+        "y": 1531,
+        "w": 249,
+        "h": 201,
+        "direction": "back",
+        "action": "strike",
+        "key": 3,
+        "source": "4-Smoke-back.png",
+        "sourceBox": [
+          1070,
+          620,
+          1448,
+          827
+        ],
+        "sourceCrop": [
+          1105,
+          626,
+          1354,
+          827
+        ],
+        "anchorX": 118.55999999999995,
+        "anchorY": 193.56799999999998,
+        "height": 195.48
+      },
+      {
+        "x": 791,
+        "y": 1531,
+        "w": 248,
+        "h": 206,
+        "direction": "back",
+        "action": "throw",
+        "key": 0,
+        "source": "4-Smoke-back.png",
+        "sourceBox": [
+          185,
+          827,
+          463,
+          1086
+        ],
+        "sourceCrop": [
+          192,
+          848,
+          440,
+          1054
+        ],
+        "anchorX": 119.32,
+        "anchorY": 203.24800000000005,
+        "height": 195.48
+      },
+      {
+        "x": 1047,
+        "y": 1531,
+        "w": 249,
+        "h": 207,
+        "direction": "back",
+        "action": "throw",
+        "key": 1,
+        "source": "4-Smoke-back.png",
+        "sourceBox": [
+          463,
+          827,
+          762,
+          1086
+        ],
+        "sourceCrop": [
+          477,
+          847,
+          726,
+          1054
+        ],
+        "anchorX": 138.39999999999998,
+        "anchorY": 204.24800000000005,
+        "height": 195.48
+      },
+      {
+        "x": 1304,
+        "y": 1531,
+        "w": 249,
+        "h": 227,
+        "direction": "back",
+        "action": "throw",
+        "key": 2,
+        "source": "4-Smoke-back.png",
+        "sourceBox": [
+          762,
+          827,
+          1070,
+          1086
+        ],
+        "sourceCrop": [
+          771,
+          827,
+          1020,
+          1054
+        ],
+        "anchorX": 148.48000000000002,
+        "anchorY": 224.24800000000005,
+        "height": 195.48
+      },
+      {
+        "x": 1561,
+        "y": 1531,
+        "w": 229,
+        "h": 227,
+        "direction": "back",
+        "action": "throw",
+        "key": 3,
+        "source": "4-Smoke-back.png",
+        "sourceBox": [
+          1070,
+          827,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1090,
+          827,
+          1319,
+          1054
+        ],
+        "anchorX": 133.55999999999995,
+        "anchorY": 224.24800000000005,
+        "height": 195.48
+      },
+      {
+        "x": 1798,
+        "y": 1531,
+        "w": 220,
+        "h": 262,
+        "direction": "front",
+        "action": "victory",
+        "key": 0,
+        "source": "21-Smoke-victory.png",
+        "sourceBox": [
+          0,
+          0,
+          1122,
+          1402
+        ],
+        "sourceCrop": [
+          18,
+          39,
+          1100,
+          1329
+        ],
+        "anchorX": 108.18588700302257,
+        "anchorY": 247.7179725645199,
+        "height": 210.0
+      }
+    ]
+  },
+  "sources": [
+    {
+      "file": "4-Smoke-back.png",
+      "sha256": "48899c42d6f53b229d9a4eefd34f6da5015e67e66839b8a5b3866d92773ee873"
+    },
+    {
+      "file": "21-Smoke-victory.png",
+      "sha256": "59427be750c78f3d008f2f606c76579be816ca0c65b5615551aafca99d045ad0"
+    },
+    {
+      "file": "35-Smoke-front.png",
+      "sha256": "637e277d0189ece2a1b7aed665d8b5c0f5a52186c7f5afb25beb122f2aa05012"
+    },
+    {
+      "file": "24-Smoke-side.png",
+      "sha256": "8299861c7edd3ff96daf9c8eb56065832ebaa13d2adf15e2e45dd484adc13807"
+    }
+  ],
+  "missing": []
+}

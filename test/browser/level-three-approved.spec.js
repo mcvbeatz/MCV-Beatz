@@ -117,7 +117,7 @@ for(const [width,height] of [[390,844],[844,390]]) test(`Level III setup, combat
   await page.screenshot({path:`${shots}/victory-${width}.png`});
 });
 
-test('two online clients display authoritative Level III fusions, movement, casting and victory',async({browser})=>{
+test('two online clients display authoritative Level II and III fusions, movement, casting and victory',async({browser})=>{
   test.setTimeout(60000);
   const {makeFighter,recipe}=await import('../../src/combat.js');
   const contexts=await Promise.all([1,2].map(()=>browser.newContext()));
@@ -135,12 +135,13 @@ test('two online clients display authoritative Level III fusions, movement, cast
     const fighter=room.game.fighters.find(f=>f.id===fighterId);
     // Use the map's legal spawn: (350,350) is outside the Garden's floor.
     const spawn={x:fighter.x,y:fighter.y};
-    for(const element of ['mirror','terraformer','invincible','multi-dimensional','divine','phoenix']){
+    for(const element of ['sun','spirit','apparition','smoke','gravity','mud','cloud','blaze','mirror','terraformer','invincible','multi-dimensional','divine','phoenix']){
       const parts=recipe(element);
       Object.assign(fighter,makeFighter(fighter.id,parts[0],fighter.team,spawn.x,spawn.y));
       expect(room.game.applyFusion(fighter,parts.slice(1),{burst:false})).toBe(true);
       expect(fighter.element).toBe(element);
       for(const p of[a,b])await p.waitForFunction(({fighterId,element})=>__arena.game.fighters.find(f=>f.id===fighterId)?.element===element,{fighterId,element});
+      await a.screenshot({path:`${shots}/online-${element}.png`});
     }
     const start=fighter.x;
     await a.bringToFront();

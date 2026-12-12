@@ -1,0 +1,1551 @@
+{
+  "cloud": {
+    "height": 200,
+    "frames": [
+      {
+        "x": 4,
+        "y": 4,
+        "w": 223,
+        "h": 216,
+        "direction": "front",
+        "action": "stand",
+        "key": 0,
+        "source": "25-Cloud-front.png",
+        "sourceBox": [
+          214,
+          0,
+          507,
+          224
+        ],
+        "sourceCrop": [
+          257,
+          2,
+          480,
+          218
+        ],
+        "anchorX": 112.24000000000001,
+        "anchorY": 213.75199999999998,
+        "height": 202.72
+      },
+      {
+        "x": 235,
+        "y": 4,
+        "w": 226,
+        "h": 213,
+        "direction": "front",
+        "action": "stand",
+        "key": 1,
+        "source": "25-Cloud-front.png",
+        "sourceBox": [
+          507,
+          0,
+          804,
+          224
+        ],
+        "sourceCrop": [
+          551,
+          1,
+          777,
+          214
+        ],
+        "anchorX": 112.18399999999997,
+        "anchorY": 214.75199999999998,
+        "height": 202.72
+      },
+      {
+        "x": 469,
+        "y": 4,
+        "w": 224,
+        "h": 213,
+        "direction": "front",
+        "action": "stand",
+        "key": 2,
+        "source": "25-Cloud-front.png",
+        "sourceBox": [
+          804,
+          0,
+          1125,
+          224
+        ],
+        "sourceCrop": [
+          851,
+          3,
+          1075,
+          216
+        ],
+        "anchorX": 111.91999999999996,
+        "anchorY": 212.75199999999998,
+        "height": 202.72
+      },
+      {
+        "x": 701,
+        "y": 4,
+        "w": 221,
+        "h": 213,
+        "direction": "front",
+        "action": "stand",
+        "key": 3,
+        "source": "25-Cloud-front.png",
+        "sourceBox": [
+          1125,
+          0,
+          1448,
+          224
+        ],
+        "sourceCrop": [
+          1149,
+          1,
+          1370,
+          214
+        ],
+        "anchorX": 107.86400000000003,
+        "anchorY": 214.75199999999998,
+        "height": 202.72
+      },
+      {
+        "x": 930,
+        "y": 4,
+        "w": 223,
+        "h": 205,
+        "direction": "front",
+        "action": "run",
+        "key": 0,
+        "source": "25-Cloud-front.png",
+        "sourceBox": [
+          214,
+          224,
+          507,
+          436
+        ],
+        "sourceCrop": [
+          258,
+          228,
+          481,
+          433
+        ],
+        "anchorX": 111.24000000000001,
+        "anchorY": 199.15999999999997,
+        "height": 202.72
+      },
+      {
+        "x": 1161,
+        "y": 4,
+        "w": 229,
+        "h": 204,
+        "direction": "front",
+        "action": "run",
+        "key": 1,
+        "source": "25-Cloud-front.png",
+        "sourceBox": [
+          507,
+          224,
+          804,
+          436
+        ],
+        "sourceCrop": [
+          547,
+          227,
+          776,
+          431
+        ],
+        "anchorX": 116.18399999999997,
+        "anchorY": 200.15999999999997,
+        "height": 202.72
+      },
+      {
+        "x": 1398,
+        "y": 4,
+        "w": 234,
+        "h": 204,
+        "direction": "front",
+        "action": "run",
+        "key": 2,
+        "source": "25-Cloud-front.png",
+        "sourceBox": [
+          804,
+          224,
+          1125,
+          436
+        ],
+        "sourceCrop": [
+          841,
+          228,
+          1075,
+          432
+        ],
+        "anchorX": 121.91999999999996,
+        "anchorY": 199.15999999999997,
+        "height": 202.72
+      },
+      {
+        "x": 1640,
+        "y": 4,
+        "w": 240,
+        "h": 204,
+        "direction": "front",
+        "action": "run",
+        "key": 3,
+        "source": "25-Cloud-front.png",
+        "sourceBox": [
+          1125,
+          224,
+          1448,
+          436
+        ],
+        "sourceCrop": [
+          1136,
+          227,
+          1376,
+          431
+        ],
+        "anchorX": 120.86400000000003,
+        "anchorY": 200.15999999999997,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 228,
+        "w": 222,
+        "h": 201,
+        "direction": "front",
+        "action": "damaged",
+        "key": 0,
+        "source": "25-Cloud-front.png",
+        "sourceBox": [
+          214,
+          436,
+          507,
+          650
+        ],
+        "sourceCrop": [
+          255,
+          444,
+          477,
+          645
+        ],
+        "anchorX": 114.24000000000001,
+        "anchorY": 194.56799999999998,
+        "height": 202.72
+      },
+      {
+        "x": 234,
+        "y": 228,
+        "w": 241,
+        "h": 200,
+        "direction": "front",
+        "action": "damaged",
+        "key": 1,
+        "source": "25-Cloud-front.png",
+        "sourceBox": [
+          507,
+          436,
+          804,
+          650
+        ],
+        "sourceCrop": [
+          539,
+          443,
+          780,
+          643
+        ],
+        "anchorX": 124.18399999999997,
+        "anchorY": 195.56799999999998,
+        "height": 202.72
+      },
+      {
+        "x": 483,
+        "y": 228,
+        "w": 247,
+        "h": 198,
+        "direction": "front",
+        "action": "damaged",
+        "key": 2,
+        "source": "25-Cloud-front.png",
+        "sourceBox": [
+          804,
+          436,
+          1125,
+          650
+        ],
+        "sourceCrop": [
+          832,
+          442,
+          1079,
+          640
+        ],
+        "anchorX": 130.91999999999996,
+        "anchorY": 196.56799999999998,
+        "height": 202.72
+      },
+      {
+        "x": 738,
+        "y": 228,
+        "w": 236,
+        "h": 205,
+        "direction": "front",
+        "action": "damaged",
+        "key": 3,
+        "source": "25-Cloud-front.png",
+        "sourceBox": [
+          1125,
+          436,
+          1448,
+          650
+        ],
+        "sourceCrop": [
+          1135,
+          442,
+          1371,
+          647
+        ],
+        "anchorX": 121.86400000000003,
+        "anchorY": 196.56799999999998,
+        "height": 202.72
+      },
+      {
+        "x": 982,
+        "y": 228,
+        "w": 223,
+        "h": 197,
+        "direction": "front",
+        "action": "strike",
+        "key": 0,
+        "source": "25-Cloud-front.png",
+        "sourceBox": [
+          214,
+          650,
+          507,
+          854
+        ],
+        "sourceCrop": [
+          255,
+          653,
+          478,
+          850
+        ],
+        "anchorX": 114.24000000000001,
+        "anchorY": 189.736,
+        "height": 202.72
+      },
+      {
+        "x": 1213,
+        "y": 228,
+        "w": 245,
+        "h": 200,
+        "direction": "front",
+        "action": "strike",
+        "key": 1,
+        "source": "25-Cloud-front.png",
+        "sourceBox": [
+          507,
+          650,
+          804,
+          854
+        ],
+        "sourceCrop": [
+          539,
+          653,
+          784,
+          853
+        ],
+        "anchorX": 124.18399999999997,
+        "anchorY": 189.736,
+        "height": 202.72
+      },
+      {
+        "x": 1466,
+        "y": 228,
+        "w": 255,
+        "h": 198,
+        "direction": "front",
+        "action": "strike",
+        "key": 2,
+        "source": "25-Cloud-front.png",
+        "sourceBox": [
+          804,
+          650,
+          1125,
+          854
+        ],
+        "sourceCrop": [
+          833,
+          656,
+          1088,
+          854
+        ],
+        "anchorX": 129.91999999999996,
+        "anchorY": 186.736,
+        "height": 202.72
+      },
+      {
+        "x": 1729,
+        "y": 228,
+        "w": 239,
+        "h": 196,
+        "direction": "front",
+        "action": "strike",
+        "key": 3,
+        "source": "25-Cloud-front.png",
+        "sourceBox": [
+          1125,
+          650,
+          1448,
+          854
+        ],
+        "sourceCrop": [
+          1141,
+          654,
+          1380,
+          850
+        ],
+        "anchorX": 115.86400000000003,
+        "anchorY": 188.736,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 441,
+        "w": 222,
+        "h": 208,
+        "direction": "front",
+        "action": "throw",
+        "key": 0,
+        "source": "25-Cloud-front.png",
+        "sourceBox": [
+          214,
+          854,
+          507,
+          1086
+        ],
+        "sourceCrop": [
+          254,
+          860,
+          476,
+          1068
+        ],
+        "anchorX": 115.24000000000001,
+        "anchorY": 204.27999999999997,
+        "height": 202.72
+      },
+      {
+        "x": 234,
+        "y": 441,
+        "w": 224,
+        "h": 199,
+        "direction": "front",
+        "action": "throw",
+        "key": 1,
+        "source": "25-Cloud-front.png",
+        "sourceBox": [
+          507,
+          854,
+          804,
+          1086
+        ],
+        "sourceCrop": [
+          549,
+          860,
+          773,
+          1059
+        ],
+        "anchorX": 114.18399999999997,
+        "anchorY": 204.27999999999997,
+        "height": 202.72
+      },
+      {
+        "x": 466,
+        "y": 441,
+        "w": 237,
+        "h": 215,
+        "direction": "front",
+        "action": "throw",
+        "key": 2,
+        "source": "25-Cloud-front.png",
+        "sourceBox": [
+          804,
+          854,
+          1125,
+          1086
+        ],
+        "sourceCrop": [
+          842,
+          854,
+          1079,
+          1069
+        ],
+        "anchorX": 120.91999999999996,
+        "anchorY": 210.27999999999997,
+        "height": 202.72
+      },
+      {
+        "x": 711,
+        "y": 441,
+        "w": 242,
+        "h": 216,
+        "direction": "front",
+        "action": "throw",
+        "key": 3,
+        "source": "25-Cloud-front.png",
+        "sourceBox": [
+          1125,
+          854,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1138,
+          860,
+          1380,
+          1076
+        ],
+        "anchorX": 118.86400000000003,
+        "anchorY": 204.27999999999997,
+        "height": 202.72
+      },
+      {
+        "x": 961,
+        "y": 441,
+        "w": 211,
+        "h": 202,
+        "direction": "side",
+        "action": "stand",
+        "key": 0,
+        "source": "10-Cloud-side.png",
+        "sourceBox": [
+          211,
+          0,
+          510,
+          227
+        ],
+        "sourceCrop": [
+          244,
+          8,
+          455,
+          210
+        ],
+        "anchorX": 132.47999999999996,
+        "anchorY": 209.2,
+        "height": 202.72
+      },
+      {
+        "x": 1180,
+        "y": 441,
+        "w": 209,
+        "h": 205,
+        "direction": "side",
+        "action": "stand",
+        "key": 1,
+        "source": "10-Cloud-side.png",
+        "sourceBox": [
+          510,
+          0,
+          812,
+          227
+        ],
+        "sourceCrop": [
+          551,
+          5,
+          760,
+          210
+        ],
+        "anchorX": 129.55999999999995,
+        "anchorY": 212.2,
+        "height": 202.72
+      },
+      {
+        "x": 1397,
+        "y": 441,
+        "w": 219,
+        "h": 202,
+        "direction": "side",
+        "action": "stand",
+        "key": 2,
+        "source": "10-Cloud-side.png",
+        "sourceBox": [
+          812,
+          0,
+          1128,
+          227
+        ],
+        "sourceCrop": [
+          851,
+          6,
+          1070,
+          208
+        ],
+        "anchorX": 129.29599999999994,
+        "anchorY": 211.2,
+        "height": 202.72
+      },
+      {
+        "x": 1624,
+        "y": 441,
+        "w": 216,
+        "h": 198,
+        "direction": "side",
+        "action": "stand",
+        "key": 3,
+        "source": "10-Cloud-side.png",
+        "sourceBox": [
+          1128,
+          0,
+          1448,
+          227
+        ],
+        "sourceCrop": [
+          1155,
+          11,
+          1371,
+          209
+        ],
+        "anchorX": 122.13599999999997,
+        "anchorY": 206.2,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 665,
+        "w": 232,
+        "h": 185,
+        "direction": "side",
+        "action": "run",
+        "key": 0,
+        "source": "10-Cloud-side.png",
+        "sourceBox": [
+          211,
+          227,
+          510,
+          439
+        ],
+        "sourceCrop": [
+          236,
+          236,
+          468,
+          421
+        ],
+        "anchorX": 140.47999999999996,
+        "anchorY": 186.81599999999997,
+        "height": 202.72
+      },
+      {
+        "x": 244,
+        "y": 665,
+        "w": 259,
+        "h": 179,
+        "direction": "side",
+        "action": "run",
+        "key": 1,
+        "source": "10-Cloud-side.png",
+        "sourceBox": [
+          510,
+          227,
+          812,
+          439
+        ],
+        "sourceCrop": [
+          530,
+          239,
+          789,
+          418
+        ],
+        "anchorX": 150.55999999999995,
+        "anchorY": 183.81599999999997,
+        "height": 202.72
+      },
+      {
+        "x": 511,
+        "y": 665,
+        "w": 260,
+        "h": 179,
+        "direction": "side",
+        "action": "run",
+        "key": 2,
+        "source": "10-Cloud-side.png",
+        "sourceBox": [
+          812,
+          227,
+          1128,
+          439
+        ],
+        "sourceCrop": [
+          834,
+          237,
+          1094,
+          416
+        ],
+        "anchorX": 146.29599999999994,
+        "anchorY": 185.81599999999997,
+        "height": 202.72
+      },
+      {
+        "x": 779,
+        "y": 665,
+        "w": 240,
+        "h": 173,
+        "direction": "side",
+        "action": "run",
+        "key": 3,
+        "source": "10-Cloud-side.png",
+        "sourceBox": [
+          1128,
+          227,
+          1448,
+          439
+        ],
+        "sourceCrop": [
+          1155,
+          241,
+          1395,
+          414
+        ],
+        "anchorX": 122.13599999999997,
+        "anchorY": 181.81599999999997,
+        "height": 202.72
+      },
+      {
+        "x": 1027,
+        "y": 665,
+        "w": 185,
+        "h": 180,
+        "direction": "side",
+        "action": "damaged",
+        "key": 0,
+        "source": "10-Cloud-side.png",
+        "sourceBox": [
+          211,
+          439,
+          510,
+          646
+        ],
+        "sourceCrop": [
+          255,
+          455,
+          440,
+          635
+        ],
+        "anchorX": 121.47999999999996,
+        "anchorY": 183.56799999999998,
+        "height": 202.72
+      },
+      {
+        "x": 1220,
+        "y": 665,
+        "w": 225,
+        "h": 176,
+        "direction": "side",
+        "action": "damaged",
+        "key": 1,
+        "source": "10-Cloud-side.png",
+        "sourceBox": [
+          510,
+          439,
+          812,
+          646
+        ],
+        "sourceCrop": [
+          548,
+          450,
+          773,
+          626
+        ],
+        "anchorX": 132.55999999999995,
+        "anchorY": 188.56799999999998,
+        "height": 202.72
+      },
+      {
+        "x": 1453,
+        "y": 665,
+        "w": 245,
+        "h": 180,
+        "direction": "side",
+        "action": "damaged",
+        "key": 2,
+        "source": "10-Cloud-side.png",
+        "sourceBox": [
+          812,
+          439,
+          1128,
+          646
+        ],
+        "sourceCrop": [
+          846,
+          445,
+          1091,
+          625
+        ],
+        "anchorX": 134.29599999999994,
+        "anchorY": 193.56799999999998,
+        "height": 202.72
+      },
+      {
+        "x": 1706,
+        "y": 665,
+        "w": 191,
+        "h": 176,
+        "direction": "side",
+        "action": "damaged",
+        "key": 3,
+        "source": "10-Cloud-side.png",
+        "sourceBox": [
+          1128,
+          439,
+          1448,
+          646
+        ],
+        "sourceCrop": [
+          1172,
+          456,
+          1363,
+          632
+        ],
+        "anchorX": 105.13599999999997,
+        "anchorY": 182.56799999999998,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 858,
+        "w": 205,
+        "h": 176,
+        "direction": "side",
+        "action": "strike",
+        "key": 0,
+        "source": "10-Cloud-side.png",
+        "sourceBox": [
+          211,
+          646,
+          510,
+          851
+        ],
+        "sourceCrop": [
+          242,
+          655,
+          447,
+          831
+        ],
+        "anchorX": 134.47999999999996,
+        "anchorY": 181.94399999999996,
+        "height": 202.72
+      },
+      {
+        "x": 217,
+        "y": 858,
+        "w": 288,
+        "h": 168,
+        "direction": "side",
+        "action": "strike",
+        "key": 1,
+        "source": "10-Cloud-side.png",
+        "sourceBox": [
+          510,
+          646,
+          812,
+          851
+        ],
+        "sourceCrop": [
+          517,
+          661,
+          805,
+          829
+        ],
+        "anchorX": 163.55999999999995,
+        "anchorY": 175.94399999999996,
+        "height": 202.72
+      },
+      {
+        "x": 513,
+        "y": 858,
+        "w": 284,
+        "h": 172,
+        "direction": "side",
+        "action": "strike",
+        "key": 2,
+        "source": "10-Cloud-side.png",
+        "sourceBox": [
+          812,
+          646,
+          1128,
+          851
+        ],
+        "sourceCrop": [
+          834,
+          655,
+          1118,
+          827
+        ],
+        "anchorX": 146.29599999999994,
+        "anchorY": 181.94399999999996,
+        "height": 202.72
+      },
+      {
+        "x": 805,
+        "y": 858,
+        "w": 270,
+        "h": 169,
+        "direction": "side",
+        "action": "strike",
+        "key": 3,
+        "source": "10-Cloud-side.png",
+        "sourceBox": [
+          1128,
+          646,
+          1448,
+          851
+        ],
+        "sourceCrop": [
+          1149,
+          659,
+          1419,
+          828
+        ],
+        "anchorX": 128.13599999999997,
+        "anchorY": 177.94399999999996,
+        "height": 202.72
+      },
+      {
+        "x": 1083,
+        "y": 858,
+        "w": 221,
+        "h": 183,
+        "direction": "side",
+        "action": "throw",
+        "key": 0,
+        "source": "10-Cloud-side.png",
+        "sourceBox": [
+          211,
+          851,
+          492,
+          1086
+        ],
+        "sourceCrop": [
+          225,
+          866,
+          446,
+          1049
+        ],
+        "anchorX": 129.76,
+        "anchorY": 195.38400000000001,
+        "height": 202.72
+      },
+      {
+        "x": 1312,
+        "y": 858,
+        "w": 245,
+        "h": 185,
+        "direction": "side",
+        "action": "throw",
+        "key": 1,
+        "source": "10-Cloud-side.png",
+        "sourceBox": [
+          492,
+          851,
+          788,
+          1086
+        ],
+        "sourceCrop": [
+          514,
+          864,
+          759,
+          1049
+        ],
+        "anchorX": 130.36,
+        "anchorY": 197.38400000000001,
+        "height": 202.72
+      },
+      {
+        "x": 1565,
+        "y": 858,
+        "w": 301,
+        "h": 182,
+        "direction": "side",
+        "action": "throw",
+        "key": 2,
+        "source": "10-Cloud-side.png",
+        "sourceBox": [
+          788,
+          851,
+          1098,
+          1086
+        ],
+        "sourceCrop": [
+          797,
+          866,
+          1098,
+          1048
+        ],
+        "anchorX": 144.19999999999993,
+        "anchorY": 195.38400000000001,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 1051,
+        "w": 332,
+        "h": 185,
+        "direction": "side",
+        "action": "throw",
+        "key": 3,
+        "source": "10-Cloud-side.png",
+        "sourceBox": [
+          1098,
+          851,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1108,
+          864,
+          1440,
+          1049
+        ],
+        "anchorX": 137.27999999999997,
+        "anchorY": 197.38400000000001,
+        "height": 202.72
+      },
+      {
+        "x": 344,
+        "y": 1051,
+        "w": 217,
+        "h": 197,
+        "direction": "back",
+        "action": "stand",
+        "key": 0,
+        "source": "36-Cloud-back.png",
+        "sourceBox": [
+          214,
+          0,
+          507,
+          224
+        ],
+        "sourceCrop": [
+          259,
+          5,
+          476,
+          202
+        ],
+        "anchorX": 110.24000000000001,
+        "anchorY": 207.856,
+        "height": 202.72
+      },
+      {
+        "x": 569,
+        "y": 1051,
+        "w": 223,
+        "h": 197,
+        "direction": "back",
+        "action": "stand",
+        "key": 1,
+        "source": "36-Cloud-back.png",
+        "sourceBox": [
+          507,
+          0,
+          804,
+          224
+        ],
+        "sourceCrop": [
+          547,
+          5,
+          770,
+          202
+        ],
+        "anchorX": 111.84000000000003,
+        "anchorY": 207.856,
+        "height": 202.72
+      },
+      {
+        "x": 800,
+        "y": 1051,
+        "w": 228,
+        "h": 199,
+        "direction": "back",
+        "action": "stand",
+        "key": 2,
+        "source": "36-Cloud-back.png",
+        "sourceBox": [
+          804,
+          0,
+          1125,
+          224
+        ],
+        "sourceCrop": [
+          844,
+          4,
+          1072,
+          203
+        ],
+        "anchorX": 111.67999999999995,
+        "anchorY": 208.856,
+        "height": 202.72
+      },
+      {
+        "x": 1036,
+        "y": 1051,
+        "w": 224,
+        "h": 198,
+        "direction": "back",
+        "action": "stand",
+        "key": 3,
+        "source": "36-Cloud-back.png",
+        "sourceBox": [
+          1125,
+          0,
+          1448,
+          224
+        ],
+        "sourceCrop": [
+          1139,
+          5,
+          1363,
+          203
+        ],
+        "anchorX": 116.41599999999994,
+        "anchorY": 207.856,
+        "height": 202.72
+      },
+      {
+        "x": 1268,
+        "y": 1051,
+        "w": 232,
+        "h": 179,
+        "direction": "back",
+        "action": "run",
+        "key": 0,
+        "source": "36-Cloud-back.png",
+        "sourceBox": [
+          214,
+          224,
+          507,
+          436
+        ],
+        "sourceCrop": [
+          251,
+          231,
+          483,
+          410
+        ],
+        "anchorX": 118.24000000000001,
+        "anchorY": 191.81599999999997,
+        "height": 202.72
+      },
+      {
+        "x": 1508,
+        "y": 1051,
+        "w": 241,
+        "h": 184,
+        "direction": "back",
+        "action": "run",
+        "key": 1,
+        "source": "36-Cloud-back.png",
+        "sourceBox": [
+          507,
+          224,
+          804,
+          436
+        ],
+        "sourceCrop": [
+          544,
+          228,
+          785,
+          412
+        ],
+        "anchorX": 114.84000000000003,
+        "anchorY": 194.81599999999997,
+        "height": 202.72
+      },
+      {
+        "x": 1757,
+        "y": 1051,
+        "w": 246,
+        "h": 182,
+        "direction": "back",
+        "action": "run",
+        "key": 2,
+        "source": "36-Cloud-back.png",
+        "sourceBox": [
+          804,
+          224,
+          1125,
+          436
+        ],
+        "sourceCrop": [
+          834,
+          229,
+          1080,
+          411
+        ],
+        "anchorX": 121.67999999999995,
+        "anchorY": 193.81599999999997,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 1258,
+        "w": 246,
+        "h": 185,
+        "direction": "back",
+        "action": "run",
+        "key": 3,
+        "source": "36-Cloud-back.png",
+        "sourceBox": [
+          1125,
+          224,
+          1448,
+          436
+        ],
+        "sourceCrop": [
+          1134,
+          230,
+          1380,
+          415
+        ],
+        "anchorX": 121.41599999999994,
+        "anchorY": 192.81599999999997,
+        "height": 202.72
+      },
+      {
+        "x": 258,
+        "y": 1258,
+        "w": 229,
+        "h": 179,
+        "direction": "back",
+        "action": "damaged",
+        "key": 0,
+        "source": "36-Cloud-back.png",
+        "sourceBox": [
+          214,
+          436,
+          507,
+          647
+        ],
+        "sourceCrop": [
+          251,
+          444,
+          480,
+          623
+        ],
+        "anchorX": 118.24000000000001,
+        "anchorY": 191.67200000000003,
+        "height": 202.72
+      },
+      {
+        "x": 495,
+        "y": 1258,
+        "w": 230,
+        "h": 183,
+        "direction": "back",
+        "action": "damaged",
+        "key": 1,
+        "source": "36-Cloud-back.png",
+        "sourceBox": [
+          507,
+          436,
+          804,
+          647
+        ],
+        "sourceCrop": [
+          543,
+          443,
+          773,
+          626
+        ],
+        "anchorX": 115.84000000000003,
+        "anchorY": 192.67200000000003,
+        "height": 202.72
+      },
+      {
+        "x": 733,
+        "y": 1258,
+        "w": 244,
+        "h": 182,
+        "direction": "back",
+        "action": "damaged",
+        "key": 2,
+        "source": "36-Cloud-back.png",
+        "sourceBox": [
+          804,
+          436,
+          1125,
+          647
+        ],
+        "sourceCrop": [
+          834,
+          437,
+          1078,
+          619
+        ],
+        "anchorX": 121.67999999999995,
+        "anchorY": 198.67200000000003,
+        "height": 202.72
+      },
+      {
+        "x": 985,
+        "y": 1258,
+        "w": 227,
+        "h": 178,
+        "direction": "back",
+        "action": "damaged",
+        "key": 3,
+        "source": "36-Cloud-back.png",
+        "sourceBox": [
+          1125,
+          436,
+          1448,
+          647
+        ],
+        "sourceCrop": [
+          1139,
+          445,
+          1366,
+          623
+        ],
+        "anchorX": 116.41599999999994,
+        "anchorY": 190.67200000000003,
+        "height": 202.72
+      },
+      {
+        "x": 1220,
+        "y": 1258,
+        "w": 218,
+        "h": 175,
+        "direction": "back",
+        "action": "strike",
+        "key": 0,
+        "source": "36-Cloud-back.png",
+        "sourceBox": [
+          214,
+          647,
+          507,
+          851
+        ],
+        "sourceCrop": [
+          260,
+          652,
+          478,
+          827
+        ],
+        "anchorX": 109.24000000000001,
+        "anchorY": 186.39199999999994,
+        "height": 202.72
+      },
+      {
+        "x": 1446,
+        "y": 1258,
+        "w": 252,
+        "h": 199,
+        "direction": "back",
+        "action": "strike",
+        "key": 1,
+        "source": "36-Cloud-back.png",
+        "sourceBox": [
+          507,
+          647,
+          804,
+          851
+        ],
+        "sourceCrop": [
+          538,
+          648,
+          790,
+          847
+        ],
+        "anchorX": 120.84000000000003,
+        "anchorY": 190.39199999999994,
+        "height": 202.72
+      },
+      {
+        "x": 1706,
+        "y": 1258,
+        "w": 274,
+        "h": 199,
+        "direction": "back",
+        "action": "strike",
+        "key": 2,
+        "source": "36-Cloud-back.png",
+        "sourceBox": [
+          804,
+          647,
+          1125,
+          851
+        ],
+        "sourceCrop": [
+          822,
+          649,
+          1096,
+          848
+        ],
+        "anchorX": 133.67999999999995,
+        "anchorY": 189.39199999999994,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 1465,
+        "w": 262,
+        "h": 196,
+        "direction": "back",
+        "action": "strike",
+        "key": 3,
+        "source": "36-Cloud-back.png",
+        "sourceBox": [
+          1125,
+          647,
+          1448,
+          851
+        ],
+        "sourceCrop": [
+          1136,
+          651,
+          1398,
+          847
+        ],
+        "anchorX": 119.41599999999994,
+        "anchorY": 187.39199999999994,
+        "height": 202.72
+      },
+      {
+        "x": 274,
+        "y": 1465,
+        "w": 221,
+        "h": 184,
+        "direction": "back",
+        "action": "throw",
+        "key": 0,
+        "source": "36-Cloud-back.png",
+        "sourceBox": [
+          214,
+          851,
+          507,
+          1086
+        ],
+        "sourceCrop": [
+          255,
+          857,
+          476,
+          1041
+        ],
+        "anchorX": 114.24000000000001,
+        "anchorY": 204.38400000000001,
+        "height": 202.72
+      },
+      {
+        "x": 503,
+        "y": 1465,
+        "w": 225,
+        "h": 189,
+        "direction": "back",
+        "action": "throw",
+        "key": 1,
+        "source": "36-Cloud-back.png",
+        "sourceBox": [
+          507,
+          851,
+          804,
+          1086
+        ],
+        "sourceCrop": [
+          550,
+          856,
+          775,
+          1045
+        ],
+        "anchorX": 108.84000000000003,
+        "anchorY": 205.38400000000001,
+        "height": 202.72
+      },
+      {
+        "x": 736,
+        "y": 1465,
+        "w": 251,
+        "h": 217,
+        "direction": "back",
+        "action": "throw",
+        "key": 2,
+        "source": "36-Cloud-back.png",
+        "sourceBox": [
+          804,
+          851,
+          1125,
+          1086
+        ],
+        "sourceCrop": [
+          829,
+          856,
+          1080,
+          1073
+        ],
+        "anchorX": 126.67999999999995,
+        "anchorY": 205.38400000000001,
+        "height": 202.72
+      },
+      {
+        "x": 995,
+        "y": 1465,
+        "w": 264,
+        "h": 217,
+        "direction": "back",
+        "action": "throw",
+        "key": 3,
+        "source": "36-Cloud-back.png",
+        "sourceBox": [
+          1125,
+          851,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1128,
+          858,
+          1392,
+          1075
+        ],
+        "anchorX": 127.41599999999994,
+        "anchorY": 203.38400000000001,
+        "height": 202.72
+      },
+      {
+        "x": 1267,
+        "y": 1465,
+        "w": 204,
+        "h": 236,
+        "direction": "front",
+        "action": "victory",
+        "key": 0,
+        "source": "31-Cloud-victory.png",
+        "sourceBox": [
+          0,
+          0,
+          1199,
+          1312
+        ],
+        "sourceCrop": [
+          55,
+          9,
+          1171,
+          1301
+        ],
+        "anchorX": 103.71559633027525,
+        "anchorY": 219.29550667222688,
+        "height": 210.0
+      }
+    ]
+  },
+  "sources": [
+    {
+      "file": "10-Cloud-side.png",
+      "sha256": "5f877b04fcbc4a12962578f65e09a8556aabeaef9f0fbdf180cc93b96bc963fa"
+    },
+    {
+      "file": "25-Cloud-front.png",
+      "sha256": "0cc9cda8ef8125691c3c4461875ba0e09f48b3878a1891f44835be3a24bb1d6d"
+    },
+    {
+      "file": "36-Cloud-back.png",
+      "sha256": "5a617a20be5c692a7e52c62727a1d28521e8b532ebd49c8dedbed494c1f9845d"
+    },
+    {
+      "file": "31-Cloud-victory.png",
+      "sha256": "fcf046f67e196d597a8f7c76fa5a3c55a2b9a740a7b2fdfc9a9631c625511821"
+    }
+  ],
+  "missing": []
+}

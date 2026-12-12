@@ -1,0 +1,1551 @@
+{
+  "mud": {
+    "height": 200,
+    "frames": [
+      {
+        "x": 4,
+        "y": 4,
+        "w": 249,
+        "h": 218,
+        "direction": "front",
+        "action": "stand",
+        "key": 0,
+        "source": "20-Mud-front.png",
+        "sourceBox": [
+          240,
+          0,
+          529,
+          229
+        ],
+        "sourceCrop": [
+          255,
+          7,
+          504,
+          225
+        ],
+        "anchorX": 121.47999999999996,
+        "anchorY": 210.2,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 261,
+        "y": 4,
+        "w": 251,
+        "h": 217,
+        "direction": "front",
+        "action": "stand",
+        "key": 1,
+        "source": "20-Mud-front.png",
+        "sourceBox": [
+          529,
+          0,
+          824,
+          229
+        ],
+        "sourceCrop": [
+          552,
+          7,
+          803,
+          224
+        ],
+        "anchorX": 128.55999999999995,
+        "anchorY": 210.2,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 520,
+        "y": 4,
+        "w": 250,
+        "h": 217,
+        "direction": "front",
+        "action": "stand",
+        "key": 2,
+        "source": "20-Mud-front.png",
+        "sourceBox": [
+          824,
+          0,
+          1129,
+          229
+        ],
+        "sourceCrop": [
+          852,
+          7,
+          1102,
+          224
+        ],
+        "anchorX": 125.39999999999998,
+        "anchorY": 210.2,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 778,
+        "y": 4,
+        "w": 251,
+        "h": 217,
+        "direction": "front",
+        "action": "stand",
+        "key": 3,
+        "source": "20-Mud-front.png",
+        "sourceBox": [
+          1129,
+          0,
+          1448,
+          229
+        ],
+        "sourceCrop": [
+          1151,
+          8,
+          1402,
+          225
+        ],
+        "anchorX": 130.48000000000002,
+        "anchorY": 209.2,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 1037,
+        "y": 4,
+        "w": 230,
+        "h": 194,
+        "direction": "front",
+        "action": "run",
+        "key": 0,
+        "source": "20-Mud-front.png",
+        "sourceBox": [
+          240,
+          229,
+          529,
+          430
+        ],
+        "sourceCrop": [
+          251,
+          233,
+          481,
+          427
+        ],
+        "anchorX": 125.47999999999996,
+        "anchorY": 186.91999999999996,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 1275,
+        "y": 4,
+        "w": 226,
+        "h": 192,
+        "direction": "front",
+        "action": "run",
+        "key": 1,
+        "source": "20-Mud-front.png",
+        "sourceBox": [
+          529,
+          229,
+          824,
+          430
+        ],
+        "sourceCrop": [
+          557,
+          234,
+          783,
+          426
+        ],
+        "anchorX": 123.55999999999995,
+        "anchorY": 185.91999999999996,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 1509,
+        "y": 4,
+        "w": 235,
+        "h": 189,
+        "direction": "front",
+        "action": "run",
+        "key": 2,
+        "source": "20-Mud-front.png",
+        "sourceBox": [
+          824,
+          229,
+          1129,
+          430
+        ],
+        "sourceCrop": [
+          857,
+          238,
+          1092,
+          427
+        ],
+        "anchorX": 120.39999999999998,
+        "anchorY": 181.91999999999996,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 1752,
+        "y": 4,
+        "w": 229,
+        "h": 196,
+        "direction": "front",
+        "action": "run",
+        "key": 3,
+        "source": "20-Mud-front.png",
+        "sourceBox": [
+          1129,
+          229,
+          1448,
+          430
+        ],
+        "sourceCrop": [
+          1162,
+          230,
+          1391,
+          426
+        ],
+        "anchorX": 119.48000000000002,
+        "anchorY": 189.91999999999996,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 4,
+        "y": 230,
+        "w": 243,
+        "h": 181,
+        "direction": "front",
+        "action": "damaged",
+        "key": 0,
+        "source": "20-Mud-front.png",
+        "sourceBox": [
+          240,
+          430,
+          529,
+          634
+        ],
+        "sourceCrop": [
+          256,
+          450,
+          499,
+          631
+        ],
+        "anchorX": 120.47999999999996,
+        "anchorY": 175.53599999999994,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 255,
+        "y": 230,
+        "w": 254,
+        "h": 201,
+        "direction": "front",
+        "action": "damaged",
+        "key": 1,
+        "source": "20-Mud-front.png",
+        "sourceBox": [
+          529,
+          430,
+          824,
+          634
+        ],
+        "sourceCrop": [
+          552,
+          433,
+          806,
+          634
+        ],
+        "anchorX": 128.55999999999995,
+        "anchorY": 192.53599999999994,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 517,
+        "y": 230,
+        "w": 266,
+        "h": 200,
+        "direction": "front",
+        "action": "damaged",
+        "key": 2,
+        "source": "20-Mud-front.png",
+        "sourceBox": [
+          824,
+          430,
+          1129,
+          634
+        ],
+        "sourceCrop": [
+          847,
+          432,
+          1113,
+          632
+        ],
+        "anchorX": 130.39999999999998,
+        "anchorY": 193.53599999999994,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 791,
+        "y": 230,
+        "w": 241,
+        "h": 191,
+        "direction": "front",
+        "action": "damaged",
+        "key": 3,
+        "source": "20-Mud-front.png",
+        "sourceBox": [
+          1129,
+          430,
+          1448,
+          634
+        ],
+        "sourceCrop": [
+          1161,
+          439,
+          1402,
+          630
+        ],
+        "anchorX": 120.48000000000002,
+        "anchorY": 186.53599999999994,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 1040,
+        "y": 230,
+        "w": 238,
+        "h": 189,
+        "direction": "front",
+        "action": "strike",
+        "key": 0,
+        "source": "20-Mud-front.png",
+        "sourceBox": [
+          240,
+          634,
+          529,
+          846
+        ],
+        "sourceCrop": [
+          259,
+          642,
+          497,
+          831
+        ],
+        "anchorX": 117.47999999999996,
+        "anchorY": 186.25599999999997,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 1286,
+        "y": 230,
+        "w": 235,
+        "h": 199,
+        "direction": "front",
+        "action": "strike",
+        "key": 1,
+        "source": "20-Mud-front.png",
+        "sourceBox": [
+          529,
+          634,
+          824,
+          846
+        ],
+        "sourceCrop": [
+          555,
+          634,
+          790,
+          833
+        ],
+        "anchorX": 125.55999999999995,
+        "anchorY": 194.25599999999997,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 1529,
+        "y": 230,
+        "w": 280,
+        "h": 211,
+        "direction": "front",
+        "action": "strike",
+        "key": 2,
+        "source": "20-Mud-front.png",
+        "sourceBox": [
+          824,
+          634,
+          1129,
+          846
+        ],
+        "sourceCrop": [
+          834,
+          635,
+          1114,
+          846
+        ],
+        "anchorX": 143.39999999999998,
+        "anchorY": 193.25599999999997,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 4,
+        "y": 449,
+        "w": 291,
+        "h": 204,
+        "direction": "front",
+        "action": "strike",
+        "key": 3,
+        "source": "20-Mud-front.png",
+        "sourceBox": [
+          1129,
+          634,
+          1448,
+          846
+        ],
+        "sourceCrop": [
+          1142,
+          642,
+          1433,
+          846
+        ],
+        "anchorX": 139.48000000000002,
+        "anchorY": 186.25599999999997,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 303,
+        "y": 449,
+        "w": 247,
+        "h": 216,
+        "direction": "front",
+        "action": "throw",
+        "key": 0,
+        "source": "20-Mud-front.png",
+        "sourceBox": [
+          240,
+          846,
+          529,
+          1086
+        ],
+        "sourceCrop": [
+          252,
+          851,
+          499,
+          1067
+        ],
+        "anchorX": 124.47999999999996,
+        "anchorY": 204.59199999999987,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 558,
+        "y": 449,
+        "w": 238,
+        "h": 215,
+        "direction": "front",
+        "action": "throw",
+        "key": 1,
+        "source": "20-Mud-front.png",
+        "sourceBox": [
+          529,
+          846,
+          824,
+          1086
+        ],
+        "sourceCrop": [
+          551,
+          849,
+          789,
+          1064
+        ],
+        "anchorX": 129.55999999999995,
+        "anchorY": 206.59199999999987,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 804,
+        "y": 449,
+        "w": 244,
+        "h": 230,
+        "direction": "front",
+        "action": "throw",
+        "key": 2,
+        "source": "20-Mud-front.png",
+        "sourceBox": [
+          824,
+          846,
+          1129,
+          1086
+        ],
+        "sourceCrop": [
+          854,
+          846,
+          1098,
+          1076
+        ],
+        "anchorX": 123.39999999999998,
+        "anchorY": 209.59199999999987,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 1056,
+        "y": 449,
+        "w": 260,
+        "h": 234,
+        "direction": "front",
+        "action": "throw",
+        "key": 3,
+        "source": "20-Mud-front.png",
+        "sourceBox": [
+          1129,
+          846,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1150,
+          846,
+          1410,
+          1080
+        ],
+        "anchorX": 131.48000000000002,
+        "anchorY": 209.59199999999987,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 1324,
+        "y": 449,
+        "w": 266,
+        "h": 218,
+        "direction": "side",
+        "action": "stand",
+        "key": 0,
+        "source": "6-Mud-side.png",
+        "sourceBox": [
+          235,
+          0,
+          517,
+          233
+        ],
+        "sourceCrop": [
+          240,
+          14,
+          506,
+          232
+        ],
+        "anchorX": 129.24,
+        "anchorY": 208.992,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 1598,
+        "y": 449,
+        "w": 294,
+        "h": 216,
+        "direction": "side",
+        "action": "stand",
+        "key": 1,
+        "source": "6-Mud-side.png",
+        "sourceBox": [
+          517,
+          0,
+          814,
+          233
+        ],
+        "sourceCrop": [
+          519,
+          15,
+          813,
+          231
+        ],
+        "anchorX": 139.84000000000003,
+        "anchorY": 207.992,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 4,
+        "y": 691,
+        "w": 281,
+        "h": 213,
+        "direction": "side",
+        "action": "stand",
+        "key": 2,
+        "source": "6-Mud-side.png",
+        "sourceBox": [
+          814,
+          0,
+          1111,
+          233
+        ],
+        "sourceCrop": [
+          814,
+          17,
+          1095,
+          230
+        ],
+        "anchorX": 134.43999999999994,
+        "anchorY": 205.992,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 293,
+        "y": 691,
+        "w": 282,
+        "h": 213,
+        "direction": "side",
+        "action": "stand",
+        "key": 3,
+        "source": "6-Mud-side.png",
+        "sourceBox": [
+          1111,
+          0,
+          1448,
+          233
+        ],
+        "sourceCrop": [
+          1111,
+          17,
+          1393,
+          230
+        ],
+        "anchorX": 141.51999999999998,
+        "anchorY": 205.992,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 583,
+        "y": 691,
+        "w": 277,
+        "h": 172,
+        "direction": "side",
+        "action": "run",
+        "key": 0,
+        "source": "6-Mud-side.png",
+        "sourceBox": [
+          235,
+          233,
+          517,
+          433
+        ],
+        "sourceCrop": [
+          238,
+          255,
+          515,
+          427
+        ],
+        "anchorX": 131.24,
+        "anchorY": 163.47199999999998,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 868,
+        "y": 691,
+        "w": 267,
+        "h": 172,
+        "direction": "side",
+        "action": "run",
+        "key": 1,
+        "source": "6-Mud-side.png",
+        "sourceBox": [
+          517,
+          233,
+          814,
+          433
+        ],
+        "sourceCrop": [
+          530,
+          254,
+          797,
+          426
+        ],
+        "anchorX": 128.84000000000003,
+        "anchorY": 164.47199999999998,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 1143,
+        "y": 691,
+        "w": 269,
+        "h": 175,
+        "direction": "side",
+        "action": "run",
+        "key": 2,
+        "source": "6-Mud-side.png",
+        "sourceBox": [
+          814,
+          233,
+          1111,
+          433
+        ],
+        "sourceCrop": [
+          824,
+          251,
+          1093,
+          426
+        ],
+        "anchorX": 124.43999999999994,
+        "anchorY": 167.47199999999998,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 1420,
+        "y": 691,
+        "w": 279,
+        "h": 175,
+        "direction": "side",
+        "action": "run",
+        "key": 3,
+        "source": "6-Mud-side.png",
+        "sourceBox": [
+          1111,
+          233,
+          1448,
+          433
+        ],
+        "sourceCrop": [
+          1126,
+          252,
+          1405,
+          427
+        ],
+        "anchorX": 126.51999999999998,
+        "anchorY": 166.47199999999998,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 1707,
+        "y": 691,
+        "w": 276,
+        "h": 200,
+        "direction": "side",
+        "action": "damaged",
+        "key": 0,
+        "source": "6-Mud-side.png",
+        "sourceBox": [
+          235,
+          433,
+          517,
+          652
+        ],
+        "sourceCrop": [
+          241,
+          449,
+          517,
+          649
+        ],
+        "anchorX": 128.24,
+        "anchorY": 188.12,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 4,
+        "y": 912,
+        "w": 294,
+        "h": 196,
+        "direction": "side",
+        "action": "damaged",
+        "key": 1,
+        "source": "6-Mud-side.png",
+        "sourceBox": [
+          517,
+          433,
+          814,
+          652
+        ],
+        "sourceCrop": [
+          517,
+          451,
+          811,
+          647
+        ],
+        "anchorX": 141.84000000000003,
+        "anchorY": 186.12,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 306,
+        "y": 912,
+        "w": 275,
+        "h": 186,
+        "direction": "side",
+        "action": "damaged",
+        "key": 2,
+        "source": "6-Mud-side.png",
+        "sourceBox": [
+          814,
+          433,
+          1111,
+          652
+        ],
+        "sourceCrop": [
+          822,
+          462,
+          1097,
+          648
+        ],
+        "anchorX": 126.43999999999994,
+        "anchorY": 175.12,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 589,
+        "y": 912,
+        "w": 286,
+        "h": 200,
+        "direction": "side",
+        "action": "damaged",
+        "key": 3,
+        "source": "6-Mud-side.png",
+        "sourceBox": [
+          1111,
+          433,
+          1448,
+          652
+        ],
+        "sourceCrop": [
+          1111,
+          449,
+          1397,
+          649
+        ],
+        "anchorX": 141.51999999999998,
+        "anchorY": 188.12,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 883,
+        "y": 912,
+        "w": 268,
+        "h": 183,
+        "direction": "side",
+        "action": "strike",
+        "key": 0,
+        "source": "6-Mud-side.png",
+        "sourceBox": [
+          235,
+          652,
+          517,
+          864
+        ],
+        "sourceCrop": [
+          240,
+          669,
+          508,
+          852
+        ],
+        "anchorX": 129.24,
+        "anchorY": 176.63199999999995,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 1159,
+        "y": 912,
+        "w": 295,
+        "h": 190,
+        "direction": "side",
+        "action": "strike",
+        "key": 1,
+        "source": "6-Mud-side.png",
+        "sourceBox": [
+          517,
+          652,
+          814,
+          864
+        ],
+        "sourceCrop": [
+          518,
+          661,
+          813,
+          851
+        ],
+        "anchorX": 140.84000000000003,
+        "anchorY": 184.63199999999995,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 1462,
+        "y": 912,
+        "w": 297,
+        "h": 191,
+        "direction": "side",
+        "action": "strike",
+        "key": 2,
+        "source": "6-Mud-side.png",
+        "sourceBox": [
+          814,
+          652,
+          1111,
+          864
+        ],
+        "sourceCrop": [
+          814,
+          666,
+          1111,
+          857
+        ],
+        "anchorX": 134.43999999999994,
+        "anchorY": 179.63199999999995,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 4,
+        "y": 1120,
+        "w": 327,
+        "h": 185,
+        "direction": "side",
+        "action": "strike",
+        "key": 3,
+        "source": "6-Mud-side.png",
+        "sourceBox": [
+          1111,
+          652,
+          1448,
+          864
+        ],
+        "sourceCrop": [
+          1111,
+          673,
+          1438,
+          858
+        ],
+        "anchorX": 141.51999999999998,
+        "anchorY": 172.63199999999995,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 339,
+        "y": 1120,
+        "w": 243,
+        "h": 191,
+        "direction": "side",
+        "action": "throw",
+        "key": 0,
+        "source": "6-Mud-side.png",
+        "sourceBox": [
+          235,
+          864,
+          481,
+          1086
+        ],
+        "sourceCrop": [
+          235,
+          879,
+          478,
+          1070
+        ],
+        "anchorX": 109.62399999999997,
+        "anchorY": 182.38400000000001,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 590,
+        "y": 1120,
+        "w": 253,
+        "h": 197,
+        "direction": "side",
+        "action": "throw",
+        "key": 1,
+        "source": "6-Mud-side.png",
+        "sourceBox": [
+          481,
+          864,
+          750,
+          1086
+        ],
+        "sourceCrop": [
+          488,
+          873,
+          741,
+          1070
+        ],
+        "anchorX": 127.39999999999998,
+        "anchorY": 188.38400000000001,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 851,
+        "y": 1120,
+        "w": 300,
+        "h": 188,
+        "direction": "side",
+        "action": "throw",
+        "key": 2,
+        "source": "6-Mud-side.png",
+        "sourceBox": [
+          750,
+          864,
+          1056,
+          1086
+        ],
+        "sourceCrop": [
+          754,
+          882,
+          1054,
+          1070
+        ],
+        "anchorX": 136.51999999999998,
+        "anchorY": 179.38400000000001,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 1159,
+        "y": 1120,
+        "w": 390,
+        "h": 187,
+        "direction": "side",
+        "action": "throw",
+        "key": 3,
+        "source": "6-Mud-side.png",
+        "sourceBox": [
+          1056,
+          864,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1056,
+          883,
+          1446,
+          1070
+        ],
+        "anchorX": 116.87999999999988,
+        "anchorY": 178.38400000000001,
+        "height": 209.95999999999998
+      },
+      {
+        "x": 1557,
+        "y": 1120,
+        "w": 242,
+        "h": 207,
+        "direction": "back",
+        "action": "stand",
+        "key": 0,
+        "source": "27-Mud-back.png",
+        "sourceBox": [
+          239,
+          0,
+          529,
+          227
+        ],
+        "sourceCrop": [
+          258,
+          10,
+          500,
+          217
+        ],
+        "anchorX": 118.47999999999996,
+        "anchorY": 199.95999999999998,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 1335,
+        "w": 241,
+        "h": 212,
+        "direction": "back",
+        "action": "stand",
+        "key": 1,
+        "source": "27-Mud-back.png",
+        "sourceBox": [
+          529,
+          0,
+          822,
+          227
+        ],
+        "sourceCrop": [
+          551,
+          5,
+          792,
+          217
+        ],
+        "anchorX": 122.31999999999994,
+        "anchorY": 204.95999999999998,
+        "height": 202.72
+      },
+      {
+        "x": 253,
+        "y": 1335,
+        "w": 243,
+        "h": 213,
+        "direction": "back",
+        "action": "stand",
+        "key": 2,
+        "source": "27-Mud-back.png",
+        "sourceBox": [
+          822,
+          0,
+          1122,
+          227
+        ],
+        "sourceCrop": [
+          845,
+          4,
+          1088,
+          217
+        ],
+        "anchorX": 125.15999999999997,
+        "anchorY": 205.95999999999998,
+        "height": 202.72
+      },
+      {
+        "x": 504,
+        "y": 1335,
+        "w": 247,
+        "h": 208,
+        "direction": "back",
+        "action": "stand",
+        "key": 3,
+        "source": "27-Mud-back.png",
+        "sourceBox": [
+          1122,
+          0,
+          1448,
+          227
+        ],
+        "sourceCrop": [
+          1139,
+          9,
+          1386,
+          217
+        ],
+        "anchorX": 130.89599999999996,
+        "anchorY": 200.95999999999998,
+        "height": 202.72
+      },
+      {
+        "x": 759,
+        "y": 1335,
+        "w": 238,
+        "h": 186,
+        "direction": "back",
+        "action": "run",
+        "key": 0,
+        "source": "27-Mud-back.png",
+        "sourceBox": [
+          239,
+          227,
+          529,
+          432
+        ],
+        "sourceCrop": [
+          261,
+          239,
+          499,
+          425
+        ],
+        "anchorX": 115.47999999999996,
+        "anchorY": 180.91999999999996,
+        "height": 202.72
+      },
+      {
+        "x": 1005,
+        "y": 1335,
+        "w": 242,
+        "h": 192,
+        "direction": "back",
+        "action": "run",
+        "key": 1,
+        "source": "27-Mud-back.png",
+        "sourceBox": [
+          529,
+          227,
+          822,
+          432
+        ],
+        "sourceCrop": [
+          548,
+          233,
+          790,
+          425
+        ],
+        "anchorX": 125.31999999999994,
+        "anchorY": 186.91999999999996,
+        "height": 202.72
+      },
+      {
+        "x": 1255,
+        "y": 1335,
+        "w": 240,
+        "h": 186,
+        "direction": "back",
+        "action": "run",
+        "key": 2,
+        "source": "27-Mud-back.png",
+        "sourceBox": [
+          822,
+          227,
+          1122,
+          432
+        ],
+        "sourceCrop": [
+          845,
+          239,
+          1085,
+          425
+        ],
+        "anchorX": 125.15999999999997,
+        "anchorY": 180.91999999999996,
+        "height": 202.72
+      },
+      {
+        "x": 1503,
+        "y": 1335,
+        "w": 250,
+        "h": 189,
+        "direction": "back",
+        "action": "run",
+        "key": 3,
+        "source": "27-Mud-back.png",
+        "sourceBox": [
+          1122,
+          227,
+          1448,
+          432
+        ],
+        "sourceCrop": [
+          1139,
+          236,
+          1389,
+          425
+        ],
+        "anchorX": 130.89599999999996,
+        "anchorY": 183.91999999999996,
+        "height": 202.72
+      },
+      {
+        "x": 1761,
+        "y": 1335,
+        "w": 244,
+        "h": 198,
+        "direction": "back",
+        "action": "damaged",
+        "key": 0,
+        "source": "27-Mud-back.png",
+        "sourceBox": [
+          239,
+          432,
+          529,
+          637
+        ],
+        "sourceCrop": [
+          259,
+          435,
+          503,
+          633
+        ],
+        "anchorX": 117.47999999999996,
+        "anchorY": 193.43200000000002,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 1556,
+        "w": 246,
+        "h": 197,
+        "direction": "back",
+        "action": "damaged",
+        "key": 1,
+        "source": "27-Mud-back.png",
+        "sourceBox": [
+          529,
+          432,
+          822,
+          637
+        ],
+        "sourceCrop": [
+          549,
+          435,
+          795,
+          632
+        ],
+        "anchorX": 124.31999999999994,
+        "anchorY": 193.43200000000002,
+        "height": 202.72
+      },
+      {
+        "x": 258,
+        "y": 1556,
+        "w": 245,
+        "h": 179,
+        "direction": "back",
+        "action": "damaged",
+        "key": 2,
+        "source": "27-Mud-back.png",
+        "sourceBox": [
+          822,
+          432,
+          1122,
+          637
+        ],
+        "sourceCrop": [
+          845,
+          455,
+          1090,
+          634
+        ],
+        "anchorX": 125.15999999999997,
+        "anchorY": 173.43200000000002,
+        "height": 202.72
+      },
+      {
+        "x": 511,
+        "y": 1556,
+        "w": 254,
+        "h": 196,
+        "direction": "back",
+        "action": "damaged",
+        "key": 3,
+        "source": "27-Mud-back.png",
+        "sourceBox": [
+          1122,
+          432,
+          1448,
+          637
+        ],
+        "sourceCrop": [
+          1142,
+          438,
+          1396,
+          634
+        ],
+        "anchorX": 127.89599999999996,
+        "anchorY": 190.43200000000002,
+        "height": 202.72
+      },
+      {
+        "x": 773,
+        "y": 1556,
+        "w": 242,
+        "h": 190,
+        "direction": "back",
+        "action": "strike",
+        "key": 0,
+        "source": "27-Mud-back.png",
+        "sourceBox": [
+          239,
+          637,
+          529,
+          844
+        ],
+        "sourceCrop": [
+          262,
+          649,
+          504,
+          839
+        ],
+        "anchorX": 114.47999999999996,
+        "anchorY": 183.60000000000002,
+        "height": 202.72
+      },
+      {
+        "x": 1023,
+        "y": 1556,
+        "w": 269,
+        "h": 197,
+        "direction": "back",
+        "action": "strike",
+        "key": 1,
+        "source": "27-Mud-back.png",
+        "sourceBox": [
+          529,
+          637,
+          822,
+          844
+        ],
+        "sourceCrop": [
+          551,
+          642,
+          820,
+          839
+        ],
+        "anchorX": 122.31999999999994,
+        "anchorY": 190.60000000000002,
+        "height": 202.72
+      },
+      {
+        "x": 1300,
+        "y": 1556,
+        "w": 286,
+        "h": 200,
+        "direction": "back",
+        "action": "strike",
+        "key": 2,
+        "source": "27-Mud-back.png",
+        "sourceBox": [
+          822,
+          637,
+          1122,
+          844
+        ],
+        "sourceCrop": [
+          822,
+          640,
+          1108,
+          840
+        ],
+        "anchorX": 148.15999999999997,
+        "anchorY": 192.60000000000002,
+        "height": 202.72
+      },
+      {
+        "x": 1594,
+        "y": 1556,
+        "w": 304,
+        "h": 186,
+        "direction": "back",
+        "action": "strike",
+        "key": 3,
+        "source": "27-Mud-back.png",
+        "sourceBox": [
+          1122,
+          637,
+          1448,
+          844
+        ],
+        "sourceCrop": [
+          1126,
+          654,
+          1430,
+          840
+        ],
+        "anchorX": 143.89599999999996,
+        "anchorY": 178.60000000000002,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 1764,
+        "w": 245,
+        "h": 203,
+        "direction": "back",
+        "action": "throw",
+        "key": 0,
+        "source": "27-Mud-back.png",
+        "sourceBox": [
+          239,
+          844,
+          529,
+          1086
+        ],
+        "sourceCrop": [
+          258,
+          865,
+          503,
+          1068
+        ],
+        "anchorX": 118.47999999999996,
+        "anchorY": 196.38400000000001,
+        "height": 202.72
+      },
+      {
+        "x": 257,
+        "y": 1764,
+        "w": 241,
+        "h": 218,
+        "direction": "back",
+        "action": "throw",
+        "key": 1,
+        "source": "27-Mud-back.png",
+        "sourceBox": [
+          529,
+          844,
+          822,
+          1086
+        ],
+        "sourceCrop": [
+          551,
+          851,
+          792,
+          1069
+        ],
+        "anchorX": 122.31999999999994,
+        "anchorY": 210.38400000000001,
+        "height": 202.72
+      },
+      {
+        "x": 506,
+        "y": 1764,
+        "w": 243,
+        "h": 223,
+        "direction": "back",
+        "action": "throw",
+        "key": 2,
+        "source": "27-Mud-back.png",
+        "sourceBox": [
+          822,
+          844,
+          1122,
+          1086
+        ],
+        "sourceCrop": [
+          846,
+          846,
+          1089,
+          1069
+        ],
+        "anchorX": 124.15999999999997,
+        "anchorY": 215.38400000000001,
+        "height": 202.72
+      },
+      {
+        "x": 757,
+        "y": 1764,
+        "w": 247,
+        "h": 224,
+        "direction": "back",
+        "action": "throw",
+        "key": 3,
+        "source": "27-Mud-back.png",
+        "sourceBox": [
+          1122,
+          844,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1140,
+          845,
+          1387,
+          1069
+        ],
+        "anchorX": 129.89599999999996,
+        "anchorY": 216.38400000000001,
+        "height": 202.72
+      },
+      {
+        "x": 1012,
+        "y": 1764,
+        "w": 280,
+        "h": 230,
+        "direction": "front",
+        "action": "victory",
+        "key": 0,
+        "source": "13-Mud-victory.png",
+        "sourceBox": [
+          0,
+          0,
+          1254,
+          1254
+        ],
+        "sourceCrop": [
+          38,
+          126,
+          1209,
+          1087
+        ],
+        "anchorX": 140.9090909090909,
+        "anchorY": 224.85645933014357,
+        "height": 210.0
+      }
+    ]
+  },
+  "sources": [
+    {
+      "file": "6-Mud-side.png",
+      "sha256": "e0854f8480038d9c8ee7a08b6204120b3d46f09a9925f738fb2c69694d44a3b8"
+    },
+    {
+      "file": "20-Mud-front.png",
+      "sha256": "4f6e48ce7bedf018d1772d82cd96736cf3c471e1d46a48f0d329323d42ee0014"
+    },
+    {
+      "file": "13-Mud-victory.png",
+      "sha256": "14676c07a99f928bfac32d5d81f3ca2fc7ed5f5d307bc8c194f77acf04cb0215"
+    },
+    {
+      "file": "27-Mud-back.png",
+      "sha256": "6c69cb2315fe56029361f8ec06cdfa46982243a658e4758f70a4af5274a10481"
+    }
+  ],
+  "missing": []
+}

@@ -1,0 +1,1551 @@
+{
+  "sun": {
+    "height": 200,
+    "frames": [
+      {
+        "x": 4,
+        "y": 4,
+        "w": 199,
+        "h": 211,
+        "direction": "front",
+        "action": "stand",
+        "key": 0,
+        "source": "17-Sun-front.png",
+        "sourceBox": [
+          178,
+          0,
+          449,
+          222
+        ],
+        "sourceCrop": [
+          186,
+          4,
+          385,
+          215
+        ],
+        "anchorX": 103.59999999999997,
+        "anchorY": 207.408,
+        "height": 202.72
+      },
+      {
+        "x": 211,
+        "y": 4,
+        "w": 202,
+        "h": 206,
+        "direction": "front",
+        "action": "stand",
+        "key": 1,
+        "source": "17-Sun-front.png",
+        "sourceBox": [
+          449,
+          0,
+          753,
+          222
+        ],
+        "sourceCrop": [
+          486,
+          8,
+          688,
+          214
+        ],
+        "anchorX": 107.67999999999995,
+        "anchorY": 203.408,
+        "height": 202.72
+      },
+      {
+        "x": 421,
+        "y": 4,
+        "w": 204,
+        "h": 200,
+        "direction": "front",
+        "action": "stand",
+        "key": 2,
+        "source": "17-Sun-front.png",
+        "sourceBox": [
+          753,
+          0,
+          1069,
+          222
+        ],
+        "sourceCrop": [
+          792,
+          14,
+          996,
+          214
+        ],
+        "anchorX": 105.75999999999999,
+        "anchorY": 197.408,
+        "height": 202.72
+      },
+      {
+        "x": 633,
+        "y": 4,
+        "w": 228,
+        "h": 206,
+        "direction": "front",
+        "action": "stand",
+        "key": 3,
+        "source": "17-Sun-front.png",
+        "sourceBox": [
+          1069,
+          0,
+          1448,
+          222
+        ],
+        "sourceCrop": [
+          1089,
+          8,
+          1317,
+          214
+        ],
+        "anchorX": 127.31999999999994,
+        "anchorY": 203.408,
+        "height": 202.72
+      },
+      {
+        "x": 869,
+        "y": 4,
+        "w": 204,
+        "h": 204,
+        "direction": "front",
+        "action": "run",
+        "key": 0,
+        "source": "17-Sun-front.png",
+        "sourceBox": [
+          178,
+          222,
+          449,
+          437
+        ],
+        "sourceCrop": [
+          182,
+          227,
+          386,
+          431
+        ],
+        "anchorX": 107.59999999999997,
+        "anchorY": 201.608,
+        "height": 202.72
+      },
+      {
+        "x": 1081,
+        "y": 4,
+        "w": 205,
+        "h": 203,
+        "direction": "front",
+        "action": "run",
+        "key": 1,
+        "source": "17-Sun-front.png",
+        "sourceBox": [
+          449,
+          222,
+          753,
+          437
+        ],
+        "sourceCrop": [
+          487,
+          228,
+          692,
+          431
+        ],
+        "anchorX": 106.67999999999995,
+        "anchorY": 200.608,
+        "height": 202.72
+      },
+      {
+        "x": 1294,
+        "y": 4,
+        "w": 228,
+        "h": 200,
+        "direction": "front",
+        "action": "run",
+        "key": 2,
+        "source": "17-Sun-front.png",
+        "sourceBox": [
+          753,
+          222,
+          1069,
+          437
+        ],
+        "sourceCrop": [
+          789,
+          234,
+          1017,
+          434
+        ],
+        "anchorX": 108.75999999999999,
+        "anchorY": 194.608,
+        "height": 202.72
+      },
+      {
+        "x": 1530,
+        "y": 4,
+        "w": 222,
+        "h": 206,
+        "direction": "front",
+        "action": "run",
+        "key": 3,
+        "source": "17-Sun-front.png",
+        "sourceBox": [
+          1069,
+          222,
+          1448,
+          437
+        ],
+        "sourceCrop": [
+          1109,
+          226,
+          1331,
+          432
+        ],
+        "anchorX": 107.31999999999994,
+        "anchorY": 202.608,
+        "height": 202.72
+      },
+      {
+        "x": 1760,
+        "y": 4,
+        "w": 203,
+        "h": 194,
+        "direction": "front",
+        "action": "damaged",
+        "key": 0,
+        "source": "17-Sun-front.png",
+        "sourceBox": [
+          178,
+          437,
+          449,
+          641
+        ],
+        "sourceCrop": [
+          201,
+          443,
+          404,
+          637
+        ],
+        "anchorX": 88.59999999999997,
+        "anchorY": 191.22399999999993,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 223,
+        "w": 205,
+        "h": 199,
+        "direction": "front",
+        "action": "damaged",
+        "key": 1,
+        "source": "17-Sun-front.png",
+        "sourceBox": [
+          449,
+          437,
+          753,
+          641
+        ],
+        "sourceCrop": [
+          499,
+          438,
+          704,
+          637
+        ],
+        "anchorX": 94.67999999999995,
+        "anchorY": 196.22399999999993,
+        "height": 202.72
+      },
+      {
+        "x": 217,
+        "y": 223,
+        "w": 210,
+        "h": 187,
+        "direction": "front",
+        "action": "damaged",
+        "key": 2,
+        "source": "17-Sun-front.png",
+        "sourceBox": [
+          753,
+          437,
+          1069,
+          641
+        ],
+        "sourceCrop": [
+          801,
+          451,
+          1011,
+          638
+        ],
+        "anchorX": 96.75999999999999,
+        "anchorY": 183.22399999999993,
+        "height": 202.72
+      },
+      {
+        "x": 435,
+        "y": 223,
+        "w": 214,
+        "h": 194,
+        "direction": "front",
+        "action": "damaged",
+        "key": 3,
+        "source": "17-Sun-front.png",
+        "sourceBox": [
+          1069,
+          437,
+          1448,
+          641
+        ],
+        "sourceCrop": [
+          1117,
+          444,
+          1331,
+          638
+        ],
+        "anchorX": 99.31999999999994,
+        "anchorY": 190.22399999999993,
+        "height": 202.72
+      },
+      {
+        "x": 657,
+        "y": 223,
+        "w": 204,
+        "h": 205,
+        "direction": "front",
+        "action": "strike",
+        "key": 0,
+        "source": "17-Sun-front.png",
+        "sourceBox": [
+          178,
+          641,
+          449,
+          846
+        ],
+        "sourceCrop": [
+          198,
+          641,
+          402,
+          846
+        ],
+        "anchorX": 91.59999999999997,
+        "anchorY": 198.83999999999992,
+        "height": 202.72
+      },
+      {
+        "x": 869,
+        "y": 223,
+        "w": 212,
+        "h": 194,
+        "direction": "front",
+        "action": "strike",
+        "key": 1,
+        "source": "17-Sun-front.png",
+        "sourceBox": [
+          449,
+          641,
+          753,
+          856
+        ],
+        "sourceCrop": [
+          492,
+          649,
+          704,
+          843
+        ],
+        "anchorX": 101.67999999999995,
+        "anchorY": 190.83999999999992,
+        "height": 202.72
+      },
+      {
+        "x": 1089,
+        "y": 223,
+        "w": 212,
+        "h": 207,
+        "direction": "front",
+        "action": "strike",
+        "key": 2,
+        "source": "17-Sun-front.png",
+        "sourceBox": [
+          753,
+          641,
+          1069,
+          856
+        ],
+        "sourceCrop": [
+          802,
+          649,
+          1014,
+          856
+        ],
+        "anchorX": 95.75999999999999,
+        "anchorY": 190.83999999999992,
+        "height": 202.72
+      },
+      {
+        "x": 1309,
+        "y": 223,
+        "w": 218,
+        "h": 208,
+        "direction": "front",
+        "action": "strike",
+        "key": 3,
+        "source": "17-Sun-front.png",
+        "sourceBox": [
+          1069,
+          641,
+          1448,
+          856
+        ],
+        "sourceCrop": [
+          1118,
+          648,
+          1336,
+          856
+        ],
+        "anchorX": 98.31999999999994,
+        "anchorY": 191.83999999999992,
+        "height": 202.72
+      },
+      {
+        "x": 1535,
+        "y": 223,
+        "w": 230,
+        "h": 207,
+        "direction": "front",
+        "action": "throw",
+        "key": 0,
+        "source": "17-Sun-front.png",
+        "sourceBox": [
+          178,
+          846,
+          449,
+          1086
+        ],
+        "sourceCrop": [
+          181,
+          846,
+          411,
+          1053
+        ],
+        "anchorX": 108.59999999999997,
+        "anchorY": 206.6959999999999,
+        "height": 202.72
+      },
+      {
+        "x": 1773,
+        "y": 223,
+        "w": 244,
+        "h": 195,
+        "direction": "front",
+        "action": "throw",
+        "key": 1,
+        "source": "17-Sun-front.png",
+        "sourceBox": [
+          449,
+          856,
+          753,
+          1086
+        ],
+        "sourceCrop": [
+          483,
+          858,
+          727,
+          1053
+        ],
+        "anchorX": 110.67999999999995,
+        "anchorY": 194.6959999999999,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 439,
+        "w": 222,
+        "h": 226,
+        "direction": "front",
+        "action": "throw",
+        "key": 2,
+        "source": "17-Sun-front.png",
+        "sourceBox": [
+          753,
+          856,
+          1069,
+          1086
+        ],
+        "sourceCrop": [
+          788,
+          856,
+          1010,
+          1082
+        ],
+        "anchorX": 109.75999999999999,
+        "anchorY": 196.6959999999999,
+        "height": 202.72
+      },
+      {
+        "x": 234,
+        "y": 439,
+        "w": 214,
+        "h": 230,
+        "direction": "front",
+        "action": "throw",
+        "key": 3,
+        "source": "17-Sun-front.png",
+        "sourceBox": [
+          1069,
+          856,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1114,
+          856,
+          1328,
+          1086
+        ],
+        "anchorX": 102.31999999999994,
+        "anchorY": 196.6959999999999,
+        "height": 202.72
+      },
+      {
+        "x": 456,
+        "y": 439,
+        "w": 202,
+        "h": 214,
+        "direction": "side",
+        "action": "stand",
+        "key": 0,
+        "source": "1-Sun-side.png",
+        "sourceBox": [
+          178,
+          0,
+          437,
+          220
+        ],
+        "sourceCrop": [
+          178,
+          4,
+          380,
+          218
+        ],
+        "anchorX": 111.59999999999997,
+        "anchorY": 210.304,
+        "height": 202.72
+      },
+      {
+        "x": 666,
+        "y": 439,
+        "w": 224,
+        "h": 209,
+        "direction": "side",
+        "action": "stand",
+        "key": 1,
+        "source": "1-Sun-side.png",
+        "sourceBox": [
+          437,
+          0,
+          738,
+          220
+        ],
+        "sourceCrop": [
+          452,
+          8,
+          676,
+          217
+        ],
+        "anchorX": 134.43999999999994,
+        "anchorY": 206.304,
+        "height": 202.72
+      },
+      {
+        "x": 898,
+        "y": 439,
+        "w": 232,
+        "h": 201,
+        "direction": "side",
+        "action": "stand",
+        "key": 2,
+        "source": "1-Sun-side.png",
+        "sourceBox": [
+          738,
+          0,
+          1069,
+          220
+        ],
+        "sourceCrop": [
+          753,
+          15,
+          985,
+          216
+        ],
+        "anchorX": 137.51999999999998,
+        "anchorY": 199.304,
+        "height": 202.72
+      },
+      {
+        "x": 1138,
+        "y": 439,
+        "w": 235,
+        "h": 211,
+        "direction": "side",
+        "action": "stand",
+        "key": 3,
+        "source": "1-Sun-side.png",
+        "sourceBox": [
+          1069,
+          0,
+          1448,
+          220
+        ],
+        "sourceCrop": [
+          1074,
+          4,
+          1309,
+          215
+        ],
+        "anchorX": 149.55999999999995,
+        "anchorY": 210.304,
+        "height": 202.72
+      },
+      {
+        "x": 1381,
+        "y": 439,
+        "w": 227,
+        "h": 204,
+        "direction": "side",
+        "action": "run",
+        "key": 0,
+        "source": "1-Sun-side.png",
+        "sourceBox": [
+          178,
+          220,
+          437,
+          434
+        ],
+        "sourceCrop": [
+          189,
+          226,
+          416,
+          430
+        ],
+        "anchorX": 100.59999999999997,
+        "anchorY": 198.264,
+        "height": 202.72
+      },
+      {
+        "x": 1616,
+        "y": 439,
+        "w": 241,
+        "h": 198,
+        "direction": "side",
+        "action": "run",
+        "key": 1,
+        "source": "1-Sun-side.png",
+        "sourceBox": [
+          437,
+          220,
+          738,
+          434
+        ],
+        "sourceCrop": [
+          486,
+          229,
+          727,
+          427
+        ],
+        "anchorX": 100.43999999999994,
+        "anchorY": 195.264,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 677,
+        "w": 245,
+        "h": 200,
+        "direction": "side",
+        "action": "run",
+        "key": 2,
+        "source": "1-Sun-side.png",
+        "sourceBox": [
+          738,
+          220,
+          1069,
+          434
+        ],
+        "sourceCrop": [
+          786,
+          228,
+          1031,
+          428
+        ],
+        "anchorX": 104.51999999999998,
+        "anchorY": 196.264,
+        "height": 202.72
+      },
+      {
+        "x": 257,
+        "y": 677,
+        "w": 244,
+        "h": 200,
+        "direction": "side",
+        "action": "run",
+        "key": 3,
+        "source": "1-Sun-side.png",
+        "sourceBox": [
+          1069,
+          220,
+          1448,
+          434
+        ],
+        "sourceCrop": [
+          1116,
+          226,
+          1360,
+          426
+        ],
+        "anchorX": 107.55999999999995,
+        "anchorY": 198.264,
+        "height": 202.72
+      },
+      {
+        "x": 509,
+        "y": 677,
+        "w": 214,
+        "h": 203,
+        "direction": "side",
+        "action": "damaged",
+        "key": 0,
+        "source": "1-Sun-side.png",
+        "sourceBox": [
+          178,
+          434,
+          437,
+          644
+        ],
+        "sourceCrop": [
+          187,
+          438,
+          401,
+          641
+        ],
+        "anchorX": 102.59999999999997,
+        "anchorY": 199.12,
+        "height": 202.72
+      },
+      {
+        "x": 731,
+        "y": 677,
+        "w": 216,
+        "h": 199,
+        "direction": "side",
+        "action": "damaged",
+        "key": 1,
+        "source": "1-Sun-side.png",
+        "sourceBox": [
+          437,
+          434,
+          738,
+          644
+        ],
+        "sourceCrop": [
+          493,
+          442,
+          709,
+          641
+        ],
+        "anchorX": 93.43999999999994,
+        "anchorY": 195.12,
+        "height": 202.72
+      },
+      {
+        "x": 955,
+        "y": 677,
+        "w": 212,
+        "h": 189,
+        "direction": "side",
+        "action": "damaged",
+        "key": 2,
+        "source": "1-Sun-side.png",
+        "sourceBox": [
+          738,
+          434,
+          1069,
+          644
+        ],
+        "sourceCrop": [
+          770,
+          452,
+          982,
+          641
+        ],
+        "anchorX": 120.51999999999998,
+        "anchorY": 185.12,
+        "height": 202.72
+      },
+      {
+        "x": 1175,
+        "y": 677,
+        "w": 228,
+        "h": 192,
+        "direction": "side",
+        "action": "damaged",
+        "key": 3,
+        "source": "1-Sun-side.png",
+        "sourceBox": [
+          1069,
+          434,
+          1448,
+          644
+        ],
+        "sourceCrop": [
+          1090,
+          448,
+          1318,
+          640
+        ],
+        "anchorX": 133.55999999999995,
+        "anchorY": 189.12,
+        "height": 202.72
+      },
+      {
+        "x": 1411,
+        "y": 677,
+        "w": 215,
+        "h": 193,
+        "direction": "side",
+        "action": "strike",
+        "key": 0,
+        "source": "1-Sun-side.png",
+        "sourceBox": [
+          178,
+          644,
+          437,
+          837
+        ],
+        "sourceCrop": [
+          178,
+          644,
+          393,
+          837
+        ],
+        "anchorX": 111.59999999999997,
+        "anchorY": 187.15199999999993,
+        "height": 202.72
+      },
+      {
+        "x": 1634,
+        "y": 677,
+        "w": 276,
+        "h": 187,
+        "direction": "side",
+        "action": "strike",
+        "key": 1,
+        "source": "1-Sun-side.png",
+        "sourceBox": [
+          437,
+          644,
+          738,
+          837
+        ],
+        "sourceCrop": [
+          451,
+          649,
+          727,
+          836
+        ],
+        "anchorX": 135.43999999999994,
+        "anchorY": 182.15199999999993,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 888,
+        "w": 318,
+        "h": 180,
+        "direction": "side",
+        "action": "strike",
+        "key": 2,
+        "source": "1-Sun-side.png",
+        "sourceBox": [
+          738,
+          644,
+          1069,
+          837
+        ],
+        "sourceCrop": [
+          747,
+          655,
+          1065,
+          835
+        ],
+        "anchorX": 143.51999999999998,
+        "anchorY": 176.15199999999993,
+        "height": 202.72
+      },
+      {
+        "x": 330,
+        "y": 888,
+        "w": 295,
+        "h": 185,
+        "direction": "side",
+        "action": "strike",
+        "key": 3,
+        "source": "1-Sun-side.png",
+        "sourceBox": [
+          1069,
+          644,
+          1448,
+          837
+        ],
+        "sourceCrop": [
+          1110,
+          650,
+          1405,
+          835
+        ],
+        "anchorX": 113.55999999999995,
+        "anchorY": 181.15199999999993,
+        "height": 202.72
+      },
+      {
+        "x": 633,
+        "y": 888,
+        "w": 227,
+        "h": 215,
+        "direction": "side",
+        "action": "throw",
+        "key": 0,
+        "source": "1-Sun-side.png",
+        "sourceBox": [
+          178,
+          837,
+          437,
+          1086
+        ],
+        "sourceCrop": [
+          179,
+          837,
+          406,
+          1052
+        ],
+        "anchorX": 110.59999999999997,
+        "anchorY": 212.79999999999995,
+        "height": 202.72
+      },
+      {
+        "x": 868,
+        "y": 888,
+        "w": 271,
+        "h": 195,
+        "direction": "side",
+        "action": "throw",
+        "key": 1,
+        "source": "1-Sun-side.png",
+        "sourceBox": [
+          437,
+          837,
+          738,
+          1086
+        ],
+        "sourceCrop": [
+          438,
+          857,
+          709,
+          1052
+        ],
+        "anchorX": 148.43999999999994,
+        "anchorY": 192.79999999999995,
+        "height": 202.72
+      },
+      {
+        "x": 1147,
+        "y": 888,
+        "w": 313,
+        "h": 189,
+        "direction": "side",
+        "action": "throw",
+        "key": 2,
+        "source": "1-Sun-side.png",
+        "sourceBox": [
+          738,
+          837,
+          1069,
+          1086
+        ],
+        "sourceCrop": [
+          738,
+          863,
+          1051,
+          1052
+        ],
+        "anchorX": 152.51999999999998,
+        "anchorY": 186.79999999999995,
+        "height": 202.72
+      },
+      {
+        "x": 1468,
+        "y": 888,
+        "w": 363,
+        "h": 194,
+        "direction": "side",
+        "action": "throw",
+        "key": 3,
+        "source": "1-Sun-side.png",
+        "sourceBox": [
+          1069,
+          837,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1069,
+          859,
+          1432,
+          1053
+        ],
+        "anchorX": 154.55999999999995,
+        "anchorY": 190.79999999999995,
+        "height": 202.72
+      },
+      {
+        "x": 1839,
+        "y": 888,
+        "w": 201,
+        "h": 202,
+        "direction": "back",
+        "action": "stand",
+        "key": 0,
+        "source": "26-Sun-back.png",
+        "sourceBox": [
+          186,
+          0,
+          450,
+          217
+        ],
+        "sourceCrop": [
+          204,
+          7,
+          405,
+          209
+        ],
+        "anchorX": 107.63999999999999,
+        "anchorY": 199.276,
+        "height": 195.888
+      },
+      {
+        "x": 4,
+        "y": 1111,
+        "w": 211,
+        "h": 202,
+        "direction": "back",
+        "action": "stand",
+        "key": 1,
+        "source": "26-Sun-back.png",
+        "sourceBox": [
+          450,
+          0,
+          757,
+          217
+        ],
+        "sourceCrop": [
+          495,
+          7,
+          706,
+          209
+        ],
+        "anchorX": 113.43999999999994,
+        "anchorY": 199.276,
+        "height": 195.888
+      },
+      {
+        "x": 223,
+        "y": 1111,
+        "w": 225,
+        "h": 202,
+        "direction": "back",
+        "action": "stand",
+        "key": 2,
+        "source": "26-Sun-back.png",
+        "sourceBox": [
+          757,
+          0,
+          1068,
+          217
+        ],
+        "sourceCrop": [
+          796,
+          9,
+          1021,
+          211
+        ],
+        "anchorX": 109.24000000000001,
+        "anchorY": 197.276,
+        "height": 195.888
+      },
+      {
+        "x": 456,
+        "y": 1111,
+        "w": 214,
+        "h": 204,
+        "direction": "back",
+        "action": "stand",
+        "key": 3,
+        "source": "26-Sun-back.png",
+        "sourceBox": [
+          1068,
+          0,
+          1484,
+          217
+        ],
+        "sourceCrop": [
+          1112,
+          6,
+          1326,
+          210
+        ],
+        "anchorX": 112.29999999999995,
+        "anchorY": 200.276,
+        "height": 195.888
+      },
+      {
+        "x": 678,
+        "y": 1111,
+        "w": 140,
+        "h": 206,
+        "direction": "back",
+        "action": "run",
+        "key": 0,
+        "source": "26-Sun-back.png",
+        "sourceBox": [
+          186,
+          217,
+          450,
+          436
+        ],
+        "sourceCrop": [
+          241,
+          225,
+          381,
+          431
+        ],
+        "anchorX": 70.63999999999999,
+        "anchorY": 199.42399999999998,
+        "height": 195.888
+      },
+      {
+        "x": 826,
+        "y": 1111,
+        "w": 140,
+        "h": 210,
+        "direction": "back",
+        "action": "run",
+        "key": 1,
+        "source": "26-Sun-back.png",
+        "sourceBox": [
+          450,
+          217,
+          757,
+          436
+        ],
+        "sourceCrop": [
+          539,
+          223,
+          679,
+          433
+        ],
+        "anchorX": 69.43999999999994,
+        "anchorY": 201.42399999999998,
+        "height": 195.888
+      },
+      {
+        "x": 974,
+        "y": 1111,
+        "w": 149,
+        "h": 208,
+        "direction": "back",
+        "action": "run",
+        "key": 2,
+        "source": "26-Sun-back.png",
+        "sourceBox": [
+          757,
+          217,
+          1068,
+          436
+        ],
+        "sourceCrop": [
+          842,
+          224,
+          991,
+          432
+        ],
+        "anchorX": 63.24000000000001,
+        "anchorY": 200.42399999999998,
+        "height": 195.888
+      },
+      {
+        "x": 1131,
+        "y": 1111,
+        "w": 136,
+        "h": 208,
+        "direction": "back",
+        "action": "run",
+        "key": 3,
+        "source": "26-Sun-back.png",
+        "sourceBox": [
+          1068,
+          217,
+          1484,
+          436
+        ],
+        "sourceCrop": [
+          1160,
+          223,
+          1296,
+          431
+        ],
+        "anchorX": 64.29999999999995,
+        "anchorY": 201.42399999999998,
+        "height": 195.888
+      },
+      {
+        "x": 1275,
+        "y": 1111,
+        "w": 188,
+        "h": 191,
+        "direction": "back",
+        "action": "damaged",
+        "key": 0,
+        "source": "26-Sun-back.png",
+        "sourceBox": [
+          186,
+          436,
+          450,
+          646
+        ],
+        "sourceCrop": [
+          217,
+          449,
+          405,
+          640
+        ],
+        "anchorX": 94.63999999999999,
+        "anchorY": 186.15200000000004,
+        "height": 195.888
+      },
+      {
+        "x": 1471,
+        "y": 1111,
+        "w": 206,
+        "h": 201,
+        "direction": "back",
+        "action": "damaged",
+        "key": 1,
+        "source": "26-Sun-back.png",
+        "sourceBox": [
+          450,
+          436,
+          757,
+          646
+        ],
+        "sourceCrop": [
+          497,
+          440,
+          703,
+          641
+        ],
+        "anchorX": 111.43999999999994,
+        "anchorY": 195.15200000000004,
+        "height": 195.888
+      },
+      {
+        "x": 1685,
+        "y": 1111,
+        "w": 185,
+        "h": 180,
+        "direction": "back",
+        "action": "damaged",
+        "key": 2,
+        "source": "26-Sun-back.png",
+        "sourceBox": [
+          757,
+          436,
+          1068,
+          646
+        ],
+        "sourceCrop": [
+          813,
+          466,
+          998,
+          646
+        ],
+        "anchorX": 92.24000000000001,
+        "anchorY": 169.15200000000004,
+        "height": 195.888
+      },
+      {
+        "x": 4,
+        "y": 1329,
+        "w": 194,
+        "h": 187,
+        "direction": "back",
+        "action": "damaged",
+        "key": 3,
+        "source": "26-Sun-back.png",
+        "sourceBox": [
+          1068,
+          436,
+          1484,
+          646
+        ],
+        "sourceCrop": [
+          1128,
+          452,
+          1322,
+          639
+        ],
+        "anchorX": 96.29999999999995,
+        "anchorY": 183.15200000000004,
+        "height": 195.888
+      },
+      {
+        "x": 206,
+        "y": 1329,
+        "w": 201,
+        "h": 187,
+        "direction": "back",
+        "action": "strike",
+        "key": 0,
+        "source": "26-Sun-back.png",
+        "sourceBox": [
+          186,
+          646,
+          450,
+          834
+        ],
+        "sourceCrop": [
+          187,
+          647,
+          388,
+          834
+        ],
+        "anchorX": 124.63999999999999,
+        "anchorY": 181.072,
+        "height": 195.888
+      },
+      {
+        "x": 415,
+        "y": 1329,
+        "w": 167,
+        "h": 183,
+        "direction": "back",
+        "action": "strike",
+        "key": 1,
+        "source": "26-Sun-back.png",
+        "sourceBox": [
+          450,
+          646,
+          757,
+          834
+        ],
+        "sourceCrop": [
+          512,
+          651,
+          679,
+          834
+        ],
+        "anchorX": 96.43999999999994,
+        "anchorY": 177.072,
+        "height": 195.888
+      },
+      {
+        "x": 590,
+        "y": 1329,
+        "w": 214,
+        "h": 188,
+        "direction": "back",
+        "action": "strike",
+        "key": 2,
+        "source": "26-Sun-back.png",
+        "sourceBox": [
+          757,
+          646,
+          1068,
+          834
+        ],
+        "sourceCrop": [
+          801,
+          646,
+          1015,
+          834
+        ],
+        "anchorX": 104.24000000000001,
+        "anchorY": 182.072,
+        "height": 195.888
+      },
+      {
+        "x": 812,
+        "y": 1329,
+        "w": 181,
+        "h": 187,
+        "direction": "back",
+        "action": "strike",
+        "key": 3,
+        "source": "26-Sun-back.png",
+        "sourceBox": [
+          1068,
+          646,
+          1484,
+          834
+        ],
+        "sourceCrop": [
+          1133,
+          647,
+          1314,
+          834
+        ],
+        "anchorX": 91.29999999999995,
+        "anchorY": 181.072,
+        "height": 195.888
+      },
+      {
+        "x": 1001,
+        "y": 1329,
+        "w": 196,
+        "h": 198,
+        "direction": "back",
+        "action": "throw",
+        "key": 0,
+        "source": "26-Sun-back.png",
+        "sourceBox": [
+          186,
+          834,
+          450,
+          1060
+        ],
+        "sourceCrop": [
+          186,
+          834,
+          382,
+          1032
+        ],
+        "anchorX": 125.63999999999999,
+        "anchorY": 192.92799999999988,
+        "height": 195.888
+      },
+      {
+        "x": 1205,
+        "y": 1329,
+        "w": 190,
+        "h": 199,
+        "direction": "back",
+        "action": "throw",
+        "key": 1,
+        "source": "26-Sun-back.png",
+        "sourceBox": [
+          450,
+          834,
+          757,
+          1060
+        ],
+        "sourceCrop": [
+          477,
+          834,
+          667,
+          1033
+        ],
+        "anchorX": 131.43999999999994,
+        "anchorY": 192.92799999999988,
+        "height": 195.888
+      },
+      {
+        "x": 1403,
+        "y": 1329,
+        "w": 197,
+        "h": 199,
+        "direction": "back",
+        "action": "throw",
+        "key": 2,
+        "source": "26-Sun-back.png",
+        "sourceBox": [
+          757,
+          834,
+          1068,
+          1060
+        ],
+        "sourceCrop": [
+          779,
+          834,
+          976,
+          1033
+        ],
+        "anchorX": 126.24000000000001,
+        "anchorY": 192.92799999999988,
+        "height": 195.888
+      },
+      {
+        "x": 1608,
+        "y": 1329,
+        "w": 183,
+        "h": 200,
+        "direction": "back",
+        "action": "throw",
+        "key": 3,
+        "source": "26-Sun-back.png",
+        "sourceBox": [
+          1068,
+          834,
+          1484,
+          1060
+        ],
+        "sourceCrop": [
+          1116,
+          834,
+          1299,
+          1034
+        ],
+        "anchorX": 108.29999999999995,
+        "anchorY": 192.92799999999988,
+        "height": 195.888
+      },
+      {
+        "x": 1799,
+        "y": 1329,
+        "w": 226,
+        "h": 294,
+        "direction": "front",
+        "action": "victory",
+        "key": 0,
+        "source": "19-sun-victory.png",
+        "sourceBox": [
+          0,
+          0,
+          1254,
+          1254
+        ],
+        "sourceCrop": [
+          159,
+          0,
+          1090,
+          1213
+        ],
+        "anchorX": 113.58435614728522,
+        "anchorY": 292.17391304347825,
+        "height": 210.0
+      }
+    ]
+  },
+  "sources": [
+    {
+      "file": "1-Sun-side.png",
+      "sha256": "1086ba93984250d89603dcb4531bdeb418b0676f20daa93f82796f1345a35434"
+    },
+    {
+      "file": "17-Sun-front.png",
+      "sha256": "fa88beab937d1aca409fc8f626438fad342bc886df83e402f97beaba6918f99b"
+    },
+    {
+      "file": "19-sun-victory.png",
+      "sha256": "aed2f400b6ef2b40bea6ddff7456b433023b1fc9caf759e7308ad24a45948d4e"
+    },
+    {
+      "file": "26-Sun-back.png",
+      "sha256": "bde2a1f89c363273d96b959fc8d04d3747845a611fcc9445f9143e0531d75fa1"
+    }
+  ],
+  "missing": []
+}
