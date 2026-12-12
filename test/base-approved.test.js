@@ -54,3 +54,16 @@ for(const element of elements) {
     }
   });
 }
+
+test('Air uses only the three revised directional sheets and retains its original victory mapping',()=>{
+  const atlas=JSON.parse(readFileSync(new URL('../src/assets/air-approved.json',import.meta.url)));
+  const frames=atlas.air.frames;
+  for(const [d,file] of ['21-Air-front-adjusted.png','22-Air-side-adjusted.png','23-Air-back-adjusted.png'].entries()) {
+    assert.ok(frames.slice(d*20,d*20+20).every(f=>f.source===file));
+  }
+  const {source,w,h,anchorX,anchorY,height}=frames[60];
+  assert.deepEqual({source,w,h,anchorX,anchorY,height},{
+    source:'13-Air-victory.png',w:191,h:205,
+    anchorX:96.54603473909417,anchorY:207.6086956521739,height:200,
+  });
+});

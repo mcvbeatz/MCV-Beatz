@@ -5,1506 +5,1506 @@
       {
         "x": 4,
         "y": 4,
-        "w": 201,
-        "h": 209,
+        "w": 216,
+        "h": 233,
         "direction": "front",
         "action": "stand",
         "key": 0,
-        "source": "12-Air-fronts.png",
+        "source": "21-Air-front-adjusted.png",
         "sourceBox": [
-          226,
+          220,
           0,
-          514,
-          229
+          513,
+          233
         ],
         "sourceCrop": [
-          278,
-          11,
-          479,
-          220
+          269,
+          0,
+          485,
+          233
         ],
-        "anchorX": 100,
-        "anchorY": 206,
+        "anchorX": 102,
+        "anchorY": 219,
         "height": 210
       },
       {
-        "x": 213,
+        "x": 228,
         "y": 4,
-        "w": 200,
-        "h": 203,
+        "w": 214,
+        "h": 233,
         "direction": "front",
         "action": "stand",
         "key": 1,
-        "source": "12-Air-fronts.png",
+        "source": "21-Air-front-adjusted.png",
         "sourceBox": [
-          514,
+          513,
           0,
-          817,
-          229
+          809,
+          233
         ],
         "sourceCrop": [
-          572,
-          8,
-          772,
-          211
+          556,
+          0,
+          770,
+          233
         ],
-        "anchorX": 97,
-        "anchorY": 209,
+        "anchorX": 107,
+        "anchorY": 219,
         "height": 210
       },
       {
-        "x": 421,
+        "x": 450,
         "y": 4,
-        "w": 193,
-        "h": 207,
+        "w": 214,
+        "h": 219,
         "direction": "front",
         "action": "stand",
         "key": 2,
-        "source": "12-Air-fronts.png",
+        "source": "21-Air-front-adjusted.png",
         "sourceBox": [
-          817,
+          809,
           0,
-          1112,
-          229
+          1103,
+          233
         ],
         "sourceCrop": [
-          868,
-          17,
-          1061,
-          224
+          850,
+          14,
+          1064,
+          233
         ],
-        "anchorX": 95,
+        "anchorX": 113,
+        "anchorY": 205,
+        "height": 210
+      },
+      {
+        "x": 672,
+        "y": 4,
+        "w": 218,
+        "h": 233,
+        "direction": "front",
+        "action": "stand",
+        "key": 3,
+        "source": "21-Air-front-adjusted.png",
+        "sourceBox": [
+          1103,
+          0,
+          1448,
+          233
+        ],
+        "sourceCrop": [
+          1151,
+          0,
+          1369,
+          233
+        ],
+        "anchorX": 109,
+        "anchorY": 219,
+        "height": 210
+      },
+      {
+        "x": 898,
+        "y": 4,
+        "w": 217,
+        "h": 210,
+        "direction": "front",
+        "action": "run",
+        "key": 0,
+        "source": "21-Air-front-adjusted.png",
+        "sourceBox": [
+          220,
+          233,
+          513,
+          443
+        ],
+        "sourceCrop": [
+          256,
+          233,
+          473,
+          443
+        ],
+        "anchorX": 115,
+        "anchorY": 199,
+        "height": 210
+      },
+      {
+        "x": 1123,
+        "y": 4,
+        "w": 231,
+        "h": 210,
+        "direction": "front",
+        "action": "run",
+        "key": 1,
+        "source": "21-Air-front-adjusted.png",
+        "sourceBox": [
+          513,
+          233,
+          809,
+          443
+        ],
+        "sourceCrop": [
+          530,
+          233,
+          761,
+          443
+        ],
+        "anchorX": 133,
+        "anchorY": 199,
+        "height": 210
+      },
+      {
+        "x": 1362,
+        "y": 4,
+        "w": 236,
+        "h": 210,
+        "direction": "front",
+        "action": "run",
+        "key": 2,
+        "source": "21-Air-front-adjusted.png",
+        "sourceBox": [
+          809,
+          233,
+          1103,
+          443
+        ],
+        "sourceCrop": [
+          836,
+          233,
+          1072,
+          443
+        ],
+        "anchorX": 127,
+        "anchorY": 199,
+        "height": 210
+      },
+      {
+        "x": 1606,
+        "y": 4,
+        "w": 219,
+        "h": 210,
+        "direction": "front",
+        "action": "run",
+        "key": 3,
+        "source": "21-Air-front-adjusted.png",
+        "sourceBox": [
+          1103,
+          233,
+          1448,
+          443
+        ],
+        "sourceCrop": [
+          1137,
+          233,
+          1356,
+          443
+        ],
+        "anchorX": 123,
+        "anchorY": 199,
+        "height": 210
+      },
+      {
+        "x": 4,
+        "y": 245,
+        "w": 216,
+        "h": 211,
+        "direction": "front",
+        "action": "damaged",
+        "key": 0,
+        "source": "21-Air-front-adjusted.png",
+        "sourceBox": [
+          220,
+          443,
+          513,
+          654
+        ],
+        "sourceCrop": [
+          257,
+          443,
+          473,
+          654
+        ],
+        "anchorX": 114,
         "anchorY": 200,
         "height": 210
       },
       {
-        "x": 622,
-        "y": 4,
-        "w": 198,
-        "h": 208,
-        "direction": "front",
-        "action": "stand",
-        "key": 3,
-        "source": "12-Air-fronts.png",
-        "sourceBox": [
-          1112,
-          0,
-          1448,
-          229
-        ],
-        "sourceCrop": [
-          1157,
-          12,
-          1355,
-          220
-        ],
-        "anchorX": 103,
-        "anchorY": 205,
-        "height": 210
-      },
-      {
-        "x": 828,
-        "y": 4,
-        "w": 233,
-        "h": 175,
-        "direction": "front",
-        "action": "run",
-        "key": 0,
-        "source": "12-Air-fronts.png",
-        "sourceBox": [
-          226,
-          229,
-          514,
-          427
-        ],
-        "sourceCrop": [
-          249,
-          243,
-          482,
-          418
-        ],
-        "anchorX": 129,
-        "anchorY": 175,
-        "height": 210
-      },
-      {
-        "x": 1069,
-        "y": 4,
-        "w": 251,
-        "h": 185,
-        "direction": "front",
-        "action": "run",
-        "key": 1,
-        "source": "12-Air-fronts.png",
-        "sourceBox": [
-          514,
-          229,
-          817,
-          427
-        ],
-        "sourceCrop": [
-          536,
-          236,
-          787,
-          421
-        ],
-        "anchorX": 133,
-        "anchorY": 182,
-        "height": 210
-      },
-      {
-        "x": 1328,
-        "y": 4,
-        "w": 245,
-        "h": 169,
-        "direction": "front",
-        "action": "run",
-        "key": 2,
-        "source": "12-Air-fronts.png",
-        "sourceBox": [
-          817,
-          229,
-          1112,
-          427
-        ],
-        "sourceCrop": [
-          833,
-          250,
-          1078,
-          419
-        ],
-        "anchorX": 130,
-        "anchorY": 168,
-        "height": 210
-      },
-      {
-        "x": 1581,
-        "y": 4,
-        "w": 235,
-        "h": 170,
-        "direction": "front",
-        "action": "run",
-        "key": 3,
-        "source": "12-Air-fronts.png",
-        "sourceBox": [
-          1112,
-          229,
-          1448,
-          427
-        ],
-        "sourceCrop": [
-          1133,
-          245,
-          1368,
-          415
-        ],
-        "anchorX": 127,
-        "anchorY": 173,
-        "height": 210
-      },
-      {
-        "x": 1824,
-        "y": 4,
-        "w": 213,
-        "h": 199,
-        "direction": "front",
-        "action": "damaged",
-        "key": 0,
-        "source": "12-Air-fronts.png",
-        "sourceBox": [
-          226,
-          427,
-          514,
-          643
-        ],
-        "sourceCrop": [
-          271,
-          434,
-          484,
-          633
-        ],
-        "anchorX": 107,
-        "anchorY": 199,
-        "height": 210
-      },
-      {
-        "x": 4,
-        "y": 221,
+        "x": 228,
+        "y": 245,
         "w": 219,
-        "h": 199,
-        "direction": "front",
-        "action": "damaged",
-        "key": 1,
-        "source": "12-Air-fronts.png",
-        "sourceBox": [
-          514,
-          427,
-          817,
-          643
-        ],
-        "sourceCrop": [
-          551,
-          431,
-          770,
-          630
-        ],
-        "anchorX": 118,
-        "anchorY": 202,
-        "height": 210
-      },
-      {
-        "x": 231,
-        "y": 221,
-        "w": 217,
-        "h": 195,
-        "direction": "front",
-        "action": "damaged",
-        "key": 2,
-        "source": "12-Air-fronts.png",
-        "sourceBox": [
-          817,
-          427,
-          1112,
-          643
-        ],
-        "sourceCrop": [
-          853,
-          440,
-          1070,
-          635
-        ],
-        "anchorX": 110,
-        "anchorY": 193,
-        "height": 210
-      },
-      {
-        "x": 456,
-        "y": 221,
-        "w": 194,
-        "h": 198,
-        "direction": "front",
-        "action": "damaged",
-        "key": 3,
-        "source": "12-Air-fronts.png",
-        "sourceBox": [
-          1112,
-          427,
-          1448,
-          643
-        ],
-        "sourceCrop": [
-          1162,
-          440,
-          1356,
-          638
-        ],
-        "anchorX": 98,
-        "anchorY": 193,
-        "height": 210
-      },
-      {
-        "x": 658,
-        "y": 221,
-        "w": 209,
-        "h": 184,
-        "direction": "front",
-        "action": "strike",
-        "key": 0,
-        "source": "12-Air-fronts.png",
-        "sourceBox": [
-          226,
-          643,
-          514,
-          854
-        ],
-        "sourceCrop": [
-          266,
-          648,
-          475,
-          832
-        ],
-        "anchorX": 112,
-        "anchorY": 185,
-        "height": 210
-      },
-      {
-        "x": 875,
-        "y": 221,
-        "w": 216,
-        "h": 191,
-        "direction": "front",
-        "action": "strike",
-        "key": 1,
-        "source": "12-Air-fronts.png",
-        "sourceBox": [
-          514,
-          643,
-          817,
-          854
-        ],
-        "sourceCrop": [
-          556,
-          651,
-          772,
-          842
-        ],
-        "anchorX": 113,
-        "anchorY": 182,
-        "height": 210
-      },
-      {
-        "x": 1099,
-        "y": 221,
-        "w": 222,
-        "h": 202,
-        "direction": "front",
-        "action": "strike",
-        "key": 2,
-        "source": "12-Air-fronts.png",
-        "sourceBox": [
-          817,
-          643,
-          1112,
-          854
-        ],
-        "sourceCrop": [
-          854,
-          649,
-          1076,
-          851
-        ],
-        "anchorX": 109,
-        "anchorY": 184,
-        "height": 210
-      },
-      {
-        "x": 1329,
-        "y": 221,
-        "w": 217,
-        "h": 204,
-        "direction": "front",
-        "action": "strike",
-        "key": 3,
-        "source": "12-Air-fronts.png",
-        "sourceBox": [
-          1112,
-          643,
-          1448,
-          854
-        ],
-        "sourceCrop": [
-          1157,
-          649,
-          1374,
-          853
-        ],
-        "anchorX": 103,
-        "anchorY": 184,
-        "height": 210
-      },
-      {
-        "x": 1554,
-        "y": 221,
-        "w": 235,
-        "h": 206,
-        "direction": "front",
-        "action": "throw",
-        "key": 0,
-        "source": "12-Air-fronts.png",
-        "sourceBox": [
-          226,
-          854,
-          514,
-          1086
-        ],
-        "sourceCrop": [
-          253,
-          860,
-          488,
-          1066
-        ],
-        "anchorX": 125,
-        "anchorY": 188,
-        "height": 210
-      },
-      {
-        "x": 1797,
-        "y": 221,
-        "w": 237,
-        "h": 216,
-        "direction": "front",
-        "action": "throw",
-        "key": 1,
-        "source": "12-Air-fronts.png",
-        "sourceBox": [
-          514,
-          854,
-          817,
-          1086
-        ],
-        "sourceCrop": [
-          543,
-          861,
-          780,
-          1077
-        ],
-        "anchorX": 126,
-        "anchorY": 187,
-        "height": 210
-      },
-      {
-        "x": 4,
-        "y": 445,
-        "w": 231,
-        "h": 215,
-        "direction": "front",
-        "action": "throw",
-        "key": 2,
-        "source": "12-Air-fronts.png",
-        "sourceBox": [
-          817,
-          854,
-          1112,
-          1086
-        ],
-        "sourceCrop": [
-          849,
-          859,
-          1080,
-          1074
-        ],
-        "anchorX": 114,
-        "anchorY": 189,
-        "height": 210
-      },
-      {
-        "x": 243,
-        "y": 445,
-        "w": 247,
-        "h": 227,
-        "direction": "front",
-        "action": "throw",
-        "key": 3,
-        "source": "12-Air-fronts.png",
-        "sourceBox": [
-          1112,
-          854,
-          1448,
-          1086
-        ],
-        "sourceCrop": [
-          1153,
-          859,
-          1400,
-          1086
-        ],
-        "anchorX": 107,
-        "anchorY": 189,
-        "height": 210
-      },
-      {
-        "x": 498,
-        "y": 445,
-        "w": 194,
-        "h": 219,
-        "direction": "side",
-        "action": "stand",
-        "key": 0,
-        "source": "5-Air-sides.png",
-        "sourceBox": [
-          224,
-          0,
-          514,
-          229
-        ],
-        "sourceCrop": [
-          279,
-          5,
-          473,
-          224
-        ],
-        "anchorX": 108,
-        "anchorY": 215,
-        "height": 210
-      },
-      {
-        "x": 700,
-        "y": 445,
-        "w": 202,
-        "h": 215,
-        "direction": "side",
-        "action": "stand",
-        "key": 1,
-        "source": "5-Air-sides.png",
-        "sourceBox": [
-          514,
-          0,
-          808,
-          229
-        ],
-        "sourceCrop": [
-          565,
-          6,
-          767,
-          221
-        ],
-        "anchorX": 117,
-        "anchorY": 214,
-        "height": 210
-      },
-      {
-        "x": 910,
-        "y": 445,
-        "w": 196,
-        "h": 213,
-        "direction": "side",
-        "action": "stand",
-        "key": 2,
-        "source": "5-Air-sides.png",
-        "sourceBox": [
-          808,
-          0,
-          1112,
-          229
-        ],
-        "sourceCrop": [
-          862,
-          13,
-          1058,
-          226
-        ],
-        "anchorX": 108,
-        "anchorY": 207,
-        "height": 210
-      },
-      {
-        "x": 1114,
-        "y": 445,
-        "w": 195,
-        "h": 219,
-        "direction": "side",
-        "action": "stand",
-        "key": 3,
-        "source": "5-Air-sides.png",
-        "sourceBox": [
-          1112,
-          0,
-          1448,
-          229
-        ],
-        "sourceCrop": [
-          1157,
-          5,
-          1352,
-          224
-        ],
-        "anchorX": 113,
-        "anchorY": 215,
-        "height": 210
-      },
-      {
-        "x": 1317,
-        "y": 445,
-        "w": 204,
-        "h": 187,
-        "direction": "side",
-        "action": "run",
-        "key": 0,
-        "source": "5-Air-sides.png",
-        "sourceBox": [
-          224,
-          229,
-          514,
-          439
-        ],
-        "sourceCrop": [
-          254,
-          243,
-          458,
-          430
-        ],
-        "anchorX": 133,
-        "anchorY": 180,
-        "height": 210
-      },
-      {
-        "x": 1529,
-        "y": 445,
-        "w": 239,
-        "h": 170,
-        "direction": "side",
-        "action": "run",
-        "key": 1,
-        "source": "5-Air-sides.png",
-        "sourceBox": [
-          514,
-          229,
-          808,
-          439
-        ],
-        "sourceCrop": [
-          531,
-          245,
-          770,
-          415
-        ],
-        "anchorX": 151,
-        "anchorY": 178,
-        "height": 210
-      },
-      {
-        "x": 1776,
-        "y": 445,
-        "w": 262,
-        "h": 159,
-        "direction": "side",
-        "action": "run",
-        "key": 2,
-        "source": "5-Air-sides.png",
-        "sourceBox": [
-          808,
-          229,
-          1112,
-          439
-        ],
-        "sourceCrop": [
-          824,
-          253,
-          1086,
-          412
-        ],
-        "anchorX": 146,
-        "anchorY": 170,
-        "height": 210
-      },
-      {
-        "x": 4,
-        "y": 680,
-        "w": 232,
-        "h": 172,
-        "direction": "side",
-        "action": "run",
-        "key": 3,
-        "source": "5-Air-sides.png",
-        "sourceBox": [
-          1112,
-          229,
-          1448,
-          439
-        ],
-        "sourceCrop": [
-          1141,
-          244,
-          1373,
-          416
-        ],
-        "anchorX": 129,
-        "anchorY": 179,
-        "height": 210
-      },
-      {
-        "x": 244,
-        "y": 680,
-        "w": 178,
-        "h": 199,
-        "direction": "side",
-        "action": "damaged",
-        "key": 0,
-        "source": "5-Air-sides.png",
-        "sourceBox": [
-          224,
-          439,
-          514,
-          656
-        ],
-        "sourceCrop": [
-          284,
-          448,
-          462,
-          647
-        ],
-        "anchorX": 103,
-        "anchorY": 189,
-        "height": 210
-      },
-      {
-        "x": 430,
-        "y": 680,
-        "w": 203,
-        "h": 209,
-        "direction": "side",
-        "action": "damaged",
-        "key": 1,
-        "source": "5-Air-sides.png",
-        "sourceBox": [
-          514,
-          439,
-          808,
-          656
-        ],
-        "sourceCrop": [
-          560,
-          442,
-          763,
-          651
-        ],
-        "anchorX": 122,
-        "anchorY": 195,
-        "height": 210
-      },
-      {
-        "x": 641,
-        "y": 680,
-        "w": 207,
-        "h": 192,
-        "direction": "side",
-        "action": "damaged",
-        "key": 2,
-        "source": "5-Air-sides.png",
-        "sourceBox": [
-          808,
-          439,
-          1112,
-          656
-        ],
-        "sourceCrop": [
-          859,
-          451,
-          1066,
-          643
-        ],
-        "anchorX": 111,
-        "anchorY": 186,
-        "height": 210
-      },
-      {
-        "x": 856,
-        "y": 680,
-        "w": 183,
-        "h": 193,
-        "direction": "side",
-        "action": "damaged",
-        "key": 3,
-        "source": "5-Air-sides.png",
-        "sourceBox": [
-          1112,
-          439,
-          1448,
-          656
-        ],
-        "sourceCrop": [
-          1164,
-          452,
-          1347,
-          645
-        ],
-        "anchorX": 106,
-        "anchorY": 185,
-        "height": 210
-      },
-      {
-        "x": 1047,
-        "y": 680,
-        "w": 195,
-        "h": 183,
-        "direction": "side",
-        "action": "strike",
-        "key": 0,
-        "source": "5-Air-sides.png",
-        "sourceBox": [
-          224,
-          656,
-          514,
-          856
-        ],
-        "sourceCrop": [
-          261,
-          663,
-          456,
-          846
-        ],
-        "anchorX": 126,
-        "anchorY": 183,
-        "height": 210
-      },
-      {
-        "x": 1250,
-        "y": 680,
-        "w": 245,
-        "h": 187,
-        "direction": "side",
-        "action": "strike",
-        "key": 1,
-        "source": "5-Air-sides.png",
-        "sourceBox": [
-          514,
-          656,
-          808,
-          856
-        ],
-        "sourceCrop": [
-          535,
-          659,
-          780,
-          846
-        ],
-        "anchorX": 147,
-        "anchorY": 187,
-        "height": 210
-      },
-      {
-        "x": 1503,
-        "y": 680,
-        "w": 290,
-        "h": 173,
-        "direction": "side",
-        "action": "strike",
-        "key": 2,
-        "source": "5-Air-sides.png",
-        "sourceBox": [
-          808,
-          656,
-          1112,
-          856
-        ],
-        "sourceCrop": [
-          819,
-          666,
-          1109,
-          839
-        ],
-        "anchorX": 151,
-        "anchorY": 180,
-        "height": 210
-      },
-      {
-        "x": 4,
-        "y": 897,
-        "w": 292,
-        "h": 181,
-        "direction": "side",
-        "action": "strike",
-        "key": 3,
-        "source": "5-Air-sides.png",
-        "sourceBox": [
-          1112,
-          656,
-          1448,
-          856
-        ],
-        "sourceCrop": [
-          1131,
-          668,
-          1423,
-          849
-        ],
-        "anchorX": 139,
-        "anchorY": 178,
-        "height": 210
-      },
-      {
-        "x": 304,
-        "y": 897,
-        "w": 191,
-        "h": 202,
-        "direction": "side",
-        "action": "throw",
-        "key": 0,
-        "source": "5-Air-sides.png",
-        "sourceBox": [
-          210,
-          856,
-          485,
-          1086
-        ],
-        "sourceCrop": [
-          254,
-          862,
-          445,
-          1064
-        ],
-        "anchorX": 111,
-        "anchorY": 201,
-        "height": 210
-      },
-      {
-        "x": 503,
-        "y": 897,
-        "w": 241,
-        "h": 203,
-        "direction": "side",
-        "action": "throw",
-        "key": 1,
-        "source": "5-Air-sides.png",
-        "sourceBox": [
-          485,
-          856,
-          767,
-          1086
-        ],
-        "sourceCrop": [
-          520,
-          864,
-          761,
-          1067
-        ],
-        "anchorX": 114,
-        "anchorY": 199,
-        "height": 210
-      },
-      {
-        "x": 752,
-        "y": 897,
-        "w": 288,
-        "h": 206,
-        "direction": "side",
-        "action": "throw",
-        "key": 2,
-        "source": "5-Air-sides.png",
-        "sourceBox": [
-          767,
-          856,
-          1077,
-          1086
-        ],
-        "sourceCrop": [
-          789,
-          861,
-          1077,
-          1067
-        ],
-        "anchorX": 116,
-        "anchorY": 202,
-        "height": 210
-      },
-      {
-        "x": 1048,
-        "y": 897,
-        "w": 341,
-        "h": 202,
-        "direction": "side",
-        "action": "throw",
-        "key": 3,
-        "source": "5-Air-sides.png",
-        "sourceBox": [
-          1077,
-          856,
-          1448,
-          1086
-        ],
-        "sourceCrop": [
-          1096,
-          864,
-          1437,
-          1066
-        ],
-        "anchorX": 106,
-        "anchorY": 199,
-        "height": 210
-      },
-      {
-        "x": 1397,
-        "y": 897,
-        "w": 197,
         "h": 211,
-        "direction": "back",
-        "action": "stand",
-        "key": 0,
-        "source": "2-Air-backs.png",
+        "direction": "front",
+        "action": "damaged",
+        "key": 1,
+        "source": "21-Air-front-adjusted.png",
         "sourceBox": [
-          230,
-          0,
-          517,
-          230
+          513,
+          443,
+          809,
+          654
         ],
         "sourceCrop": [
-          275,
-          13,
-          472,
-          224
+          542,
+          443,
+          761,
+          654
         ],
-        "anchorX": 104,
-        "anchorY": 209,
+        "anchorX": 121,
+        "anchorY": 200,
         "height": 210
       },
       {
-        "x": 1602,
-        "y": 897,
-        "w": 201,
+        "x": 455,
+        "y": 245,
+        "w": 238,
+        "h": 211,
+        "direction": "front",
+        "action": "damaged",
+        "key": 2,
+        "source": "21-Air-front-adjusted.png",
+        "sourceBox": [
+          809,
+          443,
+          1103,
+          654
+        ],
+        "sourceCrop": [
+          831,
+          443,
+          1069,
+          654
+        ],
+        "anchorX": 132,
+        "anchorY": 200,
+        "height": 210
+      },
+      {
+        "x": 701,
+        "y": 245,
+        "w": 237,
+        "h": 211,
+        "direction": "front",
+        "action": "damaged",
+        "key": 3,
+        "source": "21-Air-front-adjusted.png",
+        "sourceBox": [
+          1103,
+          443,
+          1448,
+          654
+        ],
+        "sourceCrop": [
+          1119,
+          443,
+          1356,
+          654
+        ],
+        "anchorX": 141,
+        "anchorY": 200,
+        "height": 210
+      },
+      {
+        "x": 946,
+        "y": 245,
+        "w": 221,
         "h": 206,
-        "direction": "back",
-        "action": "stand",
-        "key": 1,
-        "source": "2-Air-backs.png",
-        "sourceBox": [
-          517,
-          0,
-          814,
-          230
-        ],
-        "sourceCrop": [
-          571,
-          10,
-          772,
-          216
-        ],
-        "anchorX": 99,
-        "anchorY": 212,
-        "height": 210
-      },
-      {
-        "x": 1811,
-        "y": 897,
-        "w": 201,
-        "h": 207,
-        "direction": "back",
-        "action": "stand",
-        "key": 2,
-        "source": "2-Air-backs.png",
-        "sourceBox": [
-          814,
-          0,
-          1112,
-          230
-        ],
-        "sourceCrop": [
-          870,
-          17,
-          1071,
-          224
-        ],
-        "anchorX": 97,
-        "anchorY": 205,
-        "height": 210
-      },
-      {
-        "x": 4,
-        "y": 1116,
-        "w": 202,
-        "h": 210,
-        "direction": "back",
-        "action": "stand",
-        "key": 3,
-        "source": "2-Air-backs.png",
-        "sourceBox": [
-          1112,
-          0,
-          1448,
-          230
-        ],
-        "sourceCrop": [
-          1173,
-          14,
-          1375,
-          224
-        ],
-        "anchorX": 95,
-        "anchorY": 208,
-        "height": 210
-      },
-      {
-        "x": 214,
-        "y": 1116,
-        "w": 203,
-        "h": 171,
-        "direction": "back",
-        "action": "run",
+        "direction": "front",
+        "action": "strike",
         "key": 0,
-        "source": "2-Air-backs.png",
+        "source": "21-Air-front-adjusted.png",
         "sourceBox": [
-          230,
-          230,
-          517,
-          437
+          220,
+          654,
+          513,
+          860
         ],
         "sourceCrop": [
-          255,
-          251,
-          458,
-          422
-        ],
-        "anchorX": 124,
-        "anchorY": 169,
-        "height": 210
-      },
-      {
-        "x": 425,
-        "y": 1116,
-        "w": 214,
-        "h": 182,
-        "direction": "back",
-        "action": "run",
-        "key": 1,
-        "source": "2-Air-backs.png",
-        "sourceBox": [
-          517,
-          230,
-          814,
-          437
-        ],
-        "sourceCrop": [
-          550,
-          240,
-          764,
-          422
-        ],
-        "anchorX": 120,
-        "anchorY": 180,
-        "height": 210
-      },
-      {
-        "x": 647,
-        "y": 1116,
-        "w": 214,
-        "h": 191,
-        "direction": "back",
-        "action": "run",
-        "key": 2,
-        "source": "2-Air-backs.png",
-        "sourceBox": [
-          814,
-          230,
-          1112,
-          437
-        ],
-        "sourceCrop": [
-          849,
-          238,
-          1063,
-          429
-        ],
-        "anchorX": 118,
-        "anchorY": 182,
-        "height": 210
-      },
-      {
-        "x": 869,
-        "y": 1116,
-        "w": 199,
-        "h": 175,
-        "direction": "back",
-        "action": "run",
-        "key": 3,
-        "source": "2-Air-backs.png",
-        "sourceBox": [
-          1112,
-          230,
-          1448,
-          437
-        ],
-        "sourceCrop": [
-          1159,
-          230,
-          1358,
-          405
-        ],
-        "anchorX": 109,
-        "anchorY": 190,
-        "height": 210
-      },
-      {
-        "x": 1076,
-        "y": 1116,
-        "w": 194,
-        "h": 189,
-        "direction": "back",
-        "action": "damaged",
-        "key": 0,
-        "source": "2-Air-backs.png",
-        "sourceBox": [
-          230,
-          437,
-          517,
-          641
-        ],
-        "sourceCrop": [
-          278,
-          447,
-          472,
-          636
-        ],
-        "anchorX": 101,
-        "anchorY": 187,
-        "height": 210
-      },
-      {
-        "x": 1278,
-        "y": 1116,
-        "w": 230,
-        "h": 189,
-        "direction": "back",
-        "action": "damaged",
-        "key": 1,
-        "source": "2-Air-backs.png",
-        "sourceBox": [
-          517,
-          437,
-          814,
-          641
-        ],
-        "sourceCrop": [
-          555,
-          438,
-          785,
-          627
+          256,
+          654,
+          477,
+          860
         ],
         "anchorX": 115,
         "anchorY": 196,
         "height": 210
       },
       {
-        "x": 1516,
-        "y": 1116,
-        "w": 224,
-        "h": 184,
-        "direction": "back",
-        "action": "damaged",
-        "key": 2,
-        "source": "2-Air-backs.png",
+        "x": 1175,
+        "y": 245,
+        "w": 253,
+        "h": 206,
+        "direction": "front",
+        "action": "strike",
+        "key": 1,
+        "source": "21-Air-front-adjusted.png",
         "sourceBox": [
-          814,
-          437,
-          1112,
-          641
+          513,
+          654,
+          809,
+          860
         ],
         "sourceCrop": [
-          853,
-          439,
-          1077,
-          623
+          538,
+          654,
+          791,
+          860
         ],
-        "anchorX": 114,
-        "anchorY": 195,
+        "anchorX": 125,
+        "anchorY": 196,
         "height": 210
       },
       {
-        "x": 1748,
-        "y": 1116,
-        "w": 200,
-        "h": 184,
-        "direction": "back",
-        "action": "damaged",
-        "key": 3,
-        "source": "2-Air-backs.png",
+        "x": 1436,
+        "y": 245,
+        "w": 275,
+        "h": 206,
+        "direction": "front",
+        "action": "strike",
+        "key": 2,
+        "source": "21-Air-front-adjusted.png",
         "sourceBox": [
-          1112,
-          437,
-          1448,
-          641
+          809,
+          654,
+          1103,
+          860
         ],
         "sourceCrop": [
-          1178,
-          446,
-          1378,
-          630
+          821,
+          654,
+          1096,
+          860
         ],
-        "anchorX": 90,
-        "anchorY": 188,
+        "anchorX": 142,
+        "anchorY": 196,
+        "height": 210
+      },
+      {
+        "x": 1719,
+        "y": 245,
+        "w": 259,
+        "h": 206,
+        "direction": "front",
+        "action": "strike",
+        "key": 3,
+        "source": "21-Air-front-adjusted.png",
+        "sourceBox": [
+          1103,
+          654,
+          1448,
+          860
+        ],
+        "sourceCrop": [
+          1125,
+          654,
+          1384,
+          860
+        ],
+        "anchorX": 135,
+        "anchorY": 196,
         "height": 210
       },
       {
         "x": 4,
-        "y": 1334,
-        "w": 190,
-        "h": 197,
-        "direction": "back",
-        "action": "strike",
+        "y": 464,
+        "w": 222,
+        "h": 216,
+        "direction": "front",
+        "action": "throw",
         "key": 0,
-        "source": "2-Air-backs.png",
+        "source": "21-Air-front-adjusted.png",
         "sourceBox": [
-          230,
-          641,
-          517,
-          854
-        ],
-        "sourceCrop": [
-          269,
-          651,
-          459,
-          848
-        ],
-        "anchorX": 110,
-        "anchorY": 184,
-        "height": 210
-      },
-      {
-        "x": 202,
-        "y": 1334,
-        "w": 205,
-        "h": 199,
-        "direction": "back",
-        "action": "strike",
-        "key": 1,
-        "source": "2-Air-backs.png",
-        "sourceBox": [
-          517,
-          641,
-          814,
-          854
-        ],
-        "sourceCrop": [
-          562,
-          647,
-          767,
-          846
-        ],
-        "anchorX": 108,
-        "anchorY": 188,
-        "height": 210
-      },
-      {
-        "x": 415,
-        "y": 1334,
-        "w": 225,
-        "h": 202,
-        "direction": "back",
-        "action": "strike",
-        "key": 2,
-        "source": "2-Air-backs.png",
-        "sourceBox": [
-          814,
-          641,
-          1112,
-          854
-        ],
-        "sourceCrop": [
+          220,
           860,
-          641,
-          1085,
-          843
+          513,
+          1086
         ],
-        "anchorX": 107,
-        "anchorY": 194,
+        "sourceCrop": [
+          253,
+          860,
+          475,
+          1076
+        ],
+        "anchorX": 118,
+        "anchorY": 201,
         "height": 210
       },
       {
-        "x": 648,
-        "y": 1334,
-        "w": 182,
-        "h": 202,
-        "direction": "back",
-        "action": "strike",
-        "key": 3,
-        "source": "2-Air-backs.png",
+        "x": 234,
+        "y": 464,
+        "w": 236,
+        "h": 226,
+        "direction": "front",
+        "action": "throw",
+        "key": 1,
+        "source": "21-Air-front-adjusted.png",
         "sourceBox": [
-          1112,
-          641,
-          1448,
-          854
+          513,
+          860,
+          809,
+          1086
         ],
         "sourceCrop": [
-          1184,
-          644,
-          1366,
-          846
+          542,
+          860,
+          778,
+          1086
         ],
-        "anchorX": 84,
+        "anchorX": 121,
+        "anchorY": 201,
+        "height": 210
+      },
+      {
+        "x": 478,
+        "y": 464,
+        "w": 250,
+        "h": 226,
+        "direction": "front",
+        "action": "throw",
+        "key": 2,
+        "source": "21-Air-front-adjusted.png",
+        "sourceBox": [
+          809,
+          860,
+          1103,
+          1086
+        ],
+        "sourceCrop": [
+          830,
+          860,
+          1080,
+          1086
+        ],
+        "anchorX": 133,
+        "anchorY": 201,
+        "height": 210
+      },
+      {
+        "x": 736,
+        "y": 464,
+        "w": 277,
+        "h": 226,
+        "direction": "front",
+        "action": "throw",
+        "key": 3,
+        "source": "21-Air-front-adjusted.png",
+        "sourceBox": [
+          1103,
+          860,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1121,
+          860,
+          1398,
+          1086
+        ],
+        "anchorX": 139,
+        "anchorY": 201,
+        "height": 210
+      },
+      {
+        "x": 1021,
+        "y": 464,
+        "w": 189,
+        "h": 202,
+        "direction": "side",
+        "action": "stand",
+        "key": 0,
+        "source": "22-Air-side-adjusted.png",
+        "sourceBox": [
+          224,
+          0,
+          513,
+          232
+        ],
+        "sourceCrop": [
+          268,
+          6,
+          457,
+          208
+        ],
+        "anchorX": 97,
+        "anchorY": 213,
+        "height": 210
+      },
+      {
+        "x": 1218,
+        "y": 464,
+        "w": 196,
+        "h": 197,
+        "direction": "side",
+        "action": "stand",
+        "key": 1,
+        "source": "22-Air-side-adjusted.png",
+        "sourceBox": [
+          513,
+          0,
+          808,
+          232
+        ],
+        "sourceCrop": [
+          557,
+          3,
+          753,
+          200
+        ],
+        "anchorX": 97,
+        "anchorY": 216,
+        "height": 210
+      },
+      {
+        "x": 1422,
+        "y": 464,
+        "w": 197,
+        "h": 201,
+        "direction": "side",
+        "action": "stand",
+        "key": 2,
+        "source": "22-Air-side-adjusted.png",
+        "sourceBox": [
+          808,
+          0,
+          1112,
+          232
+        ],
+        "sourceCrop": [
+          851,
+          14,
+          1048,
+          215
+        ],
+        "anchorX": 97,
+        "anchorY": 205,
+        "height": 210
+      },
+      {
+        "x": 1627,
+        "y": 464,
+        "w": 195,
+        "h": 199,
+        "direction": "side",
+        "action": "stand",
+        "key": 3,
+        "source": "22-Air-side-adjusted.png",
+        "sourceBox": [
+          1112,
+          0,
+          1448,
+          232
+        ],
+        "sourceCrop": [
+          1157,
+          11,
+          1352,
+          210
+        ],
+        "anchorX": 90,
+        "anchorY": 208,
+        "height": 210
+      },
+      {
+        "x": 1830,
+        "y": 464,
+        "w": 208,
+        "h": 178,
+        "direction": "side",
+        "action": "run",
+        "key": 0,
+        "source": "22-Air-side-adjusted.png",
+        "sourceBox": [
+          224,
+          232,
+          513,
+          436
+        ],
+        "sourceCrop": [
+          246,
+          239,
+          454,
+          417
+        ],
+        "anchorX": 119,
+        "anchorY": 190,
+        "height": 210
+      },
+      {
+        "x": 4,
+        "y": 698,
+        "w": 225,
+        "h": 183,
+        "direction": "side",
+        "action": "run",
+        "key": 1,
+        "source": "22-Air-side-adjusted.png",
+        "sourceBox": [
+          513,
+          232,
+          808,
+          436
+        ],
+        "sourceCrop": [
+          527,
+          238,
+          752,
+          421
+        ],
+        "anchorX": 127,
         "anchorY": 191,
         "height": 210
       },
       {
-        "x": 838,
-        "y": 1334,
-        "w": 214,
+        "x": 237,
+        "y": 698,
+        "w": 232,
+        "h": 166,
+        "direction": "side",
+        "action": "run",
+        "key": 2,
+        "source": "22-Air-side-adjusted.png",
+        "sourceBox": [
+          808,
+          232,
+          1112,
+          436
+        ],
+        "sourceCrop": [
+          830,
+          251,
+          1062,
+          417
+        ],
+        "anchorX": 118,
+        "anchorY": 178,
+        "height": 210
+      },
+      {
+        "x": 477,
+        "y": 698,
+        "w": 250,
+        "h": 171,
+        "direction": "side",
+        "action": "run",
+        "key": 3,
+        "source": "22-Air-side-adjusted.png",
+        "sourceBox": [
+          1112,
+          232,
+          1448,
+          436
+        ],
+        "sourceCrop": [
+          1119,
+          246,
+          1369,
+          417
+        ],
+        "anchorX": 128,
+        "anchorY": 183,
+        "height": 210
+      },
+      {
+        "x": 735,
+        "y": 698,
+        "w": 177,
+        "h": 187,
+        "direction": "side",
+        "action": "damaged",
+        "key": 0,
+        "source": "22-Air-side-adjusted.png",
+        "sourceBox": [
+          224,
+          436,
+          513,
+          650
+        ],
+        "sourceCrop": [
+          275,
+          447,
+          452,
+          634
+        ],
+        "anchorX": 90,
+        "anchorY": 193,
+        "height": 210
+      },
+      {
+        "x": 920,
+        "y": 698,
+        "w": 208,
+        "h": 190,
+        "direction": "side",
+        "action": "damaged",
+        "key": 1,
+        "source": "22-Air-side-adjusted.png",
+        "sourceBox": [
+          513,
+          436,
+          808,
+          650
+        ],
+        "sourceCrop": [
+          549,
+          438,
+          757,
+          628
+        ],
+        "anchorX": 105,
+        "anchorY": 202,
+        "height": 210
+      },
+      {
+        "x": 1136,
+        "y": 698,
+        "w": 196,
+        "h": 185,
+        "direction": "side",
+        "action": "damaged",
+        "key": 2,
+        "source": "22-Air-side-adjusted.png",
+        "sourceBox": [
+          808,
+          436,
+          1112,
+          650
+        ],
+        "sourceCrop": [
+          860,
+          444,
+          1056,
+          629
+        ],
+        "anchorX": 88,
+        "anchorY": 196,
+        "height": 210
+      },
+      {
+        "x": 1340,
+        "y": 698,
+        "w": 180,
+        "h": 186,
+        "direction": "side",
+        "action": "damaged",
+        "key": 3,
+        "source": "22-Air-side-adjusted.png",
+        "sourceBox": [
+          1112,
+          436,
+          1448,
+          650
+        ],
+        "sourceCrop": [
+          1168,
+          442,
+          1348,
+          628
+        ],
+        "anchorX": 79,
+        "anchorY": 198,
+        "height": 210
+      },
+      {
+        "x": 1528,
+        "y": 698,
+        "w": 193,
         "h": 180,
-        "direction": "back",
+        "direction": "side",
+        "action": "strike",
+        "key": 0,
+        "source": "22-Air-side-adjusted.png",
+        "sourceBox": [
+          224,
+          650,
+          513,
+          854
+        ],
+        "sourceCrop": [
+          259,
+          657,
+          452,
+          837
+        ],
+        "anchorX": 106,
+        "anchorY": 187,
+        "height": 210
+      },
+      {
+        "x": 1729,
+        "y": 698,
+        "w": 243,
+        "h": 178,
+        "direction": "side",
+        "action": "strike",
+        "key": 1,
+        "source": "22-Air-side-adjusted.png",
+        "sourceBox": [
+          513,
+          650,
+          808,
+          854
+        ],
+        "sourceCrop": [
+          536,
+          654,
+          779,
+          832
+        ],
+        "anchorX": 118,
+        "anchorY": 190,
+        "height": 210
+      },
+      {
+        "x": 4,
+        "y": 896,
+        "w": 277,
+        "h": 176,
+        "direction": "side",
+        "action": "strike",
+        "key": 2,
+        "source": "22-Air-side-adjusted.png",
+        "sourceBox": [
+          808,
+          650,
+          1112,
+          854
+        ],
+        "sourceCrop": [
+          811,
+          657,
+          1088,
+          833
+        ],
+        "anchorX": 137,
+        "anchorY": 187,
+        "height": 210
+      },
+      {
+        "x": 289,
+        "y": 896,
+        "w": 301,
+        "h": 184,
+        "direction": "side",
+        "action": "strike",
+        "key": 3,
+        "source": "22-Air-side-adjusted.png",
+        "sourceBox": [
+          1112,
+          650,
+          1448,
+          854
+        ],
+        "sourceCrop": [
+          1126,
+          653,
+          1427,
+          837
+        ],
+        "anchorX": 121,
+        "anchorY": 191,
+        "height": 210
+      },
+      {
+        "x": 598,
+        "y": 896,
+        "w": 187,
+        "h": 193,
+        "direction": "side",
         "action": "throw",
         "key": 0,
-        "source": "2-Air-backs.png",
+        "source": "22-Air-side-adjusted.png",
         "sourceBox": [
-          230,
+          210,
           854,
-          517,
+          485,
           1086
         ],
         "sourceCrop": [
           257,
-          885,
-          471,
-          1065
+          857,
+          444,
+          1050
         ],
-        "anchorX": 122,
-        "anchorY": 176,
+        "anchorX": 108,
+        "anchorY": 206,
         "height": 210
       },
       {
-        "x": 1060,
-        "y": 1334,
-        "w": 209,
-        "h": 198,
-        "direction": "back",
+        "x": 793,
+        "y": 896,
+        "w": 229,
+        "h": 189,
+        "direction": "side",
         "action": "throw",
         "key": 1,
-        "source": "2-Air-backs.png",
+        "source": "22-Air-side-adjusted.png",
         "sourceBox": [
-          517,
+          485,
           854,
-          814,
+          767,
           1086
         ],
         "sourceCrop": [
-          552,
-          867,
-          761,
-          1065
+          533,
+          859,
+          762,
+          1048
         ],
-        "anchorX": 118,
-        "anchorY": 194,
+        "anchorX": 101,
+        "anchorY": 204,
         "height": 210
       },
       {
-        "x": 1277,
-        "y": 1334,
-        "w": 221,
-        "h": 208,
-        "direction": "back",
+        "x": 1030,
+        "y": 896,
+        "w": 266,
+        "h": 180,
+        "direction": "side",
         "action": "throw",
         "key": 2,
-        "source": "2-Air-backs.png",
+        "source": "22-Air-side-adjusted.png",
         "sourceBox": [
-          814,
+          767,
           854,
-          1112,
+          1077,
           1086
         ],
         "sourceCrop": [
-          846,
-          858,
-          1067,
-          1066
+          811,
+          870,
+          1077,
+          1050
         ],
-        "anchorX": 121,
-        "anchorY": 203,
+        "anchorX": 94,
+        "anchorY": 193,
         "height": 210
       },
       {
-        "x": 1506,
-        "y": 1334,
-        "w": 207,
-        "h": 207,
-        "direction": "back",
+        "x": 1304,
+        "y": 896,
+        "w": 322,
+        "h": 185,
+        "direction": "side",
         "action": "throw",
         "key": 3,
-        "source": "2-Air-backs.png",
+        "source": "22-Air-side-adjusted.png",
         "sourceBox": [
-          1112,
+          1077,
           854,
           1448,
           1086
         ],
         "sourceCrop": [
-          1154,
-          859,
-          1361,
-          1066
+          1111,
+          861,
+          1433,
+          1046
         ],
-        "anchorX": 114,
+        "anchorX": 91,
         "anchorY": 202,
         "height": 210
       },
       {
-        "x": 1721,
-        "y": 1334,
+        "x": 1634,
+        "y": 896,
+        "w": 201,
+        "h": 198,
+        "direction": "back",
+        "action": "stand",
+        "key": 0,
+        "source": "23-Air-back-adjusted.png",
+        "sourceBox": [
+          226,
+          0,
+          514,
+          230
+        ],
+        "sourceCrop": [
+          270,
+          7,
+          471,
+          205
+        ],
+        "anchorX": 102,
+        "anchorY": 215,
+        "height": 210
+      },
+      {
+        "x": 1843,
+        "y": 896,
+        "w": 201,
+        "h": 198,
+        "direction": "back",
+        "action": "stand",
+        "key": 1,
+        "source": "23-Air-back-adjusted.png",
+        "sourceBox": [
+          514,
+          0,
+          814,
+          230
+        ],
+        "sourceCrop": [
+          572,
+          7,
+          773,
+          205
+        ],
+        "anchorX": 93,
+        "anchorY": 215,
+        "height": 210
+      },
+      {
+        "x": 4,
+        "y": 1102,
+        "w": 204,
+        "h": 198,
+        "direction": "back",
+        "action": "stand",
+        "key": 2,
+        "source": "23-Air-back-adjusted.png",
+        "sourceBox": [
+          814,
+          0,
+          1115,
+          230
+        ],
+        "sourceCrop": [
+          863,
+          7,
+          1067,
+          205
+        ],
+        "anchorX": 97,
+        "anchorY": 215,
+        "height": 210
+      },
+      {
+        "x": 216,
+        "y": 1102,
+        "w": 206,
+        "h": 196,
+        "direction": "back",
+        "action": "stand",
+        "key": 3,
+        "source": "23-Air-back-adjusted.png",
+        "sourceBox": [
+          1115,
+          0,
+          1448,
+          230
+        ],
+        "sourceCrop": [
+          1164,
+          7,
+          1370,
+          203
+        ],
+        "anchorX": 96,
+        "anchorY": 215,
+        "height": 210
+      },
+      {
+        "x": 430,
+        "y": 1102,
+        "w": 206,
+        "h": 174,
+        "direction": "back",
+        "action": "run",
+        "key": 0,
+        "source": "23-Air-back-adjusted.png",
+        "sourceBox": [
+          226,
+          230,
+          514,
+          429
+        ],
+        "sourceCrop": [
+          253,
+          234,
+          459,
+          408
+        ],
+        "anchorX": 119,
+        "anchorY": 184,
+        "height": 210
+      },
+      {
+        "x": 644,
+        "y": 1102,
+        "w": 200,
+        "h": 175,
+        "direction": "back",
+        "action": "run",
+        "key": 1,
+        "source": "23-Air-back-adjusted.png",
+        "sourceBox": [
+          514,
+          230,
+          814,
+          429
+        ],
+        "sourceCrop": [
+          555,
+          231,
+          755,
+          406
+        ],
+        "anchorX": 110,
+        "anchorY": 187,
+        "height": 210
+      },
+      {
+        "x": 852,
+        "y": 1102,
+        "w": 196,
+        "h": 175,
+        "direction": "back",
+        "action": "run",
+        "key": 2,
+        "source": "23-Air-back-adjusted.png",
+        "sourceBox": [
+          814,
+          230,
+          1115,
+          429
+        ],
+        "sourceCrop": [
+          853,
+          234,
+          1049,
+          409
+        ],
+        "anchorX": 107,
+        "anchorY": 184,
+        "height": 210
+      },
+      {
+        "x": 1056,
+        "y": 1102,
+        "w": 202,
+        "h": 180,
+        "direction": "back",
+        "action": "run",
+        "key": 3,
+        "source": "23-Air-back-adjusted.png",
+        "sourceBox": [
+          1115,
+          230,
+          1448,
+          429
+        ],
+        "sourceCrop": [
+          1144,
+          232,
+          1346,
+          412
+        ],
+        "anchorX": 116,
+        "anchorY": 186,
+        "height": 210
+      },
+      {
+        "x": 1266,
+        "y": 1102,
+        "w": 194,
+        "h": 190,
+        "direction": "back",
+        "action": "damaged",
+        "key": 0,
+        "source": "23-Air-back-adjusted.png",
+        "sourceBox": [
+          226,
+          429,
+          514,
+          641
+        ],
+        "sourceCrop": [
+          277,
+          436,
+          471,
+          626
+        ],
+        "anchorX": 95,
+        "anchorY": 198,
+        "height": 210
+      },
+      {
+        "x": 1468,
+        "y": 1102,
+        "w": 222,
+        "h": 186,
+        "direction": "back",
+        "action": "damaged",
+        "key": 1,
+        "source": "23-Air-back-adjusted.png",
+        "sourceBox": [
+          514,
+          429,
+          814,
+          641
+        ],
+        "sourceCrop": [
+          551,
+          434,
+          773,
+          620
+        ],
+        "anchorX": 114,
+        "anchorY": 200,
+        "height": 210
+      },
+      {
+        "x": 1698,
+        "y": 1102,
+        "w": 226,
+        "h": 201,
+        "direction": "back",
+        "action": "damaged",
+        "key": 2,
+        "source": "23-Air-back-adjusted.png",
+        "sourceBox": [
+          814,
+          429,
+          1115,
+          641
+        ],
+        "sourceCrop": [
+          855,
+          434,
+          1081,
+          635
+        ],
+        "anchorX": 105,
+        "anchorY": 200,
+        "height": 210
+      },
+      {
+        "x": 4,
+        "y": 1311,
+        "w": 188,
+        "h": 190,
+        "direction": "back",
+        "action": "damaged",
+        "key": 3,
+        "source": "23-Air-back-adjusted.png",
+        "sourceBox": [
+          1115,
+          429,
+          1448,
+          641
+        ],
+        "sourceCrop": [
+          1180,
+          435,
+          1368,
+          625
+        ],
+        "anchorX": 80,
+        "anchorY": 199,
+        "height": 210
+      },
+      {
+        "x": 200,
+        "y": 1311,
+        "w": 199,
+        "h": 194,
+        "direction": "back",
+        "action": "strike",
+        "key": 0,
+        "source": "23-Air-back-adjusted.png",
+        "sourceBox": [
+          226,
+          641,
+          514,
+          854
+        ],
+        "sourceCrop": [
+          269,
+          652,
+          468,
+          846
+        ],
+        "anchorX": 103,
+        "anchorY": 197,
+        "height": 210
+      },
+      {
+        "x": 407,
+        "y": 1311,
+        "w": 206,
+        "h": 202,
+        "direction": "back",
+        "action": "strike",
+        "key": 1,
+        "source": "23-Air-back-adjusted.png",
+        "sourceBox": [
+          514,
+          641,
+          814,
+          854
+        ],
+        "sourceCrop": [
+          560,
+          644,
+          766,
+          846
+        ],
+        "anchorX": 105,
+        "anchorY": 205,
+        "height": 210
+      },
+      {
+        "x": 621,
+        "y": 1311,
+        "w": 232,
+        "h": 205,
+        "direction": "back",
+        "action": "strike",
+        "key": 2,
+        "source": "23-Air-back-adjusted.png",
+        "sourceBox": [
+          814,
+          641,
+          1115,
+          854
+        ],
+        "sourceCrop": [
+          849,
+          641,
+          1081,
+          846
+        ],
+        "anchorX": 111,
+        "anchorY": 208,
+        "height": 210
+      },
+      {
+        "x": 861,
+        "y": 1311,
+        "w": 194,
+        "h": 202,
+        "direction": "back",
+        "action": "strike",
+        "key": 3,
+        "source": "23-Air-back-adjusted.png",
+        "sourceBox": [
+          1115,
+          641,
+          1448,
+          854
+        ],
+        "sourceCrop": [
+          1170,
+          644,
+          1364,
+          846
+        ],
+        "anchorX": 90,
+        "anchorY": 205,
+        "height": 210
+      },
+      {
+        "x": 1063,
+        "y": 1311,
+        "w": 213,
+        "h": 182,
+        "direction": "back",
+        "action": "throw",
+        "key": 0,
+        "source": "23-Air-back-adjusted.png",
+        "sourceBox": [
+          226,
+          854,
+          514,
+          1086
+        ],
+        "sourceCrop": [
+          258,
+          876,
+          471,
+          1058
+        ],
+        "anchorX": 114,
+        "anchorY": 187,
+        "height": 210
+      },
+      {
+        "x": 1284,
+        "y": 1311,
+        "w": 217,
+        "h": 199,
+        "direction": "back",
+        "action": "throw",
+        "key": 1,
+        "source": "23-Air-back-adjusted.png",
+        "sourceBox": [
+          514,
+          854,
+          814,
+          1086
+        ],
+        "sourceCrop": [
+          553,
+          859,
+          770,
+          1058
+        ],
+        "anchorX": 112,
+        "anchorY": 204,
+        "height": 210
+      },
+      {
+        "x": 1509,
+        "y": 1311,
+        "w": 230,
+        "h": 202,
+        "direction": "back",
+        "action": "throw",
+        "key": 2,
+        "source": "23-Air-back-adjusted.png",
+        "sourceBox": [
+          814,
+          854,
+          1115,
+          1086
+        ],
+        "sourceCrop": [
+          835,
+          856,
+          1065,
+          1058
+        ],
+        "anchorX": 125,
+        "anchorY": 207,
+        "height": 210
+      },
+      {
+        "x": 1747,
+        "y": 1311,
+        "w": 207,
+        "h": 204,
+        "direction": "back",
+        "action": "throw",
+        "key": 3,
+        "source": "23-Air-back-adjusted.png",
+        "sourceBox": [
+          1115,
+          854,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1149,
+          854,
+          1356,
+          1058
+        ],
+        "anchorX": 111,
+        "anchorY": 209,
+        "height": 210
+      },
+      {
+        "x": 4,
+        "y": 1524,
         "w": 191,
         "h": 205,
         "direction": "front",
@@ -1525,16 +1525,16 @@
   },
   "sources": [
     {
-      "file": "12-Air-fronts.png",
-      "sha256": "564499c04dc0ab25bbad47bb6681b41cd5a106b89e6709618b833937d55aac7b"
+      "file": "21-Air-front-adjusted.png",
+      "sha256": "9f71b6d2adb58e12b70b259796153bffd43a626970ad41fe05a7bef29384d257"
     },
     {
-      "file": "5-Air-sides.png",
-      "sha256": "243245910775125cd0dc07f87233e96b930b60338b0acd60b1e30fb5ea3e74d3"
+      "file": "22-Air-side-adjusted.png",
+      "sha256": "250e41bc31ca73a3e6f1b7af690dda8ea792ed9d5a43aaa05a1a0db4c031d7c6"
     },
     {
-      "file": "2-Air-backs.png",
-      "sha256": "92fb9c9919980d65410ec6ee393d221eb50cecb7af8224e74637b80693fae587"
+      "file": "23-Air-back-adjusted.png",
+      "sha256": "19581f129f21bcfbbc86acffef2c342090b1b613a7dbb5444a07a2df6fb0ca27"
     },
     {
       "file": "13-Air-victory.png",

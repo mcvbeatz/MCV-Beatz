@@ -18,6 +18,10 @@ async function ready(page, element = "terraformer", orientation = "landscape") {
       await import("/src/characters.js")
     ).charactersReady;
     const g = __arena.game;
+    // These fixed-coordinate ability fixtures use the classic floor. The
+    // randomly selected Garden can place their target outside its valid floor.
+    g.map = null;
+    g.mapId = "classic";
     g.update = () => {};
     g.ai = () => {};
     g.time = 0;

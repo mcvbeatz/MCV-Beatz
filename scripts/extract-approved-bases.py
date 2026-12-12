@@ -1,10 +1,10 @@
-"""Reproducible extraction of the supplied Dec 9 base artwork, without generation.
+"""Reproducible extraction of the supplied base artwork, including the Dec 12 Air revisions, without generation.
 Coordinates are measured on 1000px-wide reference copies. Preserve approved
 left-to-right frame order. RGBA originals retain alpha; RGB sheets are matted.
 Requires Pillow, numpy, scipy. Run from any directory.
 """
 from pathlib import Path
-import hashlib, json
+import hashlib, json, sys
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
@@ -14,6 +14,7 @@ OUT=ROOT/'src/assets'
 REVIEW=ROOT/'test-results/base-approved'
 REVIEW.mkdir(parents=True,exist_ok=True)
 ACTIONS=['stand','run','damaged','strike','throw']
+TARGETS=set(sys.argv[1:]) or {'earth','dark','water','fire','air'}
 # element, direction, original, row cuts, column cuts, body centers, floors, body height
 SHEETS=[
  ('earth','front','1-Earth-fronts.png',[0,170,293,437,582,750],[166,365,573,785,1000],[262,467,672,885],[160,285,430,577,732],155),
@@ -28,9 +29,9 @@ SHEETS=[
  ('fire','front','16-Fire-fronts.png',[0,143,282,421,561,750],[123,328,540,750,1000],[207,418,628,838],[136,271,410,544,691],132),
  ('fire','side','14-Fire-sides.png',[0,146,274,407,535,750],[120,323,527,742,1000],[192,403,610,829],[136,265,398,528,655],132),
  ('fire','back','10-Fire-backs.png',[0,146,276,412,548,750],[131,336,550,761,1000],[197,409,623,837],[135,265,398,535,695],132),
- ('air','front','12-Air-fronts.png',[0,158,295,444,590,750],[156,355,564,768,1000],[261,462,665,870],[150,289,437,575,724],145),
- ('air','side','5-Air-sides.png',[0,158,303,453,591,750],[155,355,558,768,1000],[267,471,670,877],[152,292,440,584,734],145),
- ('air','back','2-Air-backs.png',[0,159,302,443,590,750],[159,357,562,768,1000],[262,463,668,876],[153,290,438,577,733],145),
+ ('air','front','21-Air-front-adjusted.png',[0,161,306,452,594,750],[152,354,559,762,1000],[256,458,665,870],[151,298,444,587,733],145),
+ ('air','side','22-Air-side-adjusted.png',[0,160,301,449,590,750],[155,354,558,768,1000],[252,452,655,861],[151,296,442,583,734],145),
+ ('air','back','23-Air-back-adjusted.png',[0,159,296,443,590,750],[156,355,562,770,1000],[257,459,663,870],[153,289,438,586,734],145),
 ]
 VICTORIES={
  'earth':('6-Earth-victory.png',505,932,900),
@@ -40,7 +41,7 @@ VICTORIES={
  'air':('13-Air-victory.png',510,955,920),
 }
 
-def matte(im, background_holes=()):
+def matte(im, background_holes=(), pale_art=False, shadow_row=None):
     if im.mode=='RGBA':
         a=np.array(im)
         # Some exported sheets contain RGB noise at almost-zero alpha. Remove
@@ -49,8 +50,15 @@ def matte(im, background_holes=()):
         return Image.fromarray(a)
     rgb=np.asarray(im.convert('RGB')).astype(np.int16)
     chroma=rgb.max(2)-rgb.min(2)
-    ink=(chroma>15)|(rgb.max(2)<110)
-    mask=ndimage.binary_fill_holes(ink)
+    ink=((chroma>10)|(rgb.min(2)<228)) if pale_art else ((chroma>15)|(rgb.max(2)<110))
+    if shadow_row is not None:
+        # Do not let a detached gray sheet shadow close a false white region
+        # between the feet. Keep colored wind trails below the body.
+        ink[max(0,shadow_row):] &= chroma[max(0,shadow_row):]>18
+    # Revised Air RGB exports have nearly neutral silver hair and armor. Keep
+    # their gray outlines and close tiny gaps before preserving white interiors.
+    # Saturation-only matting cuts holes through these approved highlights.
+    mask=ndimage.binary_fill_holes(ink | ndimage.binary_closing(ink) if pale_art else ink)
     if background_holes:
         holes,_=ndimage.label(mask & ~ink)
         sizes=np.bincount(holes.ravel())
@@ -60,7 +68,8 @@ def matte(im, background_holes=()):
     # Matte-colored antialias pixels need both partial alpha and removal of
     # the neutral backing; otherwise a bright checker fringe remains on teal.
     interior=ndimage.distance_transform_edt(mask)>2
-    opacity=np.where(interior,1.,np.clip(chroma/80.,0,1))*mask
+    edge_opacity=(255-rgb.min(2))/50. if pale_art else chroma/80.
+    opacity=np.where(interior,1.,np.clip(edge_opacity,0,1))*mask
     alpha=np.round(opacity*255).astype(np.uint8)
     corrected=rgb.astype(float)
     edge=(alpha>0)&(alpha<255)
@@ -71,6 +80,7 @@ def matte(im, background_holes=()):
 all_entries={e:[] for e in VICTORIES}
 provenance={e:[] for e in VICTORIES}
 for element,direction,name,ys,xs,roots,floors,height in SHEETS:
+    if element not in TARGETS:continue
     path=SOURCE/name;original=Image.open(path);ratio=original.width/1000
     provenance[element].append(dict(file=name,sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
     for row,action in enumerate(ACTIONS):
@@ -108,7 +118,16 @@ for element,direction,name,ys,xs,roots,floors,height in SHEETS:
             if element=='dark' and direction=='back' and row==3:bottom=563
             if element=='dark' and direction=='back' and row==4:top=563
             box=tuple(round(v*ratio) for v in (left,top,right,bottom))
-            clean=matte(original.crop(box))
+            shadow_row=None
+            if element=='air' and direction in ['side','back']:
+                shadow_top={'side':[145,288,435,578,728], 'back':[145,283,433,584,731]}[direction][row]
+                shadow_row=round(shadow_top*ratio)-box[1]
+            holes=()
+            if element=='air' and direction=='back':
+                # Measured neutral gaps between the approved feet, not armor.
+                if row==3:holes=([697,717,706,638][col],)
+                if row==4 and col==0:holes=(900,)
+            clean=matte(original.crop(box), holes, pale_art=element=='air', shadow_row=shadow_row)
             a=np.array(clean)
             # Omit isolated sheet rules: thin horizontal lines spanning the crop.
             if element=='dark' and direction=='side' and row==4:
@@ -132,6 +151,7 @@ for element,direction,name,ys,xs,roots,floors,height in SHEETS:
             if element=='dark' and direction=='side' and row==1: root=[216,427,635,844][col]
             all_entries[element].append((clean,dict(direction=direction,action=action,key=col,source=name,sourceBox=list(box),sourceCrop=[box[0]+bounds[0],box[1]+bounds[1],box[0]+bounds[2],box[1]+bounds[3]],anchorX=round(root*ratio)-box[0]-bounds[0],anchorY=round(floors[row]*ratio)-box[1]-bounds[1],height=round(height*ratio))))
 for element,(name,root,floor,height) in VICTORIES.items():
+    if element not in TARGETS:continue
     path=SOURCE/name;im=Image.open(path);ratio=im.width/1000
     clean=matte(im, {'water':(55155,13358,36056),'dark':(48607,)}.get(element,()))
     # Shadow belongs to the world renderer. Keep rocks/magic, drop only the

@@ -141,3 +141,21 @@ for(const [width,height] of [[390,844],[844,390]]) test(`approved bases in setup
   await page.screenshot({path:`${shots}/victory-bases-${width}.png`});
   expect(errors).toEqual([]);
 });
+
+test('revised Air atlas preserves every pixel of the previously approved victory sprite',async({page})=>{
+  await open(page);
+  const result=await page.evaluate(async()=>{
+    const spec=(await import('/src/assets/air-approved.json')).default.air;
+    const load=async(src)=>{const im=new Image();im.src=src;await im.decode();return im;};
+    const [atlas,reference]=await Promise.all([
+      load('/src/assets/air-approved.webp'),load('/test/fixtures/air-victory-approved.webp'),
+    ]);
+    const f=spec.frames[60],c=document.createElement('canvas');c.width=f.w;c.height=f.h;
+    const ctx=c.getContext('2d');ctx.drawImage(atlas,f.x,f.y,f.w,f.h,0,0,f.w,f.h);
+    const actual=ctx.getImageData(0,0,f.w,f.h).data;
+    ctx.clearRect(0,0,f.w,f.h);ctx.drawImage(reference,0,0);
+    const expected=ctx.getImageData(0,0,f.w,f.h).data;
+    return {size:[reference.width,reference.height],actualSize:[f.w,f.h],identical:actual.every((v,i)=>v===expected[i])};
+  });
+  expect(result.size).toEqual(result.actualSize);expect(result.identical).toBe(true);
+});
