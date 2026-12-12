@@ -4,7 +4,7 @@ Working branch: `approved-level-three-sprites`. Not published.
 
 ## Implemented
 
-Invincible, Multidimensional, Phoenix and Divine use the supplied artwork in the
+Invincible, Multidimensional, Phoenix, Divine and Terraformer use the supplied artwork in the
 shared battle/lobby/portrait renderer. Each production atlas has 60 action slots
 (front, right, back × stand, run, damaged, strike, cast × four keys), plus victory.
 Leftward motion mirrors the side artwork. The regular sheets retain their
@@ -17,7 +17,7 @@ the same new animation frame as its visible body; no old silhouette is substitut
 The outline cache includes the approved pose. Existing Light and five origin
 artwork remain unchanged.
 
-All 19 originals are preserved verbatim in `art-source/level-three-approved`.
+All 20 originals are preserved verbatim in `art-source/level-three-approved`.
 Production JSON records source filenames, SHA-256 checksums, crop measurements,
 anchors and source pose keys. `scripts/extract-approved-level-three.py` reproduces
 the atlases using Pillow, NumPy and SciPy (development tools only). No artwork was
@@ -26,15 +26,14 @@ faint export backing and the neutral backing remaining in Phoenix's supplied
 alpha, while retaining the character artwork and colored magic. Generated WebP
 atlases are lossless; no per-frame pixel processing is added to gameplay.
 
-## Pending supplied artwork
+## Terraformer completed
 
-**Terraformer's side sheet is missing.** The user chose to supply it, rather than
-substitute front-facing artwork. Its front, back and victory crops are prepared
-in a review-only partial atlas (`missing` lists 20 side-action slots). It is
-intentionally not connected to the game yet, so Terraformer does not alternate
-between old and new designs while turning. Its existing appearance remains until
-the supplied side sheet can complete the set. The partial extraction also needs
-its final gutter/anchor review alongside that sheet.
+The supplied side sheet completes all 61 Terraformer frames. Its dedicated side
+stand, run, damaged, strike and throw rows now replace the old appearance in
+battle, lobby and previews. The extractor removes pale neutral export fog from
+this sheet while retaining opaque highlights and colored artwork. Front/back
+and victory use the previously supplied originals. No front-facing substitution
+is used for side actions.
 
 ## Divine mapping / artwork limitations
 
@@ -55,9 +54,8 @@ gutters; extraction preserves those within the available original pixels.
 ## Files
 
 - Runtime: `src/characters.js`, `src/render.js`.
-- Extraction: `scripts/extract-approved-level-three.py`.
-- Assets: `src/assets/{divine,invincible,multi-dimensional,phoenix}-approved.{json,webp}`;
-  pending `terraformer-approved.{json,webp}` is not imported into production.
+- Extraction: `scripts/extract-approved-level-three.py`, `scripts/approved_sprite_tools.py`.
+- Assets: `src/assets/{divine,invincible,multi-dimensional,phoenix,terraformer}-approved.{json,webp}`.
 - Original art: `art-source/level-three-approved/`.
 - Tests: `test/level-three-approved.test.js`, `test/browser/level-three-approved.spec.js`.
 - Review images and this report: `docs/review/level-three-approved/`.
@@ -68,7 +66,7 @@ Extracted full-frame contact sheets:
 [Invincible](invincible-contact-sheet.png),
 [Multidimensional](multi-dimensional-contact-sheet.png),
 [Phoenix](phoenix-contact-sheet.png), [Divine](divine-contact-sheet.png),
-[Terraformer pending](terraformer-contact-sheet.png).
+[Terraformer](terraformer-contact-sheet.png).
 
 ## Deployment
 
@@ -86,26 +84,21 @@ version change or Supabase migration is needed for these artwork changes.
 - Rendered complete directional frames: [Divine](divine-runtime-all-directions.png),
   [Invincible](invincible-runtime-all-directions.png),
   [Multidimensional](multi-dimensional-runtime-all-directions.png),
-  [Phoenix](phoenix-runtime-all-directions.png).
+  [Phoenix](phoenix-runtime-all-directions.png),
+  [Terraformer](terraformer-runtime-all-directions.png).
 
 All captures are actual Chromium renders. Lineup scenes use controlled fixtures
-so all four characters can be reviewed together; online checks use two connected
+so all five characters can be reviewed together; online checks use two connected
 clients and valid authoritative `applyFusion` events. Divine's outline in battle
 is its existing invisibility mechanic, not a failed sprite load. No production
 accounts or progression were modified for testing.
 
-- `npm test`: **615 passed**, no failures or skips.
+- `npm test`: **620 passed**, no failures or skips.
 - `npm run build`: **passed**, with the existing large-chunk advisory.
-- Playwright `level-three-approved`, `base-approved`, `light-approved`, and
-  `characters`: **25 passed**. Includes new frame mappings, actual atlas use,
-  character previews, death/victory, teleport effects, Divine outline, two-client
-  fusion/movement/casting/victory, and unchanged original character regressions.
+- Playwright: see final validation in the [Level II continuation report](../level-two-approved/README.md).
 - `git diff --check`: passed.
 
-The four new production atlases total approximately 17 MiB. They are versioned,
-cacheable static assets. No physical iPhone/Safari test was performed. Portrait
-390×844, landscape844×390 and desktop frame-sheet captures were inspected.
-
-After the missing Terraformer artwork is supplied, add its side row measurements,
-review the full set, register its completed atlas, and rerun the affected checks.
-No Terraformer replacement is being claimed complete in this review.
+No physical iPhone/Safari test was performed. Portrait 390×844, landscape 844×390
+and desktop frame-sheet captures are included for review. The continuation also
+integrates Mirror; see the [Level II report](../level-two-approved/README.md) for
+that completed set and the exact missing-art inventory for the remaining batch.

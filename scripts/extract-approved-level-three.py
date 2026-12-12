@@ -3,14 +3,14 @@ Measured coordinates below use 1000px-wide inspection copies. Requires Pillow,
 NumPy and SciPy. Originals remain verbatim; metadata records their hashes.
 """
 from pathlib import Path
-import hashlib,json
-import numpy as np
-from PIL import Image,ImageDraw,ImageFilter
-from scipy import ndimage
+import hashlib,json,sys
+from PIL import Image,ImageDraw
+from approved_sprite_tools import clean_source
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/'art-source/level-three-approved';OUT=ROOT/'src/assets'
 REVIEW=ROOT/'test-results/level-three-approved';REVIEW.mkdir(parents=True,exist_ok=True)
 ACTIONS=['stand','run','damaged','strike','throw']
+TARGETS=set(sys.argv[1:]) or {'invincible','multi-dimensional','phoenix','terraformer','divine'}
 SHEETS=[
 ('invincible','front','9-Invincible-Front.png',[0,150,298,437,587,750],[202,383,578,777,1000],[278,476,673,873],[143,290,430,580,738],140),
 ('invincible','side','3-Invincible-Side.png',[0,153,296,442,589,750],[201,385,580,785,1000],[290,490,690,890],[148,290,436,582,739],140),
@@ -22,6 +22,7 @@ SHEETS=[
 ('phoenix','side','12-Phoenix-side.png',[0,155,297,440,583,750],[171,379,588,793,1000],[280,488,695,902],[146,292,438,583,731],140),
 ('phoenix','back','14-Phoenix-back.png',[0,152,294,432,577,750],[177,381,589,794,1000],[276,481,689,896],[145,286,425,570,715],140),
 ('terraformer','front','11-Terraformer-front.png',[0,151,295,441,583,750],[184,377,575,777,1000],[278,477,677,877],[141,281,426,567,717],135),
+('terraformer','side','20-Terraformer-side.png',[0,153,293,440,585,750],[180,373,578,783,1000],[280,484,688,891],[141,281,426,567,717],135),
 ('terraformer','back','2-Terraformer-back.png',[0,153,298,441,581,750],[180,375,570,766,1000],[270,468,664,861],[139,284,426,564,714],135),
 ('divine','back','19-Divine-back.png',[0,149,295,442,590,750],[187,386,592,794,1000],[287,488,692,893],[143,285,432,579,728],132),
 ]
@@ -34,39 +35,12 @@ VICTORIES={
 }
 entries={e:{} for e in VICTORIES}
 
-def clean_source(im,element):
-    a=np.array(im.convert('RGBA'));rgb=a[:,:,:3].astype(float);alpha=a[:,:,3].astype(float)
-    if element=='phoenix':
-        # The supplied Phoenix alpha still contains an opaque neutral sheet
-        # backing. Isolate the saturated flame/feather silhouette, retaining
-        # enclosed light-colored armor and blade highlights.
-        chroma=rgb.max(2)-rgb.min(2)
-        ink=(chroma>70) & (alpha>100) & (rgb[:,:,0]>rgb[:,:,2]+45)
-        mask=ndimage.binary_fill_holes(ink)
-        alpha=np.minimum(alpha,np.asarray(Image.fromarray((mask*255).astype('uint8')).filter(ImageFilter.GaussianBlur(.45))))
-    else:
-        # Discard very faint leftover sheet backing while retaining translucent
-        # magic, antialiasing, and original RGB pixels.
-        alpha=np.clip((alpha-24)*255/231,0,255)
-    labels,n=ndimage.label(alpha>12);sizes=np.bincount(labels.ravel())
-    alpha[(labels>0)&(sizes[labels]<8)]=0
-    # Remove only detached components cut by a cell boundary (plaque tips or a
-    # neighboring pose), and detached flat neutral ground shadows. The renderer
-    # already draws the world shadow. Keep separate spell/projectile artwork.
-    for label,region in enumerate(ndimage.find_objects(labels),1):
-        if region is None:continue
-        yy,xx=region;component=labels==label
-        touches=yy.start==0 or xx.start==0 or yy.stop==alpha.shape[0] or xx.stop==alpha.shape[1]
-        neutral=np.mean(rgb.max(2)[component]-rgb.min(2)[component])<28
-        flat=(xx.stop-xx.start)>4*(yy.stop-yy.start)
-        if (touches and sizes[label]<1500) or (neutral and flat and sizes[label]<3000):alpha[component]=0
-    a[:,:,3]=alpha.astype('uint8');a[a[:,:,3]==0,:3]=0
-    return Image.fromarray(a)
 
 def extract(element,direction,action,key,name,box,root,floor,height,source_key=None):
+    if element not in TARGETS:return
     original=Image.open(SOURCE/name);ratio=original.width/1000
     box=tuple(round(x*ratio) for x in box)
-    sprite=clean_source(original.crop(box),element)
+    sprite=clean_source(original.crop(box),element,name=='20-Terraformer-side.png')
     bounds=sprite.getbbox()
     if not bounds:raise ValueError((name,box))
     sprite=sprite.crop(bounds)
@@ -79,6 +53,7 @@ def extract(element,direction,action,key,name,box,root,floor,height,source_key=N
     entries[element][(direction,action,key)]=(sprite,meta)
 
 for element,direction,name,ys,xs,roots,floors,height in SHEETS:
+    if element not in TARGETS:continue
     for r,action in enumerate(ACTIONS):
         for col in range(4):
             left,right=xs[col:col+2];top,bottom=ys[r:r+2]
@@ -126,9 +101,8 @@ for action in ['strike','throw']:
         extract('divine','side',action,k,'16-Divine-Elemental-Sprite-Sheet.png',(xs[idx],0,xs[idx+1],166),[620,762,919][idx],149,137,source_key=[0,col])
 
 for element,(name,box,root,floor,height) in VICTORIES.items():
+    if element not in TARGETS:continue
     extract(element,'front','victory',0,name,box,root,floor,height)
-    # Terraformer's side sheet is deliberately pending; never invent approved
-    # poses or silently replace them with front art. Its partial atlas is review-only.
     missing=[];ordered=[]
     for direction in ['front','side','back']:
         for action in ACTIONS:
@@ -136,6 +110,7 @@ for element,(name,box,root,floor,height) in VICTORIES.items():
                 item=entries[element].get((direction,action,k))
                 if item:ordered.append(item)
                 else:missing.append(dict(direction=direction,action=action,key=k))
+    if missing:raise ValueError(f'{element}: missing approved action frames: {missing}')
     ordered.append(entries[element][('front','victory',0)])
     W=2048;x=y=4;rh=0;frames=[];placements=[]
     for sprite,meta in ordered:

@@ -15,6 +15,8 @@ import approvedDivine from "./assets/divine-approved.json" with { type: "json" }
 import approvedInvincible from "./assets/invincible-approved.json" with { type: "json" };
 import approvedDimensional from "./assets/multi-dimensional-approved.json" with { type: "json" };
 import approvedPhoenix from "./assets/phoenix-approved.json" with { type: "json" };
+import approvedMirror from "./assets/mirror-approved.json" with { type: "json" };
+import approvedTerraformer from "./assets/terraformer-approved.json" with { type: "json" };
 
 import coldVictory from "./assets/ice-abyssal-victory.json" with { type: "json" };
 import iceCore from "./assets/ice-core.json" with { type: "json" };
@@ -153,6 +155,8 @@ const approvedLightAtlas = loadAtlas(
 );
 const approvedAtlases = {
   light: approvedLightAtlas,
+  mirror: loadAtlas({ mirror: approvedMirror.mirror }, new URL("./assets/mirror-approved.webp", import.meta.url).href),
+  terraformer: loadAtlas({ terraformer: approvedTerraformer.terraformer }, new URL("./assets/terraformer-approved.webp", import.meta.url).href),
   "divine": loadAtlas({ "divine": approvedDivine["divine"] }, new URL("./assets/divine-approved.webp", import.meta.url).href),
   "invincible": loadAtlas({ "invincible": approvedInvincible["invincible"] }, new URL("./assets/invincible-approved.webp", import.meta.url).href),
   "multi-dimensional": loadAtlas({ "multi-dimensional": approvedDimensional["multi-dimensional"] }, new URL("./assets/multi-dimensional-approved.webp", import.meta.url).href),
@@ -632,7 +636,7 @@ function paintFrame(
                           : running
                             ? runByElement[element]
                             : byElement[element];
-  if (coldAtlases[element]?.loaded && running !== "cold-victory") {
+  if (!approvedAtlases[element] && coldAtlases[element]?.loaded && running !== "cold-victory") {
     atlas = coldAtlases[element];
     if (running !== "cold") {
       const facing =
@@ -642,7 +646,7 @@ function paintFrame(
         (running === "hurt" ? 7 : running === "cast" ? 5 : frame >= 3 ? 6 : 0);
     }
   }
-  if (coreAtlases[element]?.loaded && running !== "repair") {
+  if (!approvedAtlases[element] && coreAtlases[element]?.loaded && running !== "repair") {
     atlas = coreAtlases[element];
     const facing =
       running === "cast" || running === "hurt"

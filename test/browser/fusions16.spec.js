@@ -1,10 +1,15 @@
 import { test, expect } from "@playwright/test";
+import { ELEMENTS, COMBOS } from "../../src/combat.js";
+import { discoverTestForms } from "./local-lobby-service.js";
 async function ready(page, element = "terraformer", orientation = "landscape") {
   await page.addInitScript((orientation) => {
     HTMLElement.prototype.requestFullscreen = undefined;
     localStorage.setItem("elemental-settings", JSON.stringify({ orientation }));
   }, orientation);
-  await page.goto("/?mode=fused3");
+  await page.goto("/");
+  await page.waitForFunction(() => window.__app?.screen === "home");
+  await discoverTestForms(page, ["terraformer", "phoenix", "sanctuary", "divine"]);
+  await page.evaluate(() => __app.chooseMode("fused3"));
   await page.waitForFunction(() => window.__app?.screen === "setup");
   await page.locator(`[data-element="${element}"]`).click();
   await page.locator("#begin-btn").click();
@@ -224,7 +229,7 @@ test("Divine owner switches from outline to full body for action, movement and d
   page,
 }) => {
   await ready(page, "divine");
-  const results = await page.evaluate(() => {
+  const results = await page.evaluate(async () => {
     const r = __arena.renderer,
       g = __arena.game;
     let calls = [];
@@ -252,6 +257,8 @@ test("Divine owner switches from outline to full body for action, movement and d
         { reveal: 0, movingTime: 0, hurtReveal: 0 },
         state,
       );
+      r.draw(g, false); // Begin the existing 120 ms visibility fade.
+      await new Promise(resolve => setTimeout(resolve, 150));
       calls = [];
       r.draw(g, false);
       result.push(calls[0]);
@@ -289,7 +296,8 @@ test("new chapters and all active buttons fit a small phone in both orientations
       }
     }
   await page.evaluate(() => __app.show("elements"));
-  await expect(page.locator("[data-chapter]")).toHaveCount(23);
+  const chapters = await page.locator("[data-chapter]").evaluateAll(nodes => nodes.map(n => n.dataset.chapter).sort());
+  expect(chapters).toEqual([...Object.keys(ELEMENTS), ...Object.values(COMBOS)].sort());
   for (const form of ["phoenix", "terraformer", "sanctuary"]) {
     await page.locator(`[data-chapter="${form}"]`).click();
     await expect(page.locator("#slide-title")).toHaveText(

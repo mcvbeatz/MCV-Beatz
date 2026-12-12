@@ -20,7 +20,7 @@ async function open(page,width=390,height=844){
   await page.waitForFunction(()=>window.__app?.screen==='home');
   expect(await page.evaluate(async()=>await(await import('/src/characters.js')).charactersReady)).toBe(true);
 }
-for(const element of ['divine','invincible','multi-dimensional','phoenix']) test(`${element}: every frame, direction, portrait and victory uses approved atlas`,async({page})=>{
+for(const element of ['divine','invincible','multi-dimensional','phoenix','terraformer']) test(`${element}: every frame, direction, portrait and victory uses approved atlas`,async({page})=>{
   await open(page,1600,1000);
   const result=await page.evaluate(async(element)=>{
     const {drawCharacter,characterPose,drawFallenCharacter,paintPortraits}=await import('/src/characters.js');
@@ -96,7 +96,7 @@ test('Dimensional teleport and Divine visibility outline retain effects and appr
 for(const [width,height] of [[390,844],[844,390]]) test(`Level III setup, combat and victory ${width}x${height}`,async({page})=>{
   await open(page,width,height);
   const {discoverTestForms}=await import('./local-lobby-service.js');
-  const elements=['divine','invincible','multi-dimensional','phoenix'];
+  const elements=['divine','invincible','multi-dimensional','phoenix','terraformer'];
   await discoverTestForms(page,elements);
   await page.evaluate(()=>__app.chooseMode('fused3'));
   for(const element of elements){
@@ -109,7 +109,7 @@ for(const [width,height] of [[390,844],[844,390]]) test(`Level III setup, combat
   await page.evaluate(async(elements)=>{
     const {makeFighter}=await import('/src/combat.js');
     const g=__arena.game,x=g.player.x,y=g.player.y;g.ai=()=>{};g.countdown=0;g.update=()=>{};
-    g.fighters=elements.map((e,i)=>Object.assign(makeFighter(i?'review-'+i:'player',e,i?1:0,x+(i%2)*110,y+Math.floor(i/2)*110),{fx:[0,1,0,-1][i],fy:[1,0,-1,0][i],spawnFlash:0,invulnerable:0}));
+    g.fighters=elements.map((e,i)=>Object.assign(makeFighter(i?'review-'+i:'player',e,i?1:0,x+(i%3)*100,y+Math.floor(i/3)*110),{fx:[0,1,0,-1,0][i],fy:[1,0,-1,0,1][i],spawnFlash:0,invulnerable:0}));
     g.player=g.fighters[0];
   },elements);
   await page.screenshot({path:`${shots}/battle-${width}.png`});
@@ -133,21 +133,25 @@ test('two online clients display authoritative Level III fusions, movement, cast
     for(const p of[a,b])await p.waitForFunction(()=>__app.lobby.state.phase==='battle');
     const fighterId=await a.evaluate(()=>__arena.game.player.id);
     const fighter=room.game.fighters.find(f=>f.id===fighterId);
-    for(const element of ['invincible','multi-dimensional','divine','phoenix']){
+    // Use the map's legal spawn: (350,350) is outside the Garden's floor.
+    const spawn={x:fighter.x,y:fighter.y};
+    for(const element of ['mirror','terraformer','invincible','multi-dimensional','divine','phoenix']){
       const parts=recipe(element);
-      Object.assign(fighter,makeFighter(fighter.id,parts[0],fighter.team,350,350));
+      Object.assign(fighter,makeFighter(fighter.id,parts[0],fighter.team,spawn.x,spawn.y));
       expect(room.game.applyFusion(fighter,parts.slice(1),{burst:false})).toBe(true);
       expect(fighter.element).toBe(element);
       for(const p of[a,b])await p.waitForFunction(({fighterId,element})=>__arena.game.fighters.find(f=>f.id===fighterId)?.element===element,{fighterId,element});
     }
     const start=fighter.x;
+    await a.bringToFront();
+    await a.waitForFunction(()=>__app.screen==='battle' && !__app.slidesOpen && !__app.settingsOpen);
     await a.keyboard.down('d');await expect.poll(()=>fighter.x).toBeGreaterThan(start+5);await a.keyboard.up('d');
     await expect.poll(()=>b.evaluate(id=>__arena.game.fighters.find(f=>f.id===id)?.x,fighterId)).toBeGreaterThan(start+5);
     fighter.castCd=0;expect(room.game.cast(fighter,1,'light')).toBe(true);
     await expect.poll(()=>b.evaluate(id=>__arena.game.fighters.find(f=>f.id===id)?.castTime,fighterId),{intervals:[15]}).toBeGreaterThan(0);
     await a.screenshot({path:`${shots}/online-phoenix.png`});
     room.game.finish(fighter.team,'Approved Level III verification');
-    for(const p of[a,b])await p.waitForFunction(id=>__arena.game.fighters.find(f=>f.id===id)?.victory,fighterId);
+    for(const p of[a,b])await p.waitForFunction(id=>__arena.game.fighters.find(f=>f.id===id)?.victory && __arena.game.celebrationElapsed>.15,fighterId);
     await a.screenshot({path:`${shots}/online-victory.png`});expect(errors).toEqual([]);
   }finally{await Promise.all(contexts.map(c=>c.close()));}
 });

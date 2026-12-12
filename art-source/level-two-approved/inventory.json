@@ -1,0 +1,160 @@
+{
+  "sun": {
+    "sources": {
+      "side": {
+        "file": "1-Sun-side.png",
+        "sha256": "1086ba93984250d89603dcb4531bdeb418b0676f20daa93f82796f1345a35434"
+      },
+      "front": {
+        "file": "17-Sun-front.png",
+        "sha256": "fa88beab937d1aca409fc8f626438fad342bc886df83e402f97beaba6918f99b"
+      },
+      "victory": {
+        "file": "19-sun-victory.png",
+        "sha256": "aed2f400b6ef2b40bea6ddff7456b433023b1fc9caf759e7308ad24a45948d4e"
+      }
+    },
+    "missing": [
+      "back"
+    ]
+  },
+  "spirit": {
+    "sources": {
+      "back": {
+        "file": "2-Spirit-back.png",
+        "sha256": "01f9f91946fd7138cc15838ae8f4cd1e257d96f21c72aaaf6baaec41b388ff0a"
+      },
+      "side": {
+        "file": "16-Spirit-side.png",
+        "sha256": "9b0bd777a8c1ec4c3764989bfad005d68292664745d1825204d5d635df4ace74"
+      },
+      "victory": {
+        "file": "22-Spirit-victory.png",
+        "sha256": "a2c0bd193e403c710abc8ea6fabc3747cc34049fc38e2132eb9a5c79cb217977"
+      }
+    },
+    "missing": [
+      "front"
+    ]
+  },
+  "apparition": {
+    "sources": {
+      "side": {
+        "file": "3-Apparition-side.png",
+        "sha256": "979d90c5cc94cf3106dd1a468b094c13674665f1a2d4fcb252c268cba2e6ffac"
+      },
+      "victory": {
+        "file": "7-Apparition-victory.png",
+        "sha256": "6949d20a3b23b778d99786e94e2a3b159bafe7abf10bf171ae57438e4ca398df"
+      }
+    },
+    "missing": [
+      "front",
+      "back"
+    ]
+  },
+  "smoke": {
+    "sources": {
+      "back": {
+        "file": "4-Smoke-back.png",
+        "sha256": "48899c42d6f53b229d9a4eefd34f6da5015e67e66839b8a5b3866d92773ee873"
+      },
+      "victory": {
+        "file": "21-Smoke-victory.png",
+        "sha256": "59427be750c78f3d008f2f606c76579be816ca0c65b5615551aafca99d045ad0"
+      }
+    },
+    "missing": [
+      "front",
+      "side"
+    ]
+  },
+  "gravity": {
+    "sources": {
+      "back": {
+        "file": "5-Gravity-back.png",
+        "sha256": "1316e5839d46b559a52bb072982a5a1ccbcc404566008177fc70c7aa320eba29"
+      },
+      "side": {
+        "file": "11-Gravity-side.png",
+        "sha256": "1373311c5c5d1fdd2564e33c20b26a3ce69339b171dff9ceaacf33c3c5053c2b"
+      },
+      "victory": {
+        "file": "8-ChatGPT-Image-Dec-11-2026-at-12_31_09-AM.png",
+        "sha256": "10a9f2fc56a4a82a12f704ca92789aa8bcb8901aceb65e13cbf5c86bb232c7d8"
+      }
+    },
+    "missing": [
+      "front"
+    ]
+  },
+  "mud": {
+    "sources": {
+      "side": {
+        "file": "6-Mud-side.png",
+        "sha256": "e0854f8480038d9c8ee7a08b6204120b3d46f09a9925f738fb2c69694d44a3b8"
+      },
+      "front": {
+        "file": "20-Mud-front.png",
+        "sha256": "4f6e48ce7bedf018d1772d82cd96736cf3c471e1d46a48f0d329323d42ee0014"
+      },
+      "victory": {
+        "file": "13-Mud-victory.png",
+        "sha256": "14676c07a99f928bfac32d5d81f3ca2fc7ed5f5d307bc8c194f77acf04cb0215"
+      }
+    },
+    "missing": [
+      "back"
+    ]
+  },
+  "cloud": {
+    "sources": {
+      "side": {
+        "file": "10-Cloud-side.png",
+        "sha256": "5f877b04fcbc4a12962578f65e09a8556aabeaef9f0fbdf180cc93b96bc963fa"
+      }
+    },
+    "missing": [
+      "front",
+      "back",
+      "victory"
+    ]
+  },
+  "blaze": {
+    "sources": {
+      "side": {
+        "file": "14-Blaze-side.png",
+        "sha256": "2d7fd94e1feb71eb55f186df864711d899161f79cb638a68c34575050511c716"
+      },
+      "victory": {
+        "file": "15-Blaze-victory.png",
+        "sha256": "e630a9a08496a35056d25f43d43ce3a05b5a4c17ee8cf1ca7c4d2cc13808a4ba"
+      }
+    },
+    "missing": [
+      "front",
+      "back"
+    ]
+  },
+  "mirror": {
+    "sources": {
+      "front": {
+        "file": "23-mirror-front.png",
+        "sha256": "099936483fc8144a5de40b1c5f5ab6f3ebbbffdcd82c50c8bdbe0d7174808a8b"
+      },
+      "side": {
+        "file": "18-mirror-side.png",
+        "sha256": "1aea6cf42630af5832d2e0f5a61adf71f6cc6002e5d8f3368edf1092ceca5196"
+      },
+      "back": {
+        "file": "12-mirror-back.png",
+        "sha256": "ac90611bb4cd14475deef2b2e8370b7787cad27fdeef748a0f5f945bbb19f838"
+      },
+      "victory": {
+        "file": "9-mirror-victory.png",
+        "sha256": "e566754a5c87e789d45157118a0f15cb1f629f98eb98af6ebd08fb4b13a9d0ef"
+      }
+    },
+    "missing": []
+  }
+}
