@@ -1,0 +1,1551 @@
+{
+  "multi-dimensional": {
+    "height": 200,
+    "frames": [
+      {
+        "x": 4,
+        "y": 4,
+        "w": 253,
+        "h": 222,
+        "direction": "front",
+        "action": "stand",
+        "key": 0,
+        "source": "8-Multidimensional-front.png",
+        "sourceBox": [
+          227,
+          0,
+          520,
+          224
+        ],
+        "sourceCrop": [
+          242,
+          0,
+          495,
+          222
+        ],
+        "anchorX": 137.37599999999998,
+        "anchorY": 208.512,
+        "height": 195.48
+      },
+      {
+        "x": 265,
+        "y": 4,
+        "w": 248,
+        "h": 222,
+        "direction": "front",
+        "action": "stand",
+        "key": 1,
+        "source": "8-Multidimensional-front.png",
+        "sourceBox": [
+          520,
+          0,
+          825,
+          224
+        ],
+        "sourceCrop": [
+          554,
+          0,
+          802,
+          222
+        ],
+        "anchorX": 120.76800000000003,
+        "anchorY": 208.512,
+        "height": 195.48
+      },
+      {
+        "x": 521,
+        "y": 4,
+        "w": 249,
+        "h": 222,
+        "direction": "front",
+        "action": "stand",
+        "key": 2,
+        "source": "8-Multidimensional-front.png",
+        "sourceBox": [
+          825,
+          0,
+          1129,
+          224
+        ],
+        "sourceCrop": [
+          865,
+          0,
+          1114,
+          222
+        ],
+        "anchorX": 115.29599999999994,
+        "anchorY": 208.512,
+        "height": 195.48
+      },
+      {
+        "x": 778,
+        "y": 4,
+        "w": 244,
+        "h": 214,
+        "direction": "front",
+        "action": "stand",
+        "key": 3,
+        "source": "8-Multidimensional-front.png",
+        "sourceBox": [
+          1129,
+          0,
+          1448,
+          224
+        ],
+        "sourceCrop": [
+          1177,
+          7,
+          1421,
+          221
+        ],
+        "anchorX": 101.58400000000006,
+        "anchorY": 201.512,
+        "height": 195.48
+      },
+      {
+        "x": 1030,
+        "y": 4,
+        "w": 229,
+        "h": 209,
+        "direction": "front",
+        "action": "run",
+        "key": 0,
+        "source": "8-Multidimensional-front.png",
+        "sourceBox": [
+          227,
+          224,
+          520,
+          446
+        ],
+        "sourceCrop": [
+          252,
+          237,
+          481,
+          446
+        ],
+        "anchorX": 127.37599999999998,
+        "anchorY": 184.368,
+        "height": 195.48
+      },
+      {
+        "x": 1267,
+        "y": 4,
+        "w": 230,
+        "h": 204,
+        "direction": "front",
+        "action": "run",
+        "key": 1,
+        "source": "8-Multidimensional-front.png",
+        "sourceBox": [
+          520,
+          224,
+          825,
+          446
+        ],
+        "sourceCrop": [
+          561,
+          235,
+          791,
+          439
+        ],
+        "anchorX": 113.76800000000003,
+        "anchorY": 186.368,
+        "height": 195.48
+      },
+      {
+        "x": 1505,
+        "y": 4,
+        "w": 236,
+        "h": 201,
+        "direction": "front",
+        "action": "run",
+        "key": 2,
+        "source": "8-Multidimensional-front.png",
+        "sourceBox": [
+          825,
+          224,
+          1129,
+          446
+        ],
+        "sourceCrop": [
+          867,
+          238,
+          1103,
+          439
+        ],
+        "anchorX": 113.29599999999994,
+        "anchorY": 183.368,
+        "height": 195.48
+      },
+      {
+        "x": 1749,
+        "y": 4,
+        "w": 232,
+        "h": 208,
+        "direction": "front",
+        "action": "run",
+        "key": 3,
+        "source": "8-Multidimensional-front.png",
+        "sourceBox": [
+          1129,
+          224,
+          1448,
+          446
+        ],
+        "sourceCrop": [
+          1175,
+          237,
+          1407,
+          445
+        ],
+        "anchorX": 103.58400000000006,
+        "anchorY": 184.368,
+        "height": 195.48
+      },
+      {
+        "x": 4,
+        "y": 234,
+        "w": 245,
+        "h": 206,
+        "direction": "front",
+        "action": "damaged",
+        "key": 0,
+        "source": "8-Multidimensional-front.png",
+        "sourceBox": [
+          227,
+          446,
+          520,
+          652
+        ],
+        "sourceCrop": [
+          252,
+          446,
+          497,
+          652
+        ],
+        "anchorX": 127.37599999999998,
+        "anchorY": 183.88,
+        "height": 195.48
+      },
+      {
+        "x": 257,
+        "y": 234,
+        "w": 219,
+        "h": 179,
+        "direction": "front",
+        "action": "damaged",
+        "key": 1,
+        "source": "8-Multidimensional-front.png",
+        "sourceBox": [
+          520,
+          446,
+          825,
+          652
+        ],
+        "sourceCrop": [
+          566,
+          473,
+          785,
+          652
+        ],
+        "anchorX": 108.76800000000003,
+        "anchorY": 156.88,
+        "height": 195.48
+      },
+      {
+        "x": 484,
+        "y": 234,
+        "w": 225,
+        "h": 197,
+        "direction": "front",
+        "action": "damaged",
+        "key": 2,
+        "source": "8-Multidimensional-front.png",
+        "sourceBox": [
+          825,
+          446,
+          1129,
+          652
+        ],
+        "sourceCrop": [
+          873,
+          455,
+          1098,
+          652
+        ],
+        "anchorX": 107.29599999999994,
+        "anchorY": 174.88,
+        "height": 195.48
+      },
+      {
+        "x": 717,
+        "y": 234,
+        "w": 234,
+        "h": 196,
+        "direction": "front",
+        "action": "damaged",
+        "key": 3,
+        "source": "8-Multidimensional-front.png",
+        "sourceBox": [
+          1129,
+          446,
+          1448,
+          652
+        ],
+        "sourceCrop": [
+          1174,
+          449,
+          1408,
+          645
+        ],
+        "anchorX": 104.58400000000006,
+        "anchorY": 180.88,
+        "height": 195.48
+      },
+      {
+        "x": 959,
+        "y": 234,
+        "w": 218,
+        "h": 202,
+        "direction": "front",
+        "action": "strike",
+        "key": 0,
+        "source": "8-Multidimensional-front.png",
+        "sourceBox": [
+          227,
+          652,
+          520,
+          854
+        ],
+        "sourceCrop": [
+          250,
+          652,
+          468,
+          854
+        ],
+        "anchorX": 129.37599999999998,
+        "anchorY": 186.39199999999994,
+        "height": 195.48
+      },
+      {
+        "x": 1185,
+        "y": 234,
+        "w": 297,
+        "h": 202,
+        "direction": "front",
+        "action": "strike",
+        "key": 1,
+        "source": "8-Multidimensional-front.png",
+        "sourceBox": [
+          520,
+          652,
+          825,
+          854
+        ],
+        "sourceCrop": [
+          528,
+          652,
+          825,
+          854
+        ],
+        "anchorX": 146.76800000000003,
+        "anchorY": 186.39199999999994,
+        "height": 195.48
+      },
+      {
+        "x": 1490,
+        "y": 234,
+        "w": 304,
+        "h": 202,
+        "direction": "front",
+        "action": "strike",
+        "key": 2,
+        "source": "8-Multidimensional-front.png",
+        "sourceBox": [
+          825,
+          652,
+          1129,
+          854
+        ],
+        "sourceCrop": [
+          825,
+          652,
+          1129,
+          854
+        ],
+        "anchorX": 155.29599999999994,
+        "anchorY": 186.39199999999994,
+        "height": 195.48
+      },
+      {
+        "x": 4,
+        "y": 448,
+        "w": 274,
+        "h": 189,
+        "direction": "front",
+        "action": "strike",
+        "key": 3,
+        "source": "8-Multidimensional-front.png",
+        "sourceBox": [
+          1129,
+          652,
+          1448,
+          854
+        ],
+        "sourceCrop": [
+          1129,
+          661,
+          1403,
+          850
+        ],
+        "anchorX": 149.58400000000006,
+        "anchorY": 177.39199999999994,
+        "height": 195.48
+      },
+      {
+        "x": 286,
+        "y": 448,
+        "w": 226,
+        "h": 205,
+        "direction": "front",
+        "action": "throw",
+        "key": 0,
+        "source": "8-Multidimensional-front.png",
+        "sourceBox": [
+          227,
+          854,
+          520,
+          1086
+        ],
+        "sourceCrop": [
+          247,
+          854,
+          473,
+          1059
+        ],
+        "anchorX": 132.37599999999998,
+        "anchorY": 200.144,
+        "height": 195.48
+      },
+      {
+        "x": 520,
+        "y": 448,
+        "w": 232,
+        "h": 205,
+        "direction": "front",
+        "action": "throw",
+        "key": 1,
+        "source": "8-Multidimensional-front.png",
+        "sourceBox": [
+          520,
+          854,
+          825,
+          1086
+        ],
+        "sourceCrop": [
+          555,
+          854,
+          787,
+          1059
+        ],
+        "anchorX": 119.76800000000003,
+        "anchorY": 200.144,
+        "height": 195.48
+      },
+      {
+        "x": 760,
+        "y": 448,
+        "w": 231,
+        "h": 225,
+        "direction": "front",
+        "action": "throw",
+        "key": 2,
+        "source": "8-Multidimensional-front.png",
+        "sourceBox": [
+          825,
+          854,
+          1129,
+          1086
+        ],
+        "sourceCrop": [
+          865,
+          854,
+          1096,
+          1079
+        ],
+        "anchorX": 115.29599999999994,
+        "anchorY": 200.144,
+        "height": 195.48
+      },
+      {
+        "x": 999,
+        "y": 448,
+        "w": 233,
+        "h": 218,
+        "direction": "front",
+        "action": "throw",
+        "key": 3,
+        "source": "8-Multidimensional-front.png",
+        "sourceBox": [
+          1129,
+          854,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1174,
+          859,
+          1407,
+          1077
+        ],
+        "anchorX": 104.58400000000006,
+        "anchorY": 195.144,
+        "height": 195.48
+      },
+      {
+        "x": 1240,
+        "y": 448,
+        "w": 252,
+        "h": 214,
+        "direction": "side",
+        "action": "stand",
+        "key": 0,
+        "source": "7-Multidimensional-side.png",
+        "sourceBox": [
+          224,
+          0,
+          529,
+          232
+        ],
+        "sourceCrop": [
+          233,
+          8,
+          485,
+          222
+        ],
+        "anchorX": 156.512,
+        "anchorY": 207.75199999999998,
+        "height": 202.72
+      },
+      {
+        "x": 1500,
+        "y": 448,
+        "w": 238,
+        "h": 217,
+        "direction": "side",
+        "action": "stand",
+        "key": 1,
+        "source": "7-Multidimensional-side.png",
+        "sourceBox": [
+          529,
+          0,
+          834,
+          232
+        ],
+        "sourceCrop": [
+          553,
+          5,
+          791,
+          222
+        ],
+        "anchorX": 134.79999999999995,
+        "anchorY": 210.75199999999998,
+        "height": 202.72
+      },
+      {
+        "x": 1746,
+        "y": 448,
+        "w": 240,
+        "h": 209,
+        "direction": "side",
+        "action": "stand",
+        "key": 2,
+        "source": "7-Multidimensional-side.png",
+        "sourceBox": [
+          834,
+          0,
+          1160,
+          232
+        ],
+        "sourceCrop": [
+          871,
+          13,
+          1111,
+          222
+        ],
+        "anchorX": 128.12,
+        "anchorY": 202.75199999999998,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 681,
+        "w": 237,
+        "h": 208,
+        "direction": "side",
+        "action": "stand",
+        "key": 3,
+        "source": "7-Multidimensional-side.png",
+        "sourceBox": [
+          1160,
+          0,
+          1448,
+          232
+        ],
+        "sourceCrop": [
+          1190,
+          14,
+          1427,
+          222
+        ],
+        "anchorX": 120.44000000000005,
+        "anchorY": 201.75199999999998,
+        "height": 202.72
+      },
+      {
+        "x": 249,
+        "y": 681,
+        "w": 222,
+        "h": 199,
+        "direction": "side",
+        "action": "run",
+        "key": 0,
+        "source": "7-Multidimensional-side.png",
+        "sourceBox": [
+          224,
+          232,
+          529,
+          449
+        ],
+        "sourceCrop": [
+          245,
+          244,
+          467,
+          443
+        ],
+        "anchorX": 144.512,
+        "anchorY": 188.952,
+        "height": 202.72
+      },
+      {
+        "x": 479,
+        "y": 681,
+        "w": 226,
+        "h": 203,
+        "direction": "side",
+        "action": "run",
+        "key": 1,
+        "source": "7-Multidimensional-side.png",
+        "sourceBox": [
+          529,
+          232,
+          834,
+          449
+        ],
+        "sourceCrop": [
+          560,
+          240,
+          786,
+          443
+        ],
+        "anchorX": 127.79999999999995,
+        "anchorY": 192.952,
+        "height": 202.72
+      },
+      {
+        "x": 713,
+        "y": 681,
+        "w": 223,
+        "h": 202,
+        "direction": "side",
+        "action": "run",
+        "key": 2,
+        "source": "7-Multidimensional-side.png",
+        "sourceBox": [
+          834,
+          232,
+          1160,
+          449
+        ],
+        "sourceCrop": [
+          878,
+          242,
+          1101,
+          444
+        ],
+        "anchorX": 121.12,
+        "anchorY": 190.952,
+        "height": 202.72
+      },
+      {
+        "x": 944,
+        "y": 681,
+        "w": 223,
+        "h": 201,
+        "direction": "side",
+        "action": "run",
+        "key": 3,
+        "source": "7-Multidimensional-side.png",
+        "sourceBox": [
+          1160,
+          232,
+          1448,
+          449
+        ],
+        "sourceCrop": [
+          1194,
+          242,
+          1417,
+          443
+        ],
+        "anchorX": 116.44000000000005,
+        "anchorY": 190.952,
+        "height": 202.72
+      },
+      {
+        "x": 1175,
+        "y": 681,
+        "w": 261,
+        "h": 204,
+        "direction": "side",
+        "action": "damaged",
+        "key": 0,
+        "source": "7-Multidimensional-side.png",
+        "sourceBox": [
+          224,
+          449,
+          529,
+          659
+        ],
+        "sourceCrop": [
+          227,
+          453,
+          488,
+          657
+        ],
+        "anchorX": 162.512,
+        "anchorY": 197.15199999999993,
+        "height": 202.72
+      },
+      {
+        "x": 1444,
+        "y": 681,
+        "w": 243,
+        "h": 188,
+        "direction": "side",
+        "action": "damaged",
+        "key": 1,
+        "source": "7-Multidimensional-side.png",
+        "sourceBox": [
+          529,
+          449,
+          834,
+          659
+        ],
+        "sourceCrop": [
+          536,
+          469,
+          779,
+          657
+        ],
+        "anchorX": 151.79999999999995,
+        "anchorY": 181.15199999999993,
+        "height": 202.72
+      },
+      {
+        "x": 1695,
+        "y": 681,
+        "w": 235,
+        "h": 191,
+        "direction": "side",
+        "action": "damaged",
+        "key": 2,
+        "source": "7-Multidimensional-side.png",
+        "sourceBox": [
+          834,
+          449,
+          1160,
+          659
+        ],
+        "sourceCrop": [
+          858,
+          466,
+          1093,
+          657
+        ],
+        "anchorX": 141.12,
+        "anchorY": 184.15199999999993,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 897,
+        "w": 238,
+        "h": 191,
+        "direction": "side",
+        "action": "damaged",
+        "key": 3,
+        "source": "7-Multidimensional-side.png",
+        "sourceBox": [
+          1160,
+          449,
+          1448,
+          659
+        ],
+        "sourceCrop": [
+          1180,
+          466,
+          1418,
+          657
+        ],
+        "anchorX": 130.44000000000005,
+        "anchorY": 184.15199999999993,
+        "height": 202.72
+      },
+      {
+        "x": 250,
+        "y": 897,
+        "w": 228,
+        "h": 190,
+        "direction": "side",
+        "action": "strike",
+        "key": 0,
+        "source": "7-Multidimensional-side.png",
+        "sourceBox": [
+          224,
+          659,
+          521,
+          863
+        ],
+        "sourceCrop": [
+          227,
+          665,
+          455,
+          855
+        ],
+        "anchorX": 162.512,
+        "anchorY": 183.52800000000002,
+        "height": 202.72
+      },
+      {
+        "x": 486,
+        "y": 897,
+        "w": 282,
+        "h": 188,
+        "direction": "side",
+        "action": "strike",
+        "key": 1,
+        "source": "7-Multidimensional-side.png",
+        "sourceBox": [
+          521,
+          659,
+          831,
+          863
+        ],
+        "sourceCrop": [
+          530,
+          668,
+          812,
+          856
+        ],
+        "anchorX": 157.79999999999995,
+        "anchorY": 180.52800000000002,
+        "height": 202.72
+      },
+      {
+        "x": 776,
+        "y": 897,
+        "w": 314,
+        "h": 185,
+        "direction": "side",
+        "action": "strike",
+        "key": 2,
+        "source": "7-Multidimensional-side.png",
+        "sourceBox": [
+          831,
+          659,
+          1169,
+          863
+        ],
+        "sourceCrop": [
+          846,
+          671,
+          1160,
+          856
+        ],
+        "anchorX": 153.12,
+        "anchorY": 177.52800000000002,
+        "height": 202.72
+      },
+      {
+        "x": 1098,
+        "y": 897,
+        "w": 246,
+        "h": 188,
+        "direction": "side",
+        "action": "strike",
+        "key": 3,
+        "source": "7-Multidimensional-side.png",
+        "sourceBox": [
+          1169,
+          659,
+          1448,
+          863
+        ],
+        "sourceCrop": [
+          1189,
+          668,
+          1435,
+          856
+        ],
+        "anchorX": 121.44000000000005,
+        "anchorY": 180.52800000000002,
+        "height": 202.72
+      },
+      {
+        "x": 1352,
+        "y": 897,
+        "w": 301,
+        "h": 196,
+        "direction": "side",
+        "action": "throw",
+        "key": 0,
+        "source": "7-Multidimensional-side.png",
+        "sourceBox": [
+          224,
+          863,
+          529,
+          1086
+        ],
+        "sourceCrop": [
+          228,
+          872,
+          529,
+          1068
+        ],
+        "anchorX": 161.512,
+        "anchorY": 196.62400000000002,
+        "height": 202.72
+      },
+      {
+        "x": 1661,
+        "y": 897,
+        "w": 305,
+        "h": 196,
+        "direction": "side",
+        "action": "throw",
+        "key": 1,
+        "source": "7-Multidimensional-side.png",
+        "sourceBox": [
+          529,
+          863,
+          834,
+          1086
+        ],
+        "sourceCrop": [
+          529,
+          872,
+          834,
+          1068
+        ],
+        "anchorX": 158.79999999999995,
+        "anchorY": 196.62400000000002,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 1101,
+        "w": 325,
+        "h": 191,
+        "direction": "side",
+        "action": "throw",
+        "key": 2,
+        "source": "7-Multidimensional-side.png",
+        "sourceBox": [
+          834,
+          863,
+          1160,
+          1086
+        ],
+        "sourceCrop": [
+          834,
+          877,
+          1159,
+          1068
+        ],
+        "anchorX": 165.12,
+        "anchorY": 191.62400000000002,
+        "height": 202.72
+      },
+      {
+        "x": 337,
+        "y": 1101,
+        "w": 288,
+        "h": 192,
+        "direction": "side",
+        "action": "throw",
+        "key": 3,
+        "source": "7-Multidimensional-side.png",
+        "sourceBox": [
+          1160,
+          863,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1160,
+          877,
+          1448,
+          1069
+        ],
+        "anchorX": 150.44000000000005,
+        "anchorY": 191.62400000000002,
+        "height": 202.72
+      },
+      {
+        "x": 633,
+        "y": 1101,
+        "w": 199,
+        "h": 202,
+        "direction": "back",
+        "action": "stand",
+        "key": 0,
+        "source": "10-Multidimensional-back.png",
+        "sourceBox": [
+          236,
+          0,
+          531,
+          229
+        ],
+        "sourceCrop": [
+          266,
+          17,
+          465,
+          219
+        ],
+        "anchorX": 123.512,
+        "anchorY": 198.75199999999998,
+        "height": 202.72
+      },
+      {
+        "x": 840,
+        "y": 1101,
+        "w": 184,
+        "h": 201,
+        "direction": "back",
+        "action": "stand",
+        "key": 1,
+        "source": "10-Multidimensional-back.png",
+        "sourceBox": [
+          531,
+          0,
+          835,
+          229
+        ],
+        "sourceCrop": [
+          585,
+          18,
+          769,
+          219
+        ],
+        "anchorX": 105.69600000000003,
+        "anchorY": 197.75199999999998,
+        "height": 202.72
+      },
+      {
+        "x": 1032,
+        "y": 1101,
+        "w": 189,
+        "h": 202,
+        "direction": "back",
+        "action": "stand",
+        "key": 2,
+        "source": "10-Multidimensional-back.png",
+        "sourceBox": [
+          835,
+          0,
+          1142,
+          229
+        ],
+        "sourceCrop": [
+          893,
+          17,
+          1082,
+          219
+        ],
+        "anchorX": 98.88,
+        "anchorY": 198.75199999999998,
+        "height": 202.72
+      },
+      {
+        "x": 1229,
+        "y": 1101,
+        "w": 196,
+        "h": 202,
+        "direction": "back",
+        "action": "stand",
+        "key": 3,
+        "source": "10-Multidimensional-back.png",
+        "sourceBox": [
+          1142,
+          0,
+          1448,
+          229
+        ],
+        "sourceCrop": [
+          1201,
+          17,
+          1397,
+          219
+        ],
+        "anchorX": 96.4079999999999,
+        "anchorY": 198.75199999999998,
+        "height": 202.72
+      },
+      {
+        "x": 1433,
+        "y": 1101,
+        "w": 201,
+        "h": 202,
+        "direction": "back",
+        "action": "run",
+        "key": 0,
+        "source": "10-Multidimensional-back.png",
+        "sourceBox": [
+          236,
+          229,
+          531,
+          436
+        ],
+        "sourceCrop": [
+          265,
+          234,
+          466,
+          436
+        ],
+        "anchorX": 124.512,
+        "anchorY": 188.81599999999997,
+        "height": 202.72
+      },
+      {
+        "x": 1642,
+        "y": 1101,
+        "w": 207,
+        "h": 202,
+        "direction": "back",
+        "action": "run",
+        "key": 1,
+        "source": "10-Multidimensional-back.png",
+        "sourceBox": [
+          531,
+          229,
+          835,
+          436
+        ],
+        "sourceCrop": [
+          574,
+          234,
+          781,
+          436
+        ],
+        "anchorX": 116.69600000000003,
+        "anchorY": 188.81599999999997,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 1311,
+        "w": 212,
+        "h": 202,
+        "direction": "back",
+        "action": "run",
+        "key": 2,
+        "source": "10-Multidimensional-back.png",
+        "sourceBox": [
+          835,
+          229,
+          1142,
+          436
+        ],
+        "sourceCrop": [
+          881,
+          234,
+          1093,
+          436
+        ],
+        "anchorX": 110.88,
+        "anchorY": 188.81599999999997,
+        "height": 202.72
+      },
+      {
+        "x": 224,
+        "y": 1311,
+        "w": 212,
+        "h": 202,
+        "direction": "back",
+        "action": "run",
+        "key": 3,
+        "source": "10-Multidimensional-back.png",
+        "sourceBox": [
+          1142,
+          229,
+          1448,
+          436
+        ],
+        "sourceCrop": [
+          1192,
+          234,
+          1404,
+          436
+        ],
+        "anchorX": 105.4079999999999,
+        "anchorY": 188.81599999999997,
+        "height": 202.72
+      },
+      {
+        "x": 444,
+        "y": 1311,
+        "w": 201,
+        "h": 197,
+        "direction": "back",
+        "action": "damaged",
+        "key": 0,
+        "source": "10-Multidimensional-back.png",
+        "sourceBox": [
+          236,
+          436,
+          531,
+          647
+        ],
+        "sourceCrop": [
+          265,
+          450,
+          466,
+          647
+        ],
+        "anchorX": 124.512,
+        "anchorY": 184.22399999999993,
+        "height": 202.72
+      },
+      {
+        "x": 653,
+        "y": 1311,
+        "w": 233,
+        "h": 197,
+        "direction": "back",
+        "action": "damaged",
+        "key": 1,
+        "source": "10-Multidimensional-back.png",
+        "sourceBox": [
+          531,
+          436,
+          835,
+          647
+        ],
+        "sourceCrop": [
+          561,
+          450,
+          794,
+          647
+        ],
+        "anchorX": 129.69600000000003,
+        "anchorY": 184.22399999999993,
+        "height": 202.72
+      },
+      {
+        "x": 894,
+        "y": 1311,
+        "w": 232,
+        "h": 197,
+        "direction": "back",
+        "action": "damaged",
+        "key": 2,
+        "source": "10-Multidimensional-back.png",
+        "sourceBox": [
+          835,
+          436,
+          1142,
+          647
+        ],
+        "sourceCrop": [
+          871,
+          450,
+          1103,
+          647
+        ],
+        "anchorX": 120.88,
+        "anchorY": 184.22399999999993,
+        "height": 202.72
+      },
+      {
+        "x": 1134,
+        "y": 1311,
+        "w": 205,
+        "h": 197,
+        "direction": "back",
+        "action": "damaged",
+        "key": 3,
+        "source": "10-Multidimensional-back.png",
+        "sourceBox": [
+          1142,
+          436,
+          1448,
+          647
+        ],
+        "sourceCrop": [
+          1196,
+          450,
+          1401,
+          647
+        ],
+        "anchorX": 101.4079999999999,
+        "anchorY": 184.22399999999993,
+        "height": 202.72
+      },
+      {
+        "x": 1347,
+        "y": 1311,
+        "w": 209,
+        "h": 207,
+        "direction": "back",
+        "action": "strike",
+        "key": 0,
+        "source": "10-Multidimensional-back.png",
+        "sourceBox": [
+          236,
+          647,
+          531,
+          854
+        ],
+        "sourceCrop": [
+          261,
+          647,
+          470,
+          854
+        ],
+        "anchorX": 128.512,
+        "anchorY": 194.288,
+        "height": 202.72
+      },
+      {
+        "x": 1564,
+        "y": 1311,
+        "w": 238,
+        "h": 207,
+        "direction": "back",
+        "action": "strike",
+        "key": 1,
+        "source": "10-Multidimensional-back.png",
+        "sourceBox": [
+          531,
+          647,
+          794,
+          854
+        ],
+        "sourceCrop": [
+          556,
+          647,
+          794,
+          854
+        ],
+        "anchorX": 134.69600000000003,
+        "anchorY": 194.288,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 1526,
+        "w": 248,
+        "h": 207,
+        "direction": "back",
+        "action": "strike",
+        "key": 2,
+        "source": "10-Multidimensional-back.png",
+        "sourceBox": [
+          835,
+          647,
+          1142,
+          854
+        ],
+        "sourceCrop": [
+          863,
+          647,
+          1111,
+          854
+        ],
+        "anchorX": 128.88,
+        "anchorY": 194.288,
+        "height": 202.72
+      },
+      {
+        "x": 260,
+        "y": 1526,
+        "w": 222,
+        "h": 207,
+        "direction": "back",
+        "action": "strike",
+        "key": 3,
+        "source": "10-Multidimensional-back.png",
+        "sourceBox": [
+          1142,
+          647,
+          1448,
+          854
+        ],
+        "sourceCrop": [
+          1187,
+          647,
+          1409,
+          854
+        ],
+        "anchorX": 110.4079999999999,
+        "anchorY": 194.288,
+        "height": 202.72
+      },
+      {
+        "x": 490,
+        "y": 1526,
+        "w": 174,
+        "h": 229,
+        "direction": "back",
+        "action": "throw",
+        "key": 0,
+        "source": "10-Multidimensional-back.png",
+        "sourceBox": [
+          236,
+          854,
+          531,
+          1086
+        ],
+        "sourceCrop": [
+          278,
+          854,
+          452,
+          1083
+        ],
+        "anchorX": 111.512,
+        "anchorY": 204.48800000000006,
+        "height": 202.72
+      },
+      {
+        "x": 672,
+        "y": 1526,
+        "w": 206,
+        "h": 229,
+        "direction": "back",
+        "action": "throw",
+        "key": 1,
+        "source": "10-Multidimensional-back.png",
+        "sourceBox": [
+          531,
+          854,
+          778,
+          1086
+        ],
+        "sourceCrop": [
+          572,
+          854,
+          778,
+          1083
+        ],
+        "anchorX": 118.69600000000003,
+        "anchorY": 204.48800000000006,
+        "height": 202.72
+      },
+      {
+        "x": 886,
+        "y": 1526,
+        "w": 210,
+        "h": 229,
+        "direction": "back",
+        "action": "throw",
+        "key": 2,
+        "source": "10-Multidimensional-back.png",
+        "sourceBox": [
+          835,
+          854,
+          1142,
+          1086
+        ],
+        "sourceCrop": [
+          882,
+          854,
+          1092,
+          1083
+        ],
+        "anchorX": 109.88,
+        "anchorY": 204.48800000000006,
+        "height": 202.72
+      },
+      {
+        "x": 1104,
+        "y": 1526,
+        "w": 171,
+        "h": 229,
+        "direction": "back",
+        "action": "throw",
+        "key": 3,
+        "source": "10-Multidimensional-back.png",
+        "sourceBox": [
+          1142,
+          854,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1213,
+          854,
+          1384,
+          1083
+        ],
+        "anchorX": 84.4079999999999,
+        "anchorY": 204.48800000000006,
+        "height": 202.72
+      },
+      {
+        "x": 1283,
+        "y": 1526,
+        "w": 276,
+        "h": 251,
+        "direction": "front",
+        "action": "victory",
+        "key": 0,
+        "source": "6-Multidimensional-victory.png",
+        "sourceBox": [
+          0,
+          0,
+          1199,
+          1313
+        ],
+        "sourceCrop": [
+          9,
+          118,
+          1189,
+          1194
+        ],
+        "anchorX": 141.53824854045038,
+        "anchorY": 254.40370308590494,
+        "height": 210.0
+      }
+    ]
+  },
+  "sources": [
+    {
+      "file": "10-Multidimensional-back.png",
+      "sha256": "ed46c4c9540621fc5620cb9a7542bf59ae16ea75079c42eb0eb53782837768d5"
+    },
+    {
+      "file": "6-Multidimensional-victory.png",
+      "sha256": "45ee53b7ac76c32009657cb3d4089d01eeaac2185417beed9e923bc6e493e137"
+    },
+    {
+      "file": "7-Multidimensional-side.png",
+      "sha256": "77db998b6f8836638604bd7c9ff79233cc66d0618a3d992e38c00e7302f7334b"
+    },
+    {
+      "file": "8-Multidimensional-front.png",
+      "sha256": "49abdbf4a1480ce5da4f3024ded04c4091725901b7acced3569cd4f820e63c17"
+    }
+  ],
+  "missing": []
+}

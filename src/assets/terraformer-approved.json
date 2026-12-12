@@ -1,0 +1,1148 @@
+{
+  "terraformer": {
+    "height": 200,
+    "frames": [
+      {
+        "x": 4,
+        "y": 4,
+        "w": 258,
+        "h": 219,
+        "direction": "front",
+        "action": "stand",
+        "key": 0,
+        "source": "11-Terraformer-front.png",
+        "sourceBox": [
+          266,
+          0,
+          546,
+          219
+        ],
+        "sourceCrop": [
+          271,
+          0,
+          529,
+          219
+        ],
+        "anchorX": 131.54399999999998,
+        "anchorY": 204.168,
+        "height": 195.48
+      },
+      {
+        "x": 270,
+        "y": 4,
+        "w": 264,
+        "h": 219,
+        "direction": "front",
+        "action": "stand",
+        "key": 1,
+        "source": "11-Terraformer-front.png",
+        "sourceBox": [
+          546,
+          0,
+          833,
+          219
+        ],
+        "sourceCrop": [
+          549,
+          0,
+          813,
+          219
+        ],
+        "anchorX": 141.69600000000003,
+        "anchorY": 204.168,
+        "height": 195.48
+      },
+      {
+        "x": 542,
+        "y": 4,
+        "w": 286,
+        "h": 219,
+        "direction": "front",
+        "action": "stand",
+        "key": 2,
+        "source": "11-Terraformer-front.png",
+        "sourceBox": [
+          833,
+          0,
+          1125,
+          219
+        ],
+        "sourceCrop": [
+          839,
+          0,
+          1125,
+          219
+        ],
+        "anchorX": 141.29599999999994,
+        "anchorY": 204.168,
+        "height": 195.48
+      },
+      {
+        "x": 836,
+        "y": 4,
+        "w": 257,
+        "h": 219,
+        "direction": "front",
+        "action": "stand",
+        "key": 3,
+        "source": "11-Terraformer-front.png",
+        "sourceBox": [
+          1125,
+          0,
+          1448,
+          219
+        ],
+        "sourceCrop": [
+          1125,
+          0,
+          1382,
+          219
+        ],
+        "anchorX": 144.89599999999996,
+        "anchorY": 204.168,
+        "height": 195.48
+      },
+      {
+        "x": 1101,
+        "y": 4,
+        "w": 246,
+        "h": 208,
+        "direction": "front",
+        "action": "run",
+        "key": 0,
+        "source": "11-Terraformer-front.png",
+        "sourceBox": [
+          266,
+          219,
+          546,
+          427
+        ],
+        "sourceCrop": [
+          273,
+          219,
+          519,
+          427
+        ],
+        "anchorX": 129.54399999999998,
+        "anchorY": 187.88799999999998,
+        "height": 195.48
+      },
+      {
+        "x": 1355,
+        "y": 4,
+        "w": 257,
+        "h": 208,
+        "direction": "front",
+        "action": "run",
+        "key": 1,
+        "source": "11-Terraformer-front.png",
+        "sourceBox": [
+          546,
+          219,
+          833,
+          427
+        ],
+        "sourceCrop": [
+          550,
+          219,
+          807,
+          427
+        ],
+        "anchorX": 140.69600000000003,
+        "anchorY": 187.88799999999998,
+        "height": 195.48
+      },
+      {
+        "x": 1620,
+        "y": 4,
+        "w": 247,
+        "h": 208,
+        "direction": "front",
+        "action": "run",
+        "key": 2,
+        "source": "11-Terraformer-front.png",
+        "sourceBox": [
+          833,
+          219,
+          1125,
+          427
+        ],
+        "sourceCrop": [
+          845,
+          219,
+          1092,
+          427
+        ],
+        "anchorX": 135.29599999999994,
+        "anchorY": 187.88799999999998,
+        "height": 195.48
+      },
+      {
+        "x": 4,
+        "y": 231,
+        "w": 252,
+        "h": 208,
+        "direction": "front",
+        "action": "run",
+        "key": 3,
+        "source": "11-Terraformer-front.png",
+        "sourceBox": [
+          1125,
+          219,
+          1448,
+          427
+        ],
+        "sourceCrop": [
+          1135,
+          219,
+          1387,
+          427
+        ],
+        "anchorX": 134.89599999999996,
+        "anchorY": 187.88799999999998,
+        "height": 195.48
+      },
+      {
+        "x": 264,
+        "y": 231,
+        "w": 253,
+        "h": 212,
+        "direction": "front",
+        "action": "damaged",
+        "key": 0,
+        "source": "11-Terraformer-front.png",
+        "sourceBox": [
+          266,
+          427,
+          546,
+          639
+        ],
+        "sourceCrop": [
+          269,
+          427,
+          522,
+          639
+        ],
+        "anchorX": 133.54399999999998,
+        "anchorY": 189.84799999999996,
+        "height": 195.48
+      },
+      {
+        "x": 525,
+        "y": 231,
+        "w": 251,
+        "h": 212,
+        "direction": "front",
+        "action": "damaged",
+        "key": 1,
+        "source": "11-Terraformer-front.png",
+        "sourceBox": [
+          546,
+          427,
+          833,
+          639
+        ],
+        "sourceCrop": [
+          556,
+          427,
+          807,
+          639
+        ],
+        "anchorX": 134.69600000000003,
+        "anchorY": 189.84799999999996,
+        "height": 195.48
+      },
+      {
+        "x": 784,
+        "y": 231,
+        "w": 267,
+        "h": 212,
+        "direction": "front",
+        "action": "damaged",
+        "key": 2,
+        "source": "11-Terraformer-front.png",
+        "sourceBox": [
+          833,
+          427,
+          1125,
+          639
+        ],
+        "sourceCrop": [
+          834,
+          427,
+          1101,
+          639
+        ],
+        "anchorX": 146.29599999999994,
+        "anchorY": 189.84799999999996,
+        "height": 195.48
+      },
+      {
+        "x": 1059,
+        "y": 231,
+        "w": 246,
+        "h": 212,
+        "direction": "front",
+        "action": "damaged",
+        "key": 3,
+        "source": "11-Terraformer-front.png",
+        "sourceBox": [
+          1125,
+          427,
+          1448,
+          639
+        ],
+        "sourceCrop": [
+          1131,
+          427,
+          1377,
+          639
+        ],
+        "anchorX": 138.89599999999996,
+        "anchorY": 189.84799999999996,
+        "height": 195.48
+      },
+      {
+        "x": 1313,
+        "y": 231,
+        "w": 271,
+        "h": 205,
+        "direction": "front",
+        "action": "strike",
+        "key": 0,
+        "source": "11-Terraformer-front.png",
+        "sourceBox": [
+          266,
+          639,
+          546,
+          844
+        ],
+        "sourceCrop": [
+          274,
+          639,
+          545,
+          844
+        ],
+        "anchorX": 128.54399999999998,
+        "anchorY": 182.01599999999996,
+        "height": 195.48
+      },
+      {
+        "x": 1592,
+        "y": 231,
+        "w": 260,
+        "h": 205,
+        "direction": "front",
+        "action": "strike",
+        "key": 1,
+        "source": "11-Terraformer-front.png",
+        "sourceBox": [
+          546,
+          639,
+          833,
+          844
+        ],
+        "sourceCrop": [
+          546,
+          639,
+          806,
+          844
+        ],
+        "anchorX": 144.69600000000003,
+        "anchorY": 182.01599999999996,
+        "height": 195.48
+      },
+      {
+        "x": 4,
+        "y": 451,
+        "w": 266,
+        "h": 205,
+        "direction": "front",
+        "action": "strike",
+        "key": 2,
+        "source": "11-Terraformer-front.png",
+        "sourceBox": [
+          833,
+          639,
+          1125,
+          844
+        ],
+        "sourceCrop": [
+          833,
+          639,
+          1099,
+          844
+        ],
+        "anchorX": 147.29599999999994,
+        "anchorY": 182.01599999999996,
+        "height": 195.48
+      },
+      {
+        "x": 278,
+        "y": 451,
+        "w": 251,
+        "h": 205,
+        "direction": "front",
+        "action": "strike",
+        "key": 3,
+        "source": "11-Terraformer-front.png",
+        "sourceBox": [
+          1125,
+          639,
+          1448,
+          844
+        ],
+        "sourceCrop": [
+          1130,
+          639,
+          1381,
+          844
+        ],
+        "anchorX": 139.89599999999996,
+        "anchorY": 182.01599999999996,
+        "height": 195.48
+      },
+      {
+        "x": 537,
+        "y": 451,
+        "w": 279,
+        "h": 210,
+        "direction": "front",
+        "action": "throw",
+        "key": 0,
+        "source": "11-Terraformer-front.png",
+        "sourceBox": [
+          266,
+          844,
+          546,
+          1086
+        ],
+        "sourceCrop": [
+          267,
+          844,
+          546,
+          1054
+        ],
+        "anchorX": 135.54399999999998,
+        "anchorY": 194.2159999999999,
+        "height": 195.48
+      },
+      {
+        "x": 824,
+        "y": 451,
+        "w": 265,
+        "h": 214,
+        "direction": "front",
+        "action": "throw",
+        "key": 1,
+        "source": "11-Terraformer-front.png",
+        "sourceBox": [
+          546,
+          844,
+          833,
+          1086
+        ],
+        "sourceCrop": [
+          546,
+          844,
+          811,
+          1058
+        ],
+        "anchorX": 144.69600000000003,
+        "anchorY": 194.2159999999999,
+        "height": 195.48
+      },
+      {
+        "x": 1097,
+        "y": 451,
+        "w": 272,
+        "h": 228,
+        "direction": "front",
+        "action": "throw",
+        "key": 2,
+        "source": "11-Terraformer-front.png",
+        "sourceBox": [
+          833,
+          844,
+          1125,
+          1086
+        ],
+        "sourceCrop": [
+          833,
+          844,
+          1105,
+          1072
+        ],
+        "anchorX": 147.29599999999994,
+        "anchorY": 194.2159999999999,
+        "height": 195.48
+      },
+      {
+        "x": 1377,
+        "y": 451,
+        "w": 257,
+        "h": 210,
+        "direction": "front",
+        "action": "throw",
+        "key": 3,
+        "source": "11-Terraformer-front.png",
+        "sourceBox": [
+          1125,
+          844,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1127,
+          844,
+          1384,
+          1054
+        ],
+        "anchorX": 142.89599999999996,
+        "anchorY": 194.2159999999999,
+        "height": 195.48
+      },
+      {
+        "x": 1642,
+        "y": 451,
+        "w": 277,
+        "h": 216,
+        "direction": "back",
+        "action": "stand",
+        "key": 0,
+        "source": "2-Terraformer-back.png",
+        "sourceBox": [
+          261,
+          0,
+          543,
+          216
+        ],
+        "sourceCrop": [
+          266,
+          0,
+          543,
+          216
+        ],
+        "anchorX": 124.95999999999998,
+        "anchorY": 201.272,
+        "height": 195.48
+      },
+      {
+        "x": 4,
+        "y": 687,
+        "w": 282,
+        "h": 216,
+        "direction": "back",
+        "action": "stand",
+        "key": 1,
+        "source": "2-Terraformer-back.png",
+        "sourceBox": [
+          543,
+          0,
+          825,
+          216
+        ],
+        "sourceCrop": [
+          543,
+          0,
+          825,
+          216
+        ],
+        "anchorX": 134.664,
+        "anchorY": 201.272,
+        "height": 195.48
+      },
+      {
+        "x": 294,
+        "y": 687,
+        "w": 284,
+        "h": 212,
+        "direction": "back",
+        "action": "stand",
+        "key": 2,
+        "source": "2-Terraformer-back.png",
+        "sourceBox": [
+          825,
+          0,
+          1109,
+          216
+        ],
+        "sourceCrop": [
+          825,
+          4,
+          1109,
+          216
+        ],
+        "anchorX": 136.47199999999998,
+        "anchorY": 197.272,
+        "height": 195.48
+      },
+      {
+        "x": 586,
+        "y": 687,
+        "w": 214,
+        "h": 212,
+        "direction": "back",
+        "action": "stand",
+        "key": 3,
+        "source": "2-Terraformer-back.png",
+        "sourceBox": [
+          1109,
+          0,
+          1448,
+          216
+        ],
+        "sourceCrop": [
+          1109,
+          4,
+          1323,
+          216
+        ],
+        "anchorX": 137.72800000000007,
+        "anchorY": 197.272,
+        "height": 195.48
+      },
+      {
+        "x": 808,
+        "y": 687,
+        "w": 225,
+        "h": 199,
+        "direction": "back",
+        "action": "run",
+        "key": 0,
+        "source": "2-Terraformer-back.png",
+        "sourceBox": [
+          261,
+          219,
+          543,
+          418
+        ],
+        "sourceCrop": [
+          276,
+          219,
+          501,
+          418
+        ],
+        "anchorX": 114.95999999999998,
+        "anchorY": 192.23199999999997,
+        "height": 195.48
+      },
+      {
+        "x": 1041,
+        "y": 687,
+        "w": 274,
+        "h": 199,
+        "direction": "back",
+        "action": "run",
+        "key": 1,
+        "source": "2-Terraformer-back.png",
+        "sourceBox": [
+          543,
+          219,
+          825,
+          418
+        ],
+        "sourceCrop": [
+          551,
+          219,
+          825,
+          418
+        ],
+        "anchorX": 126.66399999999999,
+        "anchorY": 192.23199999999997,
+        "height": 195.48
+      },
+      {
+        "x": 1323,
+        "y": 687,
+        "w": 284,
+        "h": 199,
+        "direction": "back",
+        "action": "run",
+        "key": 2,
+        "source": "2-Terraformer-back.png",
+        "sourceBox": [
+          825,
+          219,
+          1109,
+          418
+        ],
+        "sourceCrop": [
+          825,
+          219,
+          1109,
+          418
+        ],
+        "anchorX": 136.47199999999998,
+        "anchorY": 192.23199999999997,
+        "height": 195.48
+      },
+      {
+        "x": 1615,
+        "y": 687,
+        "w": 229,
+        "h": 199,
+        "direction": "back",
+        "action": "run",
+        "key": 3,
+        "source": "2-Terraformer-back.png",
+        "sourceBox": [
+          1109,
+          219,
+          1448,
+          418
+        ],
+        "sourceCrop": [
+          1109,
+          219,
+          1338,
+          418
+        ],
+        "anchorX": 137.72800000000007,
+        "anchorY": 192.23199999999997,
+        "height": 195.48
+      },
+      {
+        "x": 4,
+        "y": 911,
+        "w": 232,
+        "h": 206,
+        "direction": "back",
+        "action": "damaged",
+        "key": 0,
+        "source": "2-Terraformer-back.png",
+        "sourceBox": [
+          261,
+          420,
+          543,
+          626
+        ],
+        "sourceCrop": [
+          274,
+          420,
+          506,
+          626
+        ],
+        "anchorX": 116.95999999999998,
+        "anchorY": 196.84799999999996,
+        "height": 195.48
+      },
+      {
+        "x": 244,
+        "y": 911,
+        "w": 279,
+        "h": 206,
+        "direction": "back",
+        "action": "damaged",
+        "key": 1,
+        "source": "2-Terraformer-back.png",
+        "sourceBox": [
+          543,
+          420,
+          825,
+          626
+        ],
+        "sourceCrop": [
+          546,
+          420,
+          825,
+          626
+        ],
+        "anchorX": 131.664,
+        "anchorY": 196.84799999999996,
+        "height": 195.48
+      },
+      {
+        "x": 531,
+        "y": 911,
+        "w": 238,
+        "h": 206,
+        "direction": "back",
+        "action": "damaged",
+        "key": 2,
+        "source": "2-Terraformer-back.png",
+        "sourceBox": [
+          825,
+          420,
+          1109,
+          626
+        ],
+        "sourceCrop": [
+          825,
+          420,
+          1063,
+          626
+        ],
+        "anchorX": 136.47199999999998,
+        "anchorY": 196.84799999999996,
+        "height": 195.48
+      },
+      {
+        "x": 777,
+        "y": 911,
+        "w": 227,
+        "h": 206,
+        "direction": "back",
+        "action": "damaged",
+        "key": 3,
+        "source": "2-Terraformer-back.png",
+        "sourceBox": [
+          1109,
+          420,
+          1448,
+          626
+        ],
+        "sourceCrop": [
+          1113,
+          420,
+          1340,
+          626
+        ],
+        "anchorX": 133.72800000000007,
+        "anchorY": 196.84799999999996,
+        "height": 195.48
+      },
+      {
+        "x": 1012,
+        "y": 911,
+        "w": 272,
+        "h": 196,
+        "direction": "back",
+        "action": "strike",
+        "key": 0,
+        "source": "2-Terraformer-back.png",
+        "sourceBox": [
+          261,
+          626,
+          543,
+          822
+        ],
+        "sourceCrop": [
+          271,
+          626,
+          543,
+          822
+        ],
+        "anchorX": 119.95999999999998,
+        "anchorY": 190.67200000000003,
+        "height": 195.48
+      },
+      {
+        "x": 1292,
+        "y": 911,
+        "w": 282,
+        "h": 196,
+        "direction": "back",
+        "action": "strike",
+        "key": 1,
+        "source": "2-Terraformer-back.png",
+        "sourceBox": [
+          543,
+          626,
+          825,
+          822
+        ],
+        "sourceCrop": [
+          543,
+          626,
+          825,
+          822
+        ],
+        "anchorX": 134.664,
+        "anchorY": 190.67200000000003,
+        "height": 195.48
+      },
+      {
+        "x": 1582,
+        "y": 911,
+        "w": 241,
+        "h": 196,
+        "direction": "back",
+        "action": "strike",
+        "key": 2,
+        "source": "2-Terraformer-back.png",
+        "sourceBox": [
+          825,
+          626,
+          1109,
+          822
+        ],
+        "sourceCrop": [
+          825,
+          626,
+          1066,
+          822
+        ],
+        "anchorX": 136.47199999999998,
+        "anchorY": 190.67200000000003,
+        "height": 195.48
+      },
+      {
+        "x": 4,
+        "y": 1125,
+        "w": 244,
+        "h": 196,
+        "direction": "back",
+        "action": "strike",
+        "key": 3,
+        "source": "2-Terraformer-back.png",
+        "sourceBox": [
+          1109,
+          626,
+          1448,
+          822
+        ],
+        "sourceCrop": [
+          1110,
+          626,
+          1354,
+          822
+        ],
+        "anchorX": 136.72800000000007,
+        "anchorY": 190.67200000000003,
+        "height": 195.48
+      },
+      {
+        "x": 256,
+        "y": 1125,
+        "w": 224,
+        "h": 234,
+        "direction": "back",
+        "action": "throw",
+        "key": 0,
+        "source": "2-Terraformer-back.png",
+        "sourceBox": [
+          261,
+          822,
+          543,
+          1086
+        ],
+        "sourceCrop": [
+          279,
+          822,
+          503,
+          1056
+        ],
+        "anchorX": 111.95999999999998,
+        "anchorY": 211.87200000000007,
+        "height": 195.48
+      },
+      {
+        "x": 488,
+        "y": 1125,
+        "w": 281,
+        "h": 236,
+        "direction": "back",
+        "action": "throw",
+        "key": 1,
+        "source": "2-Terraformer-back.png",
+        "sourceBox": [
+          543,
+          822,
+          825,
+          1086
+        ],
+        "sourceCrop": [
+          544,
+          822,
+          825,
+          1058
+        ],
+        "anchorX": 133.664,
+        "anchorY": 211.87200000000007,
+        "height": 195.48
+      },
+      {
+        "x": 777,
+        "y": 1125,
+        "w": 230,
+        "h": 241,
+        "direction": "back",
+        "action": "throw",
+        "key": 2,
+        "source": "2-Terraformer-back.png",
+        "sourceBox": [
+          825,
+          822,
+          1109,
+          1086
+        ],
+        "sourceCrop": [
+          825,
+          822,
+          1055,
+          1063
+        ],
+        "anchorX": 136.47199999999998,
+        "anchorY": 211.87200000000007,
+        "height": 195.48
+      },
+      {
+        "x": 1015,
+        "y": 1125,
+        "w": 237,
+        "h": 235,
+        "direction": "back",
+        "action": "throw",
+        "key": 3,
+        "source": "2-Terraformer-back.png",
+        "sourceBox": [
+          1109,
+          822,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1112,
+          822,
+          1349,
+          1057
+        ],
+        "anchorX": 134.72800000000007,
+        "anchorY": 211.87200000000007,
+        "height": 195.48
+      },
+      {
+        "x": 1260,
+        "y": 1125,
+        "w": 290,
+        "h": 246,
+        "direction": "front",
+        "action": "victory",
+        "key": 0,
+        "source": "5-Terraformer-victory.png",
+        "sourceBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          75,
+          0,
+          1306,
+          1043
+        ],
+        "anchorX": 157.82589947446434,
+        "anchorY": 233.90243902439025,
+        "height": 210.0
+      }
+    ]
+  },
+  "sources": [
+    {
+      "file": "11-Terraformer-front.png",
+      "sha256": "452f06544e9af7a32d1dbb47b2590602016e3baae784e841601fc6d237a6a88f"
+    },
+    {
+      "file": "2-Terraformer-back.png",
+      "sha256": "1bde35db9a44132e3217785d4538244c81642adc0de1fd703e0f4ed9a1c4a582"
+    },
+    {
+      "file": "5-Terraformer-victory.png",
+      "sha256": "5fb2b35efaab699e005b2fc43e8ba1d2ad5919714c292dcde0816aa2c67d668d"
+    }
+  ],
+  "missing": [
+    {
+      "direction": "side",
+      "action": "stand",
+      "key": 0
+    },
+    {
+      "direction": "side",
+      "action": "stand",
+      "key": 1
+    },
+    {
+      "direction": "side",
+      "action": "stand",
+      "key": 2
+    },
+    {
+      "direction": "side",
+      "action": "stand",
+      "key": 3
+    },
+    {
+      "direction": "side",
+      "action": "run",
+      "key": 0
+    },
+    {
+      "direction": "side",
+      "action": "run",
+      "key": 1
+    },
+    {
+      "direction": "side",
+      "action": "run",
+      "key": 2
+    },
+    {
+      "direction": "side",
+      "action": "run",
+      "key": 3
+    },
+    {
+      "direction": "side",
+      "action": "damaged",
+      "key": 0
+    },
+    {
+      "direction": "side",
+      "action": "damaged",
+      "key": 1
+    },
+    {
+      "direction": "side",
+      "action": "damaged",
+      "key": 2
+    },
+    {
+      "direction": "side",
+      "action": "damaged",
+      "key": 3
+    },
+    {
+      "direction": "side",
+      "action": "strike",
+      "key": 0
+    },
+    {
+      "direction": "side",
+      "action": "strike",
+      "key": 1
+    },
+    {
+      "direction": "side",
+      "action": "strike",
+      "key": 2
+    },
+    {
+      "direction": "side",
+      "action": "strike",
+      "key": 3
+    },
+    {
+      "direction": "side",
+      "action": "throw",
+      "key": 0
+    },
+    {
+      "direction": "side",
+      "action": "throw",
+      "key": 1
+    },
+    {
+      "direction": "side",
+      "action": "throw",
+      "key": 2
+    },
+    {
+      "direction": "side",
+      "action": "throw",
+      "key": 3
+    }
+  ]
+}

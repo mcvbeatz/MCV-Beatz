@@ -1,0 +1,1551 @@
+{
+  "phoenix": {
+    "height": 200,
+    "frames": [
+      {
+        "x": 4,
+        "y": 4,
+        "w": 273,
+        "h": 216,
+        "direction": "front",
+        "action": "stand",
+        "key": 0,
+        "source": "15-Phoenix-front.png",
+        "sourceBox": [
+          256,
+          0,
+          552,
+          223
+        ],
+        "sourceCrop": [
+          262,
+          4,
+          535,
+          220
+        ],
+        "anchorX": 137.64799999999997,
+        "anchorY": 210.304,
+        "height": 202.72
+      },
+      {
+        "x": 285,
+        "y": 4,
+        "w": 283,
+        "h": 215,
+        "direction": "front",
+        "action": "stand",
+        "key": 1,
+        "source": "15-Phoenix-front.png",
+        "sourceBox": [
+          552,
+          0,
+          851,
+          223
+        ],
+        "sourceCrop": [
+          562,
+          5,
+          845,
+          220
+        ],
+        "anchorX": 135.93599999999992,
+        "anchorY": 209.304,
+        "height": 202.72
+      },
+      {
+        "x": 576,
+        "y": 4,
+        "w": 282,
+        "h": 214,
+        "direction": "front",
+        "action": "stand",
+        "key": 2,
+        "source": "15-Phoenix-front.png",
+        "sourceBox": [
+          851,
+          0,
+          1147,
+          223
+        ],
+        "sourceCrop": [
+          865,
+          5,
+          1147,
+          219
+        ],
+        "anchorX": 134.12,
+        "anchorY": 209.304,
+        "height": 202.72
+      },
+      {
+        "x": 866,
+        "y": 4,
+        "w": 270,
+        "h": 213,
+        "direction": "front",
+        "action": "stand",
+        "key": 3,
+        "source": "15-Phoenix-front.png",
+        "sourceBox": [
+          1147,
+          0,
+          1448,
+          223
+        ],
+        "sourceCrop": [
+          1173,
+          6,
+          1443,
+          219
+        ],
+        "anchorX": 125.856,
+        "anchorY": 208.304,
+        "height": 202.72
+      },
+      {
+        "x": 1144,
+        "y": 4,
+        "w": 267,
+        "h": 204,
+        "direction": "front",
+        "action": "run",
+        "key": 0,
+        "source": "15-Phoenix-front.png",
+        "sourceBox": [
+          256,
+          223,
+          552,
+          429
+        ],
+        "sourceCrop": [
+          266,
+          225,
+          533,
+          429
+        ],
+        "anchorX": 133.64799999999997,
+        "anchorY": 205.05599999999998,
+        "height": 202.72
+      },
+      {
+        "x": 1419,
+        "y": 4,
+        "w": 282,
+        "h": 203,
+        "direction": "front",
+        "action": "run",
+        "key": 1,
+        "source": "15-Phoenix-front.png",
+        "sourceBox": [
+          552,
+          223,
+          851,
+          429
+        ],
+        "sourceCrop": [
+          558,
+          224,
+          840,
+          427
+        ],
+        "anchorX": 139.93599999999992,
+        "anchorY": 206.05599999999998,
+        "height": 202.72
+      },
+      {
+        "x": 1709,
+        "y": 4,
+        "w": 281,
+        "h": 200,
+        "direction": "front",
+        "action": "run",
+        "key": 2,
+        "source": "15-Phoenix-front.png",
+        "sourceBox": [
+          851,
+          223,
+          1147,
+          429
+        ],
+        "sourceCrop": [
+          857,
+          226,
+          1138,
+          426
+        ],
+        "anchorX": 142.12,
+        "anchorY": 204.05599999999998,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 228,
+        "w": 285,
+        "h": 201,
+        "direction": "front",
+        "action": "run",
+        "key": 3,
+        "source": "15-Phoenix-front.png",
+        "sourceBox": [
+          1147,
+          223,
+          1448,
+          429
+        ],
+        "sourceCrop": [
+          1156,
+          225,
+          1441,
+          426
+        ],
+        "anchorX": 142.856,
+        "anchorY": 205.05599999999998,
+        "height": 202.72
+      },
+      {
+        "x": 297,
+        "y": 228,
+        "w": 277,
+        "h": 208,
+        "direction": "front",
+        "action": "damaged",
+        "key": 0,
+        "source": "15-Phoenix-front.png",
+        "sourceBox": [
+          256,
+          429,
+          552,
+          637
+        ],
+        "sourceCrop": [
+          262,
+          429,
+          539,
+          637
+        ],
+        "anchorX": 137.64799999999997,
+        "anchorY": 213.91200000000003,
+        "height": 202.72
+      },
+      {
+        "x": 582,
+        "y": 228,
+        "w": 275,
+        "h": 202,
+        "direction": "front",
+        "action": "damaged",
+        "key": 1,
+        "source": "15-Phoenix-front.png",
+        "sourceBox": [
+          552,
+          429,
+          851,
+          637
+        ],
+        "sourceCrop": [
+          562,
+          434,
+          837,
+          636
+        ],
+        "anchorX": 135.93599999999992,
+        "anchorY": 208.91200000000003,
+        "height": 202.72
+      },
+      {
+        "x": 865,
+        "y": 228,
+        "w": 272,
+        "h": 187,
+        "direction": "front",
+        "action": "damaged",
+        "key": 2,
+        "source": "15-Phoenix-front.png",
+        "sourceBox": [
+          851,
+          429,
+          1147,
+          637
+        ],
+        "sourceCrop": [
+          865,
+          448,
+          1137,
+          635
+        ],
+        "anchorX": 134.12,
+        "anchorY": 194.91200000000003,
+        "height": 202.72
+      },
+      {
+        "x": 1145,
+        "y": 228,
+        "w": 274,
+        "h": 204,
+        "direction": "front",
+        "action": "damaged",
+        "key": 3,
+        "source": "15-Phoenix-front.png",
+        "sourceBox": [
+          1147,
+          429,
+          1448,
+          637
+        ],
+        "sourceCrop": [
+          1159,
+          431,
+          1433,
+          635
+        ],
+        "anchorX": 139.856,
+        "anchorY": 211.91200000000003,
+        "height": 202.72
+      },
+      {
+        "x": 1427,
+        "y": 228,
+        "w": 279,
+        "h": 208,
+        "direction": "front",
+        "action": "strike",
+        "key": 0,
+        "source": "15-Phoenix-front.png",
+        "sourceBox": [
+          256,
+          637,
+          552,
+          847
+        ],
+        "sourceCrop": [
+          258,
+          637,
+          537,
+          845
+        ],
+        "anchorX": 141.64799999999997,
+        "anchorY": 214.42399999999998,
+        "height": 202.72
+      },
+      {
+        "x": 1714,
+        "y": 228,
+        "w": 290,
+        "h": 209,
+        "direction": "front",
+        "action": "strike",
+        "key": 1,
+        "source": "15-Phoenix-front.png",
+        "sourceBox": [
+          552,
+          637,
+          851,
+          847
+        ],
+        "sourceCrop": [
+          552,
+          638,
+          842,
+          847
+        ],
+        "anchorX": 145.93599999999992,
+        "anchorY": 213.42399999999998,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 445,
+        "w": 286,
+        "h": 209,
+        "direction": "front",
+        "action": "strike",
+        "key": 2,
+        "source": "15-Phoenix-front.png",
+        "sourceBox": [
+          851,
+          637,
+          1147,
+          847
+        ],
+        "sourceCrop": [
+          852,
+          638,
+          1138,
+          847
+        ],
+        "anchorX": 147.12,
+        "anchorY": 213.42399999999998,
+        "height": 202.72
+      },
+      {
+        "x": 298,
+        "y": 445,
+        "w": 290,
+        "h": 206,
+        "direction": "front",
+        "action": "strike",
+        "key": 3,
+        "source": "15-Phoenix-front.png",
+        "sourceBox": [
+          1147,
+          637,
+          1448,
+          847
+        ],
+        "sourceCrop": [
+          1148,
+          639,
+          1438,
+          845
+        ],
+        "anchorX": 150.856,
+        "anchorY": 212.42399999999998,
+        "height": 202.72
+      },
+      {
+        "x": 596,
+        "y": 445,
+        "w": 278,
+        "h": 216,
+        "direction": "front",
+        "action": "throw",
+        "key": 0,
+        "source": "15-Phoenix-front.png",
+        "sourceBox": [
+          256,
+          847,
+          552,
+          1086
+        ],
+        "sourceCrop": [
+          260,
+          850,
+          538,
+          1066
+        ],
+        "anchorX": 139.64799999999997,
+        "anchorY": 208.48800000000006,
+        "height": 202.72
+      },
+      {
+        "x": 882,
+        "y": 445,
+        "w": 298,
+        "h": 218,
+        "direction": "front",
+        "action": "throw",
+        "key": 1,
+        "source": "15-Phoenix-front.png",
+        "sourceBox": [
+          552,
+          847,
+          851,
+          1086
+        ],
+        "sourceCrop": [
+          553,
+          849,
+          851,
+          1067
+        ],
+        "anchorX": 144.93599999999992,
+        "anchorY": 209.48800000000006,
+        "height": 202.72
+      },
+      {
+        "x": 1188,
+        "y": 445,
+        "w": 285,
+        "h": 222,
+        "direction": "front",
+        "action": "throw",
+        "key": 2,
+        "source": "15-Phoenix-front.png",
+        "sourceBox": [
+          851,
+          847,
+          1147,
+          1086
+        ],
+        "sourceCrop": [
+          851,
+          847,
+          1136,
+          1069
+        ],
+        "anchorX": 148.12,
+        "anchorY": 211.48800000000006,
+        "height": 202.72
+      },
+      {
+        "x": 1481,
+        "y": 445,
+        "w": 291,
+        "h": 224,
+        "direction": "front",
+        "action": "throw",
+        "key": 3,
+        "source": "15-Phoenix-front.png",
+        "sourceBox": [
+          1147,
+          847,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1147,
+          850,
+          1438,
+          1074
+        ],
+        "anchorX": 151.856,
+        "anchorY": 208.48800000000006,
+        "height": 202.72
+      },
+      {
+        "x": 1780,
+        "y": 445,
+        "w": 247,
+        "h": 217,
+        "direction": "side",
+        "action": "stand",
+        "key": 0,
+        "source": "12-Phoenix-side.png",
+        "sourceBox": [
+          248,
+          0,
+          549,
+          224
+        ],
+        "sourceCrop": [
+          248,
+          7,
+          495,
+          224
+        ],
+        "anchorX": 157.44,
+        "anchorY": 204.408,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 677,
+        "w": 218,
+        "h": 217,
+        "direction": "side",
+        "action": "stand",
+        "key": 1,
+        "source": "12-Phoenix-side.png",
+        "sourceBox": [
+          549,
+          0,
+          851,
+          224
+        ],
+        "sourceCrop": [
+          572,
+          7,
+          790,
+          224
+        ],
+        "anchorX": 134.62400000000002,
+        "anchorY": 204.408,
+        "height": 202.72
+      },
+      {
+        "x": 230,
+        "y": 677,
+        "w": 223,
+        "h": 217,
+        "direction": "side",
+        "action": "stand",
+        "key": 2,
+        "source": "12-Phoenix-side.png",
+        "sourceBox": [
+          851,
+          0,
+          1148,
+          224
+        ],
+        "sourceCrop": [
+          870,
+          7,
+          1093,
+          224
+        ],
+        "anchorX": 136.36,
+        "anchorY": 204.408,
+        "height": 202.72
+      },
+      {
+        "x": 461,
+        "y": 677,
+        "w": 221,
+        "h": 216,
+        "direction": "side",
+        "action": "stand",
+        "key": 3,
+        "source": "12-Phoenix-side.png",
+        "sourceBox": [
+          1148,
+          0,
+          1448,
+          224
+        ],
+        "sourceCrop": [
+          1172,
+          8,
+          1393,
+          224
+        ],
+        "anchorX": 134.096,
+        "anchorY": 203.408,
+        "height": 202.72
+      },
+      {
+        "x": 690,
+        "y": 677,
+        "w": 251,
+        "h": 200,
+        "direction": "side",
+        "action": "run",
+        "key": 0,
+        "source": "12-Phoenix-side.png",
+        "sourceBox": [
+          248,
+          224,
+          549,
+          430
+        ],
+        "sourceCrop": [
+          248,
+          227,
+          499,
+          427
+        ],
+        "anchorX": 157.44,
+        "anchorY": 195.81599999999997,
+        "height": 202.72
+      },
+      {
+        "x": 949,
+        "y": 677,
+        "w": 254,
+        "h": 199,
+        "direction": "side",
+        "action": "run",
+        "key": 1,
+        "source": "12-Phoenix-side.png",
+        "sourceBox": [
+          549,
+          224,
+          851,
+          430
+        ],
+        "sourceCrop": [
+          554,
+          226,
+          808,
+          425
+        ],
+        "anchorX": 152.62400000000002,
+        "anchorY": 196.81599999999997,
+        "height": 202.72
+      },
+      {
+        "x": 1211,
+        "y": 677,
+        "w": 261,
+        "h": 198,
+        "direction": "side",
+        "action": "run",
+        "key": 2,
+        "source": "12-Phoenix-side.png",
+        "sourceBox": [
+          851,
+          224,
+          1148,
+          430
+        ],
+        "sourceCrop": [
+          852,
+          227,
+          1113,
+          425
+        ],
+        "anchorX": 154.36,
+        "anchorY": 195.81599999999997,
+        "height": 202.72
+      },
+      {
+        "x": 1480,
+        "y": 677,
+        "w": 254,
+        "h": 198,
+        "direction": "side",
+        "action": "run",
+        "key": 3,
+        "source": "12-Phoenix-side.png",
+        "sourceBox": [
+          1148,
+          224,
+          1448,
+          430
+        ],
+        "sourceCrop": [
+          1156,
+          227,
+          1410,
+          425
+        ],
+        "anchorX": 150.096,
+        "anchorY": 195.81599999999997,
+        "height": 202.72
+      },
+      {
+        "x": 1742,
+        "y": 677,
+        "w": 239,
+        "h": 206,
+        "direction": "side",
+        "action": "damaged",
+        "key": 0,
+        "source": "12-Phoenix-side.png",
+        "sourceBox": [
+          248,
+          430,
+          549,
+          637
+        ],
+        "sourceCrop": [
+          248,
+          431,
+          487,
+          637
+        ],
+        "anchorX": 157.44,
+        "anchorY": 203.22399999999993,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 902,
+        "w": 224,
+        "h": 207,
+        "direction": "side",
+        "action": "damaged",
+        "key": 1,
+        "source": "12-Phoenix-side.png",
+        "sourceBox": [
+          549,
+          430,
+          851,
+          637
+        ],
+        "sourceCrop": [
+          568,
+          430,
+          792,
+          637
+        ],
+        "anchorX": 138.62400000000002,
+        "anchorY": 204.22399999999993,
+        "height": 202.72
+      },
+      {
+        "x": 236,
+        "y": 902,
+        "w": 232,
+        "h": 201,
+        "direction": "side",
+        "action": "damaged",
+        "key": 2,
+        "source": "12-Phoenix-side.png",
+        "sourceBox": [
+          851,
+          430,
+          1148,
+          637
+        ],
+        "sourceCrop": [
+          867,
+          436,
+          1099,
+          637
+        ],
+        "anchorX": 139.36,
+        "anchorY": 198.22399999999993,
+        "height": 202.72
+      },
+      {
+        "x": 476,
+        "y": 902,
+        "w": 209,
+        "h": 205,
+        "direction": "side",
+        "action": "damaged",
+        "key": 3,
+        "source": "12-Phoenix-side.png",
+        "sourceBox": [
+          1148,
+          430,
+          1448,
+          637
+        ],
+        "sourceCrop": [
+          1175,
+          432,
+          1384,
+          637
+        ],
+        "anchorX": 131.096,
+        "anchorY": 202.22399999999993,
+        "height": 202.72
+      },
+      {
+        "x": 693,
+        "y": 902,
+        "w": 299,
+        "h": 206,
+        "direction": "side",
+        "action": "strike",
+        "key": 0,
+        "source": "12-Phoenix-side.png",
+        "sourceBox": [
+          248,
+          637,
+          547,
+          844
+        ],
+        "sourceCrop": [
+          248,
+          637,
+          547,
+          843
+        ],
+        "anchorX": 157.44,
+        "anchorY": 207.18399999999997,
+        "height": 202.72
+      },
+      {
+        "x": 1000,
+        "y": 902,
+        "w": 262,
+        "h": 204,
+        "direction": "side",
+        "action": "strike",
+        "key": 1,
+        "source": "12-Phoenix-side.png",
+        "sourceBox": [
+          547,
+          637,
+          830,
+          844
+        ],
+        "sourceCrop": [
+          547,
+          637,
+          809,
+          841
+        ],
+        "anchorX": 159.62400000000002,
+        "anchorY": 207.18399999999997,
+        "height": 202.72
+      },
+      {
+        "x": 1270,
+        "y": 902,
+        "w": 292,
+        "h": 193,
+        "direction": "side",
+        "action": "strike",
+        "key": 2,
+        "source": "12-Phoenix-side.png",
+        "sourceBox": [
+          830,
+          637,
+          1144,
+          844
+        ],
+        "sourceCrop": [
+          838,
+          637,
+          1130,
+          830
+        ],
+        "anchorX": 168.36,
+        "anchorY": 207.18399999999997,
+        "height": 202.72
+      },
+      {
+        "x": 1570,
+        "y": 902,
+        "w": 276,
+        "h": 202,
+        "direction": "side",
+        "action": "strike",
+        "key": 3,
+        "source": "12-Phoenix-side.png",
+        "sourceBox": [
+          1144,
+          637,
+          1448,
+          844
+        ],
+        "sourceCrop": [
+          1157,
+          637,
+          1433,
+          839
+        ],
+        "anchorX": 149.096,
+        "anchorY": 207.18399999999997,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 1117,
+        "w": 249,
+        "h": 222,
+        "direction": "side",
+        "action": "throw",
+        "key": 0,
+        "source": "12-Phoenix-side.png",
+        "sourceBox": [
+          248,
+          844,
+          540,
+          1086
+        ],
+        "sourceCrop": [
+          248,
+          844,
+          497,
+          1066
+        ],
+        "anchorX": 132.824,
+        "anchorY": 214.48800000000006,
+        "height": 202.72
+      },
+      {
+        "x": 261,
+        "y": 1117,
+        "w": 250,
+        "h": 222,
+        "direction": "side",
+        "action": "throw",
+        "key": 1,
+        "source": "12-Phoenix-side.png",
+        "sourceBox": [
+          540,
+          844,
+          818,
+          1086
+        ],
+        "sourceCrop": [
+          540,
+          845,
+          790,
+          1067
+        ],
+        "anchorX": 124.63199999999995,
+        "anchorY": 213.48800000000006,
+        "height": 202.72
+      },
+      {
+        "x": 519,
+        "y": 1117,
+        "w": 293,
+        "h": 217,
+        "direction": "side",
+        "action": "throw",
+        "key": 2,
+        "source": "12-Phoenix-side.png",
+        "sourceBox": [
+          818,
+          844,
+          1122,
+          1086
+        ],
+        "sourceCrop": [
+          823,
+          848,
+          1116,
+          1065
+        ],
+        "anchorX": 126.88799999999992,
+        "anchorY": 210.48800000000006,
+        "height": 202.72
+      },
+      {
+        "x": 820,
+        "y": 1117,
+        "w": 320,
+        "h": 213,
+        "direction": "side",
+        "action": "throw",
+        "key": 3,
+        "source": "12-Phoenix-side.png",
+        "sourceBox": [
+          1122,
+          844,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1122,
+          851,
+          1442,
+          1064
+        ],
+        "anchorX": 120.38400000000001,
+        "anchorY": 207.48800000000006,
+        "height": 202.72
+      },
+      {
+        "x": 1148,
+        "y": 1117,
+        "w": 273,
+        "h": 207,
+        "direction": "back",
+        "action": "stand",
+        "key": 0,
+        "source": "14-Phoenix-back.png",
+        "sourceBox": [
+          256,
+          0,
+          552,
+          220
+        ],
+        "sourceCrop": [
+          260,
+          4,
+          533,
+          211
+        ],
+        "anchorX": 139.64799999999997,
+        "anchorY": 205.95999999999998,
+        "height": 202.72
+      },
+      {
+        "x": 1429,
+        "y": 1117,
+        "w": 271,
+        "h": 208,
+        "direction": "back",
+        "action": "stand",
+        "key": 1,
+        "source": "14-Phoenix-back.png",
+        "sourceBox": [
+          552,
+          0,
+          853,
+          220
+        ],
+        "sourceCrop": [
+          567,
+          5,
+          838,
+          213
+        ],
+        "anchorX": 129.48799999999994,
+        "anchorY": 204.95999999999998,
+        "height": 202.72
+      },
+      {
+        "x": 1708,
+        "y": 1117,
+        "w": 276,
+        "h": 206,
+        "direction": "back",
+        "action": "stand",
+        "key": 2,
+        "source": "14-Phoenix-back.png",
+        "sourceBox": [
+          853,
+          0,
+          1150,
+          220
+        ],
+        "sourceCrop": [
+          869,
+          4,
+          1145,
+          210
+        ],
+        "anchorX": 128.6719999999999,
+        "anchorY": 205.95999999999998,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 1347,
+        "w": 268,
+        "h": 199,
+        "direction": "back",
+        "action": "stand",
+        "key": 3,
+        "source": "14-Phoenix-back.png",
+        "sourceBox": [
+          1150,
+          0,
+          1448,
+          220
+        ],
+        "sourceCrop": [
+          1175,
+          10,
+          1443,
+          209
+        ],
+        "anchorX": 122.4079999999999,
+        "anchorY": 199.95999999999998,
+        "height": 202.72
+      },
+      {
+        "x": 280,
+        "y": 1347,
+        "w": 279,
+        "h": 198,
+        "direction": "back",
+        "action": "run",
+        "key": 0,
+        "source": "14-Phoenix-back.png",
+        "sourceBox": [
+          256,
+          220,
+          552,
+          426
+        ],
+        "sourceCrop": [
+          259,
+          223,
+          538,
+          421
+        ],
+        "anchorX": 140.64799999999997,
+        "anchorY": 191.128,
+        "height": 202.72
+      },
+      {
+        "x": 567,
+        "y": 1347,
+        "w": 281,
+        "h": 194,
+        "direction": "back",
+        "action": "run",
+        "key": 1,
+        "source": "14-Phoenix-back.png",
+        "sourceBox": [
+          552,
+          220,
+          853,
+          426
+        ],
+        "sourceCrop": [
+          561,
+          227,
+          842,
+          421
+        ],
+        "anchorX": 135.48799999999994,
+        "anchorY": 187.128,
+        "height": 202.72
+      },
+      {
+        "x": 856,
+        "y": 1347,
+        "w": 283,
+        "h": 201,
+        "direction": "back",
+        "action": "run",
+        "key": 2,
+        "source": "14-Phoenix-back.png",
+        "sourceBox": [
+          853,
+          220,
+          1150,
+          426
+        ],
+        "sourceCrop": [
+          858,
+          220,
+          1141,
+          421
+        ],
+        "anchorX": 139.6719999999999,
+        "anchorY": 194.128,
+        "height": 202.72
+      },
+      {
+        "x": 1147,
+        "y": 1347,
+        "w": 285,
+        "h": 197,
+        "direction": "back",
+        "action": "run",
+        "key": 3,
+        "source": "14-Phoenix-back.png",
+        "sourceBox": [
+          1150,
+          220,
+          1448,
+          426
+        ],
+        "sourceCrop": [
+          1159,
+          224,
+          1444,
+          421
+        ],
+        "anchorX": 138.4079999999999,
+        "anchorY": 190.128,
+        "height": 202.72
+      },
+      {
+        "x": 1440,
+        "y": 1347,
+        "w": 275,
+        "h": 191,
+        "direction": "back",
+        "action": "damaged",
+        "key": 0,
+        "source": "14-Phoenix-back.png",
+        "sourceBox": [
+          256,
+          426,
+          552,
+          626
+        ],
+        "sourceCrop": [
+          259,
+          430,
+          534,
+          621
+        ],
+        "anchorX": 140.64799999999997,
+        "anchorY": 185.39999999999998,
+        "height": 202.72
+      },
+      {
+        "x": 1723,
+        "y": 1347,
+        "w": 273,
+        "h": 186,
+        "direction": "back",
+        "action": "damaged",
+        "key": 1,
+        "source": "14-Phoenix-back.png",
+        "sourceBox": [
+          552,
+          426,
+          853,
+          626
+        ],
+        "sourceCrop": [
+          561,
+          437,
+          834,
+          623
+        ],
+        "anchorX": 135.48799999999994,
+        "anchorY": 178.39999999999998,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 1556,
+        "w": 274,
+        "h": 173,
+        "direction": "back",
+        "action": "damaged",
+        "key": 2,
+        "source": "14-Phoenix-back.png",
+        "sourceBox": [
+          853,
+          426,
+          1150,
+          626
+        ],
+        "sourceCrop": [
+          863,
+          449,
+          1137,
+          622
+        ],
+        "anchorX": 134.6719999999999,
+        "anchorY": 166.39999999999998,
+        "height": 202.72
+      },
+      {
+        "x": 286,
+        "y": 1556,
+        "w": 276,
+        "h": 183,
+        "direction": "back",
+        "action": "damaged",
+        "key": 3,
+        "source": "14-Phoenix-back.png",
+        "sourceBox": [
+          1150,
+          426,
+          1448,
+          626
+        ],
+        "sourceCrop": [
+          1159,
+          434,
+          1435,
+          617
+        ],
+        "anchorX": 138.4079999999999,
+        "anchorY": 181.39999999999998,
+        "height": 202.72
+      },
+      {
+        "x": 570,
+        "y": 1556,
+        "w": 280,
+        "h": 201,
+        "direction": "back",
+        "action": "strike",
+        "key": 0,
+        "source": "14-Phoenix-back.png",
+        "sourceBox": [
+          256,
+          626,
+          552,
+          835
+        ],
+        "sourceCrop": [
+          260,
+          626,
+          540,
+          827
+        ],
+        "anchorX": 139.64799999999997,
+        "anchorY": 199.36,
+        "height": 202.72
+      },
+      {
+        "x": 858,
+        "y": 1556,
+        "w": 277,
+        "h": 190,
+        "direction": "back",
+        "action": "strike",
+        "key": 1,
+        "source": "14-Phoenix-back.png",
+        "sourceBox": [
+          552,
+          626,
+          853,
+          835
+        ],
+        "sourceCrop": [
+          555,
+          638,
+          832,
+          828
+        ],
+        "anchorX": 141.48799999999994,
+        "anchorY": 187.36,
+        "height": 202.72
+      },
+      {
+        "x": 1143,
+        "y": 1556,
+        "w": 290,
+        "h": 187,
+        "direction": "back",
+        "action": "strike",
+        "key": 2,
+        "source": "14-Phoenix-back.png",
+        "sourceBox": [
+          853,
+          626,
+          1150,
+          835
+        ],
+        "sourceCrop": [
+          853,
+          641,
+          1143,
+          828
+        ],
+        "anchorX": 144.6719999999999,
+        "anchorY": 184.36,
+        "height": 202.72
+      },
+      {
+        "x": 1441,
+        "y": 1556,
+        "w": 280,
+        "h": 205,
+        "direction": "back",
+        "action": "strike",
+        "key": 3,
+        "source": "14-Phoenix-back.png",
+        "sourceBox": [
+          1150,
+          626,
+          1448,
+          835
+        ],
+        "sourceCrop": [
+          1160,
+          627,
+          1440,
+          832
+        ],
+        "anchorX": 137.4079999999999,
+        "anchorY": 198.36,
+        "height": 202.72
+      },
+      {
+        "x": 1729,
+        "y": 1556,
+        "w": 280,
+        "h": 208,
+        "direction": "back",
+        "action": "throw",
+        "key": 0,
+        "source": "14-Phoenix-back.png",
+        "sourceBox": [
+          256,
+          835,
+          552,
+          1086
+        ],
+        "sourceCrop": [
+          259,
+          837,
+          539,
+          1045
+        ],
+        "anchorX": 140.64799999999997,
+        "anchorY": 198.31999999999994,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 1772,
+        "w": 285,
+        "h": 206,
+        "direction": "back",
+        "action": "throw",
+        "key": 1,
+        "source": "14-Phoenix-back.png",
+        "sourceBox": [
+          552,
+          835,
+          853,
+          1086
+        ],
+        "sourceCrop": [
+          557,
+          842,
+          842,
+          1048
+        ],
+        "anchorX": 139.48799999999994,
+        "anchorY": 193.31999999999994,
+        "height": 202.72
+      },
+      {
+        "x": 297,
+        "y": 1772,
+        "w": 284,
+        "h": 203,
+        "direction": "back",
+        "action": "throw",
+        "key": 2,
+        "source": "14-Phoenix-back.png",
+        "sourceBox": [
+          853,
+          835,
+          1150,
+          1086
+        ],
+        "sourceCrop": [
+          857,
+          843,
+          1141,
+          1046
+        ],
+        "anchorX": 140.6719999999999,
+        "anchorY": 192.31999999999994,
+        "height": 202.72
+      },
+      {
+        "x": 589,
+        "y": 1772,
+        "w": 285,
+        "h": 221,
+        "direction": "back",
+        "action": "throw",
+        "key": 3,
+        "source": "14-Phoenix-back.png",
+        "sourceBox": [
+          1150,
+          835,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1156,
+          842,
+          1441,
+          1063
+        ],
+        "anchorX": 141.4079999999999,
+        "anchorY": 193.31999999999994,
+        "height": 202.72
+      },
+      {
+        "x": 882,
+        "y": 1772,
+        "w": 243,
+        "h": 266,
+        "direction": "front",
+        "action": "victory",
+        "key": 0,
+        "source": "13-Phoenix-victory.png",
+        "sourceBox": [
+          0,
+          0,
+          1201,
+          1310
+        ],
+        "sourceCrop": [
+          13,
+          9,
+          1192,
+          1304
+        ],
+        "anchorX": 122.58458147622079,
+        "anchorY": 225.442719302542,
+        "height": 210.0
+      }
+    ]
+  },
+  "sources": [
+    {
+      "file": "12-Phoenix-side.png",
+      "sha256": "15b5faf6d240858a9b40b2b4d1422c581bf64c082ff399f4fc789e4e72bd06a2"
+    },
+    {
+      "file": "13-Phoenix-victory.png",
+      "sha256": "5f1906c9ad54138461b71ada0ce3897266ba116e0a506e123ab4f8a01ba66087"
+    },
+    {
+      "file": "14-Phoenix-back.png",
+      "sha256": "baa3363ec7c6750702ffe288f644602dd6229315a58c355049e781f39a055a2b"
+    },
+    {
+      "file": "15-Phoenix-front.png",
+      "sha256": "a6638b1403ab1bb6fdae082d22ca119bfd55add6fff69eac37f12161a707f88e"
+    }
+  ],
+  "missing": []
+}

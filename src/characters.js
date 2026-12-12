@@ -11,6 +11,10 @@ import approvedDark from "./assets/dark-approved.json" with { type: "json" };
 import approvedWater from "./assets/water-approved.json" with { type: "json" };
 import approvedFire from "./assets/fire-approved.json" with { type: "json" };
 import approvedAir from "./assets/air-approved.json" with { type: "json" };
+import approvedDivine from "./assets/divine-approved.json" with { type: "json" };
+import approvedInvincible from "./assets/invincible-approved.json" with { type: "json" };
+import approvedDimensional from "./assets/multi-dimensional-approved.json" with { type: "json" };
+import approvedPhoenix from "./assets/phoenix-approved.json" with { type: "json" };
 
 import coldVictory from "./assets/ice-abyssal-victory.json" with { type: "json" };
 import iceCore from "./assets/ice-core.json" with { type: "json" };
@@ -149,12 +153,18 @@ const approvedLightAtlas = loadAtlas(
 );
 const approvedAtlases = {
   light: approvedLightAtlas,
+  "divine": loadAtlas({ "divine": approvedDivine["divine"] }, new URL("./assets/divine-approved.webp", import.meta.url).href),
+  "invincible": loadAtlas({ "invincible": approvedInvincible["invincible"] }, new URL("./assets/invincible-approved.webp", import.meta.url).href),
+  "multi-dimensional": loadAtlas({ "multi-dimensional": approvedDimensional["multi-dimensional"] }, new URL("./assets/multi-dimensional-approved.webp", import.meta.url).href),
+  "phoenix": loadAtlas({ "phoenix": approvedPhoenix["phoenix"] }, new URL("./assets/phoenix-approved.webp", import.meta.url).href),
   earth: loadAtlas({ earth: approvedEarth.earth }, new URL("./assets/earth-approved.webp", import.meta.url).href),
   dark: loadAtlas({ dark: approvedDark.dark }, new URL("./assets/dark-approved.webp", import.meta.url).href),
   water: loadAtlas({ water: approvedWater.water }, new URL("./assets/water-approved.webp", import.meta.url).href),
   fire: loadAtlas({ fire: approvedFire.fire }, new URL("./assets/fire-approved.webp", import.meta.url).href),
   air: loadAtlas({ air: approvedAir.air }, new URL("./assets/air-approved.webp", import.meta.url).href),
 };
+export const hasApprovedAnimation = (element) => !!approvedAtlases[element];
+
 const iceAtlas = loadAtlas(
   iceCore,
   new URL("./assets/ice-core.webp", import.meta.url).href,
@@ -748,10 +758,10 @@ export function characterScale(element) {
 }
 
 // All coordinates are visual only: facing and hit timing come from Combat.
-// The body-only atlas preserves the original Divine coordinates, without emissive aura.
-export function drawDivineOutlineBody(c, a) {
+// The outline follows the same approved pose as the visible character.
+export function drawDivineOutlineBody(c, a, time = 0) {
   const pose = characterPose(a);
-  return paintFrame(c, "divine", pose.frame, pose.flip, 64, "outline");
+  return paintFrame(c, "divine", approvedAnimationFrame(a, pose, time), !a.victory && pose.flip, 64, "approved");
 }
 
 export function drawCharacter(c, a, time) {
@@ -767,6 +777,21 @@ export function drawCharacter(c, a, time) {
 function drawCharacterSprite(c, a, time) {
   if (a.monsterKind) return drawDungeonMonster(c, a, time);
   if (approvedAtlases[a.element]) {
+    const teleport = teleportPose(a);
+    if (teleport) {
+      c.save();
+      drawTeleportOpening(c, teleport);
+      c.save();
+      const step = teleport.entering ? teleport.progress : teleport.progress - 1;
+      c.translate(teleport.fx * step * 6, teleport.fy * step * 3);
+      c.globalAlpha *= teleport.entering ? 1 - .55 * teleport.progress : .45 + .55 * teleport.progress;
+      const key = Math.min(3, Math.floor(teleport.progress * 4));
+      const loaded = paintFrame(c, a.element, teleport.facing * 20 + 4 + key, teleport.flip, 64, "approved");
+      c.restore();
+      drawTeleportOpening(c, teleport, true);
+      c.restore();
+      return loaded;
+    }
     const pose = characterPose(a);
     return paintFrame(
       c,

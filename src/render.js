@@ -19,7 +19,7 @@ import { paintCorruptionMap, drawMazeMap } from "./corruption-map-render.js";
 import { cameraView } from "./camera.js";
 import { inWorld, visibility, viewerVisibility } from "./combat.js";
 import {
-  ORIGINS,
+  hasApprovedAnimation,
   drawCharacter,
   drawDivineOutlineBody,
   drawFallenCharacter,
@@ -325,7 +325,7 @@ export class Renderer {
     const pose = characterPose(a);
     const key = [
       a.element,
-      ORIGINS.includes(a.element) ? approvedAnimationFrame(a, pose, time) : null,
+      hasApprovedAnimation(a.element) ? approvedAnimationFrame(a, pose, time) : null,
       pose.facing,
       pose.flip,
       pose.flyingMoving,
@@ -343,7 +343,7 @@ export class Renderer {
       sc.translate(BODY_CENTER, BODY_BASELINE);
       const loaded =
         a.element === "divine"
-          ? drawDivineOutlineBody(sc, a)
+          ? drawDivineOutlineBody(sc, a, time)
           : drawCharacter(sc, a, time);
       sc.restore();
       if (!loaded) return;
@@ -411,7 +411,7 @@ export class Renderer {
       ? Math.sin(time * 3) * 2 - 8
       : pose.dashing
         ? 0
-        : 6 - (walking && !ORIGINS.includes(a.element) ? pose.bob : 0);
+        : 6 - (walking && !hasApprovedAnimation(a.element) ? pose.bob : 0);
     const color = a.blind > 0 ? shade(fighterColor(a), 0.35) : fighterColor(a);
     c.save();
     c.translate(a.x, a.y);

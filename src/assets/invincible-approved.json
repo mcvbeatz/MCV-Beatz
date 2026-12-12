@@ -1,0 +1,1551 @@
+{
+  "invincible": {
+    "height": 200,
+    "frames": [
+      {
+        "x": 4,
+        "y": 4,
+        "w": 229,
+        "h": 211,
+        "direction": "front",
+        "action": "stand",
+        "key": 0,
+        "source": "9-Invincible-Front.png",
+        "sourceBox": [
+          292,
+          0,
+          555,
+          217
+        ],
+        "sourceCrop": [
+          302,
+          4,
+          531,
+          215
+        ],
+        "anchorX": 100.54399999999998,
+        "anchorY": 203.064,
+        "height": 202.72
+      },
+      {
+        "x": 241,
+        "y": 4,
+        "w": 237,
+        "h": 213,
+        "direction": "front",
+        "action": "stand",
+        "key": 1,
+        "source": "9-Invincible-Front.png",
+        "sourceBox": [
+          555,
+          0,
+          837,
+          217
+        ],
+        "sourceCrop": [
+          578,
+          2,
+          815,
+          215
+        ],
+        "anchorX": 111.24799999999993,
+        "anchorY": 205.064,
+        "height": 202.72
+      },
+      {
+        "x": 486,
+        "y": 4,
+        "w": 233,
+        "h": 212,
+        "direction": "front",
+        "action": "stand",
+        "key": 2,
+        "source": "9-Invincible-Front.png",
+        "sourceBox": [
+          837,
+          0,
+          1125,
+          217
+        ],
+        "sourceCrop": [
+          858,
+          3,
+          1091,
+          215
+        ],
+        "anchorX": 116.50400000000002,
+        "anchorY": 204.064,
+        "height": 202.72
+      },
+      {
+        "x": 727,
+        "y": 4,
+        "w": 239,
+        "h": 212,
+        "direction": "front",
+        "action": "stand",
+        "key": 3,
+        "source": "9-Invincible-Front.png",
+        "sourceBox": [
+          1125,
+          0,
+          1448,
+          217
+        ],
+        "sourceCrop": [
+          1147,
+          4,
+          1386,
+          216
+        ],
+        "anchorX": 117.10400000000004,
+        "anchorY": 203.064,
+        "height": 202.72
+      },
+      {
+        "x": 974,
+        "y": 4,
+        "w": 233,
+        "h": 202,
+        "direction": "front",
+        "action": "run",
+        "key": 0,
+        "source": "9-Invincible-Front.png",
+        "sourceBox": [
+          292,
+          217,
+          555,
+          432
+        ],
+        "sourceCrop": [
+          309,
+          221,
+          542,
+          423
+        ],
+        "anchorX": 93.54399999999998,
+        "anchorY": 198.91999999999996,
+        "height": 202.72
+      },
+      {
+        "x": 1215,
+        "y": 4,
+        "w": 225,
+        "h": 203,
+        "direction": "front",
+        "action": "run",
+        "key": 1,
+        "source": "9-Invincible-Front.png",
+        "sourceBox": [
+          555,
+          217,
+          837,
+          432
+        ],
+        "sourceCrop": [
+          582,
+          220,
+          807,
+          423
+        ],
+        "anchorX": 107.24799999999993,
+        "anchorY": 199.91999999999996,
+        "height": 202.72
+      },
+      {
+        "x": 1448,
+        "y": 4,
+        "w": 224,
+        "h": 201,
+        "direction": "front",
+        "action": "run",
+        "key": 2,
+        "source": "9-Invincible-Front.png",
+        "sourceBox": [
+          837,
+          217,
+          1125,
+          432
+        ],
+        "sourceCrop": [
+          868,
+          222,
+          1092,
+          423
+        ],
+        "anchorX": 106.50400000000002,
+        "anchorY": 197.91999999999996,
+        "height": 202.72
+      },
+      {
+        "x": 1680,
+        "y": 4,
+        "w": 223,
+        "h": 201,
+        "direction": "front",
+        "action": "run",
+        "key": 3,
+        "source": "9-Invincible-Front.png",
+        "sourceBox": [
+          1125,
+          217,
+          1448,
+          432
+        ],
+        "sourceCrop": [
+          1151,
+          222,
+          1374,
+          423
+        ],
+        "anchorX": 113.10400000000004,
+        "anchorY": 197.91999999999996,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 225,
+        "w": 233,
+        "h": 197,
+        "direction": "front",
+        "action": "damaged",
+        "key": 0,
+        "source": "9-Invincible-Front.png",
+        "sourceBox": [
+          292,
+          432,
+          555,
+          633
+        ],
+        "sourceCrop": [
+          301,
+          432,
+          534,
+          629
+        ],
+        "anchorX": 101.54399999999998,
+        "anchorY": 190.64,
+        "height": 202.72
+      },
+      {
+        "x": 245,
+        "y": 225,
+        "w": 236,
+        "h": 198,
+        "direction": "front",
+        "action": "damaged",
+        "key": 1,
+        "source": "9-Invincible-Front.png",
+        "sourceBox": [
+          555,
+          432,
+          837,
+          633
+        ],
+        "sourceCrop": [
+          578,
+          432,
+          814,
+          630
+        ],
+        "anchorX": 111.24799999999993,
+        "anchorY": 190.64,
+        "height": 202.72
+      },
+      {
+        "x": 489,
+        "y": 225,
+        "w": 245,
+        "h": 198,
+        "direction": "front",
+        "action": "damaged",
+        "key": 2,
+        "source": "9-Invincible-Front.png",
+        "sourceBox": [
+          837,
+          432,
+          1125,
+          633
+        ],
+        "sourceCrop": [
+          859,
+          432,
+          1104,
+          630
+        ],
+        "anchorX": 115.50400000000002,
+        "anchorY": 190.64,
+        "height": 202.72
+      },
+      {
+        "x": 742,
+        "y": 225,
+        "w": 241,
+        "h": 196,
+        "direction": "front",
+        "action": "damaged",
+        "key": 3,
+        "source": "9-Invincible-Front.png",
+        "sourceBox": [
+          1125,
+          432,
+          1448,
+          633
+        ],
+        "sourceCrop": [
+          1149,
+          432,
+          1390,
+          628
+        ],
+        "anchorX": 115.10400000000004,
+        "anchorY": 190.64,
+        "height": 202.72
+      },
+      {
+        "x": 991,
+        "y": 225,
+        "w": 235,
+        "h": 205,
+        "direction": "front",
+        "action": "strike",
+        "key": 0,
+        "source": "9-Invincible-Front.png",
+        "sourceBox": [
+          292,
+          633,
+          555,
+          850
+        ],
+        "sourceCrop": [
+          301,
+          637,
+          536,
+          842
+        ],
+        "anchorX": 101.54399999999998,
+        "anchorY": 202.83999999999992,
+        "height": 202.72
+      },
+      {
+        "x": 1234,
+        "y": 225,
+        "w": 255,
+        "h": 208,
+        "direction": "front",
+        "action": "strike",
+        "key": 1,
+        "source": "9-Invincible-Front.png",
+        "sourceBox": [
+          555,
+          633,
+          837,
+          850
+        ],
+        "sourceCrop": [
+          563,
+          642,
+          818,
+          850
+        ],
+        "anchorX": 126.24799999999993,
+        "anchorY": 197.83999999999992,
+        "height": 202.72
+      },
+      {
+        "x": 1497,
+        "y": 225,
+        "w": 280,
+        "h": 214,
+        "direction": "front",
+        "action": "strike",
+        "key": 2,
+        "source": "9-Invincible-Front.png",
+        "sourceBox": [
+          837,
+          633,
+          1125,
+          850
+        ],
+        "sourceCrop": [
+          842,
+          635,
+          1122,
+          849
+        ],
+        "anchorX": 132.50400000000002,
+        "anchorY": 204.83999999999992,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 447,
+        "w": 261,
+        "h": 199,
+        "direction": "front",
+        "action": "strike",
+        "key": 3,
+        "source": "9-Invincible-Front.png",
+        "sourceBox": [
+          1125,
+          633,
+          1448,
+          850
+        ],
+        "sourceCrop": [
+          1143,
+          643,
+          1404,
+          842
+        ],
+        "anchorX": 121.10400000000004,
+        "anchorY": 196.83999999999992,
+        "height": 202.72
+      },
+      {
+        "x": 273,
+        "y": 447,
+        "w": 224,
+        "h": 223,
+        "direction": "front",
+        "action": "throw",
+        "key": 0,
+        "source": "9-Invincible-Front.png",
+        "sourceBox": [
+          292,
+          850,
+          555,
+          1086
+        ],
+        "sourceCrop": [
+          303,
+          850,
+          527,
+          1073
+        ],
+        "anchorX": 99.54399999999998,
+        "anchorY": 218.62400000000002,
+        "height": 202.72
+      },
+      {
+        "x": 505,
+        "y": 447,
+        "w": 247,
+        "h": 223,
+        "direction": "front",
+        "action": "throw",
+        "key": 1,
+        "source": "9-Invincible-Front.png",
+        "sourceBox": [
+          555,
+          850,
+          837,
+          1086
+        ],
+        "sourceCrop": [
+          567,
+          850,
+          814,
+          1073
+        ],
+        "anchorX": 122.24799999999993,
+        "anchorY": 218.62400000000002,
+        "height": 202.72
+      },
+      {
+        "x": 760,
+        "y": 447,
+        "w": 251,
+        "h": 222,
+        "direction": "front",
+        "action": "throw",
+        "key": 2,
+        "source": "9-Invincible-Front.png",
+        "sourceBox": [
+          837,
+          850,
+          1125,
+          1086
+        ],
+        "sourceCrop": [
+          850,
+          850,
+          1101,
+          1072
+        ],
+        "anchorX": 124.50400000000002,
+        "anchorY": 218.62400000000002,
+        "height": 202.72
+      },
+      {
+        "x": 1019,
+        "y": 447,
+        "w": 267,
+        "h": 227,
+        "direction": "front",
+        "action": "throw",
+        "key": 3,
+        "source": "9-Invincible-Front.png",
+        "sourceBox": [
+          1125,
+          850,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1129,
+          850,
+          1396,
+          1077
+        ],
+        "anchorX": 135.10400000000004,
+        "anchorY": 218.62400000000002,
+        "height": 202.72
+      },
+      {
+        "x": 1294,
+        "y": 447,
+        "w": 201,
+        "h": 213,
+        "direction": "side",
+        "action": "stand",
+        "key": 0,
+        "source": "3-Invincible-Side.png",
+        "sourceBox": [
+          291,
+          0,
+          557,
+          222
+        ],
+        "sourceCrop": [
+          292,
+          6,
+          493,
+          219
+        ],
+        "anchorX": 127.91999999999996,
+        "anchorY": 208.304,
+        "height": 202.72
+      },
+      {
+        "x": 1503,
+        "y": 447,
+        "w": 207,
+        "h": 212,
+        "direction": "side",
+        "action": "stand",
+        "key": 1,
+        "source": "3-Invincible-Side.png",
+        "sourceBox": [
+          557,
+          0,
+          840,
+          222
+        ],
+        "sourceCrop": [
+          573,
+          7,
+          780,
+          219
+        ],
+        "anchorX": 136.51999999999998,
+        "anchorY": 207.304,
+        "height": 202.72
+      },
+      {
+        "x": 1718,
+        "y": 447,
+        "w": 206,
+        "h": 212,
+        "direction": "side",
+        "action": "stand",
+        "key": 2,
+        "source": "3-Invincible-Side.png",
+        "sourceBox": [
+          840,
+          0,
+          1137,
+          222
+        ],
+        "sourceCrop": [
+          863,
+          7,
+          1069,
+          219
+        ],
+        "anchorX": 136.12,
+        "anchorY": 207.304,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 682,
+        "w": 207,
+        "h": 213,
+        "direction": "side",
+        "action": "stand",
+        "key": 3,
+        "source": "3-Invincible-Side.png",
+        "sourceBox": [
+          1137,
+          0,
+          1448,
+          222
+        ],
+        "sourceCrop": [
+          1149,
+          6,
+          1356,
+          219
+        ],
+        "anchorX": 139.72000000000003,
+        "anchorY": 208.304,
+        "height": 202.72
+      },
+      {
+        "x": 219,
+        "y": 682,
+        "w": 222,
+        "h": 197,
+        "direction": "side",
+        "action": "run",
+        "key": 0,
+        "source": "3-Invincible-Side.png",
+        "sourceBox": [
+          291,
+          222,
+          557,
+          429
+        ],
+        "sourceCrop": [
+          295,
+          226,
+          517,
+          423
+        ],
+        "anchorX": 124.91999999999996,
+        "anchorY": 193.91999999999996,
+        "height": 202.72
+      },
+      {
+        "x": 449,
+        "y": 682,
+        "w": 229,
+        "h": 199,
+        "direction": "side",
+        "action": "run",
+        "key": 1,
+        "source": "3-Invincible-Side.png",
+        "sourceBox": [
+          557,
+          222,
+          840,
+          429
+        ],
+        "sourceCrop": [
+          573,
+          223,
+          802,
+          422
+        ],
+        "anchorX": 136.51999999999998,
+        "anchorY": 196.91999999999996,
+        "height": 202.72
+      },
+      {
+        "x": 686,
+        "y": 682,
+        "w": 226,
+        "h": 200,
+        "direction": "side",
+        "action": "run",
+        "key": 2,
+        "source": "3-Invincible-Side.png",
+        "sourceBox": [
+          840,
+          222,
+          1137,
+          429
+        ],
+        "sourceCrop": [
+          864,
+          225,
+          1090,
+          425
+        ],
+        "anchorX": 135.12,
+        "anchorY": 194.91999999999996,
+        "height": 202.72
+      },
+      {
+        "x": 920,
+        "y": 682,
+        "w": 228,
+        "h": 193,
+        "direction": "side",
+        "action": "run",
+        "key": 3,
+        "source": "3-Invincible-Side.png",
+        "sourceBox": [
+          1137,
+          222,
+          1448,
+          429
+        ],
+        "sourceCrop": [
+          1156,
+          230,
+          1384,
+          423
+        ],
+        "anchorX": 132.72000000000003,
+        "anchorY": 189.91999999999996,
+        "height": 202.72
+      },
+      {
+        "x": 1156,
+        "y": 682,
+        "w": 194,
+        "h": 200,
+        "direction": "side",
+        "action": "damaged",
+        "key": 0,
+        "source": "3-Invincible-Side.png",
+        "sourceBox": [
+          291,
+          429,
+          557,
+          640
+        ],
+        "sourceCrop": [
+          299,
+          433,
+          493,
+          633
+        ],
+        "anchorX": 120.91999999999996,
+        "anchorY": 198.32799999999997,
+        "height": 202.72
+      },
+      {
+        "x": 1358,
+        "y": 682,
+        "w": 214,
+        "h": 200,
+        "direction": "side",
+        "action": "damaged",
+        "key": 1,
+        "source": "3-Invincible-Side.png",
+        "sourceBox": [
+          557,
+          429,
+          840,
+          640
+        ],
+        "sourceCrop": [
+          572,
+          433,
+          786,
+          633
+        ],
+        "anchorX": 137.51999999999998,
+        "anchorY": 198.32799999999997,
+        "height": 202.72
+      },
+      {
+        "x": 1580,
+        "y": 682,
+        "w": 232,
+        "h": 203,
+        "direction": "side",
+        "action": "damaged",
+        "key": 2,
+        "source": "3-Invincible-Side.png",
+        "sourceBox": [
+          840,
+          429,
+          1137,
+          640
+        ],
+        "sourceCrop": [
+          869,
+          431,
+          1101,
+          634
+        ],
+        "anchorX": 130.12,
+        "anchorY": 200.32799999999997,
+        "height": 202.72
+      },
+      {
+        "x": 1820,
+        "y": 682,
+        "w": 209,
+        "h": 198,
+        "direction": "side",
+        "action": "damaged",
+        "key": 3,
+        "source": "3-Invincible-Side.png",
+        "sourceBox": [
+          1137,
+          429,
+          1448,
+          640
+        ],
+        "sourceCrop": [
+          1151,
+          435,
+          1360,
+          633
+        ],
+        "anchorX": 137.72000000000003,
+        "anchorY": 196.32799999999997,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 903,
+        "w": 210,
+        "h": 205,
+        "direction": "side",
+        "action": "strike",
+        "key": 0,
+        "source": "3-Invincible-Side.png",
+        "sourceBox": [
+          291,
+          640,
+          557,
+          853
+        ],
+        "sourceCrop": [
+          293,
+          641,
+          503,
+          846
+        ],
+        "anchorX": 126.91999999999996,
+        "anchorY": 201.736,
+        "height": 202.72
+      },
+      {
+        "x": 222,
+        "y": 903,
+        "w": 257,
+        "h": 205,
+        "direction": "side",
+        "action": "strike",
+        "key": 1,
+        "source": "3-Invincible-Side.png",
+        "sourceBox": [
+          557,
+          640,
+          840,
+          853
+        ],
+        "sourceCrop": [
+          564,
+          641,
+          821,
+          846
+        ],
+        "anchorX": 145.51999999999998,
+        "anchorY": 201.736,
+        "height": 202.72
+      },
+      {
+        "x": 487,
+        "y": 903,
+        "w": 294,
+        "h": 204,
+        "direction": "side",
+        "action": "strike",
+        "key": 2,
+        "source": "3-Invincible-Side.png",
+        "sourceBox": [
+          840,
+          640,
+          1137,
+          853
+        ],
+        "sourceCrop": [
+          840,
+          643,
+          1134,
+          847
+        ],
+        "anchorX": 159.12,
+        "anchorY": 199.736,
+        "height": 202.72
+      },
+      {
+        "x": 789,
+        "y": 903,
+        "w": 269,
+        "h": 200,
+        "direction": "side",
+        "action": "strike",
+        "key": 3,
+        "source": "3-Invincible-Side.png",
+        "sourceBox": [
+          1137,
+          640,
+          1448,
+          853
+        ],
+        "sourceCrop": [
+          1143,
+          646,
+          1412,
+          846
+        ],
+        "anchorX": 145.72000000000003,
+        "anchorY": 196.736,
+        "height": 202.72
+      },
+      {
+        "x": 1066,
+        "y": 903,
+        "w": 225,
+        "h": 221,
+        "direction": "side",
+        "action": "throw",
+        "key": 0,
+        "source": "3-Invincible-Side.png",
+        "sourceBox": [
+          291,
+          853,
+          557,
+          1086
+        ],
+        "sourceCrop": [
+          294,
+          855,
+          519,
+          1076
+        ],
+        "anchorX": 125.91999999999996,
+        "anchorY": 215.0719999999999,
+        "height": 202.72
+      },
+      {
+        "x": 1299,
+        "y": 903,
+        "w": 250,
+        "h": 220,
+        "direction": "side",
+        "action": "throw",
+        "key": 1,
+        "source": "3-Invincible-Side.png",
+        "sourceBox": [
+          557,
+          853,
+          840,
+          1086
+        ],
+        "sourceCrop": [
+          561,
+          856,
+          811,
+          1076
+        ],
+        "anchorX": 148.51999999999998,
+        "anchorY": 214.0719999999999,
+        "height": 202.72
+      },
+      {
+        "x": 1557,
+        "y": 903,
+        "w": 297,
+        "h": 221,
+        "direction": "side",
+        "action": "throw",
+        "key": 2,
+        "source": "3-Invincible-Side.png",
+        "sourceBox": [
+          840,
+          853,
+          1137,
+          1086
+        ],
+        "sourceCrop": [
+          840,
+          855,
+          1137,
+          1076
+        ],
+        "anchorX": 159.12,
+        "anchorY": 215.0719999999999,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 1132,
+        "w": 309,
+        "h": 218,
+        "direction": "side",
+        "action": "throw",
+        "key": 3,
+        "source": "3-Invincible-Side.png",
+        "sourceBox": [
+          1137,
+          853,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1137,
+          858,
+          1446,
+          1076
+        ],
+        "anchorX": 151.72000000000003,
+        "anchorY": 212.0719999999999,
+        "height": 202.72
+      },
+      {
+        "x": 321,
+        "y": 1132,
+        "w": 226,
+        "h": 215,
+        "direction": "back",
+        "action": "stand",
+        "key": 0,
+        "source": "4-Invincible-Back.png",
+        "sourceBox": [
+          295,
+          0,
+          569,
+          219
+        ],
+        "sourceCrop": [
+          303,
+          1,
+          529,
+          216
+        ],
+        "anchorX": 118.368,
+        "anchorY": 210.408,
+        "height": 202.72
+      },
+      {
+        "x": 555,
+        "y": 1132,
+        "w": 228,
+        "h": 215,
+        "direction": "back",
+        "action": "stand",
+        "key": 1,
+        "source": "4-Invincible-Back.png",
+        "sourceBox": [
+          569,
+          0,
+          859,
+          219
+        ],
+        "sourceCrop": [
+          586,
+          1,
+          814,
+          216
+        ],
+        "anchorX": 123.51999999999998,
+        "anchorY": 210.408,
+        "height": 202.72
+      },
+      {
+        "x": 791,
+        "y": 1132,
+        "w": 237,
+        "h": 215,
+        "direction": "back",
+        "action": "stand",
+        "key": 2,
+        "source": "4-Invincible-Back.png",
+        "sourceBox": [
+          859,
+          0,
+          1148,
+          219
+        ],
+        "sourceCrop": [
+          868,
+          1,
+          1105,
+          216
+        ],
+        "anchorX": 134.01599999999996,
+        "anchorY": 210.408,
+        "height": 202.72
+      },
+      {
+        "x": 1036,
+        "y": 1132,
+        "w": 230,
+        "h": 215,
+        "direction": "back",
+        "action": "stand",
+        "key": 3,
+        "source": "4-Invincible-Back.png",
+        "sourceBox": [
+          1148,
+          0,
+          1448,
+          219
+        ],
+        "sourceCrop": [
+          1159,
+          1,
+          1389,
+          216
+        ],
+        "anchorX": 132.61599999999999,
+        "anchorY": 210.408,
+        "height": 202.72
+      },
+      {
+        "x": 1274,
+        "y": 1132,
+        "w": 211,
+        "h": 207,
+        "direction": "back",
+        "action": "run",
+        "key": 0,
+        "source": "4-Invincible-Back.png",
+        "sourceBox": [
+          295,
+          219,
+          569,
+          427
+        ],
+        "sourceCrop": [
+          305,
+          219,
+          516,
+          426
+        ],
+        "anchorX": 116.368,
+        "anchorY": 198.024,
+        "height": 202.72
+      },
+      {
+        "x": 1493,
+        "y": 1132,
+        "w": 234,
+        "h": 205,
+        "direction": "back",
+        "action": "run",
+        "key": 1,
+        "source": "4-Invincible-Back.png",
+        "sourceBox": [
+          569,
+          219,
+          859,
+          427
+        ],
+        "sourceCrop": [
+          578,
+          220,
+          812,
+          425
+        ],
+        "anchorX": 131.51999999999998,
+        "anchorY": 197.024,
+        "height": 202.72
+      },
+      {
+        "x": 1735,
+        "y": 1132,
+        "w": 235,
+        "h": 207,
+        "direction": "back",
+        "action": "run",
+        "key": 2,
+        "source": "4-Invincible-Back.png",
+        "sourceBox": [
+          859,
+          219,
+          1148,
+          427
+        ],
+        "sourceCrop": [
+          868,
+          219,
+          1103,
+          426
+        ],
+        "anchorX": 134.01599999999996,
+        "anchorY": 198.024,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 1358,
+        "w": 227,
+        "h": 205,
+        "direction": "back",
+        "action": "run",
+        "key": 3,
+        "source": "4-Invincible-Back.png",
+        "sourceBox": [
+          1148,
+          219,
+          1448,
+          427
+        ],
+        "sourceCrop": [
+          1159,
+          220,
+          1386,
+          425
+        ],
+        "anchorX": 132.61599999999999,
+        "anchorY": 197.024,
+        "height": 202.72
+      },
+      {
+        "x": 239,
+        "y": 1358,
+        "w": 230,
+        "h": 202,
+        "direction": "back",
+        "action": "damaged",
+        "key": 0,
+        "source": "4-Invincible-Back.png",
+        "sourceBox": [
+          295,
+          427,
+          569,
+          634
+        ],
+        "sourceCrop": [
+          301,
+          428,
+          531,
+          630
+        ],
+        "anchorX": 120.368,
+        "anchorY": 197.53599999999994,
+        "height": 202.72
+      },
+      {
+        "x": 477,
+        "y": 1358,
+        "w": 233,
+        "h": 198,
+        "direction": "back",
+        "action": "damaged",
+        "key": 1,
+        "source": "4-Invincible-Back.png",
+        "sourceBox": [
+          569,
+          427,
+          859,
+          634
+        ],
+        "sourceCrop": [
+          583,
+          432,
+          816,
+          630
+        ],
+        "anchorX": 126.51999999999998,
+        "anchorY": 193.53599999999994,
+        "height": 202.72
+      },
+      {
+        "x": 718,
+        "y": 1358,
+        "w": 240,
+        "h": 201,
+        "direction": "back",
+        "action": "damaged",
+        "key": 2,
+        "source": "4-Invincible-Back.png",
+        "sourceBox": [
+          859,
+          427,
+          1148,
+          634
+        ],
+        "sourceCrop": [
+          865,
+          429,
+          1105,
+          630
+        ],
+        "anchorX": 137.01599999999996,
+        "anchorY": 196.53599999999994,
+        "height": 202.72
+      },
+      {
+        "x": 966,
+        "y": 1358,
+        "w": 235,
+        "h": 200,
+        "direction": "back",
+        "action": "damaged",
+        "key": 3,
+        "source": "4-Invincible-Back.png",
+        "sourceBox": [
+          1148,
+          427,
+          1448,
+          634
+        ],
+        "sourceCrop": [
+          1156,
+          430,
+          1391,
+          630
+        ],
+        "anchorX": 135.61599999999999,
+        "anchorY": 195.53599999999994,
+        "height": 202.72
+      },
+      {
+        "x": 1209,
+        "y": 1358,
+        "w": 205,
+        "h": 214,
+        "direction": "back",
+        "action": "strike",
+        "key": 0,
+        "source": "4-Invincible-Back.png",
+        "sourceBox": [
+          295,
+          634,
+          565,
+          853
+        ],
+        "sourceCrop": [
+          304,
+          639,
+          509,
+          853
+        ],
+        "anchorX": 117.368,
+        "anchorY": 200.83999999999992,
+        "height": 202.72
+      },
+      {
+        "x": 1422,
+        "y": 1358,
+        "w": 237,
+        "h": 212,
+        "direction": "back",
+        "action": "strike",
+        "key": 1,
+        "source": "4-Invincible-Back.png",
+        "sourceBox": [
+          565,
+          634,
+          825,
+          853
+        ],
+        "sourceCrop": [
+          576,
+          641,
+          813,
+          853
+        ],
+        "anchorX": 133.51999999999998,
+        "anchorY": 198.83999999999992,
+        "height": 202.72
+      },
+      {
+        "x": 1667,
+        "y": 1358,
+        "w": 303,
+        "h": 204,
+        "direction": "back",
+        "action": "strike",
+        "key": 2,
+        "source": "4-Invincible-Back.png",
+        "sourceBox": [
+          825,
+          634,
+          1144,
+          853
+        ],
+        "sourceCrop": [
+          839,
+          640,
+          1142,
+          844
+        ],
+        "anchorX": 163.01599999999996,
+        "anchorY": 199.83999999999992,
+        "height": 202.72
+      },
+      {
+        "x": 4,
+        "y": 1580,
+        "w": 265,
+        "h": 212,
+        "direction": "back",
+        "action": "strike",
+        "key": 3,
+        "source": "4-Invincible-Back.png",
+        "sourceBox": [
+          1144,
+          634,
+          1448,
+          853
+        ],
+        "sourceCrop": [
+          1144,
+          641,
+          1409,
+          853
+        ],
+        "anchorX": 147.61599999999999,
+        "anchorY": 198.83999999999992,
+        "height": 202.72
+      },
+      {
+        "x": 277,
+        "y": 1580,
+        "w": 229,
+        "h": 217,
+        "direction": "back",
+        "action": "throw",
+        "key": 0,
+        "source": "4-Invincible-Back.png",
+        "sourceBox": [
+          295,
+          853,
+          566,
+          1086
+        ],
+        "sourceCrop": [
+          301,
+          853,
+          530,
+          1070
+        ],
+        "anchorX": 120.368,
+        "anchorY": 214.17599999999993,
+        "height": 202.72
+      },
+      {
+        "x": 514,
+        "y": 1580,
+        "w": 251,
+        "h": 218,
+        "direction": "back",
+        "action": "throw",
+        "key": 1,
+        "source": "4-Invincible-Back.png",
+        "sourceBox": [
+          566,
+          853,
+          846,
+          1086
+        ],
+        "sourceCrop": [
+          566,
+          853,
+          817,
+          1071
+        ],
+        "anchorX": 143.51999999999998,
+        "anchorY": 214.17599999999993,
+        "height": 202.72
+      },
+      {
+        "x": 773,
+        "y": 1580,
+        "w": 297,
+        "h": 218,
+        "direction": "back",
+        "action": "throw",
+        "key": 2,
+        "source": "4-Invincible-Back.png",
+        "sourceBox": [
+          846,
+          853,
+          1144,
+          1086
+        ],
+        "sourceCrop": [
+          847,
+          853,
+          1144,
+          1071
+        ],
+        "anchorX": 155.01599999999996,
+        "anchorY": 214.17599999999993,
+        "height": 202.72
+      },
+      {
+        "x": 1078,
+        "y": 1580,
+        "w": 281,
+        "h": 218,
+        "direction": "back",
+        "action": "throw",
+        "key": 3,
+        "source": "4-Invincible-Back.png",
+        "sourceBox": [
+          1144,
+          853,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1144,
+          853,
+          1425,
+          1071
+        ],
+        "anchorX": 147.61599999999999,
+        "anchorY": 214.17599999999993,
+        "height": 202.72
+      },
+      {
+        "x": 1367,
+        "y": 1580,
+        "w": 241,
+        "h": 254,
+        "direction": "front",
+        "action": "victory",
+        "key": 0,
+        "source": "1-Invincible-Victory.png",
+        "sourceBox": [
+          0,
+          0,
+          1201,
+          1310
+        ],
+        "sourceCrop": [
+          0,
+          12,
+          1201,
+          1276
+        ],
+        "anchorX": 123.10344827586205,
+        "anchorY": 239.69166499181713,
+        "height": 210.0
+      }
+    ]
+  },
+  "sources": [
+    {
+      "file": "1-Invincible-Victory.png",
+      "sha256": "f62c5adea3de54c053dbfec621abcc439c99055848243f29a56ca200e86cdb12"
+    },
+    {
+      "file": "3-Invincible-Side.png",
+      "sha256": "a2beadb3c4ae55587f296bd62e3422237011f988f1ba489ca82cde49f26151b8"
+    },
+    {
+      "file": "4-Invincible-Back.png",
+      "sha256": "8777c111e20401631dab3c1d6c752a5c71934c9684b639981f3698446f1d8dec"
+    },
+    {
+      "file": "9-Invincible-Front.png",
+      "sha256": "01bc87e5bd29fca13e0741d2cb491d525bcffa946d7f58c2895d64404a12aeff"
+    }
+  ],
+  "missing": []
+}

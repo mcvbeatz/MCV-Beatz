@@ -1,0 +1,1711 @@
+{
+  "divine": {
+    "height": 200,
+    "frames": [
+      {
+        "x": 4,
+        "y": 4,
+        "w": 172,
+        "h": 216,
+        "direction": "front",
+        "action": "stand",
+        "key": 0,
+        "source": "17-Divine-Elemental-Sprite-Sheet-2-.png",
+        "sourceBox": [
+          0,
+          37,
+          183,
+          361
+        ],
+        "sourceCrop": [
+          6,
+          97,
+          179,
+          315
+        ],
+        "anchorX": 88.696687165245,
+        "anchorY": 209.9156913310851,
+        "height": 210.0,
+        "sourceKey": [
+          0,
+          0
+        ]
+      },
+      {
+        "x": 184,
+        "y": 4,
+        "w": 172,
+        "h": 214,
+        "direction": "front",
+        "action": "stand",
+        "key": 1,
+        "source": "17-Divine-Elemental-Sprite-Sheet-2-.png",
+        "sourceBox": [
+          183,
+          37,
+          370,
+          361
+        ],
+        "sourceCrop": [
+          194,
+          98,
+          367,
+          314
+        ],
+        "anchorX": 88.56377702836741,
+        "anchorY": 208.92382463796866,
+        "height": 210.0,
+        "sourceKey": [
+          0,
+          1
+        ]
+      },
+      {
+        "x": 364,
+        "y": 4,
+        "w": 171,
+        "h": 217,
+        "direction": "front",
+        "action": "stand",
+        "key": 2,
+        "source": "17-Divine-Elemental-Sprite-Sheet-2-.png",
+        "sourceBox": [
+          370,
+          37,
+          558,
+          361
+        ],
+        "sourceCrop": [
+          381,
+          96,
+          553,
+          315
+        ],
+        "anchorX": 89.42273358460623,
+        "anchorY": 210.90755802420153,
+        "height": 210.0,
+        "sourceKey": [
+          0,
+          2
+        ]
+      },
+      {
+        "x": 543,
+        "y": 4,
+        "w": 171,
+        "h": 217,
+        "direction": "front",
+        "action": "stand",
+        "key": 3,
+        "source": "17-Divine-Elemental-Sprite-Sheet-2-.png",
+        "sourceBox": [
+          558,
+          37,
+          747,
+          361
+        ],
+        "sourceCrop": [
+          568,
+          98,
+          740,
+          317
+        ],
+        "anchorX": 88.80281690140852,
+        "anchorY": 208.92382463796866,
+        "height": 210.0,
+        "sourceKey": [
+          0,
+          3
+        ]
+      },
+      {
+        "x": 722,
+        "y": 4,
+        "w": 175,
+        "h": 220,
+        "direction": "front",
+        "action": "run",
+        "key": 0,
+        "source": "17-Divine-Elemental-Sprite-Sheet-2-.png",
+        "sourceBox": [
+          747,
+          37,
+          938,
+          361
+        ],
+        "sourceCrop": [
+          754,
+          98,
+          930,
+          320
+        ],
+        "anchorX": 89.17476691132718,
+        "anchorY": 208.92382463796866,
+        "height": 210.0,
+        "sourceKey": [
+          0,
+          4
+        ]
+      },
+      {
+        "x": 905,
+        "y": 4,
+        "w": 171,
+        "h": 220,
+        "direction": "front",
+        "action": "run",
+        "key": 1,
+        "source": "17-Divine-Elemental-Sprite-Sheet-2-.png",
+        "sourceBox": [
+          938,
+          37,
+          1120,
+          361
+        ],
+        "sourceCrop": [
+          942,
+          98,
+          1114,
+          320
+        ],
+        "anchorX": 86.08411029557624,
+        "anchorY": 208.92382463796866,
+        "height": 210.0,
+        "sourceKey": [
+          0,
+          5
+        ]
+      },
+      {
+        "x": 1084,
+        "y": 4,
+        "w": 171,
+        "h": 218,
+        "direction": "front",
+        "action": "run",
+        "key": 2,
+        "source": "17-Divine-Elemental-Sprite-Sheet-2-.png",
+        "sourceBox": [
+          1120,
+          37,
+          1309,
+          361
+        ],
+        "sourceCrop": [
+          1128,
+          98,
+          1300,
+          318
+        ],
+        "anchorX": 89.41380678436835,
+        "anchorY": 208.92382463796866,
+        "height": 210.0,
+        "sourceKey": [
+          0,
+          6
+        ]
+      },
+      {
+        "x": 1263,
+        "y": 4,
+        "w": 170,
+        "h": 217,
+        "direction": "front",
+        "action": "run",
+        "key": 3,
+        "source": "17-Divine-Elemental-Sprite-Sheet-2-.png",
+        "sourceBox": [
+          1309,
+          37,
+          1491,
+          361
+        ],
+        "sourceCrop": [
+          1316,
+          98,
+          1487,
+          317
+        ],
+        "anchorX": 90.75976988692733,
+        "anchorY": 208.92382463796866,
+        "height": 210.0,
+        "sourceKey": [
+          0,
+          7
+        ]
+      },
+      {
+        "x": 1441,
+        "y": 4,
+        "w": 169,
+        "h": 212,
+        "direction": "front",
+        "action": "damaged",
+        "key": 0,
+        "source": "17-Divine-Elemental-Sprite-Sheet-2-.png",
+        "sourceBox": [
+          0,
+          705,
+          183,
+          1014
+        ],
+        "sourceCrop": [
+          9,
+          739,
+          179,
+          953
+        ],
+        "anchorX": 85.72108708589566,
+        "anchorY": 213.48938702638367,
+        "height": 210.0,
+        "sourceKey": [
+          2,
+          0
+        ]
+      },
+      {
+        "x": 1618,
+        "y": 4,
+        "w": 171,
+        "h": 211,
+        "direction": "front",
+        "action": "damaged",
+        "key": 1,
+        "source": "17-Divine-Elemental-Sprite-Sheet-2-.png",
+        "sourceBox": [
+          183,
+          705,
+          370,
+          1014
+        ],
+        "sourceCrop": [
+          196,
+          747,
+          368,
+          960
+        ],
+        "anchorX": 86.58004364213451,
+        "anchorY": 205.5544534814521,
+        "height": 210.0,
+        "sourceKey": [
+          2,
+          1
+        ]
+      },
+      {
+        "x": 1797,
+        "y": 4,
+        "w": 175,
+        "h": 220,
+        "direction": "front",
+        "action": "damaged",
+        "key": 2,
+        "source": "17-Divine-Elemental-Sprite-Sheet-2-.png",
+        "sourceBox": [
+          370,
+          705,
+          558,
+          1014
+        ],
+        "sourceCrop": [
+          377,
+          736,
+          553,
+          958
+        ],
+        "anchorX": 93.39020035707202,
+        "anchorY": 216.464987105733,
+        "height": 210.0,
+        "sourceKey": [
+          2,
+          2
+        ]
+      },
+      {
+        "x": 4,
+        "y": 232,
+        "w": 180,
+        "h": 221,
+        "direction": "front",
+        "action": "damaged",
+        "key": 3,
+        "source": "17-Divine-Elemental-Sprite-Sheet-2-.png",
+        "sourceBox": [
+          558,
+          705,
+          747,
+          1014
+        ],
+        "sourceCrop": [
+          562,
+          748,
+          743,
+          971
+        ],
+        "anchorX": 94.75401706010719,
+        "anchorY": 204.56258678833566,
+        "height": 210.0,
+        "sourceKey": [
+          2,
+          3
+        ]
+      },
+      {
+        "x": 192,
+        "y": 232,
+        "w": 169,
+        "h": 225,
+        "direction": "front",
+        "action": "strike",
+        "key": 0,
+        "source": "17-Divine-Elemental-Sprite-Sheet-2-.png",
+        "sourceBox": [
+          183,
+          361,
+          370,
+          705
+        ],
+        "sourceCrop": [
+          194,
+          406,
+          364,
+          633
+        ],
+        "anchorX": 88.56377702836741,
+        "anchorY": 205.11902400317402,
+        "height": 210.0,
+        "sourceKey": [
+          1,
+          1
+        ]
+      },
+      {
+        "x": 369,
+        "y": 232,
+        "w": 176,
+        "h": 219,
+        "direction": "front",
+        "action": "strike",
+        "key": 1,
+        "source": "17-Divine-Elemental-Sprite-Sheet-2-.png",
+        "sourceBox": [
+          370,
+          361,
+          558,
+          705
+        ],
+        "sourceCrop": [
+          377,
+          405,
+          554,
+          626
+        ],
+        "anchorX": 93.39020035707202,
+        "anchorY": 206.11089069629045,
+        "height": 210.0,
+        "sourceKey": [
+          1,
+          2
+        ]
+      },
+      {
+        "x": 553,
+        "y": 232,
+        "w": 179,
+        "h": 222,
+        "direction": "front",
+        "action": "strike",
+        "key": 2,
+        "source": "17-Divine-Elemental-Sprite-Sheet-2-.png",
+        "sourceBox": [
+          558,
+          361,
+          747,
+          705
+        ],
+        "sourceCrop": [
+          564,
+          405,
+          744,
+          629
+        ],
+        "anchorX": 92.77028367387429,
+        "anchorY": 206.11089069629045,
+        "height": 210.0,
+        "sourceKey": [
+          1,
+          3
+        ]
+      },
+      {
+        "x": 740,
+        "y": 232,
+        "w": 183,
+        "h": 218,
+        "direction": "front",
+        "action": "strike",
+        "key": 3,
+        "source": "17-Divine-Elemental-Sprite-Sheet-2-.png",
+        "sourceBox": [
+          747,
+          361,
+          938,
+          705
+        ],
+        "sourceCrop": [
+          750,
+          407,
+          934,
+          627
+        ],
+        "anchorX": 93.14223368379297,
+        "anchorY": 204.12715731005758,
+        "height": 210.0,
+        "sourceKey": [
+          1,
+          4
+        ]
+      },
+      {
+        "x": 931,
+        "y": 232,
+        "w": 170,
+        "h": 222,
+        "direction": "front",
+        "action": "throw",
+        "key": 0,
+        "source": "17-Divine-Elemental-Sprite-Sheet-2-.png",
+        "sourceBox": [
+          0,
+          361,
+          183,
+          705
+        ],
+        "sourceCrop": [
+          8,
+          407,
+          179,
+          631
+        ],
+        "anchorX": 86.71295377901211,
+        "anchorY": 204.12715731005758,
+        "height": 210.0,
+        "sourceKey": [
+          1,
+          0
+        ]
+      },
+      {
+        "x": 1109,
+        "y": 232,
+        "w": 176,
+        "h": 219,
+        "direction": "front",
+        "action": "throw",
+        "key": 1,
+        "source": "17-Divine-Elemental-Sprite-Sheet-2-.png",
+        "sourceBox": [
+          370,
+          361,
+          558,
+          705
+        ],
+        "sourceCrop": [
+          377,
+          405,
+          554,
+          626
+        ],
+        "anchorX": 93.39020035707202,
+        "anchorY": 206.11089069629045,
+        "height": 210.0,
+        "sourceKey": [
+          1,
+          2
+        ]
+      },
+      {
+        "x": 1293,
+        "y": 232,
+        "w": 179,
+        "h": 222,
+        "direction": "front",
+        "action": "throw",
+        "key": 2,
+        "source": "17-Divine-Elemental-Sprite-Sheet-2-.png",
+        "sourceBox": [
+          558,
+          361,
+          747,
+          705
+        ],
+        "sourceCrop": [
+          564,
+          405,
+          744,
+          629
+        ],
+        "anchorX": 92.77028367387429,
+        "anchorY": 206.11089069629045,
+        "height": 210.0,
+        "sourceKey": [
+          1,
+          3
+        ]
+      },
+      {
+        "x": 1480,
+        "y": 232,
+        "w": 168,
+        "h": 222,
+        "direction": "front",
+        "action": "throw",
+        "key": 3,
+        "source": "17-Divine-Elemental-Sprite-Sheet-2-.png",
+        "sourceBox": [
+          938,
+          361,
+          1120,
+          705
+        ],
+        "sourceCrop": [
+          945,
+          407,
+          1114,
+          631
+        ],
+        "anchorX": 83.1085102162269,
+        "anchorY": 204.12715731005758,
+        "height": 210.0,
+        "sourceKey": [
+          1,
+          5
+        ]
+      },
+      {
+        "x": 1656,
+        "y": 232,
+        "w": 202,
+        "h": 247,
+        "direction": "side",
+        "action": "stand",
+        "key": 0,
+        "source": "16-Divine-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          0,
+          587,
+          255,
+          852
+        ],
+        "sourceCrop": [
+          28,
+          592,
+          235,
+          845
+        ],
+        "anchorX": 104.65625,
+        "anchorY": 231.87500000000006,
+        "height": 210.0,
+        "sourceKey": [
+          2,
+          0
+        ]
+      },
+      {
+        "x": 4,
+        "y": 487,
+        "w": 195,
+        "h": 238,
+        "direction": "side",
+        "action": "stand",
+        "key": 1,
+        "source": "16-Divine-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          255,
+          587,
+          504,
+          852
+        ],
+        "sourceCrop": [
+          274,
+          593,
+          474,
+          837
+        ],
+        "anchorX": 107.421875,
+        "anchorY": 230.89843750000006,
+        "height": 210.0,
+        "sourceKey": [
+          2,
+          1
+        ]
+      },
+      {
+        "x": 207,
+        "y": 487,
+        "w": 229,
+        "h": 246,
+        "direction": "side",
+        "action": "stand",
+        "key": 2,
+        "source": "16-Divine-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          504,
+          587,
+          753,
+          852
+        ],
+        "sourceCrop": [
+          519,
+          595,
+          753,
+          847
+        ],
+        "anchorX": 111.1640625,
+        "anchorY": 228.94531250000006,
+        "height": 210.0,
+        "sourceKey": [
+          2,
+          2
+        ]
+      },
+      {
+        "x": 444,
+        "y": 487,
+        "w": 197,
+        "h": 244,
+        "direction": "side",
+        "action": "stand",
+        "key": 3,
+        "source": "16-Divine-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          753,
+          587,
+          998,
+          852
+        ],
+        "sourceCrop": [
+          753,
+          593,
+          955,
+          843
+        ],
+        "anchorX": 125.64843749999999,
+        "anchorY": 230.89843750000006,
+        "height": 210.0,
+        "sourceKey": [
+          2,
+          3
+        ]
+      },
+      {
+        "x": 649,
+        "y": 487,
+        "w": 202,
+        "h": 247,
+        "direction": "side",
+        "action": "run",
+        "key": 0,
+        "source": "16-Divine-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          0,
+          587,
+          255,
+          852
+        ],
+        "sourceCrop": [
+          28,
+          592,
+          235,
+          845
+        ],
+        "anchorX": 104.65625,
+        "anchorY": 231.87500000000006,
+        "height": 210.0,
+        "sourceKey": [
+          2,
+          0
+        ]
+      },
+      {
+        "x": 859,
+        "y": 487,
+        "w": 195,
+        "h": 238,
+        "direction": "side",
+        "action": "run",
+        "key": 1,
+        "source": "16-Divine-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          255,
+          587,
+          504,
+          852
+        ],
+        "sourceCrop": [
+          274,
+          593,
+          474,
+          837
+        ],
+        "anchorX": 107.421875,
+        "anchorY": 230.89843750000006,
+        "height": 210.0,
+        "sourceKey": [
+          2,
+          1
+        ]
+      },
+      {
+        "x": 1062,
+        "y": 487,
+        "w": 229,
+        "h": 246,
+        "direction": "side",
+        "action": "run",
+        "key": 2,
+        "source": "16-Divine-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          504,
+          587,
+          753,
+          852
+        ],
+        "sourceCrop": [
+          519,
+          595,
+          753,
+          847
+        ],
+        "anchorX": 111.1640625,
+        "anchorY": 228.94531250000006,
+        "height": 210.0,
+        "sourceKey": [
+          2,
+          2
+        ]
+      },
+      {
+        "x": 1299,
+        "y": 487,
+        "w": 197,
+        "h": 244,
+        "direction": "side",
+        "action": "run",
+        "key": 3,
+        "source": "16-Divine-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          753,
+          587,
+          998,
+          852
+        ],
+        "sourceCrop": [
+          753,
+          593,
+          955,
+          843
+        ],
+        "anchorX": 125.64843749999999,
+        "anchorY": 230.89843750000006,
+        "height": 210.0,
+        "sourceKey": [
+          2,
+          3
+        ]
+      },
+      {
+        "x": 1504,
+        "y": 487,
+        "w": 202,
+        "h": 247,
+        "direction": "side",
+        "action": "damaged",
+        "key": 0,
+        "source": "16-Divine-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          0,
+          587,
+          255,
+          852
+        ],
+        "sourceCrop": [
+          28,
+          592,
+          235,
+          845
+        ],
+        "anchorX": 104.65625,
+        "anchorY": 231.87500000000006,
+        "height": 210.0,
+        "sourceKey": [
+          2,
+          0
+        ]
+      },
+      {
+        "x": 1714,
+        "y": 487,
+        "w": 195,
+        "h": 238,
+        "direction": "side",
+        "action": "damaged",
+        "key": 1,
+        "source": "16-Divine-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          255,
+          587,
+          504,
+          852
+        ],
+        "sourceCrop": [
+          274,
+          593,
+          474,
+          837
+        ],
+        "anchorX": 107.421875,
+        "anchorY": 230.89843750000006,
+        "height": 210.0,
+        "sourceKey": [
+          2,
+          1
+        ]
+      },
+      {
+        "x": 4,
+        "y": 742,
+        "w": 229,
+        "h": 246,
+        "direction": "side",
+        "action": "damaged",
+        "key": 2,
+        "source": "16-Divine-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          504,
+          587,
+          753,
+          852
+        ],
+        "sourceCrop": [
+          519,
+          595,
+          753,
+          847
+        ],
+        "anchorX": 111.1640625,
+        "anchorY": 228.94531250000006,
+        "height": 210.0,
+        "sourceKey": [
+          2,
+          2
+        ]
+      },
+      {
+        "x": 241,
+        "y": 742,
+        "w": 197,
+        "h": 244,
+        "direction": "side",
+        "action": "damaged",
+        "key": 3,
+        "source": "16-Divine-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          753,
+          587,
+          998,
+          852
+        ],
+        "sourceCrop": [
+          753,
+          593,
+          955,
+          843
+        ],
+        "anchorX": 125.64843749999999,
+        "anchorY": 230.89843750000006,
+        "height": 210.0,
+        "sourceKey": [
+          2,
+          3
+        ]
+      },
+      {
+        "x": 446,
+        "y": 742,
+        "w": 191,
+        "h": 209,
+        "direction": "side",
+        "action": "strike",
+        "key": 0,
+        "source": "16-Divine-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          848,
+          0,
+          1061,
+          255
+        ],
+        "sourceCrop": [
+          866,
+          29,
+          1057,
+          238
+        ],
+        "anchorX": 86.14279197080296,
+        "anchorY": 199.45369525547446,
+        "height": 210.0,
+        "sourceKey": [
+          0,
+          4
+        ]
+      },
+      {
+        "x": 645,
+        "y": 742,
+        "w": 236,
+        "h": 207,
+        "direction": "side",
+        "action": "strike",
+        "key": 1,
+        "source": "16-Divine-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          1061,
+          0,
+          1304,
+          255
+        ],
+        "sourceCrop": [
+          1068,
+          33,
+          1304,
+          240
+        ],
+        "anchorX": 102.22171532846717,
+        "anchorY": 195.46190693430657,
+        "height": 210.0,
+        "sourceKey": [
+          0,
+          5
+        ]
+      },
+      {
+        "x": 889,
+        "y": 742,
+        "w": 232,
+        "h": 220,
+        "direction": "side",
+        "action": "strike",
+        "key": 2,
+        "source": "16-Divine-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          1304,
+          0,
+          1536,
+          255
+        ],
+        "sourceCrop": [
+          1304,
+          19,
+          1536,
+          239
+        ],
+        "anchorX": 107.36313868613145,
+        "anchorY": 209.43316605839416,
+        "height": 210.0,
+        "sourceKey": [
+          0,
+          6
+        ]
+      },
+      {
+        "x": 1129,
+        "y": 742,
+        "w": 191,
+        "h": 209,
+        "direction": "side",
+        "action": "strike",
+        "key": 3,
+        "source": "16-Divine-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          848,
+          0,
+          1061,
+          255
+        ],
+        "sourceCrop": [
+          866,
+          29,
+          1057,
+          238
+        ],
+        "anchorX": 86.14279197080296,
+        "anchorY": 199.45369525547446,
+        "height": 210.0,
+        "sourceKey": [
+          0,
+          4
+        ]
+      },
+      {
+        "x": 1328,
+        "y": 742,
+        "w": 191,
+        "h": 209,
+        "direction": "side",
+        "action": "throw",
+        "key": 0,
+        "source": "16-Divine-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          848,
+          0,
+          1061,
+          255
+        ],
+        "sourceCrop": [
+          866,
+          29,
+          1057,
+          238
+        ],
+        "anchorX": 86.14279197080296,
+        "anchorY": 199.45369525547446,
+        "height": 210.0,
+        "sourceKey": [
+          0,
+          4
+        ]
+      },
+      {
+        "x": 1527,
+        "y": 742,
+        "w": 236,
+        "h": 207,
+        "direction": "side",
+        "action": "throw",
+        "key": 1,
+        "source": "16-Divine-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          1061,
+          0,
+          1304,
+          255
+        ],
+        "sourceCrop": [
+          1068,
+          33,
+          1304,
+          240
+        ],
+        "anchorX": 102.22171532846717,
+        "anchorY": 195.46190693430657,
+        "height": 210.0,
+        "sourceKey": [
+          0,
+          5
+        ]
+      },
+      {
+        "x": 1771,
+        "y": 742,
+        "w": 232,
+        "h": 220,
+        "direction": "side",
+        "action": "throw",
+        "key": 2,
+        "source": "16-Divine-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          1304,
+          0,
+          1536,
+          255
+        ],
+        "sourceCrop": [
+          1304,
+          19,
+          1536,
+          239
+        ],
+        "anchorX": 107.36313868613145,
+        "anchorY": 209.43316605839416,
+        "height": 210.0,
+        "sourceKey": [
+          0,
+          6
+        ]
+      },
+      {
+        "x": 4,
+        "y": 996,
+        "w": 191,
+        "h": 209,
+        "direction": "side",
+        "action": "throw",
+        "key": 3,
+        "source": "16-Divine-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          848,
+          0,
+          1061,
+          255
+        ],
+        "sourceCrop": [
+          866,
+          29,
+          1057,
+          238
+        ],
+        "anchorX": 86.14279197080296,
+        "anchorY": 199.45369525547446,
+        "height": 210.0,
+        "sourceKey": [
+          0,
+          4
+        ]
+      },
+      {
+        "x": 203,
+        "y": 996,
+        "w": 207,
+        "h": 204,
+        "direction": "back",
+        "action": "stand",
+        "key": 0,
+        "source": "19-Divine-back.png",
+        "sourceBox": [
+          271,
+          0,
+          559,
+          219
+        ],
+        "sourceCrop": [
+          284,
+          13,
+          491,
+          217
+        ],
+        "anchorX": 131.57599999999996,
+        "anchorY": 194.064,
+        "height": 191.136
+      },
+      {
+        "x": 418,
+        "y": 996,
+        "w": 204,
+        "h": 206,
+        "direction": "back",
+        "action": "stand",
+        "key": 1,
+        "source": "19-Divine-back.png",
+        "sourceBox": [
+          559,
+          0,
+          857,
+          219
+        ],
+        "sourceCrop": [
+          588,
+          11,
+          792,
+          217
+        ],
+        "anchorX": 118.62400000000002,
+        "anchorY": 196.064,
+        "height": 191.136
+      },
+      {
+        "x": 630,
+        "y": 996,
+        "w": 208,
+        "h": 208,
+        "direction": "back",
+        "action": "stand",
+        "key": 2,
+        "source": "19-Divine-back.png",
+        "sourceBox": [
+          857,
+          0,
+          1150,
+          219
+        ],
+        "sourceCrop": [
+          889,
+          9,
+          1097,
+          217
+        ],
+        "anchorX": 113.01599999999996,
+        "anchorY": 198.064,
+        "height": 191.136
+      },
+      {
+        "x": 846,
+        "y": 996,
+        "w": 213,
+        "h": 204,
+        "direction": "back",
+        "action": "stand",
+        "key": 3,
+        "source": "19-Divine-back.png",
+        "sourceBox": [
+          1150,
+          0,
+          1448,
+          219
+        ],
+        "sourceCrop": [
+          1190,
+          13,
+          1403,
+          217
+        ],
+        "anchorX": 103.06399999999985,
+        "anchorY": 194.064,
+        "height": 191.136
+      },
+      {
+        "x": 1067,
+        "y": 996,
+        "w": 188,
+        "h": 196,
+        "direction": "back",
+        "action": "run",
+        "key": 0,
+        "source": "19-Divine-back.png",
+        "sourceBox": [
+          271,
+          229,
+          559,
+          427
+        ],
+        "sourceCrop": [
+          293,
+          230,
+          481,
+          426
+        ],
+        "anchorX": 122.57599999999996,
+        "anchorY": 182.68,
+        "height": 191.136
+      },
+      {
+        "x": 1263,
+        "y": 996,
+        "w": 211,
+        "h": 196,
+        "direction": "back",
+        "action": "run",
+        "key": 1,
+        "source": "19-Divine-back.png",
+        "sourceBox": [
+          559,
+          229,
+          857,
+          427
+        ],
+        "sourceCrop": [
+          585,
+          230,
+          796,
+          426
+        ],
+        "anchorX": 121.62400000000002,
+        "anchorY": 182.68,
+        "height": 191.136
+      },
+      {
+        "x": 1482,
+        "y": 996,
+        "w": 215,
+        "h": 196,
+        "direction": "back",
+        "action": "run",
+        "key": 2,
+        "source": "19-Divine-back.png",
+        "sourceBox": [
+          857,
+          229,
+          1150,
+          427
+        ],
+        "sourceCrop": [
+          886,
+          230,
+          1101,
+          426
+        ],
+        "anchorX": 116.01599999999996,
+        "anchorY": 182.68,
+        "height": 191.136
+      },
+      {
+        "x": 1705,
+        "y": 996,
+        "w": 191,
+        "h": 196,
+        "direction": "back",
+        "action": "run",
+        "key": 3,
+        "source": "19-Divine-back.png",
+        "sourceBox": [
+          1150,
+          229,
+          1448,
+          427
+        ],
+        "sourceCrop": [
+          1201,
+          230,
+          1392,
+          426
+        ],
+        "anchorX": 92.06399999999985,
+        "anchorY": 182.68,
+        "height": 191.136
+      },
+      {
+        "x": 4,
+        "y": 1213,
+        "w": 211,
+        "h": 191,
+        "direction": "back",
+        "action": "damaged",
+        "key": 0,
+        "source": "19-Divine-back.png",
+        "sourceBox": [
+          271,
+          449,
+          559,
+          640
+        ],
+        "sourceCrop": [
+          282,
+          449,
+          493,
+          640
+        ],
+        "anchorX": 133.57599999999996,
+        "anchorY": 176.53599999999994,
+        "height": 191.136
+      },
+      {
+        "x": 223,
+        "y": 1213,
+        "w": 250,
+        "h": 191,
+        "direction": "back",
+        "action": "damaged",
+        "key": 1,
+        "source": "19-Divine-back.png",
+        "sourceBox": [
+          559,
+          449,
+          857,
+          640
+        ],
+        "sourceCrop": [
+          565,
+          449,
+          815,
+          640
+        ],
+        "anchorX": 141.62400000000002,
+        "anchorY": 176.53599999999994,
+        "height": 191.136
+      },
+      {
+        "x": 481,
+        "y": 1213,
+        "w": 224,
+        "h": 191,
+        "direction": "back",
+        "action": "damaged",
+        "key": 2,
+        "source": "19-Divine-back.png",
+        "sourceBox": [
+          857,
+          449,
+          1150,
+          640
+        ],
+        "sourceCrop": [
+          881,
+          449,
+          1105,
+          640
+        ],
+        "anchorX": 121.01599999999996,
+        "anchorY": 176.53599999999994,
+        "height": 191.136
+      },
+      {
+        "x": 713,
+        "y": 1213,
+        "w": 210,
+        "h": 191,
+        "direction": "back",
+        "action": "damaged",
+        "key": 3,
+        "source": "19-Divine-back.png",
+        "sourceBox": [
+          1150,
+          449,
+          1448,
+          640
+        ],
+        "sourceCrop": [
+          1191,
+          449,
+          1401,
+          640
+        ],
+        "anchorX": 102.06399999999985,
+        "anchorY": 176.53599999999994,
+        "height": 191.136
+      },
+      {
+        "x": 931,
+        "y": 1213,
+        "w": 209,
+        "h": 181,
+        "direction": "back",
+        "action": "strike",
+        "key": 0,
+        "source": "19-Divine-back.png",
+        "sourceBox": [
+          271,
+          663,
+          559,
+          854
+        ],
+        "sourceCrop": [
+          283,
+          665,
+          492,
+          846
+        ],
+        "anchorX": 132.57599999999996,
+        "anchorY": 173.39199999999994,
+        "height": 191.136
+      },
+      {
+        "x": 1148,
+        "y": 1213,
+        "w": 264,
+        "h": 175,
+        "direction": "back",
+        "action": "strike",
+        "key": 1,
+        "source": "19-Divine-back.png",
+        "sourceBox": [
+          559,
+          663,
+          857,
+          854
+        ],
+        "sourceCrop": [
+          559,
+          671,
+          823,
+          846
+        ],
+        "anchorX": 147.62400000000002,
+        "anchorY": 167.39199999999994,
+        "height": 191.136
+      },
+      {
+        "x": 1420,
+        "y": 1213,
+        "w": 265,
+        "h": 173,
+        "direction": "back",
+        "action": "strike",
+        "key": 2,
+        "source": "19-Divine-back.png",
+        "sourceBox": [
+          857,
+          663,
+          1150,
+          854
+        ],
+        "sourceCrop": [
+          861,
+          673,
+          1126,
+          846
+        ],
+        "anchorX": 141.01599999999996,
+        "anchorY": 165.39199999999994,
+        "height": 191.136
+      },
+      {
+        "x": 1693,
+        "y": 1213,
+        "w": 224,
+        "h": 181,
+        "direction": "back",
+        "action": "strike",
+        "key": 3,
+        "source": "19-Divine-back.png",
+        "sourceBox": [
+          1150,
+          663,
+          1448,
+          854
+        ],
+        "sourceCrop": [
+          1184,
+          665,
+          1408,
+          846
+        ],
+        "anchorX": 109.06399999999985,
+        "anchorY": 173.39199999999994,
+        "height": 191.136
+      },
+      {
+        "x": 4,
+        "y": 1412,
+        "w": 192,
+        "h": 191,
+        "direction": "back",
+        "action": "throw",
+        "key": 0,
+        "source": "19-Divine-back.png",
+        "sourceBox": [
+          271,
+          870,
+          559,
+          1086
+        ],
+        "sourceCrop": [
+          291,
+          895,
+          483,
+          1086
+        ],
+        "anchorX": 124.57599999999996,
+        "anchorY": 159.144,
+        "height": 191.136
+      },
+      {
+        "x": 204,
+        "y": 1412,
+        "w": 218,
+        "h": 171,
+        "direction": "back",
+        "action": "throw",
+        "key": 1,
+        "source": "19-Divine-back.png",
+        "sourceBox": [
+          559,
+          870,
+          857,
+          1086
+        ],
+        "sourceCrop": [
+          581,
+          915,
+          799,
+          1086
+        ],
+        "anchorX": 125.62400000000002,
+        "anchorY": 139.144,
+        "height": 191.136
+      },
+      {
+        "x": 430,
+        "y": 1412,
+        "w": 218,
+        "h": 183,
+        "direction": "back",
+        "action": "throw",
+        "key": 2,
+        "source": "19-Divine-back.png",
+        "sourceBox": [
+          857,
+          870,
+          1150,
+          1086
+        ],
+        "sourceCrop": [
+          884,
+          903,
+          1102,
+          1086
+        ],
+        "anchorX": 118.01599999999996,
+        "anchorY": 151.144,
+        "height": 191.136
+      },
+      {
+        "x": 656,
+        "y": 1412,
+        "w": 197,
+        "h": 198,
+        "direction": "back",
+        "action": "throw",
+        "key": 3,
+        "source": "19-Divine-back.png",
+        "sourceBox": [
+          1150,
+          870,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1198,
+          888,
+          1395,
+          1086
+        ],
+        "anchorX": 95.06399999999985,
+        "anchorY": 166.144,
+        "height": 191.136
+      },
+      {
+        "x": 861,
+        "y": 1412,
+        "w": 252,
+        "h": 252,
+        "direction": "front",
+        "action": "victory",
+        "key": 0,
+        "source": "18-Divine-Elemental-Sprite-Sheet-1-.png",
+        "sourceBox": [
+          1071,
+          538,
+          1536,
+          998
+        ],
+        "sourceCrop": [
+          1073,
+          539,
+          1516,
+          981
+        ],
+        "anchorX": 124.62825520833339,
+        "anchorY": 223.20247395833337,
+        "height": 210.0
+      }
+    ]
+  },
+  "sources": [
+    {
+      "file": "16-Divine-Elemental-Sprite-Sheet.png",
+      "sha256": "8a1f2cad1a836202ebb87bb7dcac8ce466492981832a4cdc775f370dda4722c7"
+    },
+    {
+      "file": "17-Divine-Elemental-Sprite-Sheet-2-.png",
+      "sha256": "e77fb3dae69e4bafae876513a7203ddc1c9a70e6be476adb95b47989cb66d285"
+    },
+    {
+      "file": "18-Divine-Elemental-Sprite-Sheet-1-.png",
+      "sha256": "ad0757822b7b3d83f4dc0e71a5b77c8494da573e1a89c996efd44f3c782c8c86"
+    },
+    {
+      "file": "19-Divine-back.png",
+      "sha256": "e2b423fbb4233957ebb3847d75c641acd3bbcae41d2d5cb07c31bc7fcef6d5a7"
+    }
+  ],
+  "missing": []
+}
