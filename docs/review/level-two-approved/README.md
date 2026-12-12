@@ -80,6 +80,24 @@ These are Chromium checks; a physical iPhone was not available.
 All extracted contact sheets were inspected, along with actual renderer captures,
 portrait/landscape setup and online battle screenshots. Publication is authorized
 by the user's latest instruction and uses the existing `npm run deploy:pages`
-workflow. Live deployment is verified separately against the built asset hashes.
+workflow. The published Git tree was verified against every local build file.
 This is a client artwork release. Publishing requires updating GitHub Pages;
 there is no new server protocol, Render configuration or Supabase migration.
+
+
+## Published release
+
+- Game source: `8cd833e` on `main` (includes the preceding Level III and revised Air commits).
+- GitHub Pages: `b7ea0323bf3f8433524ca17b89ff6b0d42e18852` on `gh-pages`.
+- GitHub deployment `8500183345` reported **success** on December 12, 2026.
+- Every published build file, including all 20 approved character atlases, matches
+  the tested local production build by Git blob hash.
+- Direct CDN/browser verification of the live URL was blocked by this workspace's
+  HTTP destination policy. The successful deployment status and deployed files
+  were verified through GitHub; local Chromium visual/gameplay tests passed.
+- No Render or Supabase deployment/configuration change was needed or performed.
+
+Open [Fusion Throwdown](https://mcvbeatz.github.io/MCV-Beatz/) and refresh. On an
+installed iPhone home-screen version, close and reopen it to load the new page.
+Air's victory pose is unchanged; no more sheets are missing for the nine supplied
+Level II sets. Ice retains its existing art.
