@@ -1,3 +1,4 @@
+import { cosmeticFrame, fireMasksReady } from "./fire-cosmetic-renderer.js";
 import { recipe } from "./combat.js";
 import {
   cosmeticTone,
@@ -623,6 +624,7 @@ function paintFrame(
   height,
   running = false,
   flash = 0,
+  cosmetics = {},
 ) {
   let atlas =
     running === "cold-victory"
@@ -724,10 +726,11 @@ function paintFrame(
     c.closePath();
     c.clip();
   }
+  const recolored = cosmeticFrame(element, atlas.image, f, cosmetics);
   c.drawImage(
-    atlas.image,
-    f.x,
-    f.y,
+    recolored || atlas.image,
+    recolored ? 0 : f.x,
+    recolored ? 0 : f.y,
     f.w,
     f.h,
     -f.anchorX * scale,
@@ -806,7 +809,7 @@ function drawCharacterSprite(c, a, time) {
       c.translate(teleport.fx * step * 6, teleport.fy * step * 3);
       c.globalAlpha *= teleport.entering ? 1 - .55 * teleport.progress : .45 + .55 * teleport.progress;
       const key = Math.min(3, Math.floor(teleport.progress * 4));
-      const loaded = paintFrame(c, a.element, teleport.facing * 20 + 4 + key, teleport.flip, 64, "approved");
+      const loaded = paintFrame(c, a.element, teleport.facing * 20 + 4 + key, teleport.flip, 64, "approved", 0, a.cosmetics);
       c.restore();
       drawTeleportOpening(c, teleport, true);
       c.restore();
@@ -823,6 +826,7 @@ function drawCharacterSprite(c, a, time) {
       a.spawnFlash > 0
         ? 0.35 + Math.abs(Math.sin(a.spawnFlash * 22)) * 0.65
         : 0,
+      a.cosmetics,
     );
   }
   if (a.victory && coldVictory[a.element] && coldVictoryAtlas.loaded) {
@@ -1053,8 +1057,8 @@ export function drawFallenCharacter(c, death, color = "#e1d8b5") {
   c.translate(pose.x, pose.y);
   const drawn =
     (a.monsterKind && drawDungeonMonster(c, a, 0)) ||
-    paintFrame(c, a.element, facing, side && a.fx < 0, 64, "hurt") ||
-    paintFrame(c, a.element, facing, side && a.fx < 0, 64);
+    paintFrame(c, a.element, facing, side && a.fx < 0, 64, "hurt", 0, a.cosmetics) ||
+    paintFrame(c, a.element, facing, side && a.fx < 0, 64, false, 0, a.cosmetics);
   c.restore();
   if (pose.progress > 0.45) {
     const disperse = (pose.progress - 0.45) / 0.55;
@@ -1102,8 +1106,8 @@ function drawTerrainDeath(c, death, pose) {
     facing = side ? 1 : a.fy < 0 ? 2 : 0;
   const drawn =
     (a.monsterKind && drawDungeonMonster(c, a, 0)) ||
-    paintFrame(c, a.element, facing, side && a.fx < 0, 64, "hurt") ||
-    paintFrame(c, a.element, facing, side && a.fx < 0, 64);
+    paintFrame(c, a.element, facing, side && a.fx < 0, 64, "hurt", 0, a.cosmetics) ||
+    paintFrame(c, a.element, facing, side && a.fx < 0, 64, false, 0, a.cosmetics);
   c.restore();
   // The near lip passes in front of the sinking body, not a whole-body fade.
   c.strokeStyle = sand ? "#c4a16c" : "#83798a";
@@ -1141,7 +1145,11 @@ export function paintPortraits(root = document) {
     if (!byElement[element]?.loaded) continue;
     const frame = Number(canvas.dataset.view || 0);
     const spec = frames[element];
-    const f = spec.frames[frame];
+    // Fire weapon previews use the actual attack key drawn by paintFrame,
+    // including its wider magic and below-anchor extent.
+    const f = element === "fire"
+      ? approvedFire.fire.frames[[0, 20, 40, 14, 34, 54][frame]]
+      : spec.frames[frame];
     const referenceHeight = f.height || spec.height;
     // Fit the shared world-space effect bounds as well as the sprite. Fixed
     // pixel padding clipped halos when the same preview grew to showcase size.
@@ -1158,6 +1166,7 @@ export function paintPortraits(root = document) {
       attack ? 70 * unit : 0,
     );
     const bottom = Math.max(
+      element === "fire" ? f.h - f.anchorY : 0,
       aura ? (24 - bodyOffset) * unit : 0,
       attack ? (12 - bodyOffset) * unit : 0,
     );
@@ -1179,7 +1188,8 @@ export function paintPortraits(root = document) {
       drawCosmeticAura(c, canvas.dataset.aura, 0, -bodyOffset);
       c.restore();
     }
-    paintFrame(c, element, frame, false, scale * referenceHeight);
+    paintFrame(c, element, frame, false, scale * referenceHeight, false, 0,
+      Object.fromEntries(["outfit", "skin", "hair", "weapon"].map(slot => [slot, canvas.dataset[slot]])));
     if (canvas.dataset.attack) {
       c.save();
       c.scale(scale * unit, scale * unit);
@@ -1206,6 +1216,7 @@ export function paintPortraits(root = document) {
 
 export function applyPortraitCosmetics(root, equipped = {}) {
   for (const canvas of root.querySelectorAll(".setup-champion canvas")) {
+    for (const slot of ["outfit", "skin", "hair", "weapon"]) canvas.dataset[slot] = equipped[slot] || "";
     canvas.dataset.aura = cosmeticTone(equipped.aura) || "";
     canvas.dataset.attack = cosmeticTone(equipped.attack)
       ? equipped.attack
@@ -1373,3 +1384,5 @@ export function drawCharacterStrike(c, a) {
   c.drawImage(trailBuffer, -112, -112);
   return drawn;
 }
+
+fireMasksReady.then(() => { if (typeof document !== "undefined") paintPortraits(); });

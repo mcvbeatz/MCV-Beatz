@@ -1,3 +1,5 @@
+import { mountFireCustomizer } from "./fire-customizer.js";
+import { FIRE_SLOTS } from "./fire-cosmetics.js";
 import { mountAccountMenu } from "./account-menu.js";
 import { mountFriends } from "./friends.js";
 import { formDiscovered, lockedFormMarkup } from "./fusion-discovery.js";
@@ -62,7 +64,7 @@ export function profileMarkup(
     )
     .replace(
       "<canvas ",
-      `<canvas data-cosmetic-preview="true" data-aura="${aura?.tone || ""}" data-attack="${attack?.id || ""}" `,
+      `<canvas data-cosmetic-preview="true" ${FIRE_SLOTS.map(slot => `data-${slot}="${esc(state.equipped[slot] || "")}"`).join(" ")} data-aura="${aura?.tone || ""}" data-attack="${attack?.id || ""}" `,
     );
   return `<div class="progress-profile"><div class="profile-portrait">${portrait}</div><div><strong>${esc(username)}</strong><small>${items.map((c) => esc(c.name)).join(" · ") || "Original appearance"}</small></div></div>`;
 }
@@ -227,7 +229,7 @@ export function mountProgression(
         .join(
           "",
         )}<button class="progress-card" data-cosmetic-group="all">All cosmetics</button></div>`;
-      body.innerHTML = `<h2>Cosmetics${cosmeticGroup ? " · " + (groups.find((g) => g[0] === cosmeticGroup)?.[1] || "All") : ""}</h2>${cosmeticGroup ? "<button data-cosmetic-categories>← Cosmetic groups</button>" : categories}<p>Preview a reward to compare it with your current look. Cosmetic rewards never change gameplay.</p>${selectedCosmetic ? `<section class="cosmetic-detail" aria-label="Selected cosmetic preview"><h3>Previewing · ${esc(selectedCosmetic.name)}</h3><p>${cosmeticLocation(selectedCosmetic)}</p><div class="cosmetic-comparison"><div><h4>Previewing</h4>${cosmeticPreview(selectedCosmetic, s, username, favorite, true)}</div><div><h4>Currently equipped</h4>${profileMarkup(s, username, selectedCosmetic.element || favorite, true)}</div></div>${cosmeticAction(selectedCosmetic, s)}<button data-close-preview>Close preview</button></section>` : ""}${
+      body.innerHTML = `<h2>Cosmetics${cosmeticGroup ? " · " + (groups.find((g) => g[0] === cosmeticGroup)?.[1] || "All") : ""}</h2>${cosmeticGroup ? "<button data-cosmetic-categories>← Cosmetic groups</button>" : categories}<p>Preview a reward to compare it with your current look. Cosmetic rewards never change gameplay.</p><div data-fire-customizer></div>${selectedCosmetic ? `<section class="cosmetic-detail" aria-label="Selected cosmetic preview"><h3>Previewing · ${esc(selectedCosmetic.name)}</h3><p>${cosmeticLocation(selectedCosmetic)}</p><div class="cosmetic-comparison"><div><h4>Previewing</h4>${cosmeticPreview(selectedCosmetic, s, username, favorite, true)}</div><div><h4>Currently equipped</h4>${profileMarkup(s, username, selectedCosmetic.element || favorite, true)}</div></div>${cosmeticAction(selectedCosmetic, s)}<button data-close-preview>Close preview</button></section>` : ""}${
         cosmeticGroup
           ? `${catalog.some((c) => cosmeticGroup === "all" || c.slot === cosmeticGroup) ? "" : "<p>Unavailable: this artwork needs verified, isolated color masks across every animation frame. No whole-character tint is applied.</p>"}<div class="progress-grid cosmetics-grid">${catalog
               .filter(
@@ -237,6 +239,7 @@ export function mountProgression(
               .join("")}</div>`
           : ""
       }`;
+      mountFireCustomizer(body.querySelector("[data-fire-customizer]"), store, () => { onEquip?.(); render(); });
       body.querySelectorAll("[data-cosmetic-group]").forEach(
         (b) =>
           (b.onclick = () => {
@@ -287,17 +290,21 @@ export function mountProgression(
   return { refresh: render };
 }
 export function cosmeticLocation(c) {
+  if (FIRE_SLOTS.includes(c.slot)) return "Fire only: " + ({outfit: "recolors the flame body and limbs; preserves original outlines.", skin: "recolors exposed face cores; back-facing flames stay in the crest category.", hair: "recolors the flame crest; no new hair geometry.", weapon: "recolors embedded weapon/magic artwork in strike and casting frames; separate projectiles stay unchanged."})[c.slot];
   return c.slot === "aura"
     ? "The same ground halo surrounds your character in battles, lobbies and previews."
     : "Recolors the live melee weapon trail. Character artwork and embedded gold magic stay unchanged.";
 }
 function cosmeticPreview(c, s, username, favorite, combined = false) {
-  return profileMarkup(
+  const markup = profileMarkup(
     { ...s, equipped: { ...(combined ? s.equipped : {}), [c.slot]: c.id } },
     username,
     c.element || favorite,
     combined,
   );
+  // Fire has no held weapon at rest. Show its real embedded magic frame.
+  return c.slot === "weapon" && c.element === "fire"
+    ? markup.replace('data-view="0"', 'data-view="3"') : markup;
 }
 function cosmeticAction(c, s) {
   const owned = !!s.unlocks[c.id],

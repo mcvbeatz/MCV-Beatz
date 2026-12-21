@@ -1537,3 +1537,15 @@ body[data-screen="account"]
 .account-name-menu summary:focus-visible,
 .friend-primary:focus-visible,
 .lobby-friends-action:focus-visible { outline: 3px solid #fff0bf; outline-offset: 3px; }
+
+/* Fire-only masked appearance editor: same canvas renderer as battle. */
+.fire-customizer { margin: 1rem 0; padding: 1rem; border: 1px solid #c5a460; border-radius: 16px; background: #092c30e8; }
+.fire-customizer h3 { color: #ffe1a1; margin-top: 0; }
+.fire-customizer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+.fire-live-stage { min-width: 0; background: radial-gradient(ellipse at 50% 50%, #806c2e55, transparent 67%); }
+.fire-live-stage canvas { display: block; width: 100%; max-width: 320px; height: auto; margin: auto; }
+.fire-customizer label { display: grid; gap: .4rem; margin-bottom: .75rem; color: #f7e5ba; }
+.fire-customizer select { width: 100%; min-width: 0; min-height: 44px; font: inherit; padding: .55rem; }
+.fire-color-controls button { display: block; width: 100%; min-height: 44px; margin: .5rem 0; }
+.fire-color-controls [data-fire-save]:not(:disabled) { background: linear-gradient(#ffe3a0, #c79236); color: #102b2c; }
+@media (max-width: 600px) and (orientation: portrait) { .fire-customizer-grid { grid-template-columns: minmax(0, 1fr); } .fire-live-stage canvas { max-width: 245px; } }

@@ -1,3 +1,4 @@
+import { FIRE_SLOTS, FIRE_COSMETICS } from "./fire-cosmetics.js";
 import {
   ACHIEVEMENTS,
   cosmeticCatalog,
@@ -292,6 +293,25 @@ export class ProgressionStore {
     if (this.syncing) this.syncAgain = true;
     this.save.equipped = { ...this.state.equipped };
     this.save.preferencesUpdatedAt = Date.now();
+    this.persist();
+    return true;
+  }
+  setFireColors(equipped = {}) {
+    this.refreshFromDevice();
+    if (this.readOnly) return false;
+    for (const slot of FIRE_SLOTS) {
+      const id = equipped[slot];
+      if (id && (!FIRE_COSMETICS.some(c => c.slot === slot && c.id === id) || !canEquip(this.state, id))) return false;
+    }
+    for (const slot of FIRE_SLOTS) {
+      delete this.state.equipped[slot];
+      if (equipped[slot]) this.state.equipped[slot] = equipped[slot];
+    }
+    this.revision++;
+    if (this.userId) this.syncState = "pending";
+    if (this.syncing) this.syncAgain = true;
+    this.save.equipped = { ...this.state.equipped };
+    this.save.preferencesUpdatedAt = Math.max(Date.now(), this.save.preferencesUpdatedAt + 1);
     this.persist();
     return true;
   }

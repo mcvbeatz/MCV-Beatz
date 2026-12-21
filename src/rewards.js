@@ -1,3 +1,4 @@
+import { FIRE_COSMETICS } from "./fire-cosmetics.js";
 import { FORMS, ORIGINS, mastery } from "./progression.js";
 import { nameOf } from "./combat.js";
 const definitions = [
@@ -290,6 +291,7 @@ export const COSMETIC_GROUPS = [
 ];
 export function cosmeticCatalog() {
   return [
+    ...FIRE_COSMETICS,
     ...legacyCosmeticCatalog().filter((c) => c.slot === "aura"),
     ...FORMS.map((element) => ({
       id: `visible:early:${element}`,

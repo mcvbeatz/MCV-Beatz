@@ -1,0 +1,728 @@
+{
+  "source": "src/assets/fire-approved.webp",
+  "sourceSha256": "067f9b536d334e410d4b2921fabc329eaccb0e4ed2667236f6856b35a65c459e",
+  "metadataSha256": "d2186c3bcf64983dff3ceb9d4e7d2dfe7d4b25b6f8ee81a5bc3ec846fd8522ab",
+  "dimensions": [
+    2048,
+    1523
+  ],
+  "frames": 61,
+  "prototypes": [
+    {
+      "file": "1-ChatGPT-Image-Dec-20-2026-at-08_53_43-PM.png",
+      "size": [
+        1454,
+        1082
+      ],
+      "sha256": "e772936f04b55a534b1388ee43b91d9375830886d5f2c600625aed159f0994f8",
+      "outsideSourceRatio": 0.0007948480529343835
+    },
+    {
+      "file": "2-ChatGPT-Image-Dec-20-2026-at-08_53_31-PM.png",
+      "size": [
+        1454,
+        1082
+      ],
+      "sha256": "d61effa0cb96d3b832fdf128f2a159f28f9c3090a77d1f6624722555eb9d323d",
+      "outsideSourceRatio": 3.7523552729972475e-05
+    },
+    {
+      "file": "3-ChatGPT-Image-Dec-20-2026-at-08_53_59-PM.png",
+      "size": [
+        1454,
+        1082
+      ],
+      "sha256": "c1a08a95a501193cb140b2f3f961604b17a4f3ea269d93c74190cfffe7d377cb",
+      "outsideSourceRatio": 0.016390792053194284
+    },
+    {
+      "file": "4-ChatGPT-Image-Dec-20-2026-at-08_53_21-PM.png",
+      "size": [
+        1454,
+        1082
+      ],
+      "sha256": "3fe8524ec635fd0091361fc4347364631fefe94a797fc5106b62cd9cf7a1585f",
+      "outsideSourceRatio": 0.10409842984973831
+    }
+  ],
+  "packing": {
+    "red": "category 0=unchanged,1=outfit,2=skin,3=hair,4=weapon",
+    "green": "strength 0..255",
+    "blue": "unused"
+  },
+  "outsideSourcePixels": 0,
+  "overlappingCategories": 0,
+  "frameCoverage": [
+    {
+      "frame": 0,
+      "direction": "front",
+      "action": "stand",
+      "pixels": {
+        "outfit": 5263,
+        "skin": 2416,
+        "hair": 4764,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 1,
+      "direction": "front",
+      "action": "stand",
+      "pixels": {
+        "outfit": 5089,
+        "skin": 2419,
+        "hair": 6348,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 2,
+      "direction": "front",
+      "action": "stand",
+      "pixels": {
+        "outfit": 4851,
+        "skin": 2495,
+        "hair": 7048,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 3,
+      "direction": "front",
+      "action": "stand",
+      "pixels": {
+        "outfit": 4735,
+        "skin": 2210,
+        "hair": 7679,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 4,
+      "direction": "front",
+      "action": "run",
+      "pixels": {
+        "outfit": 2546,
+        "skin": 2030,
+        "hair": 5541,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 5,
+      "direction": "front",
+      "action": "run",
+      "pixels": {
+        "outfit": 2617,
+        "skin": 1994,
+        "hair": 5461,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 6,
+      "direction": "front",
+      "action": "run",
+      "pixels": {
+        "outfit": 3050,
+        "skin": 2060,
+        "hair": 5489,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 7,
+      "direction": "front",
+      "action": "run",
+      "pixels": {
+        "outfit": 2879,
+        "skin": 1910,
+        "hair": 5785,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 8,
+      "direction": "front",
+      "action": "damaged",
+      "pixels": {
+        "outfit": 4613,
+        "skin": 2044,
+        "hair": 6660,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 9,
+      "direction": "front",
+      "action": "damaged",
+      "pixels": {
+        "outfit": 3879,
+        "skin": 1966,
+        "hair": 6446,
+        "weapon": 339
+      }
+    },
+    {
+      "frame": 10,
+      "direction": "front",
+      "action": "damaged",
+      "pixels": {
+        "outfit": 3670,
+        "skin": 1875,
+        "hair": 6773,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 11,
+      "direction": "front",
+      "action": "damaged",
+      "pixels": {
+        "outfit": 4346,
+        "skin": 2168,
+        "hair": 5761,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 12,
+      "direction": "front",
+      "action": "strike",
+      "pixels": {
+        "outfit": 4458,
+        "skin": 2137,
+        "hair": 5502,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 13,
+      "direction": "front",
+      "action": "strike",
+      "pixels": {
+        "outfit": 4261,
+        "skin": 1962,
+        "hair": 6238,
+        "weapon": 1199
+      }
+    },
+    {
+      "frame": 14,
+      "direction": "front",
+      "action": "strike",
+      "pixels": {
+        "outfit": 1822,
+        "skin": 2157,
+        "hair": 7099,
+        "weapon": 4885
+      }
+    },
+    {
+      "frame": 15,
+      "direction": "front",
+      "action": "strike",
+      "pixels": {
+        "outfit": 4547,
+        "skin": 2026,
+        "hair": 5984,
+        "weapon": 2083
+      }
+    },
+    {
+      "frame": 16,
+      "direction": "front",
+      "action": "throw",
+      "pixels": {
+        "outfit": 4588,
+        "skin": 2017,
+        "hair": 4785,
+        "weapon": 3057
+      }
+    },
+    {
+      "frame": 17,
+      "direction": "front",
+      "action": "throw",
+      "pixels": {
+        "outfit": 4455,
+        "skin": 1792,
+        "hair": 5640,
+        "weapon": 2010
+      }
+    },
+    {
+      "frame": 18,
+      "direction": "front",
+      "action": "throw",
+      "pixels": {
+        "outfit": 3931,
+        "skin": 1776,
+        "hair": 5611,
+        "weapon": 1561
+      }
+    },
+    {
+      "frame": 19,
+      "direction": "front",
+      "action": "throw",
+      "pixels": {
+        "outfit": 3554,
+        "skin": 1721,
+        "hair": 5245,
+        "weapon": 3052
+      }
+    },
+    {
+      "frame": 20,
+      "direction": "side",
+      "action": "stand",
+      "pixels": {
+        "outfit": 6195,
+        "skin": 2211,
+        "hair": 6263,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 21,
+      "direction": "side",
+      "action": "stand",
+      "pixels": {
+        "outfit": 5696,
+        "skin": 2305,
+        "hair": 7092,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 22,
+      "direction": "side",
+      "action": "stand",
+      "pixels": {
+        "outfit": 5133,
+        "skin": 2176,
+        "hair": 7963,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 23,
+      "direction": "side",
+      "action": "stand",
+      "pixels": {
+        "outfit": 5929,
+        "skin": 2314,
+        "hair": 8112,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 24,
+      "direction": "side",
+      "action": "run",
+      "pixels": {
+        "outfit": 4192,
+        "skin": 2197,
+        "hair": 7857,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 25,
+      "direction": "side",
+      "action": "run",
+      "pixels": {
+        "outfit": 4026,
+        "skin": 2321,
+        "hair": 6937,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 26,
+      "direction": "side",
+      "action": "run",
+      "pixels": {
+        "outfit": 3222,
+        "skin": 2038,
+        "hair": 7627,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 27,
+      "direction": "side",
+      "action": "run",
+      "pixels": {
+        "outfit": 3419,
+        "skin": 2049,
+        "hair": 7579,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 28,
+      "direction": "side",
+      "action": "damaged",
+      "pixels": {
+        "outfit": 4954,
+        "skin": 1866,
+        "hair": 6269,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 29,
+      "direction": "side",
+      "action": "damaged",
+      "pixels": {
+        "outfit": 4653,
+        "skin": 2082,
+        "hair": 5945,
+        "weapon": 285
+      }
+    },
+    {
+      "frame": 30,
+      "direction": "side",
+      "action": "damaged",
+      "pixels": {
+        "outfit": 3239,
+        "skin": 2084,
+        "hair": 7042,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 31,
+      "direction": "side",
+      "action": "damaged",
+      "pixels": {
+        "outfit": 3286,
+        "skin": 2018,
+        "hair": 7270,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 32,
+      "direction": "side",
+      "action": "strike",
+      "pixels": {
+        "outfit": 5356,
+        "skin": 1918,
+        "hair": 6227,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 33,
+      "direction": "side",
+      "action": "strike",
+      "pixels": {
+        "outfit": 4389,
+        "skin": 2032,
+        "hair": 5914,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 34,
+      "direction": "side",
+      "action": "strike",
+      "pixels": {
+        "outfit": 4375,
+        "skin": 1735,
+        "hair": 6783,
+        "weapon": 3599
+      }
+    },
+    {
+      "frame": 35,
+      "direction": "side",
+      "action": "strike",
+      "pixels": {
+        "outfit": 4345,
+        "skin": 1728,
+        "hair": 6411,
+        "weapon": 735
+      }
+    },
+    {
+      "frame": 36,
+      "direction": "side",
+      "action": "throw",
+      "pixels": {
+        "outfit": 3962,
+        "skin": 1781,
+        "hair": 5361,
+        "weapon": 3621
+      }
+    },
+    {
+      "frame": 37,
+      "direction": "side",
+      "action": "throw",
+      "pixels": {
+        "outfit": 4948,
+        "skin": 1737,
+        "hair": 5453,
+        "weapon": 1258
+      }
+    },
+    {
+      "frame": 38,
+      "direction": "side",
+      "action": "throw",
+      "pixels": {
+        "outfit": 4287,
+        "skin": 1558,
+        "hair": 5690,
+        "weapon": 3104
+      }
+    },
+    {
+      "frame": 39,
+      "direction": "side",
+      "action": "throw",
+      "pixels": {
+        "outfit": 4102,
+        "skin": 1679,
+        "hair": 6027,
+        "weapon": 2954
+      }
+    },
+    {
+      "frame": 40,
+      "direction": "back",
+      "action": "stand",
+      "pixels": {
+        "outfit": 4114,
+        "skin": 0,
+        "hair": 8768,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 41,
+      "direction": "back",
+      "action": "stand",
+      "pixels": {
+        "outfit": 4371,
+        "skin": 0,
+        "hair": 8979,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 42,
+      "direction": "back",
+      "action": "stand",
+      "pixels": {
+        "outfit": 4335,
+        "skin": 0,
+        "hair": 9984,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 43,
+      "direction": "back",
+      "action": "stand",
+      "pixels": {
+        "outfit": 4368,
+        "skin": 0,
+        "hair": 10834,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 44,
+      "direction": "back",
+      "action": "run",
+      "pixels": {
+        "outfit": 2989,
+        "skin": 0,
+        "hair": 6688,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 45,
+      "direction": "back",
+      "action": "run",
+      "pixels": {
+        "outfit": 3428,
+        "skin": 0,
+        "hair": 5886,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 46,
+      "direction": "back",
+      "action": "run",
+      "pixels": {
+        "outfit": 2928,
+        "skin": 0,
+        "hair": 6567,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 47,
+      "direction": "back",
+      "action": "run",
+      "pixels": {
+        "outfit": 4170,
+        "skin": 0,
+        "hair": 5569,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 48,
+      "direction": "back",
+      "action": "damaged",
+      "pixels": {
+        "outfit": 4690,
+        "skin": 0,
+        "hair": 7548,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 49,
+      "direction": "back",
+      "action": "damaged",
+      "pixels": {
+        "outfit": 4452,
+        "skin": 0,
+        "hair": 5644,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 50,
+      "direction": "back",
+      "action": "damaged",
+      "pixels": {
+        "outfit": 4021,
+        "skin": 0,
+        "hair": 8003,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 51,
+      "direction": "back",
+      "action": "damaged",
+      "pixels": {
+        "outfit": 5040,
+        "skin": 0,
+        "hair": 7913,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 52,
+      "direction": "back",
+      "action": "strike",
+      "pixels": {
+        "outfit": 4499,
+        "skin": 0,
+        "hair": 6669,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 53,
+      "direction": "back",
+      "action": "strike",
+      "pixels": {
+        "outfit": 4798,
+        "skin": 0,
+        "hair": 5817,
+        "weapon": 0
+      }
+    },
+    {
+      "frame": 54,
+      "direction": "back",
+      "action": "strike",
+      "pixels": {
+        "outfit": 4745,
+        "skin": 0,
+        "hair": 3968,
+        "weapon": 3418
+      }
+    },
+    {
+      "frame": 55,
+      "direction": "back",
+      "action": "strike",
+      "pixels": {
+        "outfit": 4366,
+        "skin": 0,
+        "hair": 5220,
+        "weapon": 884
+      }
+    },
+    {
+      "frame": 56,
+      "direction": "back",
+      "action": "throw",
+      "pixels": {
+        "outfit": 4799,
+        "skin": 0,
+        "hair": 5361,
+        "weapon": 3115
+      }
+    },
+    {
+      "frame": 57,
+      "direction": "back",
+      "action": "throw",
+      "pixels": {
+        "outfit": 4475,
+        "skin": 0,
+        "hair": 4709,
+        "weapon": 1527
+      }
+    },
+    {
+      "frame": 58,
+      "direction": "back",
+      "action": "throw",
+      "pixels": {
+        "outfit": 4707,
+        "skin": 0,
+        "hair": 4858,
+        "weapon": 2093
+      }
+    },
+    {
+      "frame": 59,
+      "direction": "back",
+      "action": "throw",
+      "pixels": {
+        "outfit": 4264,
+        "skin": 0,
+        "hair": 4807,
+        "weapon": 708
+      }
+    },
+    {
+      "frame": 60,
+      "direction": "front",
+      "action": "victory",
+      "pixels": {
+        "outfit": 4988,
+        "skin": 2071,
+        "hair": 4208,
+        "weapon": 0
+      }
+    }
+  ]
+}

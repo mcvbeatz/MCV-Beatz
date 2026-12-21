@@ -109,7 +109,7 @@ export function renderLobbyPanel(
     } else if (tab === "cosmetics") {
       content =
         profileMarkup(store.state, me.name, me.element) +
-        ["aura", "attack"]
+        ["aura", "attack", ...(me.element === "fire" ? ["outfit", "skin", "hair", "weapon"] : [])]
           .map(
             (slot) =>
               `<label>${slot}<select data-cosmetic="${slot}"><option value="">None</option>${catalog
