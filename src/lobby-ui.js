@@ -1,3 +1,5 @@
+import { FIRE_REGION_LABELS } from "./fire-cosmetics.js";
+import { FIRE_COSMETICS_ENABLED } from "./fire-cosmetic-release.js";
 import { formDiscovered } from "./fusion-discovery.js";
 import {
   showLobbyElementPicker,
@@ -109,10 +111,10 @@ export function renderLobbyPanel(
     } else if (tab === "cosmetics") {
       content =
         profileMarkup(store.state, me.name, me.element) +
-        ["aura", "attack", ...(me.element === "fire" ? ["outfit", "skin", "hair", "weapon"] : [])]
+        ["aura", "attack", ...(FIRE_COSMETICS_ENABLED && me.element === "fire" ? ["outfit", "skin"] : [])]
           .map(
             (slot) =>
-              `<label>${slot}<select data-cosmetic="${slot}"><option value="">None</option>${catalog
+              `<label>${FIRE_REGION_LABELS[slot] || slot}<select data-cosmetic="${slot}"><option value="">None</option>${catalog
                 .filter((c) => c.slot === slot)
                 .map(
                   (c) =>

@@ -1,5 +1,6 @@
+import { FIRE_COSMETICS_ENABLED } from "./fire-cosmetic-release.js";
 import { mountFireCustomizer } from "./fire-customizer.js";
-import { FIRE_SLOTS } from "./fire-cosmetics.js";
+import { FIRE_SLOTS, FIRE_COLOR_SLOTS, FIRE_REGION_LABELS } from "./fire-cosmetics.js";
 import { mountAccountMenu } from "./account-menu.js";
 import { mountFriends } from "./friends.js";
 import { formDiscovered, lockedFormMarkup } from "./fusion-discovery.js";
@@ -51,9 +52,9 @@ export function profileMarkup(
   large = false,
 ) {
   const catalog = cosmeticCatalog();
-  const items = Object.entries(state.equipped)
+  const items = Object.entries(state.equipped).filter(([slot]) => FIRE_COSMETICS_ENABLED || !FIRE_SLOTS.includes(slot))
     .map(([slot, id]) => catalog.find((c) => c.id === id && c.slot === slot))
-    .filter(Boolean);
+    .filter((c) => c && !c.hidden);
   element ||= items.find((c) => c.element)?.element || "light";
   const aura = items.find((c) => c.slot === "aura"),
     attack = items.find((c) => c.slot === "attack");
@@ -150,7 +151,7 @@ export function mountProgression(
         .join("")}</div>${
         selected
           ? `<h3>Mastery rewards</h3><div class="progress-grid cosmetics-grid">${cosmeticCatalog()
-              .filter((c) => c.element === selected)
+              .filter((c) => !c.hidden && c.element === selected && (FIRE_COSMETICS_ENABLED || !FIRE_SLOTS.includes(c.slot)))
               .map(card)
               .join("")}</div>`
           : ""
@@ -218,12 +219,12 @@ export function mountProgression(
     } else {
       const groups = COSMETIC_GROUPS;
       const catalog = cosmeticCatalog().filter(
-        (c) => !c.element || formDiscovered(s, c.element),
+        (c) => !c.hidden && (FIRE_COSMETICS_ENABLED || !FIRE_SLOTS.includes(c.slot)) && (!c.element || formDiscovered(s, c.element)),
       );
       const selectedCosmetic = catalog.find((c) => c.id === preview);
       const categories = `<div class="cosmetic-groups">${groups
         .map(([slot, label, glyph]) => {
-          const items = catalog.filter((c) => c.slot === slot);
+          const items = catalog.filter((c) => slot === "outfit" ? FIRE_COLOR_SLOTS.includes(c.slot) : c.slot === slot);
           return `<button class="progress-card" data-cosmetic-group="${slot}">${icon(glyph)}<strong>${label}</strong><small>${items.length ? items.filter((c) => s.unlocks[c.id]).length + " / " + items.length + " unlocked" : "Awaiting isolated artwork masks"}</small></button>`;
         })
         .join(
@@ -233,13 +234,14 @@ export function mountProgression(
         cosmeticGroup
           ? `${catalog.some((c) => cosmeticGroup === "all" || c.slot === cosmeticGroup) ? "" : "<p>Unavailable: this artwork needs verified, isolated color masks across every animation frame. No whole-character tint is applied.</p>"}<div class="progress-grid cosmetics-grid">${catalog
               .filter(
-                (c) => cosmeticGroup === "all" || c.slot === cosmeticGroup,
+                (c) => !FIRE_COLOR_SLOTS.includes(c.slot) && (cosmeticGroup === "all" || c.slot === cosmeticGroup),
               )
               .map(card)
               .join("")}</div>`
           : ""
       }`;
-      mountFireCustomizer(body.querySelector("[data-fire-customizer]"), store, () => { onEquip?.(); render(); });
+      if (FIRE_COSMETICS_ENABLED && ["outfit", "all"].includes(cosmeticGroup)) mountFireCustomizer(body.querySelector("[data-fire-customizer]"), store, () => { onEquip?.(); render(); });
+      else if (!FIRE_COSMETICS_ENABLED) body.querySelector("[data-fire-customizer]").innerHTML = '<p role="status">Fire colors are temporarily paused for visual corrections. Your saved colors and unlocks are preserved.</p>';
       body.querySelectorAll("[data-cosmetic-group]").forEach(
         (b) =>
           (b.onclick = () => {
@@ -290,7 +292,7 @@ export function mountProgression(
   return { refresh: render };
 }
 export function cosmeticLocation(c) {
-  if (FIRE_SLOTS.includes(c.slot)) return "Fire only: " + ({outfit: "recolors the flame body and limbs; preserves original outlines.", skin: "recolors exposed face cores; back-facing flames stay in the crest category.", hair: "recolors the flame crest; no new hair geometry.", weapon: "recolors embedded weapon/magic artwork in strike and casting frames; separate projectiles stay unchanged."})[c.slot];
+  if (FIRE_COLOR_SLOTS.includes(c.slot)) return `Fire · ${FIRE_REGION_LABELS[c.slot]}. Changes this color throughout the original artwork, including its edges and embedded magic.`;
   return c.slot === "aura"
     ? "The same ground halo surrounds your character in battles, lobbies and previews."
     : "Recolors the live melee weapon trail. Character artwork and embedded gold magic stay unchanged.";

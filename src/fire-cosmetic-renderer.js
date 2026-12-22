@@ -1,9 +1,10 @@
+import { FIRE_COSMETICS_ENABLED } from "./fire-cosmetic-release.js";
 import { fireColors, fireColorKey, recolorFrame } from "./fire-cosmetics.js";
 // Cropped frames, not complete alternate atlases: bounded to 8 MiB + source
 // and mask buffers. No pixel processing on cache hits; no atlas mutation.
 const LIMIT = 8 * 1024 * 1024, cache = new Map();
 let bytes=0, mask=null, source=null, sourceImage=null;
-const maskImage = typeof Image === "undefined" ? null : new Image();
+const maskImage = !FIRE_COSMETICS_ENABLED || typeof Image === "undefined" ? null : new Image();
 export const fireMasksReady = new Promise(resolve => {
   if (!maskImage) return resolve(false);
   maskImage.onload = () => {
@@ -17,6 +18,7 @@ export const fireMasksReady = new Promise(resolve => {
 });
 if (maskImage) maskImage.src = new URL("./assets/fire-cosmetic-regions.png",import.meta.url).href;
 export function cosmeticFrame(element, image, f, equipped) {
+  if (!FIRE_COSMETICS_ENABLED) return null;
   const colors=fireColors(element,equipped), key=fireColorKey(colors);
   if (!key || !mask || image.width !== 2048 || image.height !== 1523) return null;
   if (sourceImage !== image) {

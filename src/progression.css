@@ -1538,14 +1538,34 @@ body[data-screen="account"]
 .friend-primary:focus-visible,
 .lobby-friends-action:focus-visible { outline: 3px solid #fff0bf; outline-offset: 3px; }
 
-/* Fire-only masked appearance editor: same canvas renderer as battle. */
-.fire-customizer { margin: 1rem 0; padding: 1rem; border: 1px solid #c5a460; border-radius: 16px; background: #092c30e8; }
-.fire-customizer h3 { color: #ffe1a1; margin-top: 0; }
-.fire-customizer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
-.fire-live-stage { min-width: 0; background: radial-gradient(ellipse at 50% 50%, #806c2e55, transparent 67%); }
-.fire-live-stage canvas { display: block; width: 100%; max-width: 320px; height: auto; margin: auto; }
-.fire-customizer label { display: grid; gap: .4rem; margin-bottom: .75rem; color: #f7e5ba; }
-.fire-customizer select { width: 100%; min-width: 0; min-height: 44px; font: inherit; padding: .55rem; }
-.fire-color-controls button { display: block; width: 100%; min-height: 44px; margin: .5rem 0; }
-.fire-color-controls [data-fire-save]:not(:disabled) { background: linear-gradient(#ffe3a0, #c79236); color: #102b2c; }
-@media (max-width: 600px) and (orientation: portrait) { .fire-customizer-grid { grid-template-columns: minmax(0, 1fr); } .fire-live-stage canvas { max-width: 245px; } }
+/* Fire palette: two regions, direct swatches, shared live battle renderer. */
+.fire-customizer { margin: .75rem 0; padding: clamp(.6rem,2vw,1rem); border: 1px solid #c5a460; border-radius: 16px; background: #092c30ed; }
+.fire-customizer h3 { color:#ffe1a1; margin:0 0 .75rem; }
+.fire-customizer-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem; align-items:center; }
+.fire-color-controls,.fire-live-stage { min-width:0; }
+.fire-region-tabs,.fire-preview-tools,.fire-equip-actions { display:flex; gap:.5rem; }
+.fire-region-tabs button { flex:1; min-height:44px; padding:.5rem; }
+#app-shell .fire-customizer .fire-region-tabs button[aria-pressed=true] { color:#102b2c; background:#f2cc78; border-color:#ffe6ad; }
+.fire-swatches { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.6rem; margin-top:1rem; }
+#app-shell .fire-swatch { display:flex; flex-direction:column; align-items:center; gap:.2rem; min-width:0; padding:.35rem; font-size:.8rem; border:1px solid transparent; background:transparent; }
+#app-shell .fire-customizer .fire-swatch[aria-pressed=true] { border-color:#ffe4a0; background:#e9c77720; }
+.fire-swatch-paint { display:grid; place-items:center; width:100%; height:44px; max-width:60px; border-radius:8px; background:var(--swatch); box-shadow:inset 0 0 0 2px #ffffff66; font-size:1.5rem; color:white; text-shadow:0 1px 3px #000; }
+.fire-swatch small { min-height:1em; font-size:.65rem; color:#e9d8a4; }
+.fire-live-stage { background:radial-gradient(ellipse at 50% 40%,#4e8c6555,transparent 65%); text-align:center; }
+.fire-live-stage canvas { display:block; width:100%; max-width:320px; height:auto; margin:auto; }
+.fire-preview-tools,.fire-equip-actions { justify-content:center; }
+.fire-preview-tools button,.fire-equip-actions button { min-height:44px; padding:.5rem .9rem; }
+#app-shell .fire-equip-actions [data-fire-save]:not(:disabled) { background:linear-gradient(#ffe3a0,#c79236); color:#102b2c; }
+.fire-live-stage [role=status] { min-height:1.5em; margin:.5rem 0; font-size:.85rem; }
+.fire-customizer button:focus-visible { outline:3px solid #fff3c9; outline-offset:3px; }
+@media (max-width:600px) and (orientation:portrait) {
+  .fire-customizer-grid { grid-template-columns:minmax(0,1fr); gap:.5rem; }
+  .fire-live-stage { grid-row:1; }
+  .fire-live-stage canvas { max-width:210px; }
+  .fire-swatches { margin-top:.6rem; }
+}
+@media (min-width:601px) and (max-height:500px) {
+  .fire-live-stage canvas { max-width:200px; }
+  .fire-customizer-grid { align-items:start; }
+  .fire-customizer h3 { margin-bottom:.35rem; }
+}

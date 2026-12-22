@@ -284,10 +284,7 @@ export function legacyCosmeticCatalog() {
 export const COSMETIC_GROUPS = [
   ["aura", "Auras & Halos", "light"],
   ["attack", "Melee trail colors", "strike"],
-  ["outfit", "Outfit colors", "mastery-shield"],
-  ["skin", "Skin tones", "light"],
-  ["hair", "Hair colors", "light"],
-  ["weapon", "Weapon colors", "strike"],
+  ["outfit", "Fire colors", "fire"],
 ];
 export function cosmeticCatalog() {
   return [
@@ -355,10 +352,10 @@ export function cosmeticCatalog() {
 export function unlockVisibleCosmetics(state, date) {
   const unlocked = [];
   for (const c of cosmeticCatalog())
-    if (
+    if (!c.hidden && (
       (c.achievement && state.achievements[c.achievement]) ||
       (c.level && mastery(state.mastery[c.element] || 0).level >= c.level)
-    )
+    ))
       if (!state.unlocks[c.id]) {
         state.unlocks[c.id] = date;
         unlocked.push(c.id);

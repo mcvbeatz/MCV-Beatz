@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import { signedTestAccount, installLobbyService } from './local-lobby-service.js';
-const route=installLobbyService(test),shots='docs/review/fire-cosmetics';
+const route=installLobbyService(test),shots='docs/review/fire-colors';
 async function open(page,w=390,h=844){
  await page.setViewportSize({width:w,height:h});await route(page);
  await page.addInitScript(()=>{HTMLElement.prototype.requestFullscreen=undefined;localStorage.setItem('elemental-settings',JSON.stringify({orientation:'auto',music:0,sfx:0}));});
@@ -13,11 +13,11 @@ async function seed(page){await signedTestAccount(page,'fire-owner');await page.
  for(const c of FIRE_COSMETICS.filter(c=>c.level===2))s.save.earned.unlocks[c.id]=new Date().toISOString();s.rebuild();s.persist();
  __app.account.user.user_metadata.default_element='fire';
  });}
-test('actual mask pixels and simultaneous recolor preserve all frame alpha, unmasked pixels, immutable fighter state and cache bounds',async({page})=>{
+test('native palette pixels and simultaneous red/yellow recolor preserve all frame alpha, unmasked pixels, immutable fighter state and cache bounds',async({page})=>{
  test.setTimeout(60000);await open(page,1400,1000);await mkdir(shots,{recursive:true});
  const result=await page.evaluate(async()=>{
   const {cosmeticFrame,fireCacheStats}=await import('/src/fire-cosmetic-renderer.js');
-  const {FIRE_COSMETICS,FIRE_SLOTS}=await import('/src/fire-cosmetics.js');
+  const {FIRE_COSMETICS,FIRE_COLOR_SLOTS}=await import('/src/fire-cosmetics.js');
   const {drawCharacter,characterPose,paintPortraits}=await import('/src/characters.js');
   const {approvedAnimationFrame}=await import('/src/approved-animation.js');
   const {makeFighter}=await import('/src/combat.js');
@@ -25,14 +25,14 @@ test('actual mask pixels and simultaneous recolor preserve all frame alpha, unma
   const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src;});
   const art=await load('/src/assets/fire-approved.webp'),mask=await load('/src/assets/fire-cosmetic-regions.png');
   const data=image=>{const c=document.createElement('canvas');c.width=image.width;c.height=image.height;c.getContext('2d').drawImage(image,0,0);return c.getContext('2d').getImageData(0,0,c.width,c.height).data;};
-  const original=data(art),m=data(mask),equipped=Object.fromEntries(FIRE_SLOTS.map(slot=>[slot,FIRE_COSMETICS.find(c=>c.slot===slot).id]));
+  const original=data(art),m=data(mask),equipped=Object.fromEntries(FIRE_COLOR_SLOTS.map(slot=>[slot,FIRE_COSMETICS.find(c=>c.slot===slot).id]));
   let badAlpha=0,badOutside=0,badMask=0,changed=0,changedFrames=0,mutations=0;const timings=[];
-  for(let i=0;i<m.length;i+=4)if(m[i]&&(!original[i+3]||m[i]>4))badMask++;
+  for(let i=0;i<m.length;i+=4)if((m[i]||m[i+1])&&(!original[i+3]||m[i]+m[i+1]!==255))badMask++;
   const review=document.createElement('canvas');review.id='fire-review';review.width=1400;review.height=2200;review.style='position:absolute;top:0;left:0;z-index:99999;background:#12383c;width:1400px;height:2200px;max-width:none;max-height:none';document.body.append(review);const ctx=review.getContext('2d');ctx.fillStyle='#12383c';ctx.fillRect(0,0,1400,2200);
   for(let i=0;i<61;i++){
    const f=spec.frames[i],t=performance.now(),out=cosmeticFrame('fire',art,f,equipped);timings.push(performance.now()-t);const pixels=data(out);let count=0;
    for(let y=0;y<f.h;y++)for(let x=0;x<f.w;x++){const a=((f.y+y)*2048+f.x+x)*4,b=(y*f.w+x)*4;if(original[a+3]!==pixels[b+3])badAlpha++;
-    const diff=original[a]!==pixels[b]||original[a+1]!==pixels[b+1]||original[a+2]!==pixels[b+2];if(diff){count++;if(!m[a])badOutside++;}}
+    const diff=original[a]!==pixels[b]||original[a+1]!==pixels[b+1]||original[a+2]!==pixels[b+2];if(diff){count++;if(!m[a]&&!m[a+1])badOutside++;}}
    changed+=count;if(count)changedFrames++;
    const cellX=(i%7)*200,cellY=Math.floor(i/7)*240;
    const scale=Math.min(180/f.w,195/f.h);ctx.drawImage(out,cellX+(200-f.w*scale)/2,cellY+195-f.h*scale,f.w*scale,f.h*scale);ctx.fillStyle='#ffe2a0';ctx.font='12px sans-serif';ctx.fillText(`${i} ${f.direction} ${f.action}`,cellX+5,cellY+215);
@@ -61,33 +61,36 @@ test('actual mask pixels and simultaneous recolor preserve all frame alpha, unma
  expect(result).toMatchObject({badAnimations:0,badAlpha:0,badOutside:0,badMask:0,changedFrames:61,mutations:0,portraitChanged:true,same:true});expect(result.cache.bytes).toBeLessThanOrEqual(result.cache.limit);console.log('Fire measured frame processing',JSON.stringify(result));
  await page.locator('#fire-review').screenshot({path:`${shots}/all-61-combined.png`});
 });
-for(const [w,h] of [[390,844],[844,390]])test(`live account customization, locks, saved equipment and reset ${w}`,async({page})=>{
+for(const [w,h] of [[390,844],[844,390]])test(`simple two-region swatches, locks, saved equipment and reset ${w}`,async({page})=>{
  test.setTimeout(60000);await open(page,w,h);await seed(page);await page.evaluate(()=>__app.openProgress('cosmetics'));
+ await page.locator('[data-cosmetic-group="outfit"]').click();
  const editor=page.locator('[data-fire-customizer]');await expect(editor).toBeVisible();
- await editor.locator('[data-fire-color=outfit]').selectOption('fire:outfit:jade');await expect(editor.locator('[data-fire-save]')).toBeDisabled();await expect(editor.locator('[data-fire-status]')).toContainText('locked');
- for(const [slot,color] of [['outfit','azure'],['skin','copper'],['hair','violet'],['weapon','emerald']])await editor.locator(`[data-fire-color=${slot}]`).selectOption(`fire:${slot}:${color}`);
+ await expect(editor.locator('[data-fire-region]')).toHaveText(['Red parts','Yellow parts']);
+ await expect(editor.locator('select')).toHaveCount(0);
+ await editor.locator('[data-fire-color="fire:outfit:jade"]').click();await expect(editor.locator('[data-fire-save]')).toBeDisabled();await expect(editor.locator('[data-fire-status]')).toContainText('Level 5');
+ await editor.locator('[data-fire-color="fire:outfit:azure"]').click();
+ await editor.locator('[data-fire-region="skin"]').click();await editor.locator('[data-fire-color="fire:skin:violet"]').click();
  await expect(editor.locator('[data-fire-save]')).toBeEnabled();
- await editor.locator('[data-fire-animation]').selectOption('cast');
- await editor.locator('canvas').scrollIntoViewIfNeeded();await page.screenshot({path:`${shots}/customizer-${w}.png`});
  await editor.locator('[data-fire-save]').click();
- expect(await page.evaluate(()=>Object.keys(__app.progressionStore().state.equipped).sort())).toEqual(['hair','outfit','skin','weapon']);
+ expect(await page.evaluate(()=>Object.keys(__app.progressionStore().state.equipped).sort())).toEqual(['outfit','skin']);
  await expect(editor.locator('[data-fire-status]')).toContainText('Equipped');
- const persisted=await page.evaluate(async()=>{const {ProgressionStore}=await import('/src/progression-storage.js');return new ProgressionStore('fire-owner').state.equipped;});expect(persisted.hair).toBe('fire:hair:violet');
- const overflow=await editor.evaluate(e=>e.scrollWidth>e.clientWidth+1);expect(overflow).toBe(false);
- await editor.locator('[data-fire-reset]').click();await expect(editor.locator('[data-fire-status]')).toContainText('Default');expect(await page.evaluate(()=>__app.progressionStore().state.equipped)).toEqual({});
+ await editor.scrollIntoViewIfNeeded();await editor.screenshot({path:`${shots}/customizer-${w}.png`});
+ expect(await editor.evaluate(e=>e.scrollWidth>e.clientWidth+1)).toBe(false);
+ await editor.locator('[data-fire-motion]').click();await editor.locator('[data-fire-turn]').click();
+ await editor.locator('[data-fire-reset]').click();await expect(editor.locator('[data-fire-status]')).toContainText('Original');expect(await page.evaluate(()=>__app.progressionStore().state.equipped)).toEqual({});
 });
-test('two clients retain all four appearance slots through authoritative lobby, battle and reconnect',async({browser})=>{
+test('two clients retain red/yellow colors through authoritative lobby, battle and reconnect',async({browser})=>{
  test.setTimeout(90000);const contexts=await Promise.all([1,2].map(()=>browser.newContext()));const [a,b]=await Promise.all(contexts.map(c=>c.newPage()));
  try{
-  await open(a,844,390);await seed(a);await a.evaluate(()=>__app.progressionStore().setFireColors({outfit:'fire:outfit:azure',skin:'fire:skin:copper',hair:'fire:hair:violet',weapon:'fire:weapon:emerald'}));
+  await open(a,844,390);await seed(a);await a.evaluate(()=>__app.progressionStore().setFireColors({outfit:'fire:outfit:azure',skin:'fire:skin:violet'}));
   await open(b,844,390);
   await a.evaluate(()=>__app.openLobby('tdm',false,{action:'create'}));await a.waitForFunction(()=>__app.lobby?.state);
   const id=await a.evaluate(()=>__app.lobby.state.roomId);await b.evaluate(id=>__app.openLobby('tdm',false,{action:'join',roomId:id}),id);
   await b.waitForFunction(()=>__app.lobby?.state?.members.length===2);
-  await expect.poll(()=>b.evaluate(()=>__app.lobby.state.members.find(m=>m.name==='fire-owner')?.cosmetics?.weapon)).toBe('fire:weapon:emerald');
+  await expect.poll(()=>b.evaluate(()=>__app.lobby.state.members.find(m=>m.name==='fire-owner')?.cosmetics?.skin)).toBe('fire:skin:violet');
   await expect.poll(()=>a.evaluate(()=>__app.lobby.state.members.find(m=>m.name==='fire-owner')?.element)).toBe('fire');
   await a.evaluate(()=>__app.lobby.send({kind:'start'}));await a.waitForFunction(()=>__app.lobby.state.phase==='battle',null,{timeout:15000});
-  await b.waitForFunction(()=>__arena?.game?.fighters?.some(f=>f.cosmetics?.hair==='fire:hair:violet'));
+  await b.waitForFunction(()=>__arena?.game?.fighters?.some(f=>f.cosmetics?.skin==='fire:skin:violet'));
   await a.waitForFunction(()=>__arena.game.player.spawnFlash <= 0);
   await a.screenshot({path:`${shots}/online-battle.png`});
   await b.evaluate(()=>__app.lobby.socket?.close());
@@ -95,4 +98,25 @@ test('two clients retain all four appearance slots through authoritative lobby, 
   await b.evaluate(id=>__app.openLobby('tdm',false,{action:'join',roomId:id}),id);
   await expect.poll(()=>b.evaluate(()=>__app.lobby?.state?.members.some(m=>m.cosmetics?.outfit==='fire:outfit:azure'))).toBe(true);
  }finally{for(const c of contexts)await c.close();}
+});
+
+test('original and both independent color regions at actual 64-unit gameplay scale',async({page})=>{
+ await open(page,1000,900);await mkdir(shots,{recursive:true});
+ await page.evaluate(async()=>{
+  const {drawCharacter}=await import('/src/characters.js'),{makeFighter}=await import('/src/combat.js');
+  const canvas=document.createElement('canvas');canvas.id='fire-comparison';canvas.width=960;canvas.height=800;
+  canvas.style='position:absolute;top:0;left:0;z-index:999999;width:960px;height:800px;max-width:none;max-height:none;background:#12383c';document.body.append(canvas);
+  const ctx=canvas.getContext('2d');ctx.fillStyle='#12383c';ctx.fillRect(0,0,960,800);ctx.fillStyle='#ffe4a2';ctx.font='16px sans-serif';
+  ['Original','Red parts → Azure','Yellow parts → Violet','Both'].forEach((name,i)=>ctx.fillText(name,i*240+20,28));
+  const looks=[{}, {outfit:'fire:outfit:azure'}, {skin:'fire:skin:violet'}, {outfit:'fire:outfit:azure',skin:'fire:skin:violet'}];
+  const rows=['Front','Side','Back','Running','Damaged','Strike','Casting','Victory'];
+  for(let row=0;row<rows.length;row++)for(let col=0;col<4;col++){
+   const a=makeFighter('compare','fire',0,0,0);Object.assign(a,{cosmetics:looks[col],fx:row===1?1:0,fy:row===2?-1:row===1?0:1,castFx:0,castFy:1});
+   if(row===3)Object.assign(a,{movingTime:1,vx:0,vy:100,gaitDistance:25});
+   if(row===4)a.hitReact=.15;if(row===5)a.swing=.1;if(row===6)a.castTime=.2;if(row===7)a.victory=true;
+   ctx.save();ctx.translate(col*240+120,110+row*94);drawCharacter(ctx,a,0);ctx.restore();
+   ctx.fillStyle='#c7d8d5';ctx.font='11px sans-serif';ctx.fillText(rows[row],col*240+10,115+row*94);
+  }
+ });
+ await page.locator('#fire-comparison').screenshot({path:`${shots}/gameplay-scale-comparison.png`});
 });
