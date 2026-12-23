@@ -3586,6 +3586,8 @@ export class Combat {
   nightForm(a, element, team, restore = false) {
     const saved = {};
     for (const key of [
+      "cosmetics",
+      "displayName",
       "kills",
       "deaths",
       "infections",
@@ -3839,6 +3841,8 @@ export class Combat {
     if (a === this.player) this.spectatorFocus = null;
     const {
       spawn,
+      cosmetics,
+      displayName,
       kills,
       deaths,
       infectedAt,
@@ -3856,6 +3860,8 @@ export class Combat {
     for (const key of Object.keys(a)) delete a[key];
     Object.assign(a, fresh, {
       spawn,
+      cosmetics,
+      displayName,
       kills,
       deaths,
       infectedAt,

@@ -131,3 +131,16 @@ test('retired hair/weapon choices never recolor Fire and cannot create independe
  assert.equal(FIRE_COSMETICS.filter(c=>!c.hidden).length,14);
  assert.deepEqual([...new Set(FIRE_COSMETICS.filter(c=>!c.hidden).map(c=>c.slot))],['outfit','skin']);
 });
+
+test('warm hue shading remains distinct in eyes and fine contours instead of collapsing to a flat color',()=>{
+ const luminance=p=>.2126*p[0]+.7152*p[1]+.0722*p[2];
+ for(const name of Object.keys(FIRE_REGION_PALETTES.outfit)){
+  const palette=paletteFor([FIRE_REGION_PALETTES.outfit[name],FIRE_REGION_PALETTES.skin[name]]);
+  for(const [region,shades] of [[0,[0,25,50,75]],[1,[140,175,210,245]]]){
+   const output=shades.map(g=>recolorPixel(255,g,0,palette,region));
+   assert.equal(new Set(output.map(p=>p.join(','))).size,4,`${name} region ${region}: shading lost`);
+   for(let i=1;i<output.length;i++)assert.ok(luminance(output[i])>luminance(output[i-1]));
+   assert.ok(luminance(output.at(-1))-luminance(output[0])>10);
+  }
+ }
+});

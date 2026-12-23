@@ -34,7 +34,9 @@ No original-colored layer is left underneath a new translucent color coating.
 `FIRE_REGION_PALETTES` centralizes separate outer and inner colors. The same name
 has a richer, deeper outer ramp and a brighter inner ramp. Each ramp retains the
 source saturation variation and applies a monotonic lightness curve through the
-selected midtone (`sourceLightness ** (log(targetLightness)/log(0.5))`). This
+selected midtone (`shadedSourceLightness ** (log(targetLightness)/log(0.5))`).
+Revision 4 also retains luminance variation carried by the original warm hues;
+see [detail and respawn fixes](FIRE-DETAIL-RESPAWN.md). This
 preserves shadow/highlight ordering, source texture and near-white highlights;
 pure neutral pixels are unchanged. Source alpha is copied exactly, including
 translucent fringes. The neutral bridge is a deliberate low-saturation transition,
@@ -118,7 +120,7 @@ The user explicitly authorized publication after passing validation.
 4. Publish the matching client with `npm run deploy:pages` (the existing script
    retests, builds and fast-forward pushes `gh-pages`). Wait for GitHub's Pages
    deployment to succeed. No Supabase schema, RLS, or account changes are needed.
-   Vite emits content-hashed scripts and masks; palette revision 3 is included in
+   Vite emits content-hashed scripts and masks; palette revision 4 is included in
    the in-memory sprite cache key. Reloading loads a new script and an empty cache.
    Never clear local storage or account data to refresh art.
 5. On iPhone, reload the game, sign in, open My Account → Cosmetics → Fire colors.

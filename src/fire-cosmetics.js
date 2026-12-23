@@ -16,7 +16,7 @@ export const FIRE_COSMETICS = FIRE_SLOTS.flatMap(slot => choices[slot].map(([col
 // Retired hair/weapon IDs remain in the catalog but are never rendered or offered.
 export const FIRE_COLOR_SLOTS = ["outfit", "skin"];
 export const FIRE_REGION_LABELS = {outfit: "Outer Flame", skin: "Inner Flame"};
-export const FIRE_PALETTE_REVISION = 3;
+export const FIRE_PALETTE_REVISION = 4;
 // Same saved reward IDs, different authored color ramps for silhouette vs core.
 export const FIRE_REGION_PALETTES = {
   outfit: {azure:"#2354bd",jade:"#188452",violet:"#7137c7",rose:"#b52b70",silver:"#78818f",copper:"#a44e27",umber:"#663b2c"},
@@ -74,6 +74,16 @@ export function usesNeutralBridge(palette) {
 function tone(lightness,target) {
   return lightness ** (Math.log(target)/Math.log(.5));
 }
+// Warm hue variation carries fine shading that HSL lightness alone discards
+// (e.g. fully saturated orange and yellow both have L=.5). Retain that signal
+// relative to each original red/yellow ramp, without brightening white details.
+// The native outer ramp reaches orange at 18°; the inner ramp ends at yellow.
+const SOURCE_RAMP_LUMA = [.2126+.7152*(18/60), .2126+.7152];
+function shadeDetail(r,g,b,region) {
+  const hi=Math.max(r,g,b),lo=Math.min(r,g,b),d=hi-lo;
+  const reference=lo+d*SOURCE_RAMP_LUMA[region];
+  return reference ? Math.min(1,(.2126*r+.7152*g+.0722*b)/reference) : 1;
+}
 function mixRegions(outer,inner,t,bridge) {
   if(!bridge) return outer.map((v,c)=>Math.round(v+(inner[c]-v)*t));
   // Achromatic midpoint retains the average ramp lightness, never a third hue.
@@ -86,16 +96,16 @@ export function recolorPixel(r,g,b,palette,innerWeight) {
   if(!s || !palette.some(Boolean))return original;
   const t=innerWeight;
   if((!t&&!palette[0]) || (t===1&&!palette[1]))return original;
-  const ramps=[0,1].map(i=>palette[i] ? fromHsl(palette[i][0],s*palette[i][1],tone(l,palette[i][2])).map(v=>v*255) : original);
+  const ramps=[0,1].map(i=>palette[i] ? fromHsl(palette[i][0],s*palette[i][1],tone(l*shadeDetail(r,g,b,i),palette[i][2])).map(v=>v*255) : original);
   return mixRegions(ramps[0],ramps[1],t,usesNeutralBridge(palette));
 }
 export function recolorFrame(source,mask,atlasWidth,frame,colors) {
   const result=new Uint8ClampedArray(frame.w*frame.h*4),palette=paletteFor(colors);
   const enabled=palette.some(Boolean),bridge=usesNeutralBridge(palette);
   const ramps=[0,1].map(i=>palette[i] && {
-    lightness:Float64Array.from({length:511},(_,sum)=>tone(sum/510,palette[i][2])*255),
-    amplitude:Float64Array.from({length:511},(_,sum)=>{
-      const light=tone(sum/510,palette[i][2]);
+    lightness:Float64Array.from({length:4097},(_,step)=>tone(step/4096,palette[i][2])*255),
+    amplitude:Float64Array.from({length:4097},(_,step)=>{
+      const light=tone(step/4096,palette[i][2]);
       return Math.min(light,1-light)*palette[i][1]*255;
     }),
     factors:[0,8,4].map(n=>{const k=(n+palette[i][0]*12)%12;return Math.max(-1,Math.min(k-3,9-k,1));}),
@@ -110,8 +120,11 @@ export function recolorFrame(source,mask,atlasWidth,frame,colors) {
     const hi=Math.max(r,g,b),lo=Math.min(r,g,b),d=hi-lo,sum=hi+lo;
     if(!d)continue;
     const saturation=d/(255-Math.abs(sum-255)),t=weight/255;
-    const ol=outer?outer.lightness[sum]:sum/2,il=inner?inner.lightness[sum]:sum/2;
-    const oa=outer?outer.amplitude[sum]*saturation:0,ia=inner?inner.amplitude[sum]*saturation:0;
+    const luminance=.2126*r+.7152*g+.0722*b;
+    const oi=Math.round(sum/510*Math.min(1,luminance/(lo+d*SOURCE_RAMP_LUMA[0]))*4096);
+    const ii=Math.round(sum/510*Math.min(1,luminance/(lo+d*SOURCE_RAMP_LUMA[1]))*4096);
+    const ol=outer?outer.lightness[oi]:sum/2,il=inner?inner.lightness[ii]:sum/2;
+    const oa=outer?outer.amplitude[oi]*saturation:0,ia=inner?inner.amplitude[ii]*saturation:0;
     const or=outer?ol-oa*outer.factors[0]:r,og=outer?ol-oa*outer.factors[1]:g,ob=outer?ol-oa*outer.factors[2]:b;
     const ir=inner?il-ia*inner.factors[0]:r,ig=inner?il-ia*inner.factors[1]:g,ib=inner?il-ia*inner.factors[2]:b;
     if(!bridge){

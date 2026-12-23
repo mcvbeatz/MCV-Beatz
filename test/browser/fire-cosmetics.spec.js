@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import { signedTestAccount, installLobbyService } from './local-lobby-service.js';
@@ -180,4 +181,39 @@ test('contrasting flame palettes preserve real atlas alpha and never turn Azure 
  expect(audit).toMatchObject({badAlpha:0,greenContamination:0,checked:488});
  expect(audit.preservedOriginalTints).toBeGreaterThan(0);
  await page.locator('#fire-contrast').screenshot({path:`${shots}/contrasting-palettes.png`});
+});
+
+test('fine-detail comparison uses identical original frame geometry for original, previous and corrected colors',async({page})=>{
+ const previous=readFileSync(new URL('../fixtures/fire-palette-v3.js',import.meta.url),'utf8');
+ await page.route('**/__previous_fire_palette.js',r=>r.fulfill({contentType:'application/javascript',body:previous}));
+ await open(page,1000,1300);
+ for(const color of ['azure','jade']){
+  await page.evaluate(async color=>{
+   const {recolorFrame:before}=await import('/__previous_fire_palette.js');
+   const {cosmeticFrame}=await import('/src/fire-cosmetic-renderer.js');
+   const {fireColors}=await import('/src/fire-cosmetics.js');
+   const spec=(await import('/src/assets/fire-approved.json')).default.fire;
+   const load=src=>new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(i);i.src=src;});
+   const [art,mask]=await Promise.all([load('/src/assets/fire-approved.webp'),load('/src/assets/fire-cosmetic-regions.png')]);
+   const read=image=>{const c=document.createElement('canvas');c.width=image.width;c.height=image.height;const x=c.getContext('2d');x.drawImage(image,0,0);return x.getImageData(0,0,c.width,c.height).data;};
+   const source=read(art),weights=read(mask),equipment={outfit:`fire:outfit:${color}`,skin:`fire:skin:${color}`};
+   document.querySelector('#fire-details')?.remove();
+   const sheet=document.createElement('canvas');sheet.id='fire-details';sheet.width=960;sheet.height=1200;sheet.style='position:absolute;top:0;left:0;z-index:999999;width:960px;height:1200px;max-width:none;max-height:none';document.body.append(sheet);
+   const ctx=sheet.getContext('2d');ctx.fillStyle='#12383c';ctx.fillRect(0,0,960,1200);ctx.fillStyle='#ffe4a2';ctx.font='18px sans-serif';
+   ['Original',`Previous ${color}`,`Updated ${color}`].forEach((s,i)=>ctx.fillText(s,i*320+14,28));
+   [0,20,24,28,36,60].forEach((index,row)=>{
+    const f=spec.frames[index],original=document.createElement('canvas'),old=document.createElement('canvas');
+    for(const c of [original,old]){c.width=f.w;c.height=f.h;}
+    original.getContext('2d').drawImage(art,f.x,f.y,f.w,f.h,0,0,f.w,f.h);
+    old.getContext('2d').putImageData(new ImageData(before(source,weights,2048,f,fireColors('fire',equipment)),f.w,f.h),0,0);
+    [original,old,cosmeticFrame('fire',art,f,equipment)].forEach((image,col)=>{
+     for(const [height,x] of [[144,col*320+125],[64,col*320+265]]){
+      const scale=height/f.height;ctx.drawImage(image,x-f.anchorX*scale,210+row*190-f.anchorY*scale,f.w*scale,f.h*scale);
+     }
+     ctx.fillStyle='#c7d8d5';ctx.font='12px sans-serif';ctx.fillText(`${f.direction} · ${f.action}`,col*320+14,55+row*190);
+    });
+   });
+  },color);
+  await page.locator('#fire-details').screenshot({path:`${shots}/detail-${color}.png`});
+ }
 });

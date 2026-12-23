@@ -48,3 +48,45 @@ test('two independent built clients: directory, room-ID join, countdown, authori
   expect(errors).toEqual([]);
  }finally{for(const c of contexts)await c.close();}
 });
+
+test('both built War clients retain Jade through deaths, timed respawns and peer reconnect',async({browser})=>{
+ test.setTimeout(90000);
+ const contexts=await Promise.all([1,2].map(()=>browser.newContext({viewport:{width:390,height:844}})));
+ const [a,b]=await Promise.all(contexts.map(c=>c.newPage()));
+ const colors={outfit:'fire:outfit:jade',skin:'fire:skin:jade'};
+ try{
+  await open(a,'Jade');await open(b,'Observer');
+  await a.evaluate(colors=>{
+   const s=__app.progressionStore();for(const id of Object.values(colors))s.save.earned.unlocks[id]='2026-12-23';s.rebuild();s.setFireColors(colors);
+   __app.account.user.user_metadata.default_element='fire';
+   __app.openLobby('war',false,{action:'create'});
+  },colors);
+  await a.waitForFunction(()=>__app.lobby?.state);
+  const id=await a.evaluate(()=>__app.lobby.state.roomId);
+  await b.evaluate(id=>__app.openLobby('war',false,{action:'join',roomId:id}),id);
+  await b.waitForFunction(()=>__app.lobby?.state?.members.length===2);
+  await a.evaluate(()=>__app.lobby.send({kind:'start'}));
+  await a.waitForFunction(()=>__app.lobby.state.phase==='battle',null,{timeout:15000});
+  await b.waitForFunction(()=>__app.lobby.state.phase==='battle');
+  const room=server.rooms.get(id),g=room.game;g.ai=()=>{};
+  const fid=await a.evaluate(()=>__arena.game.player.id),actor=g.fighters.find(f=>f.id===fid),enemy=g.fighters.find(f=>f.team!==actor.team);
+  expect(actor.cosmetics).toEqual(colors);
+  for(let life=0;life<2;life++){
+   g.fell(actor,{killer:enemy});
+   for(const p of [a,b])await p.waitForFunction(fid=>__arena.game.fighters.find(f=>f.id===fid)?.alive===false,fid);
+   if(life)actor.respawnAt=g.time+.3; // First death exercises the full 10-second War timer.
+   for(const p of [a,b]){
+    await p.waitForFunction(fid=>__arena.game.fighters.find(f=>f.id===fid)?.alive===true,fid,{timeout:15000});
+    expect(await p.evaluate(fid=>__arena.game.fighters.find(f=>f.id===fid)?.cosmetics,fid)).toEqual(colors);
+    expect(await p.evaluate(fid=>__arena.game.fighters.find(f=>f.id===fid)?.displayName,fid)).toBe('Jade');
+   }
+   expect(actor.deaths).toBe(life+1);
+  }
+  await a.waitForFunction(()=>__arena.game.player.spawnFlash<=0);
+  await a.screenshot({path:'docs/review/fire-colors/jade-after-respawn.png'});
+  await b.evaluate(()=>__app.lobby.socket.close());await b.waitForFunction(()=>__app.lobby.socket.readyState===3);
+  await b.evaluate(id=>__app.openLobby('war',false,{action:'join',roomId:id}),id);
+  await b.waitForFunction(()=>__app.lobby?.state?.phase==='battle');
+  expect(await b.evaluate(fid=>__arena.game.fighters.find(f=>f.id===fid)?.cosmetics,fid)).toEqual(colors);
+ }finally{for(const c of contexts)await c.close();}
+});

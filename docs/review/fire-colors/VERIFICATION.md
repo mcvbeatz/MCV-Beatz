@@ -1,11 +1,17 @@
 # Fire flame palette verification
 
-This supersedes the four-part Fire editor and the earlier hue-wheel blend.
+This includes palette revision 4 and the match-respawn appearance fix. It
+supersedes the four-part Fire editor and the earlier hue-wheel blend.
 The user authorized immediate publication after passing validation. Rollout
 status is recorded separately below; local tests are not live-server evidence.
 
+See [detail/respawn diagnosis](../../../backend/FIRE-DETAIL-RESPAWN.md).
+
 ## Visual review
 
+- [Azure fine-detail comparison](detail-azure.png): original, revision 3, revision 4.
+- [Jade fine-detail comparison](detail-jade.png): original, revision 3, revision 4.
+- [Jade after two respawns](jade-after-respawn.png): local authoritative War match.
 - [Portrait picker](customizer-390.png), 390 × 844 browser viewport.
 - [Landscape picker](customizer-844.png), 844 × 390 browser viewport.
 - [Gameplay-scale comparison](gameplay-scale-comparison.png): original,
@@ -35,13 +41,13 @@ when measuring the hue of nearly neutral transition pixels.
 
 ## Test scope
 
-`npm test`: **651 passed, 0 failed**. `npm run build`: **passed**, 4.16 seconds
-(existing large-chunk advisory remains). **25 browser tests passed** in 3.8 minutes,
+`npm test`: **662 passed, 0 failed**. `npm run build`: **passed**, 19.85 seconds
+(existing large-chunk advisory remains). **27 browser tests passed** in 6.5 minutes,
 including the production-built two-client checks.
 
 Unit coverage includes all 64 palette combinations, independence of pure
 regions, neutral highlights, monotonic shading, brighter inner palettes,
-optimized-kernel/reference agreement, immutable art/61-frame metadata, ownership,
+warm-hue fine detail, optimized-kernel/reference agreement, immutable art/61-frame metadata, ownership,
 locked states, account separation, atomic saves, resets, retired equipment,
 monotonic preference revisions and mocked authenticated Supabase round trips.
 
@@ -49,7 +55,8 @@ Browser coverage includes every frame's pixel/animation/state audit;
 portrait/landscape swatches, locked previews, Equip, Default, Turn and Run;
 two clients retaining cosmetics across lobby/battle/reconnect; a production-built
 client retaining old inventory; directory and room-ID joining; authoritative
-movement and peer synchronization; once-only results; existing lobby, guest/team
+movement and peer synchronization; once-only results; Jade retained through the real War respawn timer, repeated deaths,
+peer snapshots and reconnects; existing lobby, guest/team
 and progression regressions. Authentication/cloud responses are mocked locally.
 These tests do not establish live Supabase or Render behavior.
 
@@ -60,9 +67,8 @@ The additional contrast audit checks all 61 frames with eight pairs (488 frame
 renders), plus Azure-only transitions throughout the atlas.
 
 Local Chromium measurements in the final browser run: mean first-use frame
-processing **4.61 ms**, maximum **127.60 ms** including initial atlas readback;
-cached lookup **0.0022 ms**, averaged over 1,000 calls. An earlier isolated run
-measured 2.51 ms mean / 41.10 ms maximum / 0.0015 ms cached. These are local,
+processing **7.10 ms**, maximum **40.70 ms** including initial atlas readback;
+cached lookup **0.0020 ms**, averaged over 1,000 calls. These are local,
 variable measurements, not iPhone guarantees or network-latency improvements.
 There remains an initial readback/cache warm-up cost; cached frames require no
 pixel processing. Transport and combat simulation are unchanged.
@@ -76,19 +82,22 @@ A Pages deployment success reported by GitHub must be distinguished from a live
 browser/WebSocket check. Do not infer the original multiplayer outage's cause
 from a free-service cold-start warning; it has not been established here.
 
-Vite generates content-hashed JavaScript and mask URLs. Palette revision 3 also
+Vite generates content-hashed JavaScript and mask URLs. Palette revision 4 also
 versions the in-memory frame cache. Reloading the updated page loads the new
 script and starts a fresh cache; there is no persistent generated-sprite cache
 or service worker. Do not clear local storage or account progress for this update.
 
 No Supabase migration, protocol change or new Render environment variable is
-required. Render needs the updated shared catalog for the added Fire color IDs;
+required. Render needs the updated shared Combat implementation to preserve cosmetics on
+respawn, as well as the shared catalog for the added Fire color IDs;
 older servers safely omit unknown colors rather than breaking gameplay.
 See [the implementation and rollout guide](../../../backend/FIRE-PALETTE-REVISION.md).
 
 ## Files
 
-Since the preceding unpublished two-region commit: `src/fire-cosmetics.js`,
+Latest fixes: `src/combat.js`, `test/cosmetic-lifecycle.test.js`, the frozen
+`test/fixtures/fire-palette-v3.js` visual baseline, and the detail/respawn guide.
+The preceding palette release also changed: `src/fire-cosmetics.js`,
 `src/fire-cosmetic-renderer.js`, `test/fire-cosmetics.test.js`,
 `test/browser/fire-cosmetics.spec.js`, `test/browser/fire-recovery.spec.js`,
 `backend/FIRE-PALETTE-REVISION.md`, the historical Phase 1 guide, and this review
