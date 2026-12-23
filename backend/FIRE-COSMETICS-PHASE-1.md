@@ -1,4 +1,9 @@
-# Fire cosmetic colors — Phase 1
+# Fire cosmetic colors — Phase 1 (historical)
+
+**Superseded:** the four-region implementation below was replaced by the
+two-region editor and renderer documented in [FIRE-PALETTE-REVISION.md](FIRE-PALETTE-REVISION.md).
+Do not use the old mask instructions or rollback procedure for the current release.
+This document records the earlier implementation, not current rollout status.
 
 Scope: base Fire only. No combat, ability, progression-reward amounts, movement,
 network protocol, original sprite atlas or alignment metadata is changed.

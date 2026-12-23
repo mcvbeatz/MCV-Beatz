@@ -1,5 +1,5 @@
 import { FIRE_COSMETICS_ENABLED } from "./fire-cosmetic-release.js";
-import { fireColors, fireColorKey, recolorFrame } from "./fire-cosmetics.js";
+import { fireColors, fireColorKey, recolorFrame, FIRE_PALETTE_REVISION } from "./fire-cosmetics.js";
 // Cropped frames, not complete alternate atlases: bounded to 8 MiB + source
 // and mask buffers. No pixel processing on cache hits; no atlas mutation.
 const LIMIT = 8 * 1024 * 1024, cache = new Map();
@@ -27,7 +27,7 @@ export function cosmeticFrame(element, image, f, equipped) {
     source=ctx.getImageData(0,0,c.width,c.height).data; sourceImage=image;
     cache.clear();bytes=0;
   }
-  const id=`${f.x},${f.y},${f.w},${f.h}:${key}`;
+  const id=`v${FIRE_PALETTE_REVISION}:${f.x},${f.y},${f.w},${f.h}:${key}`;
   if (cache.has(id)) { const hit=cache.get(id);cache.delete(id);cache.set(id,hit);return hit; }
   const canvas=document.createElement("canvas"); canvas.width=f.w;canvas.height=f.h;
   canvas.getContext("2d").putImageData(new ImageData(recolorFrame(source,mask,image.width,f,colors),f.w,f.h),0,0);

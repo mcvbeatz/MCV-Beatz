@@ -15,7 +15,13 @@ export const FIRE_COSMETICS = FIRE_SLOTS.flatMap(slot => choices[slot].map(([col
 // Preserve existing reward IDs and slots for account/server compatibility.
 // Retired hair/weapon IDs remain in the catalog but are never rendered or offered.
 export const FIRE_COLOR_SLOTS = ["outfit", "skin"];
-export const FIRE_REGION_LABELS = {outfit: "Red parts", skin: "Yellow parts"};
+export const FIRE_REGION_LABELS = {outfit: "Outer Flame", skin: "Inner Flame"};
+export const FIRE_PALETTE_REVISION = 3;
+// Same saved reward IDs, different authored color ramps for silhouette vs core.
+export const FIRE_REGION_PALETTES = {
+  outfit: {azure:"#2354bd",jade:"#188452",violet:"#7137c7",rose:"#b52b70",silver:"#78818f",copper:"#a44e27",umber:"#663b2c"},
+  skin: {azure:"#76c4ff",jade:"#83efc5",violet:"#b18aff",rose:"#ff91c7",silver:"#d9e8f5",copper:"#ffbd82",umber:"#dba984"},
+};
 for (const c of FIRE_COSMETICS) {
   c.hidden = !FIRE_COLOR_SLOTS.includes(c.slot);
   if (!c.hidden) c.name = `Fire ${c.tone[0].toUpperCase()+c.tone.slice(1)} · ${FIRE_REGION_LABELS[c.slot]}`;
@@ -26,6 +32,9 @@ for (const slot of FIRE_COLOR_SLOTS) for (const [tone,label,color] of extra) {
   const level = ["azure","copper","violet"].includes(tone) ? 2 : 5;
   FIRE_COSMETICS.push({id:`fire:${slot}:${tone}`,slot,element:"fire",level,
     name:`Fire ${label} · ${FIRE_REGION_LABELS[slot]}`,color,tone,source:`Fire mastery Level ${level}`});
+}
+for (const c of FIRE_COSMETICS) {
+  if (!c.hidden) c.color = FIRE_REGION_PALETTES[c.slot][c.tone];
 }
 const byId = new Map(FIRE_COSMETICS.map(c => [c.id, c]));
 export function fireColors(element, equipped = {}) {
@@ -51,42 +60,71 @@ function fromHsl(h, s, l) {
 export function paletteFor(colors) {
   return colors.map(c => c ? hsl(...rgb(c)) : null);
 }
-// Replace hue, never alpha-blend a new layer over the original color. Keep
-// every source pixel's HSL lightness and fine saturation variation. White
-// highlights, dark outlines and transparent edges retain their source values.
-const arc = (a,b) => ((b-a+.5)%1+1)%1-.5;
-export function recolorPixel(r,g,b, palette, yellowWeight) {
-  const [h,s,l] = hsl(r/255,g/255,b/255);
-  if (!s || !palette.some(Boolean)) return [r,g,b];
-  const t=yellowWeight, red=palette[0] || [0,1,.5], yellow=palette[1] || [1/6,1,.5];
-  if ((!t && !palette[0]) || (t===1 && !palette[1])) return [r,g,b];
-  // Retain hue variation outside the red-to-yellow interval (e.g. red's
-  // subtle magenta edges). Both palettes interpolate along the shortest arc.
-  const sourceHue=h>.5?h-1:h, detail=sourceHue-t/6;
-  const hue=((red[0]+arc(red[0],yellow[0])*t+detail)%1+1)%1;
-  return fromHsl(hue,s*(red[1]*(1-t)+yellow[1]*t),l).map(v=>Math.round(v*255));
+// Each region gets its own fixed hue and monotonic tonal ramp. Never walk
+// around the hue wheel between two colors: blue-to-yellow otherwise becomes
+// saturated green. Contrasting ramps meet through a neutral shading bridge;
+// neighboring hues (e.g. Azure/Violet) blend directly in RGB.
+function hueGap(a,b) {
+  const d=Math.abs(a-b)%1;
+  return Math.min(d,1-d)*360;
 }
-export function recolorFrame(source, mask, atlasWidth, frame, colors) {
-  const result = new Uint8ClampedArray(frame.w * frame.h * 4);
-  const palette=paletteFor(colors),enabled=palette.some(Boolean);
-  const red=palette[0] || [0,1,.5],yellow=palette[1] || [1/6,1,.5];
-  const shift=new Float64Array(256),sat=new Float64Array(256);
-  for(let i=0;i<256;i++){const t=i/255;shift[i]=red[0]+arc(red[0],yellow[0])*t-t/6;sat[i]=red[1]*(1-t)+yellow[1]*t;}
-  for (let y=0; y<frame.h; y++) for (let x=0; x<frame.w; x++) {
+export function usesNeutralBridge(palette) {
+  return hueGap(palette[0]?.[0] ?? 10/360,palette[1]?.[0] ?? 50/360)>75;
+}
+function tone(lightness,target) {
+  return lightness ** (Math.log(target)/Math.log(.5));
+}
+function mixRegions(outer,inner,t,bridge) {
+  if(!bridge) return outer.map((v,c)=>Math.round(v+(inner[c]-v)*t));
+  // Achromatic midpoint retains the average ramp lightness, never a third hue.
+  const neutral=(Math.max(...outer)+Math.min(...outer)+Math.max(...inner)+Math.min(...inner))/4;
+  return t<=.5 ? outer.map(v=>Math.round(v+(neutral-v)*t*2))
+    : inner.map(v=>Math.round(neutral+(v-neutral)*(t-.5)*2));
+}
+export function recolorPixel(r,g,b,palette,innerWeight) {
+  const [,s,l]=hsl(r/255,g/255,b/255),original=[r,g,b];
+  if(!s || !palette.some(Boolean))return original;
+  const t=innerWeight;
+  if((!t&&!palette[0]) || (t===1&&!palette[1]))return original;
+  const ramps=[0,1].map(i=>palette[i] ? fromHsl(palette[i][0],s*palette[i][1],tone(l,palette[i][2])).map(v=>v*255) : original);
+  return mixRegions(ramps[0],ramps[1],t,usesNeutralBridge(palette));
+}
+export function recolorFrame(source,mask,atlasWidth,frame,colors) {
+  const result=new Uint8ClampedArray(frame.w*frame.h*4),palette=paletteFor(colors);
+  const enabled=palette.some(Boolean),bridge=usesNeutralBridge(palette);
+  const ramps=[0,1].map(i=>palette[i] && {
+    lightness:Float64Array.from({length:511},(_,sum)=>tone(sum/510,palette[i][2])*255),
+    amplitude:Float64Array.from({length:511},(_,sum)=>{
+      const light=tone(sum/510,palette[i][2]);
+      return Math.min(light,1-light)*palette[i][1]*255;
+    }),
+    factors:[0,8,4].map(n=>{const k=(n+palette[i][0]*12)%12;return Math.max(-1,Math.min(k-3,9-k,1));}),
+  });
+  const [outer,inner]=ramps;
+  // No allocations or trigonometry in the pixel loop; cache hits skip it entirely.
+  for(let y=0;y<frame.h;y++)for(let x=0;x<frame.w;x++){
     const at=((frame.y+y)*atlasWidth+frame.x+x)*4,out=(y*frame.w+x)*4;
     const r=source[at],g=source[at+1],b=source[at+2],alpha=source[at+3],weight=mask[at+1];
     result[out]=r;result[out+1]=g;result[out+2]=b;result[out+3]=alpha;
-    if(!enabled||!alpha||(!mask[at]&&!weight)||(!weight&&!palette[0])||(weight===255&&!palette[1]))continue;
-    const hi=Math.max(r,g,b),lo=Math.min(r,g,b),d=hi-lo;
+    if(!enabled||!alpha||(!mask[at]&&!weight)||(!weight&&!outer)||(weight===255&&!inner))continue;
+    const hi=Math.max(r,g,b),lo=Math.min(r,g,b),d=hi-lo,sum=hi+lo;
     if(!d)continue;
-    let hue=(hi===r?(g-b)/d+(g<b?6:0):hi===g?(b-r)/d+2:(r-g)/d+4)/6;
-    if(hue>.5)hue--;
-    hue=((hue+shift[weight])%1+1)%1;
-    const light=(hi+lo)/510,saturation=d/(255-Math.abs(hi+lo-255)),a=saturation*sat[weight]*Math.min(light,1-light);
-    // Scalar channel work avoids allocating temporary arrays per source pixel.
-    for(let c=0;c<3;c++){
-      const k=((c===0?0:c===1?8:4)+hue*12)%12;
-      result[out+c]=Math.round((light-a*Math.max(-1,Math.min(k-3,9-k,1)))*255);
+    const saturation=d/(255-Math.abs(sum-255)),t=weight/255;
+    const ol=outer?outer.lightness[sum]:sum/2,il=inner?inner.lightness[sum]:sum/2;
+    const oa=outer?outer.amplitude[sum]*saturation:0,ia=inner?inner.amplitude[sum]*saturation:0;
+    const or=outer?ol-oa*outer.factors[0]:r,og=outer?ol-oa*outer.factors[1]:g,ob=outer?ol-oa*outer.factors[2]:b;
+    const ir=inner?il-ia*inner.factors[0]:r,ig=inner?il-ia*inner.factors[1]:g,ib=inner?il-ia*inner.factors[2]:b;
+    if(!bridge){
+      result[out]=Math.round(or+(ir-or)*t);result[out+1]=Math.round(og+(ig-og)*t);result[out+2]=Math.round(ob+(ib-ob)*t);
+    }else{
+      const neutral=(ol+il)/2;
+      if(t<=.5){
+        const mix=t*2;
+        result[out]=Math.round(or+(neutral-or)*mix);result[out+1]=Math.round(og+(neutral-og)*mix);result[out+2]=Math.round(ob+(neutral-ob)*mix);
+      }else{
+        const mix=(t-.5)*2;
+        result[out]=Math.round(neutral+(ir-neutral)*mix);result[out+1]=Math.round(neutral+(ig-neutral)*mix);result[out+2]=Math.round(neutral+(ib-neutral)*mix);
+      }
     }
   }
   return result;

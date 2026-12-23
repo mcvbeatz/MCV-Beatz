@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { FIRE_COSMETICS, FIRE_SLOTS, fireColors, recolorFrame, recolorPixel, paletteFor, FIRE_COLOR_SLOTS } from '../src/fire-cosmetics.js';
+import { FIRE_COSMETICS, FIRE_SLOTS, fireColors, recolorFrame, recolorPixel, paletteFor, FIRE_COLOR_SLOTS, FIRE_REGION_PALETTES, usesNeutralBridge, FIRE_REGION_LABELS } from '../src/fire-cosmetics.js';
 import { cosmeticCatalog, unlockVisibleCosmetics } from '../src/rewards.js';
 import { emptyProgress } from '../src/progression.js';
 import { ProgressionStore } from '../src/progression-storage.js';
@@ -35,11 +35,51 @@ test('independent red/yellow colors replace source hue through translucent edges
  assert.deepEqual(recolorFrame(source,mask,6,frame,[null,colors[1]]).slice(0,4),source.slice(0,4));
  assert.deepEqual(recolorFrame(source,mask,6,frame,[]),source);
 });
-test('palette preserves every source lightness and saturation detail rather than flattening the artwork',()=>{
- const palette=paletteFor(['#0080ff','#00ff80']);
- for(const p of [[255,255,255],[0,0,0],[200,10,0],[255,128,0],[255,255,200],[40,10,5]]){
-  const out=recolorPixel(...p,palette,.5);
-  assert.ok(Math.abs(Math.max(...p)+Math.min(...p)-Math.max(...out)-Math.min(...out))<=1);
+test('authored ramps retain neutral highlights and shadow ordering while making the inner flame brighter',()=>{
+ assert.deepEqual(FIRE_REGION_LABELS,{outfit:'Outer Flame',skin:'Inner Flame'});
+ const light=p=>(Math.max(...p)+Math.min(...p))/2;
+ for(const name of Object.keys(FIRE_REGION_PALETTES.outfit)){
+  const palette=paletteFor([FIRE_REGION_PALETTES.outfit[name],FIRE_REGION_PALETTES.skin[name]]);
+  assert.ok(palette[1][2]>palette[0][2]);
+  for(const value of [0,32,128,240,255])assert.deepEqual(recolorPixel(value,value,value,palette,.5),[value,value,value]);
+  for(const t of [0,1]){
+   let previous=-1;
+   for(let step=0;step<=510;step++){
+    const p=step<=255?[step,step/2,0]:[255,128+(step-255)/2,step-255];
+    const out=recolorPixel(...p,palette,t);assert.ok(light(out)>=previous);previous=light(out);
+   }
+  }
+  assert.ok(light(recolorPixel(255,128,0,palette,1))>light(recolorPixel(255,128,0,palette,0)));
+ }
+});
+function hue(rgb){
+ const max=Math.max(...rgb),min=Math.min(...rgb),d=max-min;
+ if(d<2)return null;
+ const [r,g,b]=rgb;return ((max===r?(g-b)/d:max===g?(b-r)/d+2:(r-g)/d+4)*60+360)%360;
+}
+const distance=(a,b)=>Math.min(Math.abs(a-b),360-Math.abs(a-b));
+test('Azure / Original has no green contamination anywhere across the flame transition',()=>{
+ const palette=paletteFor([FIRE_REGION_PALETTES.outfit.azure,null]);
+ assert.ok(usesNeutralBridge(palette));
+ for(let g=0;g<=255;g+=5)for(let weight=0;weight<=255;weight++){
+  const out=recolorPixel(255,g,0,palette,weight/255),h=hue(out);
+  assert.ok(h===null||h<70||h>170,`Unexpected green at ${g}, ${weight}: ${out}`);
+ }
+});
+test('all 64 region pairs use only their intended hues or a controlled neutral transition',()=>{
+ const outer=[null,...Object.values(FIRE_REGION_PALETTES.outfit)],inner=[null,...Object.values(FIRE_REGION_PALETTES.skin)];
+ for(const o of outer)for(const i of inner){
+  const palette=paletteFor([o,i]),a=palette[0]?.[0]*360,b=palette[1]?.[0]*360;
+  for(let weight=0;weight<=255;weight++){
+   const out=recolorPixel(255,128,0,palette,weight/255),h=hue(out);
+   if(h===null)continue;
+   // Integer RGB rounding can move low-chroma hue by up to 60/chroma degrees.
+   // Test that bound rather than treating a nearly grey 8-step ramp as saturated.
+   const tolerance=60/(Math.max(...out)-Math.min(...out))+.01;
+   const start=Number.isFinite(a)?a:hue([255,128,0]),end=Number.isFinite(b)?b:hue([255,128,0]);
+   if(usesNeutralBridge(palette))assert.ok(Math.min(distance(h,start),distance(h,end))<=tolerance,`${o}/${i}: ${out}`);
+   else assert.ok(distance(h,start)+distance(h,end)<=distance(start,end)+2*tolerance);
+  }
  }
 });
 test('reasonable Fire mastery milestones unlock active color rewards without other mastery or combat changes',()=>{

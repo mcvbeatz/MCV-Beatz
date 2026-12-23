@@ -65,7 +65,7 @@ for(const [w,h] of [[390,844],[844,390]])test(`simple two-region swatches, locks
  test.setTimeout(60000);await open(page,w,h);await seed(page);await page.evaluate(()=>__app.openProgress('cosmetics'));
  await page.locator('[data-cosmetic-group="outfit"]').click();
  const editor=page.locator('[data-fire-customizer]');await expect(editor).toBeVisible();
- await expect(editor.locator('[data-fire-region]')).toHaveText(['Red parts','Yellow parts']);
+ await expect(editor.locator('[data-fire-region]')).toHaveText(['Outer Flame','Inner Flame']);
  await expect(editor.locator('select')).toHaveCount(0);
  await editor.locator('[data-fire-color="fire:outfit:jade"]').click();await expect(editor.locator('[data-fire-save]')).toBeDisabled();await expect(editor.locator('[data-fire-status]')).toContainText('Level 5');
  await editor.locator('[data-fire-color="fire:outfit:azure"]').click();
@@ -107,7 +107,7 @@ test('original and both independent color regions at actual 64-unit gameplay sca
   const canvas=document.createElement('canvas');canvas.id='fire-comparison';canvas.width=960;canvas.height=800;
   canvas.style='position:absolute;top:0;left:0;z-index:999999;width:960px;height:800px;max-width:none;max-height:none;background:#12383c';document.body.append(canvas);
   const ctx=canvas.getContext('2d');ctx.fillStyle='#12383c';ctx.fillRect(0,0,960,800);ctx.fillStyle='#ffe4a2';ctx.font='16px sans-serif';
-  ['Original','Red parts → Azure','Yellow parts → Violet','Both'].forEach((name,i)=>ctx.fillText(name,i*240+20,28));
+  ['Original','Outer Flame → Azure','Inner Flame → Violet','Both'].forEach((name,i)=>ctx.fillText(name,i*240+20,28));
   const looks=[{}, {outfit:'fire:outfit:azure'}, {skin:'fire:skin:violet'}, {outfit:'fire:outfit:azure',skin:'fire:skin:violet'}];
   const rows=['Front','Side','Back','Running','Damaged','Strike','Casting','Victory'];
   for(let row=0;row<rows.length;row++)for(let col=0;col<4;col++){
@@ -119,4 +119,65 @@ test('original and both independent color regions at actual 64-unit gameplay sca
   }
  });
  await page.locator('#fire-comparison').screenshot({path:`${shots}/gameplay-scale-comparison.png`});
+});
+
+test('contrasting flame palettes preserve real atlas alpha and never turn Azure / original transitions green',async({page})=>{
+ test.setTimeout(90000);await open(page,1200,1100);await mkdir(shots,{recursive:true});
+ const audit=await page.evaluate(async()=>{
+  const {cosmeticFrame}=await import('/src/fire-cosmetic-renderer.js');
+  const {drawCharacter}=await import('/src/characters.js'),{makeFighter}=await import('/src/combat.js');
+  const spec=(await import('/src/assets/fire-approved.json')).default.fire;
+  const art=await new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(i);i.src='/src/assets/fire-approved.webp';});
+  const canvas=document.createElement('canvas');canvas.width=art.width;canvas.height=art.height;
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(art,0,0);
+  const original=ctx.getImageData(0,0,art.width,art.height).data;
+  const combinations=[['azure','violet'],['azure','copper'],['jade','rose'],['rose','jade'],['violet','umber'],['copper','azure'],['silver','violet'],['umber','silver']];
+  let badAlpha=0,greenContamination=0,preservedOriginalTints=0;let checked=0;
+  for(const [outer,inner] of combinations)for(const f of spec.frames){
+   const out=cosmeticFrame('fire',art,f,{outfit:`fire:outfit:${outer}`,skin:`fire:skin:${inner}`});
+   ctx.clearRect(0,0,f.w,f.h);ctx.drawImage(out,0,0);const pixels=ctx.getImageData(0,0,f.w,f.h).data;
+   for(let y=0;y<f.h;y++)for(let x=0;x<f.w;x++){
+    if(original[((f.y+y)*2048+f.x+x)*4+3]!==pixels[(y*f.w+x)*4+3])badAlpha++;
+   }
+   checked++;
+  }
+  for(const f of spec.frames){
+   const out=cosmeticFrame('fire',art,f,{outfit:'fire:outfit:azure'});
+   ctx.clearRect(0,0,f.w,f.h);ctx.drawImage(out,0,0);const p=ctx.getImageData(0,0,f.w,f.h).data;
+   for(let i=0;i<p.length;i+=4){
+    // Canvas unpremultiplication is noisy on nearly transparent fringes. Check
+    // visible chromatic pixels; exact alpha at every opacity is audited above.
+    if(p[i+3]<128)continue;
+    const r=p[i],g=p[i+1],b=p[i+2],hi=Math.max(r,g,b),lo=Math.min(r,g,b),d=hi-lo;
+    if(d<16)continue;
+    const h=((hi===r?(g-b)/d:hi===g?(b-r)/d+2:(r-g)/d+4)*60+360)%360;
+    if(h>70&&h<170){
+     const x=(i/4)%f.w,y=Math.floor(i/4/f.w),at=((f.y+y)*2048+f.x+x)*4;
+     // The immutable WebP contains a few yellow-green near-white highlights.
+     // Retain those original pixels; reject any NEW green from recoloring.
+     if(r===original[at]&&g===original[at+1]&&b===original[at+2])preservedOriginalTints++;
+     else greenContamination++;
+    }
+   }
+  }
+  const sheet=document.createElement('canvas');sheet.id='fire-contrast';sheet.width=1120;sheet.height=1040;
+  sheet.style='position:absolute;top:0;left:0;z-index:999999;width:1120px;height:1040px;max-width:none;max-height:none;background:#12383c';document.body.append(sheet);
+  const s=sheet.getContext('2d');s.fillStyle='#12383c';s.fillRect(0,0,1120,1040);s.fillStyle='#ffe4a2';s.font='17px sans-serif';
+  ['Original','Outer Flame only','Inner Flame only','Both'].forEach((n,c)=>s.fillText(n,c*280+15,25));
+  combinations.forEach(([outer,inner],row)=>{
+   const looks=[{}, {outfit:`fire:outfit:${outer}`},{skin:`fire:skin:${inner}`},{outfit:`fire:outfit:${outer}`,skin:`fire:skin:${inner}`}];
+   for(let c=0;c<4;c++){
+    s.fillStyle='#c7d8d5';s.font='13px sans-serif';s.fillText(`${outer} / ${inner}`,c*280+15,row*125+49);
+    for(let side=0;side<2;side++){
+     const actor=Object.assign(makeFighter('compare','fire',0,0,0),{cosmetics:looks[c],fx:0,fy:side?-1:1});
+     s.save();s.translate(c*280+85+side*115,row*125+126);drawCharacter(s,actor,0);s.restore();
+    }
+   }
+  });
+  return {badAlpha,greenContamination,checked,preservedOriginalTints};
+ });
+ console.log('Contrast atlas audit',JSON.stringify(audit));
+ expect(audit).toMatchObject({badAlpha:0,greenContamination:0,checked:488});
+ expect(audit.preservedOriginalTints).toBeGreaterThan(0);
+ await page.locator('#fire-contrast').screenshot({path:`${shots}/contrasting-palettes.png`});
 });

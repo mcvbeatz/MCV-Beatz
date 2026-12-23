@@ -22,7 +22,7 @@ test('built production preserves legacy inventory and offers only red/yellow col
  await open(page,'recovery-player');
  await page.evaluate(()=>{const s=__app.progressionStore();for(const id of ['fire:outfit:azure','fire:skin:copper','fire:hair:violet','fire:weapon:emerald'])s.save.earned.unlocks[id]='2026-12-20';s.rebuild();s.setFireColors({outfit:'fire:outfit:azure',skin:'fire:skin:copper',hair:'fire:hair:violet',weapon:'fire:weapon:emerald'});__app.openProgress('cosmetics');});
  await page.locator('[data-cosmetic-group="outfit"]').click();
- await expect(page.locator('[data-fire-region]')).toHaveText(['Red parts','Yellow parts']);
+ await expect(page.locator('[data-fire-region]')).toHaveText(['Outer Flame','Inner Flame']);
  await expect(page.locator('[data-fire-color^="fire:hair:"]')).toHaveCount(0);
  await expect(page.locator('[data-fire-color^="fire:weapon:"]')).toHaveCount(0);
  expect(await page.evaluate(()=>Object.keys(__app.progressionStore().state.equipped).sort())).toEqual(['hair','outfit','skin','weapon']);
