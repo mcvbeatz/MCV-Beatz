@@ -1,0 +1,18 @@
+{
+  "form": "sun",
+  "category": "heat",
+  "variant": "white",
+  "displayName": "White Heat",
+  "color": "#F8FAFF",
+  "reference": "sun-white-heat-reference.png",
+  "mask": "sun-heat-mask.png",
+  "mapping": {
+    "description": "Neutral silver-white with source shading. Compute max(R,G,B) and Rec709 luminance in 0..255. v = 255 * pow((0.76 * max + 0.24 * luma) / 255, 0.72). Map to [0.99*v, 0.995*v, v] and blend by original Heat mask weight. Keep source alpha unchanged.",
+    "whiteTint": [
+      0.99,
+      0.995,
+      1
+    ]
+  },
+  "status": "V3 candidate, body Heat only; independent Hair preserved"
+}

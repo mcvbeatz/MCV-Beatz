@@ -2,6 +2,7 @@ import manifest from './assets/material-masks/runtime.json' with { type:'json' }
 import reviewed from './assets/material-masks/reviewed.json' with { type:'json' };
 import { materialColors, recolorMaterials } from './elemental-colors.js';
 import urls from './material-mask-urls.js';
+import { sunFramePixels } from './sun-colors.js';
 const ready=new Map(),frames=new Map();
 const LIMIT=16*1024*1024;let bytes=0;
 function read(image){const c=document.createElement('canvas');c.width=image.width;c.height=image.height;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);return ctx.getImageData(0,0,c.width,c.height).data;}
@@ -10,8 +11,14 @@ function load(entry){
  const state={mask:null,promise:null};ready.set(entry.mask,state);
  state.promise=new Promise(resolve=>{
   if(typeof Image==='undefined'){resolve(false);return;}
-  const im=new Image();im.onload=()=>{if(im.width!==entry.width||im.height!==entry.height){resolve(false);return;}const rgba=read(im),compact=new Uint8Array(rgba.length/2);
-    for(let p=0;p<rgba.length;p+=4){compact[p/2]=rgba[p];compact[p/2+1]=rgba[p+2];}
+  const im=new Image();im.onload=()=>{if(im.width!==entry.width||im.height!==entry.height){resolve(false);return;}
+    const rgba=read(im),weighted=entry.encoding==='sun-v3';
+    const compact=new Uint8Array(im.width*im.height*(weighted?3:2));
+    for(let p=0,q=0;p<rgba.length;p+=4){
+      compact[q++]=rgba[p];
+      if(weighted)compact[q++]=rgba[p+1];
+      compact[q++]=rgba[p+2];
+    }
     state.mask={data:compact};resolve(true);
     document.dispatchEvent(new Event("fusion-materials-ready"));};im.onerror=()=>resolve(false);
   im.src=urls[entry.mask];
@@ -34,7 +41,10 @@ export function materialFrame(element,image,f,equipped={}){
  const ctx=c.getContext('2d',{willReadFrequently:true});
  ctx.drawImage(image,f.x,f.y,f.w,f.h,0,0,f.w,f.h);
  const source=ctx.getImageData(0,0,f.w,f.h).data;
- ctx.putImageData(new ImageData(recolorMaterials(source,state.mask,image.width,f,choices,entry.references,true),f.w,f.h),0,0);
+ const pixels=entry.encoding==='sun-v3'
+   ? sunFramePixels(source,state.mask.data,image.width,f,choices)
+   : recolorMaterials(source,state.mask,image.width,f,choices,entry.references,true);
+ ctx.putImageData(new ImageData(pixels,f.w,f.h),0,0);
  frames.set(id,c);bytes+=f.w*f.h*4;
  while(bytes>LIMIT&&frames.size>1){const [key,old]=frames.entries().next().value;frames.delete(key);bytes-=old.width*old.height*4;}
  return c;

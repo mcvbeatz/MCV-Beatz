@@ -3,4 +3,5 @@ export default {
   "mud-mud-approved.png": new URL('./assets/material-masks/mud-mud-approved.png', import.meta.url).href,
   "earth-earth-approved.png": new URL('./assets/material-masks/earth-earth-approved.png', import.meta.url).href,
   "demonic-demonic-approved.png": new URL('./assets/material-masks/demonic-demonic-approved.png', import.meta.url).href,
+  "sun-sun-approved.png": new URL('./assets/material-masks/sun-sun-approved.png', import.meta.url).href,
 };

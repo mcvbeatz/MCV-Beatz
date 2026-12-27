@@ -164,10 +164,10 @@ test('two clients retain material equipment through authoritative fusions, respa
  const {makeFighter,recipe}=await import('../../src/combat.js');
  const contexts=await Promise.all([1,2].map(()=>browser.newContext({viewport:{width:844,height:390}})));
  const [a,b]=await Promise.all(contexts.map(c=>c.newPage()));const errors=[];
- const equipment={'c:earth:skin':'c:earth:skin:sand','c:earth:under':'c:earth:under:slate','c:mud:skin':'c:mud:skin:azure','c:mud:armor':'c:mud:armor:jade','c:demonic:heat':'c:demonic:heat:azure','c:demonic:darkness':'c:demonic:darkness:midnight'};
+ const equipment={'c:earth:skin':'c:earth:skin:sand','c:earth:under':'c:earth:under:slate','c:mud:skin':'c:mud:skin:azure','c:mud:armor':'c:mud:armor:jade','c:demonic:heat':'c:demonic:heat:azure','c:demonic:darkness':'c:demonic:darkness:midnight','c:sun:heat':'c:sun:heat:white','c:sun:radiance':'c:sun:radiance:jade','c:sun:brightness':'c:sun:brightness:violet','c:sun:hair':'c:sun:hair:azure'};
  try{
   for(const [i,p] of[a,b].entries()){await open(p,844,390);await signedTestAccount(p,i?'Observer':'Colors');p.on('pageerror',e=>errors.push(e.message));}
-  await a.evaluate(equipment=>{const s=__app.progressionStore();for(const id of Object.values(equipment))s.save.earned.unlocks[id]='2026-12-24T00:00:00Z';s.rebuild();for(const e of ['earth','mud','demonic'])s.setElementColors(e,equipment);__app.account.user.user_metadata.default_element='earth';__app.openLobby('tdm',false,{action:'create'});},equipment);
+  await a.evaluate(equipment=>{const s=__app.progressionStore();for(const id of Object.values(equipment))s.save.earned.unlocks[id]='2026-12-24T00:00:00Z';s.rebuild();for(const e of ['earth','mud','demonic','sun'])s.setElementColors(e,equipment);__app.account.user.user_metadata.default_element='earth';__app.openLobby('tdm',false,{action:'create'});},equipment);
   await a.waitForFunction(()=>__app.lobby?.state);const id=await a.evaluate(()=>__app.lobby.state.roomId),room=service.rooms.get(id);
   await b.evaluate(id=>__app.openLobby('tdm',false,{action:'join',roomId:id}),id);await b.waitForFunction(()=>__app.lobby?.state?.members.length===2);
   await a.evaluate(()=>__app.lobby.send({kind:'start'}));
@@ -175,7 +175,7 @@ test('two clients retain material equipment through authoritative fusions, respa
   room.game.ai=()=>{};room.game.countdown=0;
   const fid=await a.evaluate(()=>__arena.game.player.id),actor=room.game.fighters.find(f=>f.id===fid);
   expect(actor.cosmetics).toEqual(equipment);
-  for(const element of ['mud','lightning','demonic','invincible']){
+  for(const element of ['mud','lightning','demonic','invincible','sun']){
    const parts=recipe(element),cosmetics=actor.cosmetics;
    Object.assign(actor,makeFighter(fid,parts[0],actor.team,actor.x,actor.y),{cosmetics,displayName:'Colors'});
    expect(room.game.applyFusion(actor,parts.slice(1),{burst:false})).toBe(true);

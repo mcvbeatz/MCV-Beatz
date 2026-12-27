@@ -37,5 +37,15 @@
       ],
       "sha256": "2c6981574a9c18f1fafb04fb063785cc728bbbcce1fa960f8b3d308aac0e6c7e"
     }
+  ],
+  "sun": [
+    {
+      "atlas": "sun-approved",
+      "mask": "sun-sun-approved.png",
+      "width": 2048,
+      "height": 1627,
+      "encoding": "sun-v3",
+      "sha256": "9e933ebd78d7cfc4523b5f96a58e377d996930e5430a77f56a9d4b4e60710d15"
+    }
   ]
 }

@@ -1,5 +1,6 @@
 {
   "mud": ["skin", "armor"],
   "earth": ["skin", "under"],
-  "demonic": ["darkness", "heat"]
+  "demonic": ["darkness", "heat"],
+  "sun": ["heat", "radiance", "brightness", "hair"]
 }

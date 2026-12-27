@@ -22,7 +22,7 @@ export const ELEMENTAL_REGIONS = {
  mud:[['skin','Skin','noRed'],['armor','Armor','colors']],
  spirit:[['power','Eyes and hair','bright'],['skin','Skin','skin'],['armor','Armor','bright']],
  mirror:[['armor','Armor and shield','colors'],['spear','Spear','colors'],['cloak','Cloak','colors']],
- sun:[['heat','Heat','colors'],['radiance','Radiance','bright'],['brightness','Brightness','bright']],
+ sun:[['heat','Heat','colors'],['radiance','Radiance','bright'],['brightness','Brightness','bright'],['hair','Hair','colors']],
  blaze:[['heat','Heat','colors'],['radiance','Radiance','bright'],['hair','Hair','colors']],
  cloud:[['skin','Skin','blue'],['outfit','Outfit','noRed']],
  smoke:[['skin','Skin','skin'],['darkness','Darkness','dark'],['heat','Heat','colors']],
@@ -45,6 +45,11 @@ export const regionLabel=slot=>{
 };
 export const ELEMENTAL_COLORS=Object.entries(ELEMENTAL_REGIONS).flatMap(([element,regions])=>regions.flatMap(([region,label,palette],index)=>{
  const colors=Object.entries(palettes[palette]);
+ if(element==='sun'){
+   const accents={heat:['white','#f8faff'],radiance:['jade','#4dd2a0'],brightness:['violet','#a67ee2'],hair:['azure','#6698f6']};
+   const [tone,hex]=accents[region];
+   colors.find(pair=>pair[0]===tone)[1]=hex;
+ }
  if(element==='apparition')colors.push(['fade',null]);
  return colors.map(([tone,color],i)=>({
   id:`c:${element}:${region}:${tone}`,slot:colorSlot(element,region),element,region,index,

@@ -5,6 +5,7 @@ Run after extraction when an atlas changes. Pillow/numpy required.
 from pathlib import Path
 import json,hashlib,colorsys,sys
 import numpy as np
+from sun_weights import build_sun, NAMES as SUN_REGIONS
 from PIL import Image,ImageDraw
 from scipy import ndimage
 ROOT=Path(__file__).resolve().parents[1];ASSETS=ROOT/'src/assets'
@@ -12,7 +13,7 @@ OUT=ASSETS/'material-masks';OUT.mkdir(exist_ok=True)
 REVIEW=ROOT/'docs/review/elemental-colors';REVIEW.mkdir(parents=True,exist_ok=True)
 REGIONS={
 'light':['hair','skin','trim'],'dark':['skin','garb'],'water':['skin','outfit'],'air':['jewels','under'],'earth':['skin','under'],'ice':['frost','skin','garb'],
-'mud':['skin','armor'],'spirit':['power','skin','armor'],'mirror':['armor','spear','cloak'],'sun':['heat','radiance','brightness'],'blaze':['heat','radiance','hair'],'cloud':['skin','outfit'],'smoke':['skin','darkness','heat'],'gravity':['skin','darkness','crystal'],'apparition':['garb','armor'],'abyssal':['power','under','armor'],'demonic':['darkness','heat'],'divine':['brightness','radiance','spear'],'multi-dimensional':['cloak','armor','power'],'lightning':['cloak','power','armor'],'invincible':['skin','hair','cloak','armor'],'phoenix':['heat','brightness'],'terraformer':['armor','aura'],'sanctuary':['cloak','skin','water']}
+'mud':['skin','armor'],'spirit':['power','skin','armor'],'mirror':['armor','spear','cloak'],'sun':SUN_REGIONS,'blaze':['heat','radiance','hair'],'cloud':['skin','outfit'],'smoke':['skin','darkness','heat'],'gravity':['skin','darkness','crystal'],'apparition':['garb','armor'],'abyssal':['power','under','armor'],'demonic':['darkness','heat'],'divine':['brightness','radiance','spear'],'multi-dimensional':['cloak','armor','power'],'lightning':['cloak','power','armor'],'invincible':['skin','hair','cloak','armor'],'phoenix':['heat','brightness'],'terraformer':['armor','aura'],'sanctuary':['cloak','skin','water']}
 
 def regions(e,p,f):
  rgb=p[:,:,:3].astype(float)/255;hi=rgb.max(2);lo=rgb.min(2);delta=hi-lo
@@ -61,7 +62,6 @@ def regions(e,p,f):
   'mud':[(hue>125)&(hue<195)&(sat>.12),(hue>15)&(hue<62)&(sat>.2)],
   'spirit':[blue|(warm&head&(light<=.32)),skin,gold|pale],
   'mirror':[gold|(warm&~head),(gold|pale)&(x<-.32)&(y>.35),pale],
-  'sun':[red&(hue<25),((hue>=25)&(hue<70)&(sat>.28)),pale],
   'blaze':[red&~(y>.76),gold,red&(y>.76)],
   'cloud':[blue,deep],
   'smoke':[skin,((hue>230)&(hi<.48))|((hi<.2)&(sat>.08)),red],
@@ -90,6 +90,9 @@ targets=set(sys.argv[1:])
 manifest=json.loads((OUT/"manifest.json").read_text()) if targets and (OUT/"manifest.json").exists() else {}
 for e,labels in REGIONS.items():
  if targets and e not in targets:continue
+ if e=='sun':
+  manifest[e]=build_sun(ASSETS,OUT)
+  continue
  if e in ['ice','abyssal']:stems=[e+'-core','ice-abyssal-victory']
  elif e=='sanctuary':stems=['new-fusions','new-fusions-motion','new-fusions-reactions','cast-special','run-inbetweens-others','run-contacts-others','run-repair-sanctuary']
  else:stems=[e+'-approved']
