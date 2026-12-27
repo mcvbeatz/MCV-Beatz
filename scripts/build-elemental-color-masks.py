@@ -3,11 +3,11 @@ Never resize/repaint source art. Review gates live separately from generated mas
 Run after extraction when an atlas changes. Pillow/numpy required.
 """
 from pathlib import Path
-import json,hashlib,colorsys,sys
+import json,hashlib,sys
 import numpy as np
+from roster_masks import build_roster, RESERVED
 from sun_weights import build_sun, NAMES as SUN_REGIONS
 from PIL import Image,ImageDraw
-from scipy import ndimage
 ROOT=Path(__file__).resolve().parents[1];ASSETS=ROOT/'src/assets'
 OUT=ASSETS/'material-masks';OUT.mkdir(exist_ok=True)
 REVIEW=ROOT/'docs/review/elemental-colors';REVIEW.mkdir(parents=True,exist_ok=True)
@@ -20,62 +20,14 @@ def regions(e,p,f):
  hue=np.zeros_like(hi);safe=np.maximum(delta,1e-9)
  for ch,expr in [(2,4+(rgb[:,:,0]-rgb[:,:,1])/safe),(1,2+(rgb[:,:,2]-rgb[:,:,0])/safe),(0,((rgb[:,:,1]-rgb[:,:,2])/safe)%6)]:
   where=(hi==rgb[:,:,ch])&(delta>0);hue[where]=expr[where]*60
- sat=delta/np.maximum(hi,1e-9);light=(hi+lo)/2
- yy,xx=np.indices(hi.shape);height=f.get('height',200)
- x=(xx-f['anchorX'])/height;y=(f['anchorY']-yy)/height
- head=(y>.57)&(y<.88)&(abs(x)<.21)
- warm=(hue>15)&(hue<43)&(sat>.22)
- skin=warm&head&(light>.32)&(light<.87)
- # Human face is a connected warm region, not the entire upper-body rectangle.
- # Back-facing poses never expose a face. Avoid eyes, hair, gold trim and hoods.
- if e in ['light','dark','ice','spirit','smoke','gravity','invincible']:
-  skin=np.zeros_like(head)
-  if f.get('direction')!='back':
-   side=f.get('direction')=='side'
-   cx=.22 if side else 0; cy=.64 if side else .58
-   area=(abs(x-cx)<.38)&(y>.4)&(y<.82)
-   candidate=area&(hue>12)&(hue<43)&(sat>.22)&(sat<.8)&(light>.48)&(p[:,:,3]>128)
-   labels,count=ndimage.label(candidate);scores=[]
-   for label,region in enumerate(ndimage.find_objects(labels),1):
-    if region is None:continue
-    match=labels==label;size=match.sum()
-    if size<12:continue
-    distance=((x[match].mean()-cx)**2+(y[match].mean()-cy)**2)
-    scores.append((size/(1+distance*100),label))
-   if scores:
-    label=max(scores)[1];skin=labels==label
-    expanded=ndimage.binary_dilation(skin,iterations=2)
-    skin|=expanded&area&(hue>12)&(hue<43)&(sat>.2)&(sat<.82)&(light>.35)&(p[:,:,3]>0)
- gold=(hue>=35)&(hue<70)&(sat>.28)
- blue=(hue>165)&(hue<215)&(sat>.22)
- deep=(hue>=215)&(hue<290)&(hi<.75)&(sat>.2)
- pale=(sat<.22)&(light>.48)
+ sat=delta/np.maximum(hi,1e-9)
+ yy=np.indices(hi.shape)[0]
+ y=(f['anchorY']-yy)/f.get('height',200)
  red=((hue<28)|(hue>345))&(sat>.4)
- purple=(hue>255)&(hue<330)&(sat>.22)
  defs={
-  'light':[warm&head&(light<=.32),skin,gold],
-  'dark':[skin,deep],
-  'water':[blue,deep],
-  'air':[blue,deep&(hi<.5)],
   'earth':[(hue>40)&(hue<85)&(sat>.2),(hue>12)&(hue<=40)&(sat>.22)],
-  'ice':[blue,skin,deep],
   'mud':[(hue>125)&(hue<195)&(sat>.12),(hue>15)&(hue<62)&(sat>.2)],
-  'spirit':[blue|(warm&head&(light<=.32)),skin,gold|pale],
-  'mirror':[gold|(warm&~head),(gold|pale)&(x<-.32)&(y>.35),pale],
-  'blaze':[red&~(y>.76),gold,red&(y>.76)],
-  'cloud':[blue,deep],
-  'smoke':[skin,((hue>230)&(hi<.48))|((hi<.2)&(sat>.08)),red],
-  'gravity':[skin,purple&(light<.35),purple&(light>=.35)],
-  'apparition':[deep,gold|pale],
-  'abyssal':[blue&(hi>.45),hi<.2,(sat<.4)&(hi>=.2)],
   'demonic':[((hue>275)&(hi<.5))|((hi<.22)&(sat>.08)),red],
-  'divine':[pale,gold,(gold|pale)&(x<-.3)],
-  'multi-dimensional':[purple&((abs(x)>.22)|(y>.67)),gold|(purple&(abs(x)<=.22)&(y<=.67)&(hi<.7)),purple&(hi>=.7)],
-  'lightning':[pale,gold&(abs(x)>.3),gold],
-  'invincible':[skin,gold&(y>.76),pale,(hue>15)&(hue<70)&(sat>.28)],
-  'phoenix':[red|gold,pale],
-  'terraformer':[gold|(purple&(abs(x)<.3)),purple&(abs(x)>=.3)],
-  'sanctuary':[pale,(hue>65)&(hue<165)&(sat>.2),blue],
  }
  result=np.zeros((*hi.shape,3),dtype=np.uint8)
  # First matching region owns the pixel exclusively; no blended hue contamination.
@@ -87,15 +39,16 @@ def regions(e,p,f):
  return result
 
 targets=set(sys.argv[1:])
-manifest=json.loads((OUT/"manifest.json").read_text()) if targets and (OUT/"manifest.json").exists() else {}
+manifest=json.loads((OUT/"manifest.json").read_text()) if (OUT/"manifest.json").exists() else {}
+if '--roster' in targets:
+ manifest.update(build_roster(sys.argv[sys.argv.index('--roster')+1], ASSETS, OUT, REGIONS))
 for e,labels in REGIONS.items():
+ if e not in RESERVED:continue
  if targets and e not in targets:continue
  if e=='sun':
   manifest[e]=build_sun(ASSETS,OUT)
   continue
- if e in ['ice','abyssal']:stems=[e+'-core','ice-abyssal-victory']
- elif e=='sanctuary':stems=['new-fusions','new-fusions-motion','new-fusions-reactions','cast-special','run-inbetweens-others','run-contacts-others','run-repair-sanctuary']
- else:stems=[e+'-approved']
+ stems=[e+'-approved']
  manifest[e]=[];review=[]
  for stem in stems:
   meta=json.loads((ASSETS/(stem+'.json')).read_text());spec=meta.get(e)

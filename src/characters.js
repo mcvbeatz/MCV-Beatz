@@ -731,7 +731,9 @@ function paintFrame(
     c.closePath();
     c.clip();
   }
-  const recolored = cosmeticFrame(element, atlas.image, f, cosmetics) || materialFrame(element, atlas.image, f, cosmetics);
+  // Running repair sheets use keys such as sanctuary:1 for directional poses.
+  const owner = running === "repair" ? element.split(":")[0] : element;
+  const recolored = cosmeticFrame(element, atlas.image, f, cosmetics) || materialFrame(owner, atlas.image, f, cosmetics);
   c.drawImage(
     recolored || atlas.image,
     recolored ? 0 : f.x,
@@ -860,10 +862,11 @@ function drawCharacterSprite(c, a, time) {
     c.save();
     c.imageSmoothingEnabled = true;
     c.imageSmoothingQuality = "high";
+    const variant = materialFrame(a.element, fusionVictory.image, f, a.cosmetics);
     c.drawImage(
-      fusionVictory.image,
-      f.x,
-      f.y,
+      variant || fusionVictory.image,
+      variant ? 0 : f.x,
+      variant ? 0 : f.y,
       f.w,
       f.h,
       -f.anchorX * scale,
@@ -1225,6 +1228,7 @@ export function paintPortraits(root = document) {
 
 export function applyPortraitCosmetics(root, equipped = {}) {
   for (const canvas of root.querySelectorAll(".setup-champion canvas")) {
+    canvas.dataset.materialColors = JSON.stringify(equipped);
     for (const slot of ["outfit", "skin", "hair", "weapon"]) canvas.dataset[slot] = equipped[slot] || "";
     canvas.dataset.aura = cosmeticTone(equipped.aura) || "";
     canvas.dataset.attack = cosmeticTone(equipped.attack)

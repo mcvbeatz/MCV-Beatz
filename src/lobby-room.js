@@ -21,11 +21,10 @@ import {
 } from "./multiplayer-protocol.js";
 import { cosmeticCatalog } from "./rewards.js";
 import { control } from "./multiplayer-controls.js";
+const cosmeticSlots = new Map(cosmeticCatalog().map(({ id, slot }) => [id, slot]));
 const cleanCosmetics = (value) =>
   Object.fromEntries(
-    Object.entries(value || {}).filter(([slot, id]) =>
-      cosmeticCatalog().some((c) => c.slot === slot && c.id === id),
-    ),
+    Object.entries(value || {}).filter(([slot, id]) => cosmeticSlots.get(id) === slot),
   );
 export class LobbyRoom {
   constructor(mode, { now = () => Date.now(), id = crypto.randomUUID() } = {}) {

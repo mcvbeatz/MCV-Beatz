@@ -135,7 +135,9 @@ for(const [width,height] of [[390,844],[844,390]])test(`customizer ownership, de
  expect(await page.evaluate(()=>materialStore.state.equipped['c:mud:skin'])).toBeUndefined();
  await page.locator('[data-material-element]').selectOption('light');
  await expect(page.locator('[data-material-save]')).toBeDisabled();
- await expect(page.locator('[data-material-status]')).toContainText('not available yet');
+ await page.locator('[data-material-color="c:light:hair:azure"]').click();
+ await expect(page.locator('[data-material-status]')).toContainText('Preview only');
+ await expect(page.locator('[data-material-save]')).toBeDisabled();
 });
 
 for(const [width,height] of [[390,844],[844,390]])test(`actual account color controls ${width}x${height}`,async({page})=>{
@@ -164,10 +166,10 @@ test('two clients retain material equipment through authoritative fusions, respa
  const {makeFighter,recipe}=await import('../../src/combat.js');
  const contexts=await Promise.all([1,2].map(()=>browser.newContext({viewport:{width:844,height:390}})));
  const [a,b]=await Promise.all(contexts.map(c=>c.newPage()));const errors=[];
- const equipment={'c:earth:skin':'c:earth:skin:sand','c:earth:under':'c:earth:under:slate','c:mud:skin':'c:mud:skin:azure','c:mud:armor':'c:mud:armor:jade','c:demonic:heat':'c:demonic:heat:azure','c:demonic:darkness':'c:demonic:darkness:midnight','c:sun:heat':'c:sun:heat:white','c:sun:radiance':'c:sun:radiance:jade','c:sun:brightness':'c:sun:brightness:violet','c:sun:hair':'c:sun:hair:azure'};
+ const equipment={'c:lightning:armor':'c:lightning:armor:azure','c:invincible:hair':'c:invincible:hair:jade','c:earth:skin':'c:earth:skin:sand','c:earth:under':'c:earth:under:slate','c:mud:skin':'c:mud:skin:azure','c:mud:armor':'c:mud:armor:jade','c:demonic:heat':'c:demonic:heat:azure','c:demonic:darkness':'c:demonic:darkness:midnight','c:sun:heat':'c:sun:heat:white','c:sun:radiance':'c:sun:radiance:jade','c:sun:brightness':'c:sun:brightness:violet','c:sun:hair':'c:sun:hair:azure'};
  try{
   for(const [i,p] of[a,b].entries()){await open(p,844,390);await signedTestAccount(p,i?'Observer':'Colors');p.on('pageerror',e=>errors.push(e.message));}
-  await a.evaluate(equipment=>{const s=__app.progressionStore();for(const id of Object.values(equipment))s.save.earned.unlocks[id]='2026-12-24T00:00:00Z';s.rebuild();for(const e of ['earth','mud','demonic','sun'])s.setElementColors(e,equipment);__app.account.user.user_metadata.default_element='earth';__app.openLobby('tdm',false,{action:'create'});},equipment);
+  await a.evaluate(equipment=>{const s=__app.progressionStore();for(const id of Object.values(equipment))s.save.earned.unlocks[id]='2026-12-24T00:00:00Z';s.rebuild();for(const e of ['earth','mud','demonic','sun','lightning','invincible'])s.setElementColors(e,equipment);__app.account.user.user_metadata.default_element='earth';__app.openLobby('tdm',false,{action:'create'});},equipment);
   await a.waitForFunction(()=>__app.lobby?.state);const id=await a.evaluate(()=>__app.lobby.state.roomId),room=service.rooms.get(id);
   await b.evaluate(id=>__app.openLobby('tdm',false,{action:'join',roomId:id}),id);await b.waitForFunction(()=>__app.lobby?.state?.members.length===2);
   await a.evaluate(()=>__app.lobby.send({kind:'start'}));

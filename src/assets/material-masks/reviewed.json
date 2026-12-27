@@ -1,6 +1,114 @@
 {
-  "mud": ["skin", "armor"],
-  "earth": ["skin", "under"],
-  "demonic": ["darkness", "heat"],
-  "sun": ["heat", "radiance", "brightness", "hair"]
+  "mud": [
+    "skin",
+    "armor"
+  ],
+  "earth": [
+    "skin",
+    "under"
+  ],
+  "demonic": [
+    "darkness",
+    "heat"
+  ],
+  "sun": [
+    "heat",
+    "radiance",
+    "brightness",
+    "hair"
+  ],
+  "light": [
+    "hair",
+    "skin",
+    "trim"
+  ],
+  "dark": [
+    "skin",
+    "garb"
+  ],
+  "water": [
+    "skin",
+    "outfit"
+  ],
+  "air": [
+    "jewels",
+    "under"
+  ],
+  "ice": [
+    "frost",
+    "skin",
+    "garb"
+  ],
+  "spirit": [
+    "power",
+    "skin",
+    "armor"
+  ],
+  "mirror": [
+    "armor",
+    "spear",
+    "cloak"
+  ],
+  "blaze": [
+    "heat",
+    "radiance",
+    "hair"
+  ],
+  "cloud": [
+    "skin",
+    "outfit"
+  ],
+  "smoke": [
+    "skin",
+    "darkness",
+    "heat"
+  ],
+  "gravity": [
+    "skin",
+    "darkness",
+    "crystal"
+  ],
+  "apparition": [
+    "garb",
+    "armor"
+  ],
+  "abyssal": [
+    "power",
+    "under",
+    "armor"
+  ],
+  "divine": [
+    "brightness",
+    "radiance",
+    "spear"
+  ],
+  "multi-dimensional": [
+    "cloak",
+    "armor",
+    "power"
+  ],
+  "lightning": [
+    "cloak",
+    "power",
+    "armor"
+  ],
+  "invincible": [
+    "skin",
+    "hair",
+    "cloak",
+    "armor"
+  ],
+  "phoenix": [
+    "heat",
+    "brightness"
+  ],
+  "terraformer": [
+    "armor",
+    "aura"
+  ],
+  "sanctuary": [
+    "cloak",
+    "skin",
+    "water"
+  ]
 }

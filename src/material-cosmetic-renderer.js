@@ -13,13 +13,15 @@ function load(entry){
   if(typeof Image==='undefined'){resolve(false);return;}
   const im=new Image();im.onload=()=>{if(im.width!==entry.width||im.height!==entry.height){resolve(false);return;}
     const rgba=read(im),weighted=entry.encoding==='sun-v3';
-    const compact=new Uint8Array(im.width*im.height*(weighted?3:2));
+    const material6=entry.encoding==='material6';
+    const compact=new Uint8Array(im.width*im.height*(material6?1:weighted?3:2));
     for(let p=0,q=0;p<rgba.length;p+=4){
       compact[q++]=rgba[p];
+      if(material6)continue;
       if(weighted)compact[q++]=rgba[p+1];
       compact[q++]=rgba[p+2];
     }
-    state.mask={data:compact};resolve(true);
+    state.mask={data:compact,material6};resolve(true);
     document.dispatchEvent(new Event("fusion-materials-ready"));};im.onerror=()=>resolve(false);
   im.src=urls[entry.mask];
  });
@@ -35,7 +37,7 @@ export function materialFrame(element,image,f,equipped={}){
  const entry=(manifest[element]||[]).filter(e=>image.src.includes(e.atlas)).sort((a,b)=>b.atlas.length-a.atlas.length)[0];
  if(!entry||image.width!==entry.width||image.height!==entry.height)return null;
  const state=load(entry);if(!state.mask)return null;
- const id=`${entry.sha256}:${f.x},${f.y},${f.w},${f.h}:${choices.map(c=>c?.id||'-').join(',')}`;
+ const id=`${entry.mask}:${f.x},${f.y},${f.w},${f.h}:${choices.map(c=>c?.id||'-').join(',')}`;
  if(frames.has(id)){const c=frames.get(id);frames.delete(id);frames.set(id,c);return c;}
  const c=document.createElement('canvas');c.width=f.w;c.height=f.h;
  const ctx=c.getContext('2d',{willReadFrequently:true});

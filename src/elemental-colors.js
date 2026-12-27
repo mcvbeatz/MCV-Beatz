@@ -70,23 +70,39 @@ export function recolorMaterials(source,mask,width,f,choices,references,sourceIs
  const ramps=choices.map((choice,i)=>{
   if(!choice?.color)return null;
   const rgb=[1,3,5].map(j=>parseInt(choice.color.slice(j,j+2),16)/255);
-  const reference=Math.max(.08,Math.min(.92,references?.[i]||.5));
+  const base=references?.[i]||.5;
+  // Compress the midpoint shift for extreme pairs (white on black fabric,
+  // midnight on silver). Keep both halves of the shading ramp visible.
+  const reference=mask.material6 ? Math.max(.24,Math.min(.85,.1+base*.8)) : Math.max(.08,Math.min(.92,base));
   return Array.from({length:256},(_,n)=>{
    const l=n/255;
+   if(mask.material6&&choice.tone==='clear'){
+    // Glassy ice/water has cool shadows, with the original specular detail
+    // and alpha. Do not flatten the upper luminance range to solid white.
+    return [.64,.85,1].map(c=>Math.round(255*(l+(c-.52)*l*(1-l)*1.6)));
+   }
    return rgb.map(c=>Math.round(255*(l<=reference?c*l/reference:c+(1-c)*(l-reference)/(1-reference))));
   });
  });
  for(let y=0;y<f.h;y++)for(let x=0;x<f.w;x++){
   const at=((f.y+y)*width+f.x+x)*4,to=(y*f.w+x)*4;
   const sourceAt=sourceIsCropped?to:at;
-  out.set(source.subarray(sourceAt,sourceAt+4),to);
+  for(let c=0;c<4;c++)out[to+c]=source[sourceAt+c];
   const data=mask.data||mask,maskAt=mask.data?at/2:at;
-  const region=data[maskAt]-1,choice=choices[region];
+  // A native grayscale texel encodes a two-bit region and six-bit coverage.
+  const packed=mask.material6?data[at/4]:0;
+  if(mask.material6&&!packed)continue;
+  const region=mask.material6?packed>>6:data[maskAt]-1,choice=choices[region];
   if(!source[sourceAt+3]||!choice)continue;
-  if(choice.fade){out[to+3]=Math.round(source[sourceAt+3]*(1-data[maskAt+(mask.data?1:2)]/255));continue;}
+  if(choice.fade){
+   const t=mask.material6?y/Math.max(1,f.h-1):data[maskAt+(mask.data?1:2)]/255;
+   const fade=mask.material6?t*t*(3-2*t):t;
+   out[to+3]=Math.round(source[sourceAt+3]*(1-fade));continue;
+  }
   const ramp=ramps[region];if(!ramp)continue;
   const luminance=Math.round(.2126*source[sourceAt]+.7152*source[sourceAt+1]+.0722*source[sourceAt+2]);
-  for(let c=0;c<3;c++)out[to+c]=ramp[luminance][c];
+  const weight=mask.material6?(packed&63)/63:1;
+  for(let c=0;c<3;c++)out[to+c]=Math.round(out[to+c]*(1-weight)+ramp[luminance][c]*weight);
  }
  return out;
 }
