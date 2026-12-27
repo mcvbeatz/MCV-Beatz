@@ -5,1512 +5,1509 @@
       {
         "x": 4,
         "y": 4,
-        "w": 229,
-        "h": 211,
-        "direction": "front",
-        "action": "stand",
-        "key": 0,
-        "source": "9-Invincible-Front.png",
+        "w": 240,
+        "h": 230,
+        "source": "2-ChatGPT-Image-Dec-14-2026-at-07_20_24-PM.png",
         "sourceBox": [
-          292,
+          290,
           0,
-          555,
-          217
+          562,
+          230
         ],
         "sourceCrop": [
-          302,
-          4,
+          291,
+          0,
           531,
-          215
+          230
         ],
-        "anchorX": 100.54399999999998,
-        "anchorY": 203.064,
-        "height": 202.72
-      },
-      {
-        "x": 241,
-        "y": 4,
-        "w": 237,
-        "h": 213,
+        "anchorX": 124.57599999999996,
+        "anchorY": 221.54399999999998,
+        "height": 202.72,
         "direction": "front",
         "action": "stand",
-        "key": 1,
-        "source": "9-Invincible-Front.png",
-        "sourceBox": [
-          555,
-          0,
-          837,
-          217
-        ],
-        "sourceCrop": [
-          578,
-          2,
-          815,
-          215
-        ],
-        "anchorX": 111.24799999999993,
-        "anchorY": 205.064,
-        "height": 202.72
+        "key": 0
       },
       {
-        "x": 486,
+        "x": 252,
         "y": 4,
         "w": 233,
-        "h": 212,
-        "direction": "front",
-        "action": "stand",
-        "key": 2,
-        "source": "9-Invincible-Front.png",
+        "h": 230,
+        "source": "2-ChatGPT-Image-Dec-14-2026-at-07_20_24-PM.png",
         "sourceBox": [
-          837,
+          562,
           0,
-          1125,
-          217
-        ],
-        "sourceCrop": [
-          858,
-          3,
-          1091,
-          215
-        ],
-        "anchorX": 116.50400000000002,
-        "anchorY": 204.064,
-        "height": 202.72
-      },
-      {
-        "x": 727,
-        "y": 4,
-        "w": 239,
-        "h": 212,
-        "direction": "front",
-        "action": "stand",
-        "key": 3,
-        "source": "9-Invincible-Front.png",
-        "sourceBox": [
-          1125,
-          0,
-          1448,
-          217
-        ],
-        "sourceCrop": [
-          1147,
-          4,
-          1386,
-          216
-        ],
-        "anchorX": 117.10400000000004,
-        "anchorY": 203.064,
-        "height": 202.72
-      },
-      {
-        "x": 974,
-        "y": 4,
-        "w": 233,
-        "h": 202,
-        "direction": "front",
-        "action": "run",
-        "key": 0,
-        "source": "9-Invincible-Front.png",
-        "sourceBox": [
-          292,
-          217,
-          555,
-          432
-        ],
-        "sourceCrop": [
-          309,
-          221,
-          542,
-          423
-        ],
-        "anchorX": 93.54399999999998,
-        "anchorY": 198.91999999999996,
-        "height": 202.72
-      },
-      {
-        "x": 1215,
-        "y": 4,
-        "w": 225,
-        "h": 203,
-        "direction": "front",
-        "action": "run",
-        "key": 1,
-        "source": "9-Invincible-Front.png",
-        "sourceBox": [
-          555,
-          217,
-          837,
-          432
-        ],
-        "sourceCrop": [
-          582,
-          220,
-          807,
-          423
-        ],
-        "anchorX": 107.24799999999993,
-        "anchorY": 199.91999999999996,
-        "height": 202.72
-      },
-      {
-        "x": 1448,
-        "y": 4,
-        "w": 224,
-        "h": 201,
-        "direction": "front",
-        "action": "run",
-        "key": 2,
-        "source": "9-Invincible-Front.png",
-        "sourceBox": [
-          837,
-          217,
-          1125,
-          432
-        ],
-        "sourceCrop": [
-          868,
-          222,
-          1092,
-          423
-        ],
-        "anchorX": 106.50400000000002,
-        "anchorY": 197.91999999999996,
-        "height": 202.72
-      },
-      {
-        "x": 1680,
-        "y": 4,
-        "w": 223,
-        "h": 201,
-        "direction": "front",
-        "action": "run",
-        "key": 3,
-        "source": "9-Invincible-Front.png",
-        "sourceBox": [
-          1125,
-          217,
-          1448,
-          432
-        ],
-        "sourceCrop": [
-          1151,
-          222,
-          1374,
-          423
-        ],
-        "anchorX": 113.10400000000004,
-        "anchorY": 197.91999999999996,
-        "height": 202.72
-      },
-      {
-        "x": 4,
-        "y": 225,
-        "w": 233,
-        "h": 197,
-        "direction": "front",
-        "action": "damaged",
-        "key": 0,
-        "source": "9-Invincible-Front.png",
-        "sourceBox": [
-          292,
-          432,
-          555,
-          633
-        ],
-        "sourceCrop": [
-          301,
-          432,
-          534,
-          629
-        ],
-        "anchorX": 101.54399999999998,
-        "anchorY": 190.64,
-        "height": 202.72
-      },
-      {
-        "x": 245,
-        "y": 225,
-        "w": 236,
-        "h": 198,
-        "direction": "front",
-        "action": "damaged",
-        "key": 1,
-        "source": "9-Invincible-Front.png",
-        "sourceBox": [
-          555,
-          432,
-          837,
-          633
-        ],
-        "sourceCrop": [
-          578,
-          432,
-          814,
-          630
-        ],
-        "anchorX": 111.24799999999993,
-        "anchorY": 190.64,
-        "height": 202.72
-      },
-      {
-        "x": 489,
-        "y": 225,
-        "w": 245,
-        "h": 198,
-        "direction": "front",
-        "action": "damaged",
-        "key": 2,
-        "source": "9-Invincible-Front.png",
-        "sourceBox": [
-          837,
-          432,
-          1125,
-          633
-        ],
-        "sourceCrop": [
-          859,
-          432,
-          1104,
-          630
-        ],
-        "anchorX": 115.50400000000002,
-        "anchorY": 190.64,
-        "height": 202.72
-      },
-      {
-        "x": 742,
-        "y": 225,
-        "w": 241,
-        "h": 196,
-        "direction": "front",
-        "action": "damaged",
-        "key": 3,
-        "source": "9-Invincible-Front.png",
-        "sourceBox": [
-          1125,
-          432,
-          1448,
-          633
-        ],
-        "sourceCrop": [
-          1149,
-          432,
-          1390,
-          628
-        ],
-        "anchorX": 115.10400000000004,
-        "anchorY": 190.64,
-        "height": 202.72
-      },
-      {
-        "x": 991,
-        "y": 225,
-        "w": 235,
-        "h": 205,
-        "direction": "front",
-        "action": "strike",
-        "key": 0,
-        "source": "9-Invincible-Front.png",
-        "sourceBox": [
-          292,
-          633,
-          555,
-          850
-        ],
-        "sourceCrop": [
-          301,
-          637,
-          536,
-          842
-        ],
-        "anchorX": 101.54399999999998,
-        "anchorY": 202.83999999999992,
-        "height": 202.72
-      },
-      {
-        "x": 1234,
-        "y": 225,
-        "w": 255,
-        "h": 208,
-        "direction": "front",
-        "action": "strike",
-        "key": 1,
-        "source": "9-Invincible-Front.png",
-        "sourceBox": [
-          555,
-          633,
-          837,
-          850
-        ],
-        "sourceCrop": [
-          563,
-          642,
-          818,
-          850
-        ],
-        "anchorX": 126.24799999999993,
-        "anchorY": 197.83999999999992,
-        "height": 202.72
-      },
-      {
-        "x": 1497,
-        "y": 225,
-        "w": 280,
-        "h": 214,
-        "direction": "front",
-        "action": "strike",
-        "key": 2,
-        "source": "9-Invincible-Front.png",
-        "sourceBox": [
-          837,
-          633,
-          1125,
-          850
-        ],
-        "sourceCrop": [
-          842,
-          635,
-          1122,
-          849
-        ],
-        "anchorX": 132.50400000000002,
-        "anchorY": 204.83999999999992,
-        "height": 202.72
-      },
-      {
-        "x": 4,
-        "y": 447,
-        "w": 261,
-        "h": 199,
-        "direction": "front",
-        "action": "strike",
-        "key": 3,
-        "source": "9-Invincible-Front.png",
-        "sourceBox": [
-          1125,
-          633,
-          1448,
-          850
-        ],
-        "sourceCrop": [
-          1143,
-          643,
-          1404,
-          842
-        ],
-        "anchorX": 121.10400000000004,
-        "anchorY": 196.83999999999992,
-        "height": 202.72
-      },
-      {
-        "x": 273,
-        "y": 447,
-        "w": 224,
-        "h": 223,
-        "direction": "front",
-        "action": "throw",
-        "key": 0,
-        "source": "9-Invincible-Front.png",
-        "sourceBox": [
-          292,
-          850,
-          555,
-          1086
-        ],
-        "sourceCrop": [
-          303,
-          850,
-          527,
-          1073
-        ],
-        "anchorX": 99.54399999999998,
-        "anchorY": 218.62400000000002,
-        "height": 202.72
-      },
-      {
-        "x": 505,
-        "y": 447,
-        "w": 247,
-        "h": 223,
-        "direction": "front",
-        "action": "throw",
-        "key": 1,
-        "source": "9-Invincible-Front.png",
-        "sourceBox": [
-          555,
-          850,
-          837,
-          1086
-        ],
-        "sourceCrop": [
-          567,
-          850,
-          814,
-          1073
-        ],
-        "anchorX": 122.24799999999993,
-        "anchorY": 218.62400000000002,
-        "height": 202.72
-      },
-      {
-        "x": 760,
-        "y": 447,
-        "w": 251,
-        "h": 222,
-        "direction": "front",
-        "action": "throw",
-        "key": 2,
-        "source": "9-Invincible-Front.png",
-        "sourceBox": [
-          837,
-          850,
-          1125,
-          1086
-        ],
-        "sourceCrop": [
-          850,
-          850,
-          1101,
-          1072
-        ],
-        "anchorX": 124.50400000000002,
-        "anchorY": 218.62400000000002,
-        "height": 202.72
-      },
-      {
-        "x": 1019,
-        "y": 447,
-        "w": 267,
-        "h": 227,
-        "direction": "front",
-        "action": "throw",
-        "key": 3,
-        "source": "9-Invincible-Front.png",
-        "sourceBox": [
-          1125,
-          850,
-          1448,
-          1086
-        ],
-        "sourceCrop": [
-          1129,
-          850,
-          1396,
-          1077
-        ],
-        "anchorX": 135.10400000000004,
-        "anchorY": 218.62400000000002,
-        "height": 202.72
-      },
-      {
-        "x": 1294,
-        "y": 447,
-        "w": 201,
-        "h": 213,
-        "direction": "side",
-        "action": "stand",
-        "key": 0,
-        "source": "3-Invincible-Side.png",
-        "sourceBox": [
-          291,
-          0,
-          557,
-          222
-        ],
-        "sourceCrop": [
-          292,
-          6,
-          493,
-          219
-        ],
-        "anchorX": 127.91999999999996,
-        "anchorY": 208.304,
-        "height": 202.72
-      },
-      {
-        "x": 1503,
-        "y": 447,
-        "w": 207,
-        "h": 212,
-        "direction": "side",
-        "action": "stand",
-        "key": 1,
-        "source": "3-Invincible-Side.png",
-        "sourceBox": [
-          557,
-          0,
-          840,
-          222
-        ],
-        "sourceCrop": [
-          573,
-          7,
-          780,
-          219
-        ],
-        "anchorX": 136.51999999999998,
-        "anchorY": 207.304,
-        "height": 202.72
-      },
-      {
-        "x": 1718,
-        "y": 447,
-        "w": 206,
-        "h": 212,
-        "direction": "side",
-        "action": "stand",
-        "key": 2,
-        "source": "3-Invincible-Side.png",
-        "sourceBox": [
-          840,
-          0,
-          1137,
-          222
-        ],
-        "sourceCrop": [
-          863,
-          7,
-          1069,
-          219
-        ],
-        "anchorX": 136.12,
-        "anchorY": 207.304,
-        "height": 202.72
-      },
-      {
-        "x": 4,
-        "y": 682,
-        "w": 207,
-        "h": 213,
-        "direction": "side",
-        "action": "stand",
-        "key": 3,
-        "source": "3-Invincible-Side.png",
-        "sourceBox": [
-          1137,
-          0,
-          1448,
-          222
-        ],
-        "sourceCrop": [
-          1149,
-          6,
-          1356,
-          219
-        ],
-        "anchorX": 139.72000000000003,
-        "anchorY": 208.304,
-        "height": 202.72
-      },
-      {
-        "x": 219,
-        "y": 682,
-        "w": 222,
-        "h": 197,
-        "direction": "side",
-        "action": "run",
-        "key": 0,
-        "source": "3-Invincible-Side.png",
-        "sourceBox": [
-          291,
-          222,
-          557,
-          429
-        ],
-        "sourceCrop": [
-          295,
-          226,
-          517,
-          423
-        ],
-        "anchorX": 124.91999999999996,
-        "anchorY": 193.91999999999996,
-        "height": 202.72
-      },
-      {
-        "x": 449,
-        "y": 682,
-        "w": 229,
-        "h": 199,
-        "direction": "side",
-        "action": "run",
-        "key": 1,
-        "source": "3-Invincible-Side.png",
-        "sourceBox": [
-          557,
-          222,
-          840,
-          429
-        ],
-        "sourceCrop": [
-          573,
-          223,
-          802,
-          422
-        ],
-        "anchorX": 136.51999999999998,
-        "anchorY": 196.91999999999996,
-        "height": 202.72
-      },
-      {
-        "x": 686,
-        "y": 682,
-        "w": 226,
-        "h": 200,
-        "direction": "side",
-        "action": "run",
-        "key": 2,
-        "source": "3-Invincible-Side.png",
-        "sourceBox": [
-          840,
-          222,
-          1137,
-          429
-        ],
-        "sourceCrop": [
-          864,
-          225,
-          1090,
-          425
-        ],
-        "anchorX": 135.12,
-        "anchorY": 194.91999999999996,
-        "height": 202.72
-      },
-      {
-        "x": 920,
-        "y": 682,
-        "w": 228,
-        "h": 193,
-        "direction": "side",
-        "action": "run",
-        "key": 3,
-        "source": "3-Invincible-Side.png",
-        "sourceBox": [
-          1137,
-          222,
-          1448,
-          429
-        ],
-        "sourceCrop": [
-          1156,
-          230,
-          1384,
-          423
-        ],
-        "anchorX": 132.72000000000003,
-        "anchorY": 189.91999999999996,
-        "height": 202.72
-      },
-      {
-        "x": 1156,
-        "y": 682,
-        "w": 194,
-        "h": 200,
-        "direction": "side",
-        "action": "damaged",
-        "key": 0,
-        "source": "3-Invincible-Side.png",
-        "sourceBox": [
-          291,
-          429,
-          557,
-          640
-        ],
-        "sourceCrop": [
-          299,
-          433,
-          493,
-          633
-        ],
-        "anchorX": 120.91999999999996,
-        "anchorY": 198.32799999999997,
-        "height": 202.72
-      },
-      {
-        "x": 1358,
-        "y": 682,
-        "w": 214,
-        "h": 200,
-        "direction": "side",
-        "action": "damaged",
-        "key": 1,
-        "source": "3-Invincible-Side.png",
-        "sourceBox": [
-          557,
-          429,
-          840,
-          640
-        ],
-        "sourceCrop": [
-          572,
-          433,
-          786,
-          633
-        ],
-        "anchorX": 137.51999999999998,
-        "anchorY": 198.32799999999997,
-        "height": 202.72
-      },
-      {
-        "x": 1580,
-        "y": 682,
-        "w": 232,
-        "h": 203,
-        "direction": "side",
-        "action": "damaged",
-        "key": 2,
-        "source": "3-Invincible-Side.png",
-        "sourceBox": [
-          840,
-          429,
-          1137,
-          640
-        ],
-        "sourceCrop": [
-          869,
-          431,
-          1101,
-          634
-        ],
-        "anchorX": 130.12,
-        "anchorY": 200.32799999999997,
-        "height": 202.72
-      },
-      {
-        "x": 1820,
-        "y": 682,
-        "w": 209,
-        "h": 198,
-        "direction": "side",
-        "action": "damaged",
-        "key": 3,
-        "source": "3-Invincible-Side.png",
-        "sourceBox": [
-          1137,
-          429,
-          1448,
-          640
-        ],
-        "sourceCrop": [
-          1151,
-          435,
-          1360,
-          633
-        ],
-        "anchorX": 137.72000000000003,
-        "anchorY": 196.32799999999997,
-        "height": 202.72
-      },
-      {
-        "x": 4,
-        "y": 903,
-        "w": 210,
-        "h": 205,
-        "direction": "side",
-        "action": "strike",
-        "key": 0,
-        "source": "3-Invincible-Side.png",
-        "sourceBox": [
-          291,
-          640,
-          557,
-          853
-        ],
-        "sourceCrop": [
-          293,
-          641,
-          503,
-          846
-        ],
-        "anchorX": 126.91999999999996,
-        "anchorY": 201.736,
-        "height": 202.72
-      },
-      {
-        "x": 222,
-        "y": 903,
-        "w": 257,
-        "h": 205,
-        "direction": "side",
-        "action": "strike",
-        "key": 1,
-        "source": "3-Invincible-Side.png",
-        "sourceBox": [
-          557,
-          640,
-          840,
-          853
-        ],
-        "sourceCrop": [
-          564,
-          641,
-          821,
-          846
-        ],
-        "anchorX": 145.51999999999998,
-        "anchorY": 201.736,
-        "height": 202.72
-      },
-      {
-        "x": 487,
-        "y": 903,
-        "w": 294,
-        "h": 204,
-        "direction": "side",
-        "action": "strike",
-        "key": 2,
-        "source": "3-Invincible-Side.png",
-        "sourceBox": [
-          840,
-          640,
-          1137,
-          853
-        ],
-        "sourceCrop": [
-          840,
-          643,
-          1134,
-          847
-        ],
-        "anchorX": 159.12,
-        "anchorY": 199.736,
-        "height": 202.72
-      },
-      {
-        "x": 789,
-        "y": 903,
-        "w": 269,
-        "h": 200,
-        "direction": "side",
-        "action": "strike",
-        "key": 3,
-        "source": "3-Invincible-Side.png",
-        "sourceBox": [
-          1137,
-          640,
-          1448,
-          853
-        ],
-        "sourceCrop": [
-          1143,
-          646,
-          1412,
-          846
-        ],
-        "anchorX": 145.72000000000003,
-        "anchorY": 196.736,
-        "height": 202.72
-      },
-      {
-        "x": 1066,
-        "y": 903,
-        "w": 225,
-        "h": 221,
-        "direction": "side",
-        "action": "throw",
-        "key": 0,
-        "source": "3-Invincible-Side.png",
-        "sourceBox": [
-          291,
-          853,
-          557,
-          1086
-        ],
-        "sourceCrop": [
-          294,
-          855,
-          519,
-          1076
-        ],
-        "anchorX": 125.91999999999996,
-        "anchorY": 215.0719999999999,
-        "height": 202.72
-      },
-      {
-        "x": 1299,
-        "y": 903,
-        "w": 250,
-        "h": 220,
-        "direction": "side",
-        "action": "throw",
-        "key": 1,
-        "source": "3-Invincible-Side.png",
-        "sourceBox": [
-          557,
-          853,
-          840,
-          1086
-        ],
-        "sourceCrop": [
-          561,
-          856,
-          811,
-          1076
-        ],
-        "anchorX": 148.51999999999998,
-        "anchorY": 214.0719999999999,
-        "height": 202.72
-      },
-      {
-        "x": 1557,
-        "y": 903,
-        "w": 297,
-        "h": 221,
-        "direction": "side",
-        "action": "throw",
-        "key": 2,
-        "source": "3-Invincible-Side.png",
-        "sourceBox": [
-          840,
-          853,
-          1137,
-          1086
-        ],
-        "sourceCrop": [
-          840,
-          855,
-          1137,
-          1076
-        ],
-        "anchorX": 159.12,
-        "anchorY": 215.0719999999999,
-        "height": 202.72
-      },
-      {
-        "x": 4,
-        "y": 1132,
-        "w": 309,
-        "h": 218,
-        "direction": "side",
-        "action": "throw",
-        "key": 3,
-        "source": "3-Invincible-Side.png",
-        "sourceBox": [
-          1137,
-          853,
-          1448,
-          1086
-        ],
-        "sourceCrop": [
-          1137,
-          858,
-          1446,
-          1076
-        ],
-        "anchorX": 151.72000000000003,
-        "anchorY": 212.0719999999999,
-        "height": 202.72
-      },
-      {
-        "x": 321,
-        "y": 1132,
-        "w": 226,
-        "h": 215,
-        "direction": "back",
-        "action": "stand",
-        "key": 0,
-        "source": "4-Invincible-Back.png",
-        "sourceBox": [
-          295,
-          0,
-          569,
-          219
-        ],
-        "sourceCrop": [
-          303,
-          1,
-          529,
-          216
-        ],
-        "anchorX": 118.368,
-        "anchorY": 210.408,
-        "height": 202.72
-      },
-      {
-        "x": 555,
-        "y": 1132,
-        "w": 228,
-        "h": 215,
-        "direction": "back",
-        "action": "stand",
-        "key": 1,
-        "source": "4-Invincible-Back.png",
-        "sourceBox": [
-          569,
-          0,
-          859,
-          219
-        ],
-        "sourceCrop": [
-          586,
-          1,
-          814,
-          216
-        ],
-        "anchorX": 123.51999999999998,
-        "anchorY": 210.408,
-        "height": 202.72
-      },
-      {
-        "x": 791,
-        "y": 1132,
-        "w": 237,
-        "h": 215,
-        "direction": "back",
-        "action": "stand",
-        "key": 2,
-        "source": "4-Invincible-Back.png",
-        "sourceBox": [
-          859,
-          0,
-          1148,
-          219
-        ],
-        "sourceCrop": [
-          868,
-          1,
-          1105,
-          216
-        ],
-        "anchorX": 134.01599999999996,
-        "anchorY": 210.408,
-        "height": 202.72
-      },
-      {
-        "x": 1036,
-        "y": 1132,
-        "w": 230,
-        "h": 215,
-        "direction": "back",
-        "action": "stand",
-        "key": 3,
-        "source": "4-Invincible-Back.png",
-        "sourceBox": [
-          1148,
-          0,
-          1448,
-          219
-        ],
-        "sourceCrop": [
-          1159,
-          1,
-          1389,
-          216
-        ],
-        "anchorX": 132.61599999999999,
-        "anchorY": 210.408,
-        "height": 202.72
-      },
-      {
-        "x": 1274,
-        "y": 1132,
-        "w": 211,
-        "h": 207,
-        "direction": "back",
-        "action": "run",
-        "key": 0,
-        "source": "4-Invincible-Back.png",
-        "sourceBox": [
-          295,
-          219,
-          569,
-          427
-        ],
-        "sourceCrop": [
-          305,
-          219,
-          516,
-          426
-        ],
-        "anchorX": 116.368,
-        "anchorY": 198.024,
-        "height": 202.72
-      },
-      {
-        "x": 1493,
-        "y": 1132,
-        "w": 234,
-        "h": 205,
-        "direction": "back",
-        "action": "run",
-        "key": 1,
-        "source": "4-Invincible-Back.png",
-        "sourceBox": [
-          569,
-          219,
-          859,
-          427
-        ],
-        "sourceCrop": [
-          578,
-          220,
-          812,
-          425
-        ],
-        "anchorX": 131.51999999999998,
-        "anchorY": 197.024,
-        "height": 202.72
-      },
-      {
-        "x": 1735,
-        "y": 1132,
-        "w": 235,
-        "h": 207,
-        "direction": "back",
-        "action": "run",
-        "key": 2,
-        "source": "4-Invincible-Back.png",
-        "sourceBox": [
-          859,
-          219,
-          1148,
-          427
-        ],
-        "sourceCrop": [
-          868,
-          219,
-          1103,
-          426
-        ],
-        "anchorX": 134.01599999999996,
-        "anchorY": 198.024,
-        "height": 202.72
-      },
-      {
-        "x": 4,
-        "y": 1358,
-        "w": 227,
-        "h": 205,
-        "direction": "back",
-        "action": "run",
-        "key": 3,
-        "source": "4-Invincible-Back.png",
-        "sourceBox": [
-          1148,
-          219,
-          1448,
-          427
-        ],
-        "sourceCrop": [
-          1159,
-          220,
-          1386,
-          425
-        ],
-        "anchorX": 132.61599999999999,
-        "anchorY": 197.024,
-        "height": 202.72
-      },
-      {
-        "x": 239,
-        "y": 1358,
-        "w": 230,
-        "h": 202,
-        "direction": "back",
-        "action": "damaged",
-        "key": 0,
-        "source": "4-Invincible-Back.png",
-        "sourceBox": [
-          295,
-          427,
-          569,
-          634
-        ],
-        "sourceCrop": [
-          301,
-          428,
-          531,
-          630
-        ],
-        "anchorX": 120.368,
-        "anchorY": 197.53599999999994,
-        "height": 202.72
-      },
-      {
-        "x": 477,
-        "y": 1358,
-        "w": 233,
-        "h": 198,
-        "direction": "back",
-        "action": "damaged",
-        "key": 1,
-        "source": "4-Invincible-Back.png",
-        "sourceBox": [
-          569,
-          427,
-          859,
-          634
+          849,
+          230
         ],
         "sourceCrop": [
           583,
-          432,
+          0,
           816,
-          630
+          230
         ],
-        "anchorX": 126.51999999999998,
-        "anchorY": 193.53599999999994,
-        "height": 202.72
+        "anchorX": 122.17599999999993,
+        "anchorY": 221.54399999999998,
+        "height": 202.72,
+        "direction": "front",
+        "action": "stand",
+        "key": 1
       },
       {
-        "x": 718,
-        "y": 1358,
-        "w": 240,
-        "h": 201,
-        "direction": "back",
-        "action": "damaged",
-        "key": 2,
-        "source": "4-Invincible-Back.png",
-        "sourceBox": [
-          859,
-          427,
-          1148,
-          634
-        ],
-        "sourceCrop": [
-          865,
-          429,
-          1105,
-          630
-        ],
-        "anchorX": 137.01599999999996,
-        "anchorY": 196.53599999999994,
-        "height": 202.72
-      },
-      {
-        "x": 966,
-        "y": 1358,
-        "w": 235,
-        "h": 200,
-        "direction": "back",
-        "action": "damaged",
-        "key": 3,
-        "source": "4-Invincible-Back.png",
-        "sourceBox": [
-          1148,
-          427,
-          1448,
-          634
-        ],
-        "sourceCrop": [
-          1156,
-          430,
-          1391,
-          630
-        ],
-        "anchorX": 135.61599999999999,
-        "anchorY": 195.53599999999994,
-        "height": 202.72
-      },
-      {
-        "x": 1209,
-        "y": 1358,
-        "w": 205,
-        "h": 214,
-        "direction": "back",
-        "action": "strike",
-        "key": 0,
-        "source": "4-Invincible-Back.png",
-        "sourceBox": [
-          295,
-          634,
-          565,
-          853
-        ],
-        "sourceCrop": [
-          304,
-          639,
-          509,
-          853
-        ],
-        "anchorX": 117.368,
-        "anchorY": 200.83999999999992,
-        "height": 202.72
-      },
-      {
-        "x": 1422,
-        "y": 1358,
+        "x": 493,
+        "y": 4,
         "w": 237,
-        "h": 212,
-        "direction": "back",
-        "action": "strike",
-        "key": 1,
-        "source": "4-Invincible-Back.png",
+        "h": 228,
+        "source": "2-ChatGPT-Image-Dec-14-2026-at-07_20_24-PM.png",
         "sourceBox": [
-          565,
-          634,
-          825,
-          853
+          849,
+          0,
+          1140,
+          230
         ],
         "sourceCrop": [
-          576,
-          641,
-          813,
-          853
+          872,
+          1,
+          1109,
+          229
         ],
-        "anchorX": 133.51999999999998,
-        "anchorY": 198.83999999999992,
-        "height": 202.72
+        "anchorX": 122.77599999999995,
+        "anchorY": 220.54399999999998,
+        "height": 202.72,
+        "direction": "front",
+        "action": "stand",
+        "key": 2
       },
       {
-        "x": 1667,
-        "y": 1358,
-        "w": 303,
-        "h": 204,
-        "direction": "back",
-        "action": "strike",
-        "key": 2,
-        "source": "4-Invincible-Back.png",
+        "x": 738,
+        "y": 4,
+        "w": 234,
+        "h": 228,
+        "source": "2-ChatGPT-Image-Dec-14-2026-at-07_20_24-PM.png",
         "sourceBox": [
-          825,
-          634,
-          1144,
-          853
+          1140,
+          0,
+          1448,
+          230
         ],
         "sourceCrop": [
-          839,
-          640,
-          1142,
-          844
+          1162,
+          1,
+          1396,
+          229
         ],
-        "anchorX": 163.01599999999996,
-        "anchorY": 199.83999999999992,
-        "height": 202.72
+        "anchorX": 122.37599999999998,
+        "anchorY": 220.54399999999998,
+        "height": 202.72,
+        "direction": "front",
+        "action": "stand",
+        "key": 3
+      },
+      {
+        "x": 980,
+        "y": 4,
+        "w": 245,
+        "h": 204,
+        "source": "2-ChatGPT-Image-Dec-14-2026-at-07_20_24-PM.png",
+        "sourceBox": [
+          290,
+          230,
+          562,
+          434
+        ],
+        "sourceCrop": [
+          291,
+          230,
+          536,
+          434
+        ],
+        "anchorX": 124.57599999999996,
+        "anchorY": 200.05599999999998,
+        "height": 202.72,
+        "direction": "front",
+        "action": "run",
+        "key": 0
+      },
+      {
+        "x": 1233,
+        "y": 4,
+        "w": 244,
+        "h": 204,
+        "source": "2-ChatGPT-Image-Dec-14-2026-at-07_20_24-PM.png",
+        "sourceBox": [
+          562,
+          230,
+          849,
+          434
+        ],
+        "sourceCrop": [
+          583,
+          230,
+          827,
+          434
+        ],
+        "anchorX": 122.17599999999993,
+        "anchorY": 200.05599999999998,
+        "height": 202.72,
+        "direction": "front",
+        "action": "run",
+        "key": 1
+      },
+      {
+        "x": 1485,
+        "y": 4,
+        "w": 242,
+        "h": 204,
+        "source": "2-ChatGPT-Image-Dec-14-2026-at-07_20_24-PM.png",
+        "sourceBox": [
+          849,
+          230,
+          1140,
+          434
+        ],
+        "sourceCrop": [
+          871,
+          230,
+          1113,
+          434
+        ],
+        "anchorX": 123.77599999999995,
+        "anchorY": 200.05599999999998,
+        "height": 202.72,
+        "direction": "front",
+        "action": "run",
+        "key": 2
+      },
+      {
+        "x": 1735,
+        "y": 4,
+        "w": 242,
+        "h": 203,
+        "source": "2-ChatGPT-Image-Dec-14-2026-at-07_20_24-PM.png",
+        "sourceBox": [
+          1140,
+          230,
+          1448,
+          434
+        ],
+        "sourceCrop": [
+          1161,
+          230,
+          1403,
+          433
+        ],
+        "anchorX": 123.37599999999998,
+        "anchorY": 200.05599999999998,
+        "height": 202.72,
+        "direction": "front",
+        "action": "run",
+        "key": 3
       },
       {
         "x": 4,
-        "y": 1580,
-        "w": 265,
-        "h": 212,
-        "direction": "back",
-        "action": "strike",
-        "key": 3,
-        "source": "4-Invincible-Back.png",
+        "y": 242,
+        "w": 243,
+        "h": 208,
+        "source": "2-ChatGPT-Image-Dec-14-2026-at-07_20_24-PM.png",
         "sourceBox": [
-          1144,
-          634,
-          1448,
-          853
+          290,
+          434,
+          562,
+          643
         ],
         "sourceCrop": [
-          1144,
-          641,
-          1409,
-          853
+          290,
+          434,
+          533,
+          642
         ],
-        "anchorX": 147.61599999999999,
-        "anchorY": 198.83999999999992,
-        "height": 202.72
+        "anchorX": 125.57599999999996,
+        "anchorY": 201.67200000000003,
+        "height": 202.72,
+        "direction": "front",
+        "action": "damaged",
+        "key": 0
       },
       {
-        "x": 277,
-        "y": 1580,
-        "w": 229,
-        "h": 217,
-        "direction": "back",
-        "action": "throw",
-        "key": 0,
-        "source": "4-Invincible-Back.png",
+        "x": 255,
+        "y": 242,
+        "w": 237,
+        "h": 209,
+        "source": "2-ChatGPT-Image-Dec-14-2026-at-07_20_24-PM.png",
         "sourceBox": [
-          295,
-          853,
-          566,
+          562,
+          434,
+          849,
+          643
+        ],
+        "sourceCrop": [
+          583,
+          434,
+          820,
+          643
+        ],
+        "anchorX": 122.17599999999993,
+        "anchorY": 201.67200000000003,
+        "height": 202.72,
+        "direction": "front",
+        "action": "damaged",
+        "key": 1
+      },
+      {
+        "x": 500,
+        "y": 242,
+        "w": 250,
+        "h": 209,
+        "source": "2-ChatGPT-Image-Dec-14-2026-at-07_20_24-PM.png",
+        "sourceBox": [
+          849,
+          434,
+          1140,
+          643
+        ],
+        "sourceCrop": [
+          866,
+          434,
+          1116,
+          643
+        ],
+        "anchorX": 128.77599999999995,
+        "anchorY": 201.67200000000003,
+        "height": 202.72,
+        "direction": "front",
+        "action": "damaged",
+        "key": 2
+      },
+      {
+        "x": 758,
+        "y": 242,
+        "w": 242,
+        "h": 205,
+        "source": "2-ChatGPT-Image-Dec-14-2026-at-07_20_24-PM.png",
+        "sourceBox": [
+          1140,
+          434,
+          1448,
+          643
+        ],
+        "sourceCrop": [
+          1161,
+          434,
+          1403,
+          639
+        ],
+        "anchorX": 123.37599999999998,
+        "anchorY": 201.67200000000003,
+        "height": 202.72,
+        "direction": "front",
+        "action": "damaged",
+        "key": 3
+      },
+      {
+        "x": 1008,
+        "y": 242,
+        "w": 272,
+        "h": 211,
+        "source": "2-ChatGPT-Image-Dec-14-2026-at-07_20_24-PM.png",
+        "sourceBox": [
+          290,
+          643,
+          562,
+          856
+        ],
+        "sourceCrop": [
+          290,
+          643,
+          562,
+          854
+        ],
+        "anchorX": 125.57599999999996,
+        "anchorY": 205.52800000000002,
+        "height": 202.72,
+        "direction": "front",
+        "action": "strike",
+        "key": 0
+      },
+      {
+        "x": 1288,
+        "y": 242,
+        "w": 260,
+        "h": 213,
+        "source": "2-ChatGPT-Image-Dec-14-2026-at-07_20_24-PM.png",
+        "sourceBox": [
+          562,
+          643,
+          849,
+          856
+        ],
+        "sourceCrop": [
+          562,
+          643,
+          822,
+          856
+        ],
+        "anchorX": 143.17599999999993,
+        "anchorY": 205.52800000000002,
+        "height": 202.72,
+        "direction": "front",
+        "action": "strike",
+        "key": 1
+      },
+      {
+        "x": 1556,
+        "y": 242,
+        "w": 281,
+        "h": 213,
+        "source": "2-ChatGPT-Image-Dec-14-2026-at-07_20_24-PM.png",
+        "sourceBox": [
+          849,
+          643,
+          1140,
+          856
+        ],
+        "sourceCrop": [
+          849,
+          643,
+          1130,
+          856
+        ],
+        "anchorX": 145.77599999999995,
+        "anchorY": 205.52800000000002,
+        "height": 202.72,
+        "direction": "front",
+        "action": "strike",
+        "key": 2
+      },
+      {
+        "x": 4,
+        "y": 463,
+        "w": 262,
+        "h": 211,
+        "source": "2-ChatGPT-Image-Dec-14-2026-at-07_20_24-PM.png",
+        "sourceBox": [
+          1140,
+          643,
+          1448,
+          856
+        ],
+        "sourceCrop": [
+          1151,
+          643,
+          1413,
+          854
+        ],
+        "anchorX": 133.37599999999998,
+        "anchorY": 205.52800000000002,
+        "height": 202.72,
+        "direction": "front",
+        "action": "strike",
+        "key": 3
+      },
+      {
+        "x": 274,
+        "y": 463,
+        "w": 243,
+        "h": 216,
+        "source": "2-ChatGPT-Image-Dec-14-2026-at-07_20_24-PM.png",
+        "sourceBox": [
+          290,
+          856,
+          562,
           1086
         ],
         "sourceCrop": [
-          301,
-          853,
-          530,
+          292,
+          856,
+          535,
+          1072
+        ],
+        "anchorX": 123.57599999999996,
+        "anchorY": 212.62400000000002,
+        "height": 202.72,
+        "direction": "front",
+        "action": "throw",
+        "key": 0
+      },
+      {
+        "x": 525,
+        "y": 463,
+        "w": 251,
+        "h": 216,
+        "source": "2-ChatGPT-Image-Dec-14-2026-at-07_20_24-PM.png",
+        "sourceBox": [
+          562,
+          856,
+          849,
+          1086
+        ],
+        "sourceCrop": [
+          570,
+          856,
+          821,
+          1072
+        ],
+        "anchorX": 135.17599999999993,
+        "anchorY": 212.62400000000002,
+        "height": 202.72,
+        "direction": "front",
+        "action": "throw",
+        "key": 1
+      },
+      {
+        "x": 784,
+        "y": 463,
+        "w": 258,
+        "h": 216,
+        "source": "2-ChatGPT-Image-Dec-14-2026-at-07_20_24-PM.png",
+        "sourceBox": [
+          849,
+          856,
+          1140,
+          1086
+        ],
+        "sourceCrop": [
+          855,
+          856,
+          1113,
+          1072
+        ],
+        "anchorX": 139.77599999999995,
+        "anchorY": 212.62400000000002,
+        "height": 202.72,
+        "direction": "front",
+        "action": "throw",
+        "key": 2
+      },
+      {
+        "x": 1050,
+        "y": 463,
+        "w": 255,
+        "h": 216,
+        "source": "2-ChatGPT-Image-Dec-14-2026-at-07_20_24-PM.png",
+        "sourceBox": [
+          1140,
+          856,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1146,
+          856,
+          1401,
+          1072
+        ],
+        "anchorX": 138.37599999999998,
+        "anchorY": 212.62400000000002,
+        "height": 202.72,
+        "direction": "front",
+        "action": "throw",
+        "key": 3
+      },
+      {
+        "x": 1313,
+        "y": 463,
+        "w": 210,
+        "h": 232,
+        "source": "9-ChatGPT-Image-Dec-14-2026-at-07_20_16-PM.png",
+        "sourceBox": [
+          290,
+          0,
+          562,
+          239
+        ],
+        "sourceCrop": [
+          290,
+          7,
+          500,
+          239
+        ],
+        "anchorX": 125.57599999999996,
+        "anchorY": 230.47199999999998,
+        "height": 202.72,
+        "direction": "side",
+        "action": "stand",
+        "key": 0
+      },
+      {
+        "x": 1531,
+        "y": 463,
+        "w": 283,
+        "h": 232,
+        "source": "9-ChatGPT-Image-Dec-14-2026-at-07_20_16-PM.png",
+        "sourceBox": [
+          562,
+          0,
+          849,
+          239
+        ],
+        "sourceCrop": [
+          566,
+          7,
+          849,
+          239
+        ],
+        "anchorX": 139.17599999999993,
+        "anchorY": 230.47199999999998,
+        "height": 202.72,
+        "direction": "side",
+        "action": "stand",
+        "key": 1
+      },
+      {
+        "x": 4,
+        "y": 703,
+        "w": 290,
+        "h": 231,
+        "source": "9-ChatGPT-Image-Dec-14-2026-at-07_20_16-PM.png",
+        "sourceBox": [
+          849,
+          0,
+          1140,
+          239
+        ],
+        "sourceCrop": [
+          849,
+          8,
+          1139,
+          239
+        ],
+        "anchorX": 145.77599999999995,
+        "anchorY": 229.47199999999998,
+        "height": 202.72,
+        "direction": "side",
+        "action": "stand",
+        "key": 2
+      },
+      {
+        "x": 302,
+        "y": 703,
+        "w": 225,
+        "h": 231,
+        "source": "9-ChatGPT-Image-Dec-14-2026-at-07_20_16-PM.png",
+        "sourceBox": [
+          1140,
+          0,
+          1448,
+          239
+        ],
+        "sourceCrop": [
+          1140,
+          8,
+          1365,
+          239
+        ],
+        "anchorX": 144.37599999999998,
+        "anchorY": 229.47199999999998,
+        "height": 202.72,
+        "direction": "side",
+        "action": "stand",
+        "key": 3
+      },
+      {
+        "x": 535,
+        "y": 703,
+        "w": 219,
+        "h": 197,
+        "source": "9-ChatGPT-Image-Dec-14-2026-at-07_20_16-PM.png",
+        "sourceBox": [
+          290,
+          239,
+          562,
+          436
+        ],
+        "sourceCrop": [
+          291,
+          239,
+          510,
+          436
+        ],
+        "anchorX": 124.57599999999996,
+        "anchorY": 192.50399999999996,
+        "height": 202.72,
+        "direction": "side",
+        "action": "run",
+        "key": 0
+      },
+      {
+        "x": 762,
+        "y": 703,
+        "w": 232,
+        "h": 197,
+        "source": "9-ChatGPT-Image-Dec-14-2026-at-07_20_16-PM.png",
+        "sourceBox": [
+          562,
+          239,
+          849,
+          436
+        ],
+        "sourceCrop": [
+          562,
+          239,
+          794,
+          436
+        ],
+        "anchorX": 143.17599999999993,
+        "anchorY": 192.50399999999996,
+        "height": 202.72,
+        "direction": "side",
+        "action": "run",
+        "key": 1
+      },
+      {
+        "x": 1002,
+        "y": 703,
+        "w": 220,
+        "h": 197,
+        "source": "9-ChatGPT-Image-Dec-14-2026-at-07_20_16-PM.png",
+        "sourceBox": [
+          849,
+          239,
+          1140,
+          436
+        ],
+        "sourceCrop": [
+          861,
+          239,
+          1081,
+          436
+        ],
+        "anchorX": 133.77599999999995,
+        "anchorY": 192.50399999999996,
+        "height": 202.72,
+        "direction": "side",
+        "action": "run",
+        "key": 2
+      },
+      {
+        "x": 1230,
+        "y": 703,
+        "w": 219,
+        "h": 190,
+        "source": "9-ChatGPT-Image-Dec-14-2026-at-07_20_16-PM.png",
+        "sourceBox": [
+          1140,
+          239,
+          1448,
+          436
+        ],
+        "sourceCrop": [
+          1160,
+          239,
+          1379,
+          429
+        ],
+        "anchorX": 124.37599999999998,
+        "anchorY": 192.50399999999996,
+        "height": 202.72,
+        "direction": "side",
+        "action": "run",
+        "key": 3
+      },
+      {
+        "x": 1457,
+        "y": 703,
+        "w": 272,
+        "h": 200,
+        "source": "9-ChatGPT-Image-Dec-14-2026-at-07_20_16-PM.png",
+        "sourceBox": [
+          290,
+          436,
+          562,
+          640
+        ],
+        "sourceCrop": [
+          290,
+          436,
+          562,
+          636
+        ],
+        "anchorX": 125.57599999999996,
+        "anchorY": 199.67200000000003,
+        "height": 202.72,
+        "direction": "side",
+        "action": "damaged",
+        "key": 0
+      },
+      {
+        "x": 1737,
+        "y": 703,
+        "w": 287,
+        "h": 200,
+        "source": "9-ChatGPT-Image-Dec-14-2026-at-07_20_16-PM.png",
+        "sourceBox": [
+          562,
+          436,
+          849,
+          640
+        ],
+        "sourceCrop": [
+          562,
+          436,
+          849,
+          636
+        ],
+        "anchorX": 143.17599999999993,
+        "anchorY": 199.67200000000003,
+        "height": 202.72,
+        "direction": "side",
+        "action": "damaged",
+        "key": 1
+      },
+      {
+        "x": 4,
+        "y": 942,
+        "w": 248,
+        "h": 202,
+        "source": "9-ChatGPT-Image-Dec-14-2026-at-07_20_16-PM.png",
+        "sourceBox": [
+          849,
+          436,
+          1140,
+          640
+        ],
+        "sourceCrop": [
+          849,
+          436,
+          1097,
+          638
+        ],
+        "anchorX": 145.77599999999995,
+        "anchorY": 199.67200000000003,
+        "height": 202.72,
+        "direction": "side",
+        "action": "damaged",
+        "key": 2
+      },
+      {
+        "x": 260,
+        "y": 942,
+        "w": 212,
+        "h": 193,
+        "source": "9-ChatGPT-Image-Dec-14-2026-at-07_20_16-PM.png",
+        "sourceBox": [
+          1140,
+          436,
+          1448,
+          640
+        ],
+        "sourceCrop": [
+          1149,
+          443,
+          1361,
+          636
+        ],
+        "anchorX": 135.37599999999998,
+        "anchorY": 192.67200000000003,
+        "height": 202.72,
+        "direction": "side",
+        "action": "damaged",
+        "key": 3
+      },
+      {
+        "x": 480,
+        "y": 942,
+        "w": 272,
+        "h": 202,
+        "source": "9-ChatGPT-Image-Dec-14-2026-at-07_20_16-PM.png",
+        "sourceBox": [
+          290,
+          640,
+          562,
+          846
+        ],
+        "sourceCrop": [
+          290,
+          644,
+          562,
+          846
+        ],
+        "anchorX": 125.57599999999996,
+        "anchorY": 195.83999999999992,
+        "height": 202.72,
+        "direction": "side",
+        "action": "strike",
+        "key": 0
+      },
+      {
+        "x": 760,
+        "y": 942,
+        "w": 287,
+        "h": 195,
+        "source": "9-ChatGPT-Image-Dec-14-2026-at-07_20_16-PM.png",
+        "sourceBox": [
+          562,
+          640,
+          849,
+          846
+        ],
+        "sourceCrop": [
+          562,
+          646,
+          849,
+          841
+        ],
+        "anchorX": 143.17599999999993,
+        "anchorY": 193.83999999999992,
+        "height": 202.72,
+        "direction": "side",
+        "action": "strike",
+        "key": 1
+      },
+      {
+        "x": 1055,
+        "y": 942,
+        "w": 291,
+        "h": 205,
+        "source": "9-ChatGPT-Image-Dec-14-2026-at-07_20_16-PM.png",
+        "sourceBox": [
+          849,
+          640,
+          1140,
+          846
+        ],
+        "sourceCrop": [
+          849,
+          641,
+          1140,
+          846
+        ],
+        "anchorX": 145.77599999999995,
+        "anchorY": 198.83999999999992,
+        "height": 202.72,
+        "direction": "side",
+        "action": "strike",
+        "key": 2
+      },
+      {
+        "x": 1354,
+        "y": 942,
+        "w": 273,
+        "h": 198,
+        "source": "9-ChatGPT-Image-Dec-14-2026-at-07_20_16-PM.png",
+        "sourceBox": [
+          1140,
+          640,
+          1448,
+          846
+        ],
+        "sourceCrop": [
+          1140,
+          643,
+          1413,
+          841
+        ],
+        "anchorX": 144.37599999999998,
+        "anchorY": 196.83999999999992,
+        "height": 202.72,
+        "direction": "side",
+        "action": "strike",
+        "key": 3
+      },
+      {
+        "x": 1635,
+        "y": 942,
+        "w": 226,
+        "h": 224,
+        "source": "9-ChatGPT-Image-Dec-14-2026-at-07_20_16-PM.png",
+        "sourceBox": [
+          271,
+          846,
+          511,
+          1086
+        ],
+        "sourceCrop": [
+          271,
+          846,
+          497,
           1070
         ],
-        "anchorX": 120.368,
-        "anchorY": 214.17599999999993,
-        "height": 202.72
+        "anchorX": 127.19999999999999,
+        "anchorY": 224.0719999999999,
+        "height": 202.72,
+        "direction": "side",
+        "action": "throw",
+        "key": 0
       },
       {
-        "x": 514,
-        "y": 1580,
-        "w": 251,
-        "h": 218,
-        "direction": "back",
-        "action": "throw",
-        "key": 1,
-        "source": "4-Invincible-Back.png",
+        "x": 4,
+        "y": 1174,
+        "w": 257,
+        "h": 221,
+        "source": "9-ChatGPT-Image-Dec-14-2026-at-07_20_16-PM.png",
         "sourceBox": [
-          566,
-          853,
+          511,
           846,
+          782,
           1086
         ],
         "sourceCrop": [
-          566,
-          853,
-          817,
-          1071
+          525,
+          849,
+          782,
+          1070
         ],
-        "anchorX": 143.51999999999998,
-        "anchorY": 214.17599999999993,
-        "height": 202.72
+        "anchorX": 155.55999999999995,
+        "anchorY": 221.0719999999999,
+        "height": 202.72,
+        "direction": "side",
+        "action": "throw",
+        "key": 1
       },
       {
-        "x": 773,
-        "y": 1580,
-        "w": 297,
-        "h": 218,
-        "direction": "back",
-        "action": "throw",
-        "key": 2,
-        "source": "4-Invincible-Back.png",
+        "x": 269,
+        "y": 1174,
+        "w": 335,
+        "h": 225,
+        "source": "9-ChatGPT-Image-Dec-14-2026-at-07_20_16-PM.png",
         "sourceBox": [
+          782,
           846,
-          853,
-          1144,
+          1122,
           1086
         ],
         "sourceCrop": [
-          847,
-          853,
-          1144,
+          787,
+          846,
+          1122,
           1071
         ],
-        "anchorX": 155.01599999999996,
-        "anchorY": 214.17599999999993,
-        "height": 202.72
+        "anchorX": 173.024,
+        "anchorY": 224.0719999999999,
+        "height": 202.72,
+        "direction": "side",
+        "action": "throw",
+        "key": 2
       },
       {
-        "x": 1078,
-        "y": 1580,
-        "w": 281,
-        "h": 218,
-        "direction": "back",
-        "action": "throw",
-        "key": 3,
-        "source": "4-Invincible-Back.png",
+        "x": 612,
+        "y": 1174,
+        "w": 326,
+        "h": 221,
+        "source": "9-ChatGPT-Image-Dec-14-2026-at-07_20_16-PM.png",
         "sourceBox": [
-          1144,
-          853,
+          1122,
+          846,
           1448,
           1086
         ],
         "sourceCrop": [
-          1144,
-          853,
-          1425,
-          1071
+          1122,
+          849,
+          1448,
+          1070
         ],
-        "anchorX": 147.61599999999999,
-        "anchorY": 214.17599999999993,
-        "height": 202.72
+        "anchorX": 124.72800000000007,
+        "anchorY": 221.0719999999999,
+        "height": 202.72,
+        "direction": "side",
+        "action": "throw",
+        "key": 3
       },
       {
-        "x": 1367,
-        "y": 1580,
-        "w": 241,
-        "h": 254,
-        "direction": "front",
-        "action": "victory",
-        "key": 0,
-        "source": "1-Invincible-Victory.png",
+        "x": 946,
+        "y": 1174,
+        "w": 236,
+        "h": 225,
+        "source": "10-ChatGPT-Image-Dec-14-2026-at-07_20_06-PM.png",
+        "sourceBox": [
+          290,
+          0,
+          562,
+          230
+        ],
+        "sourceCrop": [
+          290,
+          5,
+          526,
+          230
+        ],
+        "anchorX": 125.57599999999996,
+        "anchorY": 216.54399999999998,
+        "height": 202.72,
+        "direction": "back",
+        "action": "stand",
+        "key": 0
+      },
+      {
+        "x": 1190,
+        "y": 1174,
+        "w": 229,
+        "h": 225,
+        "source": "10-ChatGPT-Image-Dec-14-2026-at-07_20_06-PM.png",
+        "sourceBox": [
+          562,
+          0,
+          849,
+          230
+        ],
+        "sourceCrop": [
+          586,
+          5,
+          815,
+          230
+        ],
+        "anchorX": 119.17599999999993,
+        "anchorY": 216.54399999999998,
+        "height": 202.72,
+        "direction": "back",
+        "action": "stand",
+        "key": 1
+      },
+      {
+        "x": 1427,
+        "y": 1174,
+        "w": 238,
+        "h": 225,
+        "source": "10-ChatGPT-Image-Dec-14-2026-at-07_20_06-PM.png",
+        "sourceBox": [
+          849,
+          0,
+          1140,
+          230
+        ],
+        "sourceCrop": [
+          872,
+          5,
+          1110,
+          230
+        ],
+        "anchorX": 122.77599999999995,
+        "anchorY": 216.54399999999998,
+        "height": 202.72,
+        "direction": "back",
+        "action": "stand",
+        "key": 2
+      },
+      {
+        "x": 1673,
+        "y": 1174,
+        "w": 242,
+        "h": 225,
+        "source": "10-ChatGPT-Image-Dec-14-2026-at-07_20_06-PM.png",
+        "sourceBox": [
+          1140,
+          0,
+          1448,
+          230
+        ],
+        "sourceCrop": [
+          1166,
+          5,
+          1408,
+          230
+        ],
+        "anchorX": 118.37599999999998,
+        "anchorY": 216.54399999999998,
+        "height": 202.72,
+        "direction": "back",
+        "action": "stand",
+        "key": 3
+      },
+      {
+        "x": 4,
+        "y": 1407,
+        "w": 237,
+        "h": 204,
+        "source": "10-ChatGPT-Image-Dec-14-2026-at-07_20_06-PM.png",
+        "sourceBox": [
+          290,
+          230,
+          562,
+          434
+        ],
+        "sourceCrop": [
+          290,
+          230,
+          527,
+          434
+        ],
+        "anchorX": 125.57599999999996,
+        "anchorY": 200.05599999999998,
+        "height": 202.72,
+        "direction": "back",
+        "action": "run",
+        "key": 0
+      },
+      {
+        "x": 249,
+        "y": 1407,
+        "w": 248,
+        "h": 204,
+        "source": "10-ChatGPT-Image-Dec-14-2026-at-07_20_06-PM.png",
+        "sourceBox": [
+          562,
+          230,
+          849,
+          434
+        ],
+        "sourceCrop": [
+          574,
+          230,
+          822,
+          434
+        ],
+        "anchorX": 131.17599999999993,
+        "anchorY": 200.05599999999998,
+        "height": 202.72,
+        "direction": "back",
+        "action": "run",
+        "key": 1
+      },
+      {
+        "x": 505,
+        "y": 1407,
+        "w": 249,
+        "h": 204,
+        "source": "10-ChatGPT-Image-Dec-14-2026-at-07_20_06-PM.png",
+        "sourceBox": [
+          849,
+          230,
+          1140,
+          434
+        ],
+        "sourceCrop": [
+          865,
+          230,
+          1114,
+          434
+        ],
+        "anchorX": 129.77599999999995,
+        "anchorY": 200.05599999999998,
+        "height": 202.72,
+        "direction": "back",
+        "action": "run",
+        "key": 2
+      },
+      {
+        "x": 762,
+        "y": 1407,
+        "w": 240,
+        "h": 204,
+        "source": "10-ChatGPT-Image-Dec-14-2026-at-07_20_06-PM.png",
+        "sourceBox": [
+          1140,
+          230,
+          1448,
+          434
+        ],
+        "sourceCrop": [
+          1166,
+          230,
+          1406,
+          434
+        ],
+        "anchorX": 118.37599999999998,
+        "anchorY": 200.05599999999998,
+        "height": 202.72,
+        "direction": "back",
+        "action": "run",
+        "key": 3
+      },
+      {
+        "x": 1010,
+        "y": 1407,
+        "w": 240,
+        "h": 201,
+        "source": "10-ChatGPT-Image-Dec-14-2026-at-07_20_06-PM.png",
+        "sourceBox": [
+          290,
+          434,
+          562,
+          643
+        ],
+        "sourceCrop": [
+          290,
+          435,
+          530,
+          636
+        ],
+        "anchorX": 125.57599999999996,
+        "anchorY": 200.67200000000003,
+        "height": 202.72,
+        "direction": "back",
+        "action": "damaged",
+        "key": 0
+      },
+      {
+        "x": 1258,
+        "y": 1407,
+        "w": 252,
+        "h": 209,
+        "source": "10-ChatGPT-Image-Dec-14-2026-at-07_20_06-PM.png",
+        "sourceBox": [
+          562,
+          434,
+          849,
+          643
+        ],
+        "sourceCrop": [
+          571,
+          434,
+          823,
+          643
+        ],
+        "anchorX": 134.17599999999993,
+        "anchorY": 201.67200000000003,
+        "height": 202.72,
+        "direction": "back",
+        "action": "damaged",
+        "key": 1
+      },
+      {
+        "x": 1518,
+        "y": 1407,
+        "w": 245,
+        "h": 202,
+        "source": "10-ChatGPT-Image-Dec-14-2026-at-07_20_06-PM.png",
+        "sourceBox": [
+          849,
+          434,
+          1140,
+          643
+        ],
+        "sourceCrop": [
+          869,
+          434,
+          1114,
+          636
+        ],
+        "anchorX": 125.77599999999995,
+        "anchorY": 201.67200000000003,
+        "height": 202.72,
+        "direction": "back",
+        "action": "damaged",
+        "key": 2
+      },
+      {
+        "x": 1771,
+        "y": 1407,
+        "w": 242,
+        "h": 202,
+        "source": "10-ChatGPT-Image-Dec-14-2026-at-07_20_06-PM.png",
+        "sourceBox": [
+          1140,
+          434,
+          1448,
+          643
+        ],
+        "sourceCrop": [
+          1165,
+          434,
+          1407,
+          636
+        ],
+        "anchorX": 119.37599999999998,
+        "anchorY": 201.67200000000003,
+        "height": 202.72,
+        "direction": "back",
+        "action": "damaged",
+        "key": 3
+      },
+      {
+        "x": 4,
+        "y": 1624,
+        "w": 212,
+        "h": 203,
+        "source": "10-ChatGPT-Image-Dec-14-2026-at-07_20_06-PM.png",
+        "sourceBox": [
+          290,
+          643,
+          562,
+          856
+        ],
+        "sourceCrop": [
+          290,
+          644,
+          502,
+          847
+        ],
+        "anchorX": 125.57599999999996,
+        "anchorY": 204.52800000000002,
+        "height": 202.72,
+        "direction": "back",
+        "action": "strike",
+        "key": 0
+      },
+      {
+        "x": 224,
+        "y": 1624,
+        "w": 285,
+        "h": 205,
+        "source": "10-ChatGPT-Image-Dec-14-2026-at-07_20_06-PM.png",
+        "sourceBox": [
+          562,
+          643,
+          849,
+          856
+        ],
+        "sourceCrop": [
+          564,
+          643,
+          849,
+          848
+        ],
+        "anchorX": 141.17599999999993,
+        "anchorY": 205.52800000000002,
+        "height": 202.72,
+        "direction": "back",
+        "action": "strike",
+        "key": 1
+      },
+      {
+        "x": 517,
+        "y": 1624,
+        "w": 273,
+        "h": 213,
+        "source": "10-ChatGPT-Image-Dec-14-2026-at-07_20_06-PM.png",
+        "sourceBox": [
+          849,
+          643,
+          1140,
+          856
+        ],
+        "sourceCrop": [
+          849,
+          643,
+          1122,
+          856
+        ],
+        "anchorX": 145.77599999999995,
+        "anchorY": 205.52800000000002,
+        "height": 202.72,
+        "direction": "back",
+        "action": "strike",
+        "key": 2
+      },
+      {
+        "x": 798,
+        "y": 1624,
+        "w": 274,
+        "h": 213,
+        "source": "10-ChatGPT-Image-Dec-14-2026-at-07_20_06-PM.png",
+        "sourceBox": [
+          1140,
+          643,
+          1448,
+          856
+        ],
+        "sourceCrop": [
+          1150,
+          643,
+          1424,
+          856
+        ],
+        "anchorX": 134.37599999999998,
+        "anchorY": 205.52800000000002,
+        "height": 202.72,
+        "direction": "back",
+        "action": "strike",
+        "key": 3
+      },
+      {
+        "x": 1080,
+        "y": 1624,
+        "w": 272,
+        "h": 223,
+        "source": "10-ChatGPT-Image-Dec-14-2026-at-07_20_06-PM.png",
+        "sourceBox": [
+          290,
+          856,
+          562,
+          1086
+        ],
+        "sourceCrop": [
+          290,
+          858,
+          562,
+          1081
+        ],
+        "anchorX": 125.57599999999996,
+        "anchorY": 210.62400000000002,
+        "height": 202.72,
+        "direction": "back",
+        "action": "throw",
+        "key": 0
+      },
+      {
+        "x": 1360,
+        "y": 1624,
+        "w": 287,
+        "h": 223,
+        "source": "10-ChatGPT-Image-Dec-14-2026-at-07_20_06-PM.png",
+        "sourceBox": [
+          562,
+          856,
+          849,
+          1086
+        ],
+        "sourceCrop": [
+          562,
+          858,
+          849,
+          1081
+        ],
+        "anchorX": 143.17599999999993,
+        "anchorY": 210.62400000000002,
+        "height": 202.72,
+        "direction": "back",
+        "action": "throw",
+        "key": 1
+      },
+      {
+        "x": 1655,
+        "y": 1624,
+        "w": 291,
+        "h": 223,
+        "source": "10-ChatGPT-Image-Dec-14-2026-at-07_20_06-PM.png",
+        "sourceBox": [
+          849,
+          856,
+          1140,
+          1086
+        ],
+        "sourceCrop": [
+          849,
+          856,
+          1140,
+          1079
+        ],
+        "anchorX": 145.77599999999995,
+        "anchorY": 212.62400000000002,
+        "height": 202.72,
+        "direction": "back",
+        "action": "throw",
+        "key": 2
+      },
+      {
+        "x": 4,
+        "y": 1855,
+        "w": 300,
+        "h": 224,
+        "source": "10-ChatGPT-Image-Dec-14-2026-at-07_20_06-PM.png",
+        "sourceBox": [
+          1140,
+          856,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1140,
+          856,
+          1440,
+          1080
+        ],
+        "anchorX": 144.37599999999998,
+        "anchorY": 212.62400000000002,
+        "height": 202.72,
+        "direction": "back",
+        "action": "throw",
+        "key": 3
+      },
+      {
+        "x": 312,
+        "y": 1855,
+        "w": 219,
+        "h": 230,
+        "source": "8-Invincible-Victory.png",
         "sourceBox": [
           0,
           0,
@@ -1523,29 +1520,34 @@
           1201,
           1276
         ],
-        "anchorX": 123.10344827586205,
-        "anchorY": 239.69166499181713,
-        "height": 210.0
+        "anchorX": 109.39018043025678,
+        "anchorY": 222.1321998612075,
+        "height": 210.0,
+        "direction": "front",
+        "action": "victory",
+        "key": 0
       }
     ]
   },
+  "sourceRoot": "art-source/elemental-refresh",
   "sources": [
     {
-      "file": "1-Invincible-Victory.png",
+      "file": "10-ChatGPT-Image-Dec-14-2026-at-07_20_06-PM.png",
+      "sha256": "d44643772b81bc63418fe50d5cdb4a327cd97c28103a0a4284f0e269261841b7"
+    },
+    {
+      "file": "2-ChatGPT-Image-Dec-14-2026-at-07_20_24-PM.png",
+      "sha256": "9cfe44cb1a2f2a04b2b76a1b0ab9aecadb07543959febfd261a57ee8788b06f1"
+    },
+    {
+      "file": "8-Invincible-Victory.png",
       "sha256": "f62c5adea3de54c053dbfec621abcc439c99055848243f29a56ca200e86cdb12"
     },
     {
-      "file": "3-Invincible-Side.png",
-      "sha256": "a2beadb3c4ae55587f296bd62e3422237011f988f1ba489ca82cde49f26151b8"
-    },
-    {
-      "file": "4-Invincible-Back.png",
-      "sha256": "8777c111e20401631dab3c1d6c752a5c71934c9684b639981f3698446f1d8dec"
-    },
-    {
-      "file": "9-Invincible-Front.png",
-      "sha256": "01bc87e5bd29fca13e0741d2cb491d525bcffa946d7f58c2895d64404a12aeff"
+      "file": "9-ChatGPT-Image-Dec-14-2026-at-07_20_16-PM.png",
+      "sha256": "136d46ce488caa5603634c94ebe7ef143b39c1b42ff3622b782e27292d6ebe91"
     }
   ],
-  "missing": []
+  "missing": [],
+  "fallbacks": []
 }

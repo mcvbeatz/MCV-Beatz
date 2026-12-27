@@ -1,7 +1,7 @@
 {
   "version": 2,
   "source": "src/assets/fire-approved.webp",
-  "sourceSha256": "067f9b536d334e410d4b2921fabc329eaccb0e4ed2667236f6856b35a65c459e",
+  "sourceSha256": "241b06a50895220a03bbf1804ccf515b321382be85f9a35749b716a43646ee05",
   "metadataSha256": "d2186c3bcf64983dff3ceb9d4e7d2dfe7d4b25b6f8ee81a5bc3ec846fd8522ab",
   "dimensions": [
     2048,
@@ -26,8 +26,8 @@
       "direction": "front",
       "action": "stand",
       "pixels": {
-        "red": 10140,
-        "yellow": 14153
+        "red": 9984,
+        "yellow": 14111
       }
     },
     {
@@ -35,8 +35,8 @@
       "direction": "front",
       "action": "stand",
       "pixels": {
-        "red": 11155,
-        "yellow": 14534
+        "red": 10922,
+        "yellow": 14393
       }
     },
     {

@@ -1,5 +1,22 @@
 /* Active-battle layout only. Legacy menu/lobby rules remain isolated. Geometry
    comes from battle-control-geometry.js, shared across Standard/Strike Cluster. */
+/* Two gentle gold pulses per second; never flash the battlefield or change
+   button geometry/pointer targets. Reduced motion keeps a steady outline. */
+body[data-screen="battle"]:not([data-lobby="true"]) #app .prison-escape {
+  outline: 2px solid #ffdf87;
+  outline-offset: 2px;
+  animation: prison-escape-pulse .25s ease-in-out infinite alternate;
+}
+@keyframes prison-escape-pulse {
+  from { outline-color: #ffdf8755; box-shadow: 0 0 2px #ffcc4d33; }
+  to { outline-color: #ffe9a8; box-shadow: 0 0 14px #ffcc4dbb; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-screen="battle"]:not([data-lobby="true"]) #app .prison-escape {
+    animation: none;
+    box-shadow: 0 0 8px #ffcc4d88;
+  }
+}
 body[data-screen="battle"]:not([data-lobby="true"]) #app .arena-panel {
   --native-safe-top: env(safe-area-inset-top, 0px);
   --native-safe-right: env(safe-area-inset-right, 0px);

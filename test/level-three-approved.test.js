@@ -15,7 +15,7 @@ for(const element of elements) {
     assert.ok(atlas.sources.length>=4);
     assert.deepEqual(atlas.missing,[]);
     for(const source of atlas.sources) {
-      const bytes=readFileSync(new URL(`../art-source/level-three-approved/${source.file}`,import.meta.url));
+      const bytes=readFileSync(new URL(`../${atlas.sourceRoot || 'art-source/level-three-approved'}/${source.file}`,import.meta.url));
       assert.equal(createHash('sha256').update(bytes).digest('hex'),source.sha256);
     }
     for(let d=0;d<3;d++) for(let r=0;r<5;r++){

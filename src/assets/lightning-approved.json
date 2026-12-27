@@ -1,0 +1,1886 @@
+{
+  "lightning": {
+    "height": 200,
+    "frames": [
+      {
+        "x": 4,
+        "y": 4,
+        "w": 141,
+        "h": 121,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          0,
+          0,
+          185,
+          127
+        ],
+        "sourceCrop": [
+          35,
+          3,
+          176,
+          124
+        ],
+        "anchorX": 68.28,
+        "anchorY": 111.89899999999999,
+        "height": 103.28,
+        "direction": "front",
+        "action": "stand",
+        "key": 0,
+        "sourceKey": [
+          0,
+          0
+        ]
+      },
+      {
+        "x": 153,
+        "y": 4,
+        "w": 138,
+        "h": 119,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          185,
+          0,
+          351,
+          127
+        ],
+        "sourceCrop": [
+          200,
+          3,
+          338,
+          122
+        ],
+        "anchorX": 67.23699999999997,
+        "anchorY": 111.89899999999999,
+        "height": 103.28,
+        "direction": "front",
+        "action": "stand",
+        "key": 1,
+        "sourceKey": [
+          0,
+          1
+        ]
+      },
+      {
+        "x": 299,
+        "y": 4,
+        "w": 134,
+        "h": 117,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          351,
+          0,
+          516,
+          127
+        ],
+        "sourceCrop": [
+          365,
+          3,
+          499,
+          120
+        ],
+        "anchorX": 67.48499999999996,
+        "anchorY": 111.89899999999999,
+        "height": 103.28,
+        "direction": "front",
+        "action": "stand",
+        "key": 2,
+        "sourceKey": [
+          0,
+          2
+        ]
+      },
+      {
+        "x": 441,
+        "y": 4,
+        "w": 133,
+        "h": 116,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          516,
+          0,
+          678,
+          127
+        ],
+        "sourceCrop": [
+          527,
+          3,
+          660,
+          119
+        ],
+        "anchorX": 66.86000000000001,
+        "anchorY": 111.89899999999999,
+        "height": 103.28,
+        "direction": "front",
+        "action": "stand",
+        "key": 3,
+        "sourceKey": [
+          0,
+          3
+        ]
+      },
+      {
+        "x": 582,
+        "y": 4,
+        "w": 118,
+        "h": 108,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          0,
+          605,
+          164,
+          717
+        ],
+        "sourceCrop": [
+          32,
+          606,
+          150,
+          714
+        ],
+        "anchorX": 45.459999999999994,
+        "anchorY": 98.88599999999997,
+        "height": 103.28,
+        "direction": "front",
+        "action": "run",
+        "key": 0,
+        "sourceKey": [
+          5,
+          0
+        ]
+      },
+      {
+        "x": 708,
+        "y": 4,
+        "w": 119,
+        "h": 107,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          164,
+          605,
+          329,
+          717
+        ],
+        "sourceCrop": [
+          195,
+          606,
+          314,
+          713
+        ],
+        "anchorX": 56.744999999999976,
+        "anchorY": 98.88599999999997,
+        "height": 103.28,
+        "direction": "front",
+        "action": "run",
+        "key": 1,
+        "sourceKey": [
+          5,
+          1
+        ]
+      },
+      {
+        "x": 835,
+        "y": 4,
+        "w": 119,
+        "h": 107,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          329,
+          605,
+          497,
+          717
+        ],
+        "sourceCrop": [
+          357,
+          606,
+          476,
+          713
+        ],
+        "anchorX": 56.120000000000005,
+        "anchorY": 98.88599999999997,
+        "height": 103.28,
+        "direction": "front",
+        "action": "run",
+        "key": 2,
+        "sourceKey": [
+          5,
+          2
+        ]
+      },
+      {
+        "x": 962,
+        "y": 4,
+        "w": 121,
+        "h": 107,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          497,
+          605,
+          665,
+          717
+        ],
+        "sourceCrop": [
+          519,
+          606,
+          640,
+          713
+        ],
+        "anchorX": 61.94999999999993,
+        "anchorY": 98.88599999999997,
+        "height": 103.28,
+        "direction": "front",
+        "action": "run",
+        "key": 3,
+        "sourceKey": [
+          5,
+          3
+        ]
+      },
+      {
+        "x": 1091,
+        "y": 4,
+        "w": 118,
+        "h": 108,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          0,
+          605,
+          164,
+          717
+        ],
+        "sourceCrop": [
+          32,
+          606,
+          150,
+          714
+        ],
+        "anchorX": 45.459999999999994,
+        "anchorY": 98.88599999999997,
+        "height": 103.28,
+        "direction": "front",
+        "action": "damaged",
+        "key": 0,
+        "sourceKey": [
+          5,
+          0
+        ],
+        "fallback": "Front hover; no dedicated front hurt strip supplied"
+      },
+      {
+        "x": 1217,
+        "y": 4,
+        "w": 119,
+        "h": 107,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          164,
+          605,
+          329,
+          717
+        ],
+        "sourceCrop": [
+          195,
+          606,
+          314,
+          713
+        ],
+        "anchorX": 56.744999999999976,
+        "anchorY": 98.88599999999997,
+        "height": 103.28,
+        "direction": "front",
+        "action": "damaged",
+        "key": 1,
+        "sourceKey": [
+          5,
+          1
+        ],
+        "fallback": "Front hover; no dedicated front hurt strip supplied"
+      },
+      {
+        "x": 1344,
+        "y": 4,
+        "w": 119,
+        "h": 107,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          329,
+          605,
+          497,
+          717
+        ],
+        "sourceCrop": [
+          357,
+          606,
+          476,
+          713
+        ],
+        "anchorX": 56.120000000000005,
+        "anchorY": 98.88599999999997,
+        "height": 103.28,
+        "direction": "front",
+        "action": "damaged",
+        "key": 2,
+        "sourceKey": [
+          5,
+          2
+        ],
+        "fallback": "Front hover; no dedicated front hurt strip supplied"
+      },
+      {
+        "x": 1471,
+        "y": 4,
+        "w": 121,
+        "h": 107,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          497,
+          605,
+          665,
+          717
+        ],
+        "sourceCrop": [
+          519,
+          606,
+          640,
+          713
+        ],
+        "anchorX": 61.94999999999993,
+        "anchorY": 98.88599999999997,
+        "height": 103.28,
+        "direction": "front",
+        "action": "damaged",
+        "key": 3,
+        "sourceKey": [
+          5,
+          3
+        ],
+        "fallback": "Front hover; no dedicated front hurt strip supplied"
+      },
+      {
+        "x": 1600,
+        "y": 4,
+        "w": 128,
+        "h": 107,
+        "source": "6-Lightning-Water-Mage-Sprite-Sheet.png",
+        "sourceBox": [
+          0,
+          561,
+          241,
+          668
+        ],
+        "sourceCrop": [
+          82,
+          561,
+          210,
+          668
+        ],
+        "anchorX": 80.816,
+        "anchorY": 107.15999999999997,
+        "height": 101.376,
+        "direction": "front",
+        "action": "strike",
+        "key": 0,
+        "sourceKey": [
+          4,
+          0
+        ]
+      },
+      {
+        "x": 1736,
+        "y": 4,
+        "w": 152,
+        "h": 107,
+        "source": "6-Lightning-Water-Mage-Sprite-Sheet.png",
+        "sourceBox": [
+          416,
+          561,
+          585,
+          668
+        ],
+        "sourceCrop": [
+          416,
+          561,
+          568,
+          668
+        ],
+        "anchorX": 83.19999999999999,
+        "anchorY": 107.15999999999997,
+        "height": 101.376,
+        "direction": "front",
+        "action": "strike",
+        "key": 1,
+        "sourceKey": [
+          4,
+          2
+        ]
+      },
+      {
+        "x": 4,
+        "y": 133,
+        "w": 163,
+        "h": 107,
+        "source": "6-Lightning-Water-Mage-Sprite-Sheet.png",
+        "sourceBox": [
+          585,
+          561,
+          751,
+          668
+        ],
+        "sourceCrop": [
+          588,
+          561,
+          751,
+          668
+        ],
+        "anchorX": 80.15999999999997,
+        "anchorY": 107.15999999999997,
+        "height": 101.376,
+        "direction": "front",
+        "action": "strike",
+        "key": 2,
+        "sourceKey": [
+          4,
+          3
+        ]
+      },
+      {
+        "x": 175,
+        "y": 133,
+        "w": 178,
+        "h": 107,
+        "source": "6-Lightning-Water-Mage-Sprite-Sheet.png",
+        "sourceBox": [
+          751,
+          561,
+          929,
+          668
+        ],
+        "sourceCrop": [
+          751,
+          561,
+          929,
+          668
+        ],
+        "anchorX": 87.65600000000006,
+        "anchorY": 107.15999999999997,
+        "height": 101.376,
+        "direction": "front",
+        "action": "strike",
+        "key": 3,
+        "sourceKey": [
+          4,
+          4
+        ]
+      },
+      {
+        "x": 361,
+        "y": 133,
+        "w": 121,
+        "h": 112,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          14,
+          847,
+          142,
+          962
+        ],
+        "sourceCrop": [
+          18,
+          850,
+          139,
+          962
+        ],
+        "anchorX": 53.004999999999995,
+        "anchorY": 93.72099999999989,
+        "height": 103.28,
+        "direction": "front",
+        "action": "throw",
+        "key": 0,
+        "sourceKey": [
+          7,
+          0
+        ]
+      },
+      {
+        "x": 490,
+        "y": 133,
+        "w": 123,
+        "h": 105,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          159,
+          842,
+          288,
+          951
+        ],
+        "sourceCrop": [
+          162,
+          844,
+          285,
+          949
+        ],
+        "anchorX": 70.38,
+        "anchorY": 99.72099999999989,
+        "height": 103.28,
+        "direction": "front",
+        "action": "throw",
+        "key": 1,
+        "sourceKey": [
+          7,
+          1
+        ]
+      },
+      {
+        "x": 621,
+        "y": 133,
+        "w": 139,
+        "h": 106,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          310,
+          840,
+          452,
+          951
+        ],
+        "sourceCrop": [
+          311,
+          843,
+          450,
+          949
+        ],
+        "anchorX": 89.20999999999998,
+        "anchorY": 100.72099999999989,
+        "height": 103.28,
+        "direction": "front",
+        "action": "throw",
+        "key": 2,
+        "sourceKey": [
+          7,
+          2
+        ]
+      },
+      {
+        "x": 768,
+        "y": 133,
+        "w": 159,
+        "h": 107,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          470,
+          838,
+          634,
+          953
+        ],
+        "sourceCrop": [
+          471,
+          842,
+          630,
+          949
+        ],
+        "anchorX": 90.58499999999992,
+        "anchorY": 101.72099999999989,
+        "height": 103.28,
+        "direction": "front",
+        "action": "throw",
+        "key": 3,
+        "sourceKey": [
+          7,
+          3
+        ]
+      },
+      {
+        "x": 935,
+        "y": 133,
+        "w": 104,
+        "h": 117,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          0,
+          245,
+          185,
+          367
+        ],
+        "sourceCrop": [
+          27,
+          249,
+          131,
+          366
+        ],
+        "anchorX": 76.28,
+        "anchorY": 106.02499999999998,
+        "height": 103.28,
+        "direction": "side",
+        "action": "stand",
+        "key": 0,
+        "sourceKey": [
+          2,
+          0
+        ]
+      },
+      {
+        "x": 1047,
+        "y": 133,
+        "w": 165,
+        "h": 118,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          185,
+          245,
+          351,
+          367
+        ],
+        "sourceCrop": [
+          186,
+          249,
+          351,
+          367
+        ],
+        "anchorX": 81.23699999999997,
+        "anchorY": 106.02499999999998,
+        "height": 103.28,
+        "direction": "side",
+        "action": "stand",
+        "key": 1,
+        "sourceKey": [
+          2,
+          1
+        ]
+      },
+      {
+        "x": 1220,
+        "y": 133,
+        "w": 164,
+        "h": 118,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          351,
+          245,
+          516,
+          367
+        ],
+        "sourceCrop": [
+          351,
+          249,
+          515,
+          367
+        ],
+        "anchorX": 81.48499999999996,
+        "anchorY": 106.02499999999998,
+        "height": 103.28,
+        "direction": "side",
+        "action": "stand",
+        "key": 2,
+        "sourceKey": [
+          2,
+          2
+        ]
+      },
+      {
+        "x": 1392,
+        "y": 133,
+        "w": 162,
+        "h": 118,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          516,
+          245,
+          678,
+          367
+        ],
+        "sourceCrop": [
+          516,
+          249,
+          678,
+          367
+        ],
+        "anchorX": 77.86000000000001,
+        "anchorY": 106.02499999999998,
+        "height": 103.28,
+        "direction": "side",
+        "action": "stand",
+        "key": 3,
+        "sourceKey": [
+          2,
+          3
+        ]
+      },
+      {
+        "x": 1562,
+        "y": 133,
+        "w": 118,
+        "h": 116,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          0,
+          127,
+          185,
+          245
+        ],
+        "sourceCrop": [
+          33,
+          129,
+          151,
+          245
+        ],
+        "anchorX": 70.28,
+        "anchorY": 104.67099999999999,
+        "height": 103.28,
+        "direction": "side",
+        "action": "run",
+        "key": 0,
+        "sourceKey": [
+          1,
+          0
+        ]
+      },
+      {
+        "x": 1688,
+        "y": 133,
+        "w": 118,
+        "h": 114,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          185,
+          127,
+          351,
+          245
+        ],
+        "sourceCrop": [
+          195,
+          130,
+          313,
+          244
+        ],
+        "anchorX": 72.23699999999997,
+        "anchorY": 103.67099999999999,
+        "height": 103.28,
+        "direction": "side",
+        "action": "run",
+        "key": 1,
+        "sourceKey": [
+          1,
+          1
+        ]
+      },
+      {
+        "x": 1814,
+        "y": 133,
+        "w": 118,
+        "h": 114,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          351,
+          127,
+          516,
+          245
+        ],
+        "sourceCrop": [
+          358,
+          130,
+          476,
+          244
+        ],
+        "anchorX": 74.48499999999996,
+        "anchorY": 103.67099999999999,
+        "height": 103.28,
+        "direction": "side",
+        "action": "run",
+        "key": 2,
+        "sourceKey": [
+          1,
+          2
+        ]
+      },
+      {
+        "x": 4,
+        "y": 259,
+        "w": 117,
+        "h": 114,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          516,
+          127,
+          678,
+          245
+        ],
+        "sourceCrop": [
+          519,
+          129,
+          636,
+          243
+        ],
+        "anchorX": 74.86000000000001,
+        "anchorY": 104.67099999999999,
+        "height": 103.28,
+        "direction": "side",
+        "action": "run",
+        "key": 3,
+        "sourceKey": [
+          1,
+          3
+        ]
+      },
+      {
+        "x": 129,
+        "y": 259,
+        "w": 122,
+        "h": 107,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          160,
+          962,
+          290,
+          1074
+        ],
+        "sourceCrop": [
+          164,
+          964,
+          286,
+          1071
+        ],
+        "anchorX": 68.38,
+        "anchorY": 97.202,
+        "height": 103.28,
+        "direction": "side",
+        "action": "damaged",
+        "key": 0,
+        "sourceKey": [
+          8,
+          1
+        ]
+      },
+      {
+        "x": 259,
+        "y": 259,
+        "w": 121,
+        "h": 96,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          318,
+          970,
+          443,
+          1072
+        ],
+        "sourceCrop": [
+          320,
+          973,
+          441,
+          1069
+        ],
+        "anchorX": 60.84499999999997,
+        "anchorY": 88.202,
+        "height": 103.28,
+        "direction": "side",
+        "action": "damaged",
+        "key": 1,
+        "sourceKey": [
+          8,
+          2
+        ]
+      },
+      {
+        "x": 388,
+        "y": 259,
+        "w": 122,
+        "h": 95,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          473,
+          973,
+          602,
+          1074
+        ],
+        "sourceCrop": [
+          476,
+          975,
+          598,
+          1070
+        ],
+        "anchorX": 53.309999999999945,
+        "anchorY": 86.202,
+        "height": 103.28,
+        "direction": "side",
+        "action": "damaged",
+        "key": 2,
+        "sourceKey": [
+          8,
+          3
+        ]
+      },
+      {
+        "x": 518,
+        "y": 259,
+        "w": 128,
+        "h": 87,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          629,
+          984,
+          763,
+          1075
+        ],
+        "sourceCrop": [
+          632,
+          984,
+          760,
+          1071
+        ],
+        "anchorX": 45.77499999999998,
+        "anchorY": 77.202,
+        "height": 103.28,
+        "direction": "side",
+        "action": "damaged",
+        "key": 3,
+        "sourceKey": [
+          8,
+          4
+        ]
+      },
+      {
+        "x": 654,
+        "y": 259,
+        "w": 124,
+        "h": 96,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          161,
+          717,
+          323,
+          833
+        ],
+        "sourceCrop": [
+          173,
+          726,
+          297,
+          822
+        ],
+        "anchorX": 65.83499999999998,
+        "anchorY": 95.07599999999991,
+        "height": 103.28,
+        "direction": "side",
+        "action": "strike",
+        "key": 0,
+        "sourceKey": [
+          6,
+          1
+        ]
+      },
+      {
+        "x": 786,
+        "y": 259,
+        "w": 144,
+        "h": 95,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          478,
+          717,
+          630,
+          833
+        ],
+        "sourceCrop": [
+          478,
+          727,
+          622,
+          822
+        ],
+        "anchorX": 90.03999999999996,
+        "anchorY": 94.07599999999991,
+        "height": 103.28,
+        "direction": "side",
+        "action": "strike",
+        "key": 1,
+        "sourceKey": [
+          6,
+          3
+        ]
+      },
+      {
+        "x": 938,
+        "y": 259,
+        "w": 167,
+        "h": 113,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          630,
+          717,
+          800,
+          833
+        ],
+        "sourceCrop": [
+          633,
+          720,
+          800,
+          833
+        ],
+        "anchorX": 89.95999999999992,
+        "anchorY": 101.07599999999991,
+        "height": 103.28,
+        "direction": "side",
+        "action": "strike",
+        "key": 2,
+        "sourceKey": [
+          6,
+          4
+        ]
+      },
+      {
+        "x": 1113,
+        "y": 259,
+        "w": 171,
+        "h": 106,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          968,
+          717,
+          1143,
+          833
+        ],
+        "sourceCrop": [
+          972,
+          727,
+          1143,
+          833
+        ],
+        "anchorX": 93.07500000000005,
+        "anchorY": 94.07599999999991,
+        "height": 103.28,
+        "direction": "side",
+        "action": "strike",
+        "key": 3,
+        "sourceKey": [
+          6,
+          6
+        ]
+      },
+      {
+        "x": 1292,
+        "y": 259,
+        "w": 124,
+        "h": 96,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          161,
+          717,
+          323,
+          833
+        ],
+        "sourceCrop": [
+          173,
+          726,
+          297,
+          822
+        ],
+        "anchorX": 65.83499999999998,
+        "anchorY": 95.07599999999991,
+        "height": 103.28,
+        "direction": "side",
+        "action": "throw",
+        "key": 0,
+        "sourceKey": [
+          6,
+          1
+        ]
+      },
+      {
+        "x": 1424,
+        "y": 259,
+        "w": 144,
+        "h": 95,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          478,
+          717,
+          630,
+          833
+        ],
+        "sourceCrop": [
+          478,
+          727,
+          622,
+          822
+        ],
+        "anchorX": 90.03999999999996,
+        "anchorY": 94.07599999999991,
+        "height": 103.28,
+        "direction": "side",
+        "action": "throw",
+        "key": 1,
+        "sourceKey": [
+          6,
+          3
+        ]
+      },
+      {
+        "x": 1576,
+        "y": 259,
+        "w": 167,
+        "h": 113,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          630,
+          717,
+          800,
+          833
+        ],
+        "sourceCrop": [
+          633,
+          720,
+          800,
+          833
+        ],
+        "anchorX": 89.95999999999992,
+        "anchorY": 101.07599999999991,
+        "height": 103.28,
+        "direction": "side",
+        "action": "throw",
+        "key": 2,
+        "sourceKey": [
+          6,
+          4
+        ]
+      },
+      {
+        "x": 1751,
+        "y": 259,
+        "w": 171,
+        "h": 106,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          968,
+          717,
+          1143,
+          833
+        ],
+        "sourceCrop": [
+          972,
+          727,
+          1143,
+          833
+        ],
+        "anchorX": 93.07500000000005,
+        "anchorY": 94.07599999999991,
+        "height": 103.28,
+        "direction": "side",
+        "action": "throw",
+        "key": 3,
+        "sourceKey": [
+          6,
+          6
+        ]
+      },
+      {
+        "x": 4,
+        "y": 381,
+        "w": 124,
+        "h": 113,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          0,
+          367,
+          185,
+          489
+        ],
+        "sourceCrop": [
+          31,
+          373,
+          155,
+          486
+        ],
+        "anchorX": 72.28,
+        "anchorY": 104.66999999999996,
+        "height": 103.28,
+        "direction": "back",
+        "action": "stand",
+        "key": 0,
+        "sourceKey": [
+          3,
+          0
+        ]
+      },
+      {
+        "x": 136,
+        "y": 381,
+        "w": 127,
+        "h": 119,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          185,
+          367,
+          351,
+          489
+        ],
+        "sourceCrop": [
+          193,
+          367,
+          320,
+          486
+        ],
+        "anchorX": 74.23699999999997,
+        "anchorY": 110.66999999999996,
+        "height": 103.28,
+        "direction": "back",
+        "action": "stand",
+        "key": 1,
+        "sourceKey": [
+          3,
+          1
+        ]
+      },
+      {
+        "x": 271,
+        "y": 381,
+        "w": 161,
+        "h": 119,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          351,
+          367,
+          516,
+          489
+        ],
+        "sourceCrop": [
+          354,
+          367,
+          515,
+          486
+        ],
+        "anchorX": 78.48499999999996,
+        "anchorY": 110.66999999999996,
+        "height": 103.28,
+        "direction": "back",
+        "action": "stand",
+        "key": 2,
+        "sourceKey": [
+          3,
+          2
+        ]
+      },
+      {
+        "x": 440,
+        "y": 381,
+        "w": 162,
+        "h": 119,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          516,
+          367,
+          678,
+          489
+        ],
+        "sourceCrop": [
+          516,
+          367,
+          678,
+          486
+        ],
+        "anchorX": 77.86000000000001,
+        "anchorY": 110.66999999999996,
+        "height": 103.28,
+        "direction": "back",
+        "action": "stand",
+        "key": 3,
+        "sourceKey": [
+          3,
+          3
+        ]
+      },
+      {
+        "x": 610,
+        "y": 381,
+        "w": 124,
+        "h": 113,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          0,
+          367,
+          185,
+          489
+        ],
+        "sourceCrop": [
+          31,
+          373,
+          155,
+          486
+        ],
+        "anchorX": 72.28,
+        "anchorY": 104.66999999999996,
+        "height": 103.28,
+        "direction": "back",
+        "action": "run",
+        "key": 0,
+        "sourceKey": [
+          3,
+          0
+        ]
+      },
+      {
+        "x": 742,
+        "y": 381,
+        "w": 127,
+        "h": 119,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          185,
+          367,
+          351,
+          489
+        ],
+        "sourceCrop": [
+          193,
+          367,
+          320,
+          486
+        ],
+        "anchorX": 74.23699999999997,
+        "anchorY": 110.66999999999996,
+        "height": 103.28,
+        "direction": "back",
+        "action": "run",
+        "key": 1,
+        "sourceKey": [
+          3,
+          1
+        ]
+      },
+      {
+        "x": 877,
+        "y": 381,
+        "w": 161,
+        "h": 119,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          351,
+          367,
+          516,
+          489
+        ],
+        "sourceCrop": [
+          354,
+          367,
+          515,
+          486
+        ],
+        "anchorX": 78.48499999999996,
+        "anchorY": 110.66999999999996,
+        "height": 103.28,
+        "direction": "back",
+        "action": "run",
+        "key": 2,
+        "sourceKey": [
+          3,
+          2
+        ]
+      },
+      {
+        "x": 1046,
+        "y": 381,
+        "w": 162,
+        "h": 119,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          516,
+          367,
+          678,
+          489
+        ],
+        "sourceCrop": [
+          516,
+          367,
+          678,
+          486
+        ],
+        "anchorX": 77.86000000000001,
+        "anchorY": 110.66999999999996,
+        "height": 103.28,
+        "direction": "back",
+        "action": "run",
+        "key": 3,
+        "sourceKey": [
+          3,
+          3
+        ]
+      },
+      {
+        "x": 1216,
+        "y": 381,
+        "w": 124,
+        "h": 113,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          0,
+          367,
+          185,
+          489
+        ],
+        "sourceCrop": [
+          31,
+          373,
+          155,
+          486
+        ],
+        "anchorX": 72.28,
+        "anchorY": 104.66999999999996,
+        "height": 103.28,
+        "direction": "back",
+        "action": "damaged",
+        "key": 0,
+        "sourceKey": [
+          3,
+          0
+        ],
+        "fallback": "Back hover; no back hurt/strike/casting strip supplied"
+      },
+      {
+        "x": 1348,
+        "y": 381,
+        "w": 127,
+        "h": 119,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          185,
+          367,
+          351,
+          489
+        ],
+        "sourceCrop": [
+          193,
+          367,
+          320,
+          486
+        ],
+        "anchorX": 74.23699999999997,
+        "anchorY": 110.66999999999996,
+        "height": 103.28,
+        "direction": "back",
+        "action": "damaged",
+        "key": 1,
+        "sourceKey": [
+          3,
+          1
+        ],
+        "fallback": "Back hover; no back hurt/strike/casting strip supplied"
+      },
+      {
+        "x": 1483,
+        "y": 381,
+        "w": 161,
+        "h": 119,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          351,
+          367,
+          516,
+          489
+        ],
+        "sourceCrop": [
+          354,
+          367,
+          515,
+          486
+        ],
+        "anchorX": 78.48499999999996,
+        "anchorY": 110.66999999999996,
+        "height": 103.28,
+        "direction": "back",
+        "action": "damaged",
+        "key": 2,
+        "sourceKey": [
+          3,
+          2
+        ],
+        "fallback": "Back hover; no back hurt/strike/casting strip supplied"
+      },
+      {
+        "x": 1652,
+        "y": 381,
+        "w": 162,
+        "h": 119,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          516,
+          367,
+          678,
+          489
+        ],
+        "sourceCrop": [
+          516,
+          367,
+          678,
+          486
+        ],
+        "anchorX": 77.86000000000001,
+        "anchorY": 110.66999999999996,
+        "height": 103.28,
+        "direction": "back",
+        "action": "damaged",
+        "key": 3,
+        "sourceKey": [
+          3,
+          3
+        ],
+        "fallback": "Back hover; no back hurt/strike/casting strip supplied"
+      },
+      {
+        "x": 1822,
+        "y": 381,
+        "w": 124,
+        "h": 113,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          0,
+          367,
+          185,
+          489
+        ],
+        "sourceCrop": [
+          31,
+          373,
+          155,
+          486
+        ],
+        "anchorX": 72.28,
+        "anchorY": 104.66999999999996,
+        "height": 103.28,
+        "direction": "back",
+        "action": "strike",
+        "key": 0,
+        "sourceKey": [
+          3,
+          0
+        ],
+        "fallback": "Back hover; no back hurt/strike/casting strip supplied"
+      },
+      {
+        "x": 4,
+        "y": 508,
+        "w": 127,
+        "h": 119,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          185,
+          367,
+          351,
+          489
+        ],
+        "sourceCrop": [
+          193,
+          367,
+          320,
+          486
+        ],
+        "anchorX": 74.23699999999997,
+        "anchorY": 110.66999999999996,
+        "height": 103.28,
+        "direction": "back",
+        "action": "strike",
+        "key": 1,
+        "sourceKey": [
+          3,
+          1
+        ],
+        "fallback": "Back hover; no back hurt/strike/casting strip supplied"
+      },
+      {
+        "x": 139,
+        "y": 508,
+        "w": 161,
+        "h": 119,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          351,
+          367,
+          516,
+          489
+        ],
+        "sourceCrop": [
+          354,
+          367,
+          515,
+          486
+        ],
+        "anchorX": 78.48499999999996,
+        "anchorY": 110.66999999999996,
+        "height": 103.28,
+        "direction": "back",
+        "action": "strike",
+        "key": 2,
+        "sourceKey": [
+          3,
+          2
+        ],
+        "fallback": "Back hover; no back hurt/strike/casting strip supplied"
+      },
+      {
+        "x": 308,
+        "y": 508,
+        "w": 162,
+        "h": 119,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          516,
+          367,
+          678,
+          489
+        ],
+        "sourceCrop": [
+          516,
+          367,
+          678,
+          486
+        ],
+        "anchorX": 77.86000000000001,
+        "anchorY": 110.66999999999996,
+        "height": 103.28,
+        "direction": "back",
+        "action": "strike",
+        "key": 3,
+        "sourceKey": [
+          3,
+          3
+        ],
+        "fallback": "Back hover; no back hurt/strike/casting strip supplied"
+      },
+      {
+        "x": 478,
+        "y": 508,
+        "w": 124,
+        "h": 113,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          0,
+          367,
+          185,
+          489
+        ],
+        "sourceCrop": [
+          31,
+          373,
+          155,
+          486
+        ],
+        "anchorX": 72.28,
+        "anchorY": 104.66999999999996,
+        "height": 103.28,
+        "direction": "back",
+        "action": "throw",
+        "key": 0,
+        "sourceKey": [
+          3,
+          0
+        ],
+        "fallback": "Back hover; no back hurt/strike/casting strip supplied"
+      },
+      {
+        "x": 610,
+        "y": 508,
+        "w": 127,
+        "h": 119,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          185,
+          367,
+          351,
+          489
+        ],
+        "sourceCrop": [
+          193,
+          367,
+          320,
+          486
+        ],
+        "anchorX": 74.23699999999997,
+        "anchorY": 110.66999999999996,
+        "height": 103.28,
+        "direction": "back",
+        "action": "throw",
+        "key": 1,
+        "sourceKey": [
+          3,
+          1
+        ],
+        "fallback": "Back hover; no back hurt/strike/casting strip supplied"
+      },
+      {
+        "x": 745,
+        "y": 508,
+        "w": 161,
+        "h": 119,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          351,
+          367,
+          516,
+          489
+        ],
+        "sourceCrop": [
+          354,
+          367,
+          515,
+          486
+        ],
+        "anchorX": 78.48499999999996,
+        "anchorY": 110.66999999999996,
+        "height": 103.28,
+        "direction": "back",
+        "action": "throw",
+        "key": 2,
+        "sourceKey": [
+          3,
+          2
+        ],
+        "fallback": "Back hover; no back hurt/strike/casting strip supplied"
+      },
+      {
+        "x": 914,
+        "y": 508,
+        "w": 162,
+        "h": 119,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          516,
+          367,
+          678,
+          489
+        ],
+        "sourceCrop": [
+          516,
+          367,
+          678,
+          486
+        ],
+        "anchorX": 77.86000000000001,
+        "anchorY": 110.66999999999996,
+        "height": 103.28,
+        "direction": "back",
+        "action": "throw",
+        "key": 3,
+        "sourceKey": [
+          3,
+          3
+        ],
+        "fallback": "Back hover; no back hurt/strike/casting strip supplied"
+      },
+      {
+        "x": 1084,
+        "y": 508,
+        "w": 136,
+        "h": 146,
+        "source": "7-Lightning-Elemental-Sprite-Sheet.png",
+        "sourceBox": [
+          1140,
+          1072,
+          1291,
+          1219
+        ],
+        "sourceCrop": [
+          1147,
+          1072,
+          1283,
+          1218
+        ],
+        "anchorX": 70.41300000000001,
+        "anchorY": 133.79399999999987,
+        "height": 103.28,
+        "direction": "front",
+        "action": "victory",
+        "key": 0,
+        "sourceKey": [
+          9,
+          9
+        ]
+      }
+    ]
+  },
+  "sourceRoot": "art-source/elemental-refresh",
+  "sources": [
+    {
+      "file": "6-Lightning-Water-Mage-Sprite-Sheet.png",
+      "sha256": "3d2034dd614602ec5b45ac0fd9760789878bcabde6a2f7067a2ec2e3decad5ef"
+    },
+    {
+      "file": "7-Lightning-Elemental-Sprite-Sheet.png",
+      "sha256": "2ed9988fd68bc1e71e3ebeb1188187294883db8ba6e60111d2c0f68fc8c5ddfe"
+    }
+  ],
+  "missing": [],
+  "fallbacks": [
+    {
+      "direction": "front",
+      "action": "damaged",
+      "reason": "Front hover; no dedicated front hurt strip supplied"
+    },
+    {
+      "direction": "front",
+      "action": "damaged",
+      "reason": "Front hover; no dedicated front hurt strip supplied"
+    },
+    {
+      "direction": "front",
+      "action": "damaged",
+      "reason": "Front hover; no dedicated front hurt strip supplied"
+    },
+    {
+      "direction": "front",
+      "action": "damaged",
+      "reason": "Front hover; no dedicated front hurt strip supplied"
+    },
+    {
+      "direction": "back",
+      "action": "damaged",
+      "reason": "Back hover; no back hurt/strike/casting strip supplied"
+    },
+    {
+      "direction": "back",
+      "action": "damaged",
+      "reason": "Back hover; no back hurt/strike/casting strip supplied"
+    },
+    {
+      "direction": "back",
+      "action": "damaged",
+      "reason": "Back hover; no back hurt/strike/casting strip supplied"
+    },
+    {
+      "direction": "back",
+      "action": "damaged",
+      "reason": "Back hover; no back hurt/strike/casting strip supplied"
+    },
+    {
+      "direction": "back",
+      "action": "strike",
+      "reason": "Back hover; no back hurt/strike/casting strip supplied"
+    },
+    {
+      "direction": "back",
+      "action": "strike",
+      "reason": "Back hover; no back hurt/strike/casting strip supplied"
+    },
+    {
+      "direction": "back",
+      "action": "strike",
+      "reason": "Back hover; no back hurt/strike/casting strip supplied"
+    },
+    {
+      "direction": "back",
+      "action": "strike",
+      "reason": "Back hover; no back hurt/strike/casting strip supplied"
+    },
+    {
+      "direction": "back",
+      "action": "throw",
+      "reason": "Back hover; no back hurt/strike/casting strip supplied"
+    },
+    {
+      "direction": "back",
+      "action": "throw",
+      "reason": "Back hover; no back hurt/strike/casting strip supplied"
+    },
+    {
+      "direction": "back",
+      "action": "throw",
+      "reason": "Back hover; no back hurt/strike/casting strip supplied"
+    },
+    {
+      "direction": "back",
+      "action": "throw",
+      "reason": "Back hover; no back hurt/strike/casting strip supplied"
+    }
+  ]
+}

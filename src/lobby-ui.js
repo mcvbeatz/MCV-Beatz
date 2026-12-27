@@ -1,3 +1,4 @@
+import { reviewedRegions, colorSlot, regionLabel } from "./elemental-colors.js";
 import { FIRE_REGION_LABELS } from "./fire-cosmetics.js";
 import { FIRE_COSMETICS_ENABLED } from "./fire-cosmetic-release.js";
 import { formDiscovered } from "./fusion-discovery.js";
@@ -111,10 +112,10 @@ export function renderLobbyPanel(
     } else if (tab === "cosmetics") {
       content =
         profileMarkup(store.state, me.name, me.element) +
-        ["aura", "attack", ...(FIRE_COSMETICS_ENABLED && me.element === "fire" ? ["outfit", "skin"] : [])]
+        ["aura", "attack", ...reviewedRegions(me.element).map(([id])=>colorSlot(me.element,id)), ...(FIRE_COSMETICS_ENABLED && me.element === "fire" ? ["outfit", "skin"] : [])]
           .map(
             (slot) =>
-              `<label>${FIRE_REGION_LABELS[slot] || slot}<select data-cosmetic="${slot}"><option value="">None</option>${catalog
+              `<label>${FIRE_REGION_LABELS[slot] || regionLabel(slot)}<select data-cosmetic="${slot}"><option value="">None</option>${catalog
                 .filter((c) => c.slot === slot)
                 .map(
                   (c) =>

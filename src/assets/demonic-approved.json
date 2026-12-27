@@ -1,0 +1,1553 @@
+{
+  "demonic": {
+    "height": 200,
+    "frames": [
+      {
+        "x": 4,
+        "y": 4,
+        "w": 264,
+        "h": 225,
+        "source": "3-Demonic-front.png",
+        "sourceBox": [
+          242,
+          0,
+          536,
+          229
+        ],
+        "sourceCrop": [
+          248,
+          2,
+          512,
+          227
+        ],
+        "anchorX": 147.30399999999997,
+        "anchorY": 223.888,
+        "height": 202.72,
+        "direction": "front",
+        "action": "stand",
+        "key": 0
+      },
+      {
+        "x": 276,
+        "y": 4,
+        "w": 264,
+        "h": 228,
+        "source": "3-Demonic-front.png",
+        "sourceBox": [
+          536,
+          0,
+          840,
+          229
+        ],
+        "sourceCrop": [
+          555,
+          1,
+          819,
+          229
+        ],
+        "anchorX": 138.59199999999998,
+        "anchorY": 224.888,
+        "height": 202.72,
+        "direction": "front",
+        "action": "stand",
+        "key": 1
+      },
+      {
+        "x": 548,
+        "y": 4,
+        "w": 261,
+        "h": 219,
+        "source": "3-Demonic-front.png",
+        "sourceBox": [
+          840,
+          0,
+          1142,
+          229
+        ],
+        "sourceCrop": [
+          867,
+          8,
+          1128,
+          227
+        ],
+        "anchorX": 124.88,
+        "anchorY": 217.888,
+        "height": 202.72,
+        "direction": "front",
+        "action": "stand",
+        "key": 2
+      },
+      {
+        "x": 817,
+        "y": 4,
+        "w": 257,
+        "h": 213,
+        "source": "3-Demonic-front.png",
+        "sourceBox": [
+          1142,
+          0,
+          1448,
+          229
+        ],
+        "sourceCrop": [
+          1177,
+          14,
+          1434,
+          227
+        ],
+        "anchorX": 113.16799999999989,
+        "anchorY": 211.888,
+        "height": 202.72,
+        "direction": "front",
+        "action": "stand",
+        "key": 3
+      },
+      {
+        "x": 1082,
+        "y": 4,
+        "w": 238,
+        "h": 183,
+        "source": "3-Demonic-front.png",
+        "sourceBox": [
+          242,
+          229,
+          536,
+          430
+        ],
+        "sourceCrop": [
+          268,
+          237,
+          506,
+          420
+        ],
+        "anchorX": 127.30399999999997,
+        "anchorY": 185.81599999999997,
+        "height": 202.72,
+        "direction": "front",
+        "action": "run",
+        "key": 0
+      },
+      {
+        "x": 1328,
+        "y": 4,
+        "w": 242,
+        "h": 201,
+        "source": "3-Demonic-front.png",
+        "sourceBox": [
+          536,
+          229,
+          840,
+          430
+        ],
+        "sourceCrop": [
+          562,
+          229,
+          804,
+          430
+        ],
+        "anchorX": 131.59199999999998,
+        "anchorY": 193.81599999999997,
+        "height": 202.72,
+        "direction": "front",
+        "action": "run",
+        "key": 1
+      },
+      {
+        "x": 1578,
+        "y": 4,
+        "w": 252,
+        "h": 189,
+        "source": "3-Demonic-front.png",
+        "sourceBox": [
+          840,
+          229,
+          1142,
+          430
+        ],
+        "sourceCrop": [
+          859,
+          231,
+          1111,
+          420
+        ],
+        "anchorX": 132.88,
+        "anchorY": 191.81599999999997,
+        "height": 202.72,
+        "direction": "front",
+        "action": "run",
+        "key": 2
+      },
+      {
+        "x": 4,
+        "y": 240,
+        "w": 263,
+        "h": 189,
+        "source": "3-Demonic-front.png",
+        "sourceBox": [
+          1142,
+          229,
+          1448,
+          430
+        ],
+        "sourceCrop": [
+          1160,
+          238,
+          1423,
+          427
+        ],
+        "anchorX": 130.1679999999999,
+        "anchorY": 184.81599999999997,
+        "height": 202.72,
+        "direction": "front",
+        "action": "run",
+        "key": 3
+      },
+      {
+        "x": 275,
+        "y": 240,
+        "w": 241,
+        "h": 193,
+        "source": "3-Demonic-front.png",
+        "sourceBox": [
+          242,
+          430,
+          536,
+          634
+        ],
+        "sourceCrop": [
+          260,
+          435,
+          501,
+          628
+        ],
+        "anchorX": 135.30399999999997,
+        "anchorY": 193.43200000000002,
+        "height": 202.72,
+        "direction": "front",
+        "action": "damaged",
+        "key": 0
+      },
+      {
+        "x": 524,
+        "y": 240,
+        "w": 260,
+        "h": 194,
+        "source": "3-Demonic-front.png",
+        "sourceBox": [
+          536,
+          430,
+          840,
+          634
+        ],
+        "sourceCrop": [
+          550,
+          431,
+          810,
+          625
+        ],
+        "anchorX": 143.59199999999998,
+        "anchorY": 197.43200000000002,
+        "height": 202.72,
+        "direction": "front",
+        "action": "damaged",
+        "key": 1
+      },
+      {
+        "x": 792,
+        "y": 240,
+        "w": 259,
+        "h": 197,
+        "source": "3-Demonic-front.png",
+        "sourceBox": [
+          840,
+          430,
+          1142,
+          634
+        ],
+        "sourceCrop": [
+          858,
+          430,
+          1117,
+          627
+        ],
+        "anchorX": 133.88,
+        "anchorY": 198.43200000000002,
+        "height": 202.72,
+        "direction": "front",
+        "action": "damaged",
+        "key": 2
+      },
+      {
+        "x": 1059,
+        "y": 240,
+        "w": 245,
+        "h": 185,
+        "source": "3-Demonic-front.png",
+        "sourceBox": [
+          1142,
+          430,
+          1448,
+          634
+        ],
+        "sourceCrop": [
+          1178,
+          442,
+          1423,
+          627
+        ],
+        "anchorX": 112.16799999999989,
+        "anchorY": 186.43200000000002,
+        "height": 202.72,
+        "direction": "front",
+        "action": "damaged",
+        "key": 3
+      },
+      {
+        "x": 1312,
+        "y": 240,
+        "w": 241,
+        "h": 201,
+        "source": "3-Demonic-front.png",
+        "sourceBox": [
+          242,
+          634,
+          536,
+          846
+        ],
+        "sourceCrop": [
+          267,
+          639,
+          508,
+          840
+        ],
+        "anchorX": 128.30399999999997,
+        "anchorY": 200.83999999999992,
+        "height": 202.72,
+        "direction": "front",
+        "action": "strike",
+        "key": 0
+      },
+      {
+        "x": 1561,
+        "y": 240,
+        "w": 253,
+        "h": 198,
+        "source": "3-Demonic-front.png",
+        "sourceBox": [
+          536,
+          634,
+          840,
+          846
+        ],
+        "sourceCrop": [
+          553,
+          641,
+          806,
+          839
+        ],
+        "anchorX": 140.59199999999998,
+        "anchorY": 198.83999999999992,
+        "height": 202.72,
+        "direction": "front",
+        "action": "strike",
+        "key": 1
+      },
+      {
+        "x": 4,
+        "y": 449,
+        "w": 295,
+        "h": 201,
+        "source": "3-Demonic-front.png",
+        "sourceBox": [
+          840,
+          634,
+          1142,
+          846
+        ],
+        "sourceCrop": [
+          844,
+          640,
+          1139,
+          841
+        ],
+        "anchorX": 147.88,
+        "anchorY": 199.83999999999992,
+        "height": 202.72,
+        "direction": "front",
+        "action": "strike",
+        "key": 2
+      },
+      {
+        "x": 307,
+        "y": 449,
+        "w": 264,
+        "h": 203,
+        "source": "3-Demonic-front.png",
+        "sourceBox": [
+          1142,
+          634,
+          1448,
+          846
+        ],
+        "sourceCrop": [
+          1163,
+          638,
+          1427,
+          841
+        ],
+        "anchorX": 127.16799999999989,
+        "anchorY": 201.83999999999992,
+        "height": 202.72,
+        "direction": "front",
+        "action": "strike",
+        "key": 3
+      },
+      {
+        "x": 579,
+        "y": 449,
+        "w": 260,
+        "h": 220,
+        "source": "3-Demonic-front.png",
+        "sourceBox": [
+          242,
+          846,
+          536,
+          1086
+        ],
+        "sourceCrop": [
+          251,
+          854,
+          511,
+          1074
+        ],
+        "anchorX": 144.30399999999997,
+        "anchorY": 220.41599999999994,
+        "height": 202.72,
+        "direction": "front",
+        "action": "throw",
+        "key": 0
+      },
+      {
+        "x": 847,
+        "y": 449,
+        "w": 272,
+        "h": 221,
+        "source": "3-Demonic-front.png",
+        "sourceBox": [
+          536,
+          846,
+          840,
+          1086
+        ],
+        "sourceCrop": [
+          545,
+          851,
+          817,
+          1072
+        ],
+        "anchorX": 148.59199999999998,
+        "anchorY": 223.41599999999994,
+        "height": 202.72,
+        "direction": "front",
+        "action": "throw",
+        "key": 1
+      },
+      {
+        "x": 1127,
+        "y": 449,
+        "w": 290,
+        "h": 220,
+        "source": "3-Demonic-front.png",
+        "sourceBox": [
+          840,
+          846,
+          1142,
+          1086
+        ],
+        "sourceCrop": [
+          850,
+          852,
+          1140,
+          1072
+        ],
+        "anchorX": 141.88,
+        "anchorY": 222.41599999999994,
+        "height": 202.72,
+        "direction": "front",
+        "action": "throw",
+        "key": 2
+      },
+      {
+        "x": 1425,
+        "y": 449,
+        "w": 281,
+        "h": 215,
+        "source": "3-Demonic-front.png",
+        "sourceBox": [
+          1142,
+          846,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1148,
+          858,
+          1429,
+          1073
+        ],
+        "anchorX": 142.1679999999999,
+        "anchorY": 216.41599999999994,
+        "height": 202.72,
+        "direction": "front",
+        "action": "throw",
+        "key": 3
+      },
+      {
+        "x": 1714,
+        "y": 449,
+        "w": 243,
+        "h": 219,
+        "source": "11-Demonic-side.png",
+        "sourceBox": [
+          242,
+          0,
+          536,
+          229
+        ],
+        "sourceCrop": [
+          250,
+          10,
+          493,
+          229
+        ],
+        "anchorX": 145.30399999999997,
+        "anchorY": 215.888,
+        "height": 202.72,
+        "direction": "side",
+        "action": "stand",
+        "key": 0
+      },
+      {
+        "x": 4,
+        "y": 678,
+        "w": 245,
+        "h": 220,
+        "source": "11-Demonic-side.png",
+        "sourceBox": [
+          536,
+          0,
+          840,
+          229
+        ],
+        "sourceCrop": [
+          557,
+          8,
+          802,
+          228
+        ],
+        "anchorX": 136.59199999999998,
+        "anchorY": 217.888,
+        "height": 202.72,
+        "direction": "side",
+        "action": "stand",
+        "key": 1
+      },
+      {
+        "x": 257,
+        "y": 678,
+        "w": 239,
+        "h": 219,
+        "source": "11-Demonic-side.png",
+        "sourceBox": [
+          840,
+          0,
+          1142,
+          229
+        ],
+        "sourceCrop": [
+          859,
+          9,
+          1098,
+          228
+        ],
+        "anchorX": 132.88,
+        "anchorY": 216.888,
+        "height": 202.72,
+        "direction": "side",
+        "action": "stand",
+        "key": 2
+      },
+      {
+        "x": 504,
+        "y": 678,
+        "w": 240,
+        "h": 212,
+        "source": "11-Demonic-side.png",
+        "sourceBox": [
+          1142,
+          0,
+          1448,
+          229
+        ],
+        "sourceCrop": [
+          1162,
+          11,
+          1402,
+          223
+        ],
+        "anchorX": 128.1679999999999,
+        "anchorY": 214.888,
+        "height": 202.72,
+        "direction": "side",
+        "action": "stand",
+        "key": 3
+      },
+      {
+        "x": 752,
+        "y": 678,
+        "w": 235,
+        "h": 181,
+        "source": "11-Demonic-side.png",
+        "sourceBox": [
+          242,
+          229,
+          536,
+          430
+        ],
+        "sourceCrop": [
+          261,
+          247,
+          496,
+          428
+        ],
+        "anchorX": 134.30399999999997,
+        "anchorY": 175.81599999999997,
+        "height": 202.72,
+        "direction": "side",
+        "action": "run",
+        "key": 0
+      },
+      {
+        "x": 995,
+        "y": 678,
+        "w": 244,
+        "h": 187,
+        "source": "11-Demonic-side.png",
+        "sourceBox": [
+          536,
+          229,
+          840,
+          430
+        ],
+        "sourceCrop": [
+          559,
+          239,
+          803,
+          426
+        ],
+        "anchorX": 134.59199999999998,
+        "anchorY": 183.81599999999997,
+        "height": 202.72,
+        "direction": "side",
+        "action": "run",
+        "key": 1
+      },
+      {
+        "x": 1247,
+        "y": 678,
+        "w": 260,
+        "h": 178,
+        "source": "11-Demonic-side.png",
+        "sourceBox": [
+          840,
+          229,
+          1142,
+          430
+        ],
+        "sourceCrop": [
+          865,
+          246,
+          1125,
+          424
+        ],
+        "anchorX": 126.88,
+        "anchorY": 176.81599999999997,
+        "height": 202.72,
+        "direction": "side",
+        "action": "run",
+        "key": 2
+      },
+      {
+        "x": 1515,
+        "y": 678,
+        "w": 256,
+        "h": 181,
+        "source": "11-Demonic-side.png",
+        "sourceBox": [
+          1142,
+          229,
+          1448,
+          430
+        ],
+        "sourceCrop": [
+          1156,
+          246,
+          1412,
+          427
+        ],
+        "anchorX": 134.1679999999999,
+        "anchorY": 176.81599999999997,
+        "height": 202.72,
+        "direction": "side",
+        "action": "run",
+        "key": 3
+      },
+      {
+        "x": 1779,
+        "y": 678,
+        "w": 236,
+        "h": 196,
+        "source": "11-Demonic-side.png",
+        "sourceBox": [
+          242,
+          430,
+          536,
+          634
+        ],
+        "sourceCrop": [
+          257,
+          438,
+          493,
+          634
+        ],
+        "anchorX": 138.30399999999997,
+        "anchorY": 190.43200000000002,
+        "height": 202.72,
+        "direction": "side",
+        "action": "damaged",
+        "key": 0
+      },
+      {
+        "x": 4,
+        "y": 906,
+        "w": 260,
+        "h": 201,
+        "source": "11-Demonic-side.png",
+        "sourceBox": [
+          536,
+          430,
+          840,
+          634
+        ],
+        "sourceCrop": [
+          548,
+          433,
+          808,
+          634
+        ],
+        "anchorX": 145.59199999999998,
+        "anchorY": 195.43200000000002,
+        "height": 202.72,
+        "direction": "side",
+        "action": "damaged",
+        "key": 1
+      },
+      {
+        "x": 272,
+        "y": 906,
+        "w": 286,
+        "h": 197,
+        "source": "11-Demonic-side.png",
+        "sourceBox": [
+          840,
+          430,
+          1142,
+          634
+        ],
+        "sourceCrop": [
+          845,
+          433,
+          1131,
+          630
+        ],
+        "anchorX": 146.88,
+        "anchorY": 195.43200000000002,
+        "height": 202.72,
+        "direction": "side",
+        "action": "damaged",
+        "key": 2
+      },
+      {
+        "x": 566,
+        "y": 906,
+        "w": 236,
+        "h": 191,
+        "source": "11-Demonic-side.png",
+        "sourceBox": [
+          1142,
+          430,
+          1448,
+          634
+        ],
+        "sourceCrop": [
+          1166,
+          443,
+          1402,
+          634
+        ],
+        "anchorX": 124.16799999999989,
+        "anchorY": 185.43200000000002,
+        "height": 202.72,
+        "direction": "side",
+        "action": "damaged",
+        "key": 3
+      },
+      {
+        "x": 810,
+        "y": 906,
+        "w": 240,
+        "h": 205,
+        "source": "11-Demonic-side.png",
+        "sourceBox": [
+          242,
+          634,
+          536,
+          846
+        ],
+        "sourceCrop": [
+          255,
+          637,
+          495,
+          842
+        ],
+        "anchorX": 140.30399999999997,
+        "anchorY": 202.83999999999992,
+        "height": 202.72,
+        "direction": "side",
+        "action": "strike",
+        "key": 0
+      },
+      {
+        "x": 1058,
+        "y": 906,
+        "w": 288,
+        "h": 208,
+        "source": "11-Demonic-side.png",
+        "sourceBox": [
+          536,
+          634,
+          840,
+          846
+        ],
+        "sourceCrop": [
+          551,
+          634,
+          839,
+          842
+        ],
+        "anchorX": 142.59199999999998,
+        "anchorY": 205.83999999999992,
+        "height": 202.72,
+        "direction": "side",
+        "action": "strike",
+        "key": 1
+      },
+      {
+        "x": 1354,
+        "y": 906,
+        "w": 302,
+        "h": 206,
+        "source": "11-Demonic-side.png",
+        "sourceBox": [
+          840,
+          634,
+          1142,
+          846
+        ],
+        "sourceCrop": [
+          840,
+          637,
+          1142,
+          843
+        ],
+        "anchorX": 151.88,
+        "anchorY": 202.83999999999992,
+        "height": 202.72,
+        "direction": "side",
+        "action": "strike",
+        "key": 2
+      },
+      {
+        "x": 1664,
+        "y": 906,
+        "w": 300,
+        "h": 207,
+        "source": "11-Demonic-side.png",
+        "sourceBox": [
+          1142,
+          634,
+          1448,
+          846
+        ],
+        "sourceCrop": [
+          1142,
+          634,
+          1442,
+          841
+        ],
+        "anchorX": 148.1679999999999,
+        "anchorY": 205.83999999999992,
+        "height": 202.72,
+        "direction": "side",
+        "action": "strike",
+        "key": 3
+      },
+      {
+        "x": 4,
+        "y": 1122,
+        "w": 248,
+        "h": 215,
+        "source": "11-Demonic-side.png",
+        "sourceBox": [
+          232,
+          846,
+          514,
+          1086
+        ],
+        "sourceCrop": [
+          232,
+          856,
+          480,
+          1071
+        ],
+        "anchorX": 158.95999999999998,
+        "anchorY": 218.41599999999994,
+        "height": 202.72,
+        "direction": "side",
+        "action": "throw",
+        "key": 0
+      },
+      {
+        "x": 260,
+        "y": 1122,
+        "w": 285,
+        "h": 215,
+        "source": "11-Demonic-side.png",
+        "sourceBox": [
+          514,
+          846,
+          815,
+          1086
+        ],
+        "sourceCrop": [
+          529,
+          854,
+          814,
+          1069
+        ],
+        "anchorX": 158.79999999999995,
+        "anchorY": 220.41599999999994,
+        "height": 202.72,
+        "direction": "side",
+        "action": "throw",
+        "key": 1
+      },
+      {
+        "x": 553,
+        "y": 1122,
+        "w": 309,
+        "h": 216,
+        "source": "11-Demonic-side.png",
+        "sourceBox": [
+          815,
+          846,
+          1124,
+          1086
+        ],
+        "sourceCrop": [
+          815,
+          855,
+          1124,
+          1071
+        ],
+        "anchorX": 171.08799999999997,
+        "anchorY": 219.41599999999994,
+        "height": 202.72,
+        "direction": "side",
+        "action": "throw",
+        "key": 2
+      },
+      {
+        "x": 870,
+        "y": 1122,
+        "w": 315,
+        "h": 208,
+        "source": "11-Demonic-side.png",
+        "sourceBox": [
+          1124,
+          846,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1124,
+          857,
+          1439,
+          1065
+        ],
+        "anchorX": 158.92799999999988,
+        "anchorY": 217.41599999999994,
+        "height": 202.72,
+        "direction": "side",
+        "action": "throw",
+        "key": 3
+      },
+      {
+        "x": 1193,
+        "y": 1122,
+        "w": 266,
+        "h": 223,
+        "source": "4-ChatGPT-Image-Dec-11-2026-at-07_43_47-PM.png",
+        "sourceBox": [
+          242,
+          0,
+          536,
+          229
+        ],
+        "sourceCrop": [
+          257,
+          6,
+          523,
+          229
+        ],
+        "anchorX": 138.30399999999997,
+        "anchorY": 219.888,
+        "height": 202.72,
+        "direction": "back",
+        "action": "stand",
+        "key": 0
+      },
+      {
+        "x": 1467,
+        "y": 1122,
+        "w": 267,
+        "h": 222,
+        "source": "4-ChatGPT-Image-Dec-11-2026-at-07_43_47-PM.png",
+        "sourceBox": [
+          536,
+          0,
+          840,
+          229
+        ],
+        "sourceCrop": [
+          552,
+          7,
+          819,
+          229
+        ],
+        "anchorX": 141.59199999999998,
+        "anchorY": 218.888,
+        "height": 202.72,
+        "direction": "back",
+        "action": "stand",
+        "key": 1
+      },
+      {
+        "x": 1742,
+        "y": 1122,
+        "w": 267,
+        "h": 223,
+        "source": "4-ChatGPT-Image-Dec-11-2026-at-07_43_47-PM.png",
+        "sourceBox": [
+          840,
+          0,
+          1142,
+          229
+        ],
+        "sourceCrop": [
+          855,
+          6,
+          1122,
+          229
+        ],
+        "anchorX": 136.88,
+        "anchorY": 219.888,
+        "height": 202.72,
+        "direction": "back",
+        "action": "stand",
+        "key": 2
+      },
+      {
+        "x": 4,
+        "y": 1353,
+        "w": 266,
+        "h": 218,
+        "source": "4-ChatGPT-Image-Dec-11-2026-at-07_43_47-PM.png",
+        "sourceBox": [
+          1142,
+          0,
+          1448,
+          229
+        ],
+        "sourceCrop": [
+          1155,
+          9,
+          1421,
+          227
+        ],
+        "anchorX": 135.1679999999999,
+        "anchorY": 216.888,
+        "height": 202.72,
+        "direction": "back",
+        "action": "stand",
+        "key": 3
+      },
+      {
+        "x": 278,
+        "y": 1353,
+        "w": 252,
+        "h": 197,
+        "source": "4-ChatGPT-Image-Dec-11-2026-at-07_43_47-PM.png",
+        "sourceBox": [
+          242,
+          229,
+          536,
+          430
+        ],
+        "sourceCrop": [
+          259,
+          233,
+          511,
+          430
+        ],
+        "anchorX": 136.30399999999997,
+        "anchorY": 189.81599999999997,
+        "height": 202.72,
+        "direction": "back",
+        "action": "run",
+        "key": 0
+      },
+      {
+        "x": 538,
+        "y": 1353,
+        "w": 258,
+        "h": 197,
+        "source": "4-ChatGPT-Image-Dec-11-2026-at-07_43_47-PM.png",
+        "sourceBox": [
+          536,
+          229,
+          840,
+          430
+        ],
+        "sourceCrop": [
+          556,
+          229,
+          814,
+          426
+        ],
+        "anchorX": 137.59199999999998,
+        "anchorY": 193.81599999999997,
+        "height": 202.72,
+        "direction": "back",
+        "action": "run",
+        "key": 1
+      },
+      {
+        "x": 804,
+        "y": 1353,
+        "w": 251,
+        "h": 197,
+        "source": "4-ChatGPT-Image-Dec-11-2026-at-07_43_47-PM.png",
+        "sourceBox": [
+          840,
+          229,
+          1142,
+          430
+        ],
+        "sourceCrop": [
+          864,
+          229,
+          1115,
+          426
+        ],
+        "anchorX": 127.88,
+        "anchorY": 193.81599999999997,
+        "height": 202.72,
+        "direction": "back",
+        "action": "run",
+        "key": 2
+      },
+      {
+        "x": 1063,
+        "y": 1353,
+        "w": 268,
+        "h": 195,
+        "source": "4-ChatGPT-Image-Dec-11-2026-at-07_43_47-PM.png",
+        "sourceBox": [
+          1142,
+          229,
+          1448,
+          430
+        ],
+        "sourceCrop": [
+          1163,
+          235,
+          1431,
+          430
+        ],
+        "anchorX": 127.16799999999989,
+        "anchorY": 187.81599999999997,
+        "height": 202.72,
+        "direction": "back",
+        "action": "run",
+        "key": 3
+      },
+      {
+        "x": 1339,
+        "y": 1353,
+        "w": 264,
+        "h": 204,
+        "source": "4-ChatGPT-Image-Dec-11-2026-at-07_43_47-PM.png",
+        "sourceBox": [
+          242,
+          430,
+          536,
+          634
+        ],
+        "sourceCrop": [
+          242,
+          430,
+          506,
+          634
+        ],
+        "anchorX": 153.30399999999997,
+        "anchorY": 198.43200000000002,
+        "height": 202.72,
+        "direction": "back",
+        "action": "damaged",
+        "key": 0
+      },
+      {
+        "x": 1611,
+        "y": 1353,
+        "w": 268,
+        "h": 195,
+        "source": "4-ChatGPT-Image-Dec-11-2026-at-07_43_47-PM.png",
+        "sourceBox": [
+          536,
+          430,
+          840,
+          634
+        ],
+        "sourceCrop": [
+          550,
+          439,
+          818,
+          634
+        ],
+        "anchorX": 143.59199999999998,
+        "anchorY": 189.43200000000002,
+        "height": 202.72,
+        "direction": "back",
+        "action": "damaged",
+        "key": 1
+      },
+      {
+        "x": 4,
+        "y": 1579,
+        "w": 281,
+        "h": 195,
+        "source": "4-ChatGPT-Image-Dec-11-2026-at-07_43_47-PM.png",
+        "sourceBox": [
+          840,
+          430,
+          1142,
+          634
+        ],
+        "sourceCrop": [
+          847,
+          439,
+          1128,
+          634
+        ],
+        "anchorX": 144.88,
+        "anchorY": 189.43200000000002,
+        "height": 202.72,
+        "direction": "back",
+        "action": "damaged",
+        "key": 2
+      },
+      {
+        "x": 293,
+        "y": 1579,
+        "w": 257,
+        "h": 204,
+        "source": "4-ChatGPT-Image-Dec-11-2026-at-07_43_47-PM.png",
+        "sourceBox": [
+          1142,
+          430,
+          1448,
+          634
+        ],
+        "sourceCrop": [
+          1162,
+          430,
+          1419,
+          634
+        ],
+        "anchorX": 128.1679999999999,
+        "anchorY": 198.43200000000002,
+        "height": 202.72,
+        "direction": "back",
+        "action": "damaged",
+        "key": 3
+      },
+      {
+        "x": 558,
+        "y": 1579,
+        "w": 278,
+        "h": 212,
+        "source": "4-ChatGPT-Image-Dec-11-2026-at-07_43_47-PM.png",
+        "sourceBox": [
+          242,
+          634,
+          536,
+          846
+        ],
+        "sourceCrop": [
+          257,
+          634,
+          535,
+          846
+        ],
+        "anchorX": 138.30399999999997,
+        "anchorY": 205.83999999999992,
+        "height": 202.72,
+        "direction": "back",
+        "action": "strike",
+        "key": 0
+      },
+      {
+        "x": 844,
+        "y": 1579,
+        "w": 286,
+        "h": 212,
+        "source": "4-ChatGPT-Image-Dec-11-2026-at-07_43_47-PM.png",
+        "sourceBox": [
+          536,
+          634,
+          840,
+          846
+        ],
+        "sourceCrop": [
+          536,
+          634,
+          822,
+          846
+        ],
+        "anchorX": 157.59199999999998,
+        "anchorY": 205.83999999999992,
+        "height": 202.72,
+        "direction": "back",
+        "action": "strike",
+        "key": 1
+      },
+      {
+        "x": 1138,
+        "y": 1579,
+        "w": 302,
+        "h": 212,
+        "source": "4-ChatGPT-Image-Dec-11-2026-at-07_43_47-PM.png",
+        "sourceBox": [
+          840,
+          634,
+          1142,
+          846
+        ],
+        "sourceCrop": [
+          840,
+          634,
+          1142,
+          846
+        ],
+        "anchorX": 151.88,
+        "anchorY": 205.83999999999992,
+        "height": 202.72,
+        "direction": "back",
+        "action": "strike",
+        "key": 2
+      },
+      {
+        "x": 1448,
+        "y": 1579,
+        "w": 288,
+        "h": 212,
+        "source": "4-ChatGPT-Image-Dec-11-2026-at-07_43_47-PM.png",
+        "sourceBox": [
+          1142,
+          634,
+          1448,
+          846
+        ],
+        "sourceCrop": [
+          1142,
+          634,
+          1430,
+          846
+        ],
+        "anchorX": 148.1679999999999,
+        "anchorY": 205.83999999999992,
+        "height": 202.72,
+        "direction": "back",
+        "action": "strike",
+        "key": 3
+      },
+      {
+        "x": 1744,
+        "y": 1579,
+        "w": 289,
+        "h": 226,
+        "source": "4-ChatGPT-Image-Dec-11-2026-at-07_43_47-PM.png",
+        "sourceBox": [
+          242,
+          846,
+          536,
+          1086
+        ],
+        "sourceCrop": [
+          247,
+          846,
+          536,
+          1072
+        ],
+        "anchorX": 148.30399999999997,
+        "anchorY": 228.41599999999994,
+        "height": 202.72,
+        "direction": "back",
+        "action": "throw",
+        "key": 0
+      },
+      {
+        "x": 4,
+        "y": 1813,
+        "w": 301,
+        "h": 227,
+        "source": "4-ChatGPT-Image-Dec-11-2026-at-07_43_47-PM.png",
+        "sourceBox": [
+          536,
+          846,
+          840,
+          1086
+        ],
+        "sourceCrop": [
+          536,
+          846,
+          837,
+          1073
+        ],
+        "anchorX": 157.59199999999998,
+        "anchorY": 228.41599999999994,
+        "height": 202.72,
+        "direction": "back",
+        "action": "throw",
+        "key": 1
+      },
+      {
+        "x": 313,
+        "y": 1813,
+        "w": 301,
+        "h": 240,
+        "source": "4-ChatGPT-Image-Dec-11-2026-at-07_43_47-PM.png",
+        "sourceBox": [
+          840,
+          846,
+          1142,
+          1086
+        ],
+        "sourceCrop": [
+          840,
+          846,
+          1141,
+          1086
+        ],
+        "anchorX": 151.88,
+        "anchorY": 228.41599999999994,
+        "height": 202.72,
+        "direction": "back",
+        "action": "throw",
+        "key": 2
+      },
+      {
+        "x": 622,
+        "y": 1813,
+        "w": 290,
+        "h": 230,
+        "source": "4-ChatGPT-Image-Dec-11-2026-at-07_43_47-PM.png",
+        "sourceBox": [
+          1142,
+          846,
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          1144,
+          846,
+          1434,
+          1076
+        ],
+        "anchorX": 146.1679999999999,
+        "anchorY": 228.41599999999994,
+        "height": 202.72,
+        "direction": "back",
+        "action": "throw",
+        "key": 3
+      },
+      {
+        "x": 920,
+        "y": 1813,
+        "w": 172,
+        "h": 211,
+        "source": "5-Demonic-victory.png",
+        "sourceBox": [
+          0,
+          0,
+          1086,
+          1448
+        ],
+        "sourceCrop": [
+          27,
+          104,
+          1069,
+          1383
+        ],
+        "anchorX": 85.03892516323455,
+        "anchorY": 207.1785534907082,
+        "height": 210.0,
+        "direction": "front",
+        "action": "victory",
+        "key": 0
+      }
+    ]
+  },
+  "sourceRoot": "art-source/elemental-refresh",
+  "sources": [
+    {
+      "file": "11-Demonic-side.png",
+      "sha256": "3ad6a3c8c03fa038783a480c7cab1c0b9b5dafe4c71995b273fd7bc4a2de259c"
+    },
+    {
+      "file": "3-Demonic-front.png",
+      "sha256": "ce87df18979c0181a5660310f4c94a2bf58130df58f99e90f2a515d2207d9b8f"
+    },
+    {
+      "file": "4-ChatGPT-Image-Dec-11-2026-at-07_43_47-PM.png",
+      "sha256": "ff6db44dde15f57b5816bcb943eb5a42ec69976112545eef20fc2c4afc11b79d"
+    },
+    {
+      "file": "5-Demonic-victory.png",
+      "sha256": "2fb8d0eddcc6b9953a331674b2f0ce8d7ebe0a5ee1307563e60f752cb931e365"
+    }
+  ],
+  "missing": [],
+  "fallbacks": []
+}

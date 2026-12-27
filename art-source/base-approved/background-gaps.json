@@ -1,0 +1,1092 @@
+{
+  "version": 1,
+  "description": "Manually reviewed background gaps only. Native frame coordinates; preserve eyes and white-hot art.",
+  "elements": {
+    "dark": [
+      {
+        "frame": 0,
+        "seed": [
+          117,
+          114
+        ],
+        "bounds": [
+          109,
+          103,
+          136,
+          132
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 1,
+        "seed": [
+          115,
+          115
+        ],
+        "bounds": [
+          107,
+          105,
+          130,
+          127
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 2,
+        "seed": [
+          123,
+          109
+        ],
+        "bounds": [
+          116,
+          100,
+          138,
+          119
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 3,
+        "seed": [
+          118,
+          115
+        ],
+        "bounds": [
+          110,
+          105,
+          132,
+          126
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 8,
+        "seed": [
+          121,
+          110
+        ],
+        "bounds": [
+          114,
+          100,
+          133,
+          119
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 16,
+        "seed": [
+          129,
+          121
+        ],
+        "bounds": [
+          123,
+          111,
+          140,
+          130
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 20,
+        "seed": [
+          130,
+          112
+        ],
+        "bounds": [
+          125,
+          107,
+          144,
+          125
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 21,
+        "seed": [
+          117,
+          109
+        ],
+        "bounds": [
+          112,
+          104,
+          132,
+          122
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 22,
+        "seed": [
+          130,
+          104
+        ],
+        "bounds": [
+          124,
+          98,
+          140,
+          109
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 23,
+        "seed": [
+          129,
+          109
+        ],
+        "bounds": [
+          122,
+          101,
+          146,
+          123
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 23,
+        "seed": [
+          69,
+          109
+        ],
+        "bounds": [
+          53,
+          103,
+          76,
+          125
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 31,
+        "seed": [
+          152,
+          101
+        ],
+        "bounds": [
+          146,
+          94,
+          166,
+          110
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 32,
+        "seed": [
+          140,
+          103
+        ],
+        "bounds": [
+          134,
+          97,
+          154,
+          112
+        ],
+        "chroma": 60,
+        "minimum": 170
+      }
+    ],
+    "water": [
+      {
+        "frame": 0,
+        "seed": [
+          29,
+          69
+        ],
+        "bounds": [
+          4,
+          31,
+          54,
+          89
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 0,
+        "seed": [
+          34,
+          100
+        ],
+        "bounds": [
+          15,
+          79,
+          60,
+          118
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 0,
+        "seed": [
+          51,
+          116
+        ],
+        "bounds": [
+          36,
+          101,
+          67,
+          134
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 0,
+        "seed": [
+          135,
+          139
+        ],
+        "bounds": [
+          119,
+          120,
+          161,
+          168
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 0,
+        "seed": [
+          76,
+          143
+        ],
+        "bounds": [
+          58,
+          124,
+          100,
+          168
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 1,
+        "seed": [
+          168,
+          116
+        ],
+        "bounds": [
+          147,
+          100,
+          185,
+          135
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 1,
+        "seed": [
+          81,
+          138
+        ],
+        "bounds": [
+          61,
+          117,
+          101,
+          165
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 1,
+        "seed": [
+          142,
+          143
+        ],
+        "bounds": [
+          121,
+          124,
+          161,
+          167
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 2,
+        "seed": [
+          199,
+          103
+        ],
+        "bounds": [
+          173,
+          67,
+          244,
+          125
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 2,
+        "seed": [
+          32,
+          93
+        ],
+        "bounds": [
+          9,
+          73,
+          65,
+          114
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 2,
+        "seed": [
+          166,
+          116
+        ],
+        "bounds": [
+          148,
+          99,
+          187,
+          136
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 2,
+        "seed": [
+          82,
+          135
+        ],
+        "bounds": [
+          65,
+          114,
+          102,
+          158
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 2,
+        "seed": [
+          138,
+          134
+        ],
+        "bounds": [
+          119,
+          114,
+          157,
+          158
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 3,
+        "seed": [
+          51,
+          55
+        ],
+        "bounds": [
+          33,
+          34,
+          70,
+          73
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 3,
+        "seed": [
+          32,
+          70
+        ],
+        "bounds": [
+          12,
+          50,
+          58,
+          90
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 3,
+        "seed": [
+          61,
+          119
+        ],
+        "bounds": [
+          41,
+          102,
+          80,
+          142
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 3,
+        "seed": [
+          89,
+          135
+        ],
+        "bounds": [
+          70,
+          117,
+          108,
+          164
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 3,
+        "seed": [
+          142,
+          138
+        ],
+        "bounds": [
+          124,
+          118,
+          161,
+          161
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 4,
+        "seed": [
+          46,
+          87
+        ],
+        "bounds": [
+          25,
+          70,
+          70,
+          107
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 4,
+        "seed": [
+          61,
+          107
+        ],
+        "bounds": [
+          41,
+          88,
+          85,
+          125
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 4,
+        "seed": [
+          147,
+          125
+        ],
+        "bounds": [
+          130,
+          109,
+          166,
+          144
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 7,
+        "seed": [
+          147,
+          124
+        ],
+        "bounds": [
+          120,
+          103,
+          166,
+          146
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 8,
+        "seed": [
+          23,
+          67
+        ],
+        "bounds": [
+          2,
+          18,
+          55,
+          87
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 8,
+        "seed": [
+          163,
+          107
+        ],
+        "bounds": [
+          142,
+          88,
+          182,
+          129
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 9,
+        "seed": [
+          42,
+          56
+        ],
+        "bounds": [
+          22,
+          16,
+          67,
+          79
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 9,
+        "seed": [
+          104,
+          128
+        ],
+        "bounds": [
+          82,
+          111,
+          121,
+          151
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 9,
+        "seed": [
+          161,
+          127
+        ],
+        "bounds": [
+          145,
+          111,
+          187,
+          153
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 11,
+        "seed": [
+          27,
+          63
+        ],
+        "bounds": [
+          3,
+          25,
+          51,
+          85
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 13,
+        "seed": [
+          55,
+          118
+        ],
+        "bounds": [
+          31,
+          71,
+          89,
+          153
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 13,
+        "seed": [
+          166,
+          123
+        ],
+        "bounds": [
+          138,
+          98,
+          187,
+          152
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 13,
+        "seed": [
+          60,
+          148
+        ],
+        "bounds": [
+          31,
+          126,
+          81,
+          168
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 42,
+        "seed": [
+          120,
+          126
+        ],
+        "bounds": [
+          103,
+          108,
+          143,
+          147
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 44,
+        "seed": [
+          165,
+          53
+        ],
+        "bounds": [
+          128,
+          33,
+          189,
+          75
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 45,
+        "seed": [
+          17,
+          53
+        ],
+        "bounds": [
+          0,
+          31,
+          57,
+          80
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 48,
+        "seed": [
+          46,
+          54
+        ],
+        "bounds": [
+          31,
+          40,
+          61,
+          69
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 49,
+        "seed": [
+          31,
+          43
+        ],
+        "bounds": [
+          14,
+          23,
+          53,
+          63
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 50,
+        "seed": [
+          136,
+          113
+        ],
+        "bounds": [
+          120,
+          95,
+          162,
+          140
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 56,
+        "seed": [
+          173,
+          37
+        ],
+        "bounds": [
+          137,
+          12,
+          203,
+          73
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 13,
+        "seed": [
+          52,
+          48
+        ],
+        "bounds": [
+          40,
+          38,
+          65,
+          56
+        ],
+        "chroma": 65,
+        "minimum": 170
+      },
+      {
+        "frame": 13,
+        "seed": [
+          185,
+          49
+        ],
+        "bounds": [
+          175,
+          40,
+          197,
+          57
+        ],
+        "chroma": 65,
+        "minimum": 170
+      },
+      {
+        "frame": 16,
+        "seed": [
+          45,
+          92
+        ],
+        "bounds": [
+          24,
+          80,
+          63,
+          106
+        ],
+        "chroma": 65,
+        "minimum": 170
+      },
+      {
+        "frame": 16,
+        "seed": [
+          80,
+          126
+        ],
+        "bounds": [
+          65,
+          118,
+          89,
+          139
+        ],
+        "chroma": 65,
+        "minimum": 170
+      },
+      {
+        "frame": 16,
+        "seed": [
+          144,
+          133
+        ],
+        "bounds": [
+          130,
+          120,
+          155,
+          145
+        ],
+        "chroma": 65,
+        "minimum": 170
+      },
+      {
+        "frame": 12,
+        "seed": [
+          52,
+          41
+        ],
+        "bounds": [
+          43,
+          35,
+          65,
+          56
+        ],
+        "chroma": 65,
+        "minimum": 170
+      },
+      {
+        "frame": 12,
+        "seed": [
+          137,
+          123
+        ],
+        "bounds": [
+          135,
+          121,
+          154,
+          145
+        ],
+        "chroma": 65,
+        "minimum": 170
+      },
+      {
+        "frame": 16,
+        "seed": [
+          141,
+          136
+        ],
+        "bounds": [
+          139,
+          129,
+          155,
+          145
+        ],
+        "chroma": 65,
+        "minimum": 170
+      },
+      {
+        "frame": 56,
+        "seed": [
+          88,
+          117
+        ],
+        "bounds": [
+          75,
+          109,
+          95,
+          130
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 56,
+        "seed": [
+          74,
+          132
+        ],
+        "bounds": [
+          63,
+          124,
+          81,
+          145
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 57,
+        "seed": [
+          92,
+          141
+        ],
+        "bounds": [
+          79,
+          133,
+          99,
+          154
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 58,
+        "seed": [
+          96,
+          157
+        ],
+        "bounds": [
+          83,
+          150,
+          103,
+          171
+        ],
+        "chroma": 60,
+        "minimum": 170
+      },
+      {
+        "frame": 59,
+        "seed": [
+          89,
+          155
+        ],
+        "bounds": [
+          77,
+          148,
+          96,
+          169
+        ],
+        "chroma": 60,
+        "minimum": 170
+      }
+    ],
+    "fire": [
+      {
+        "frame": 0,
+        "seed": [
+          29,
+          45
+        ],
+        "bounds": [
+          14,
+          35,
+          40,
+          56
+        ],
+        "chroma": 100,
+        "minimum": 170
+      },
+      {
+        "frame": 0,
+        "seed": [
+          43,
+          145
+        ],
+        "bounds": [
+          35,
+          138,
+          57,
+          153
+        ],
+        "chroma": 105,
+        "minimum": 170
+      },
+      {
+        "frame": 0,
+        "seed": [
+          113,
+          144
+        ],
+        "bounds": [
+          104,
+          136,
+          122,
+          153
+        ],
+        "chroma": 105,
+        "minimum": 170
+      },
+      {
+        "frame": 1,
+        "seed": [
+          52,
+          44
+        ],
+        "bounds": [
+          44,
+          36,
+          61,
+          53
+        ],
+        "chroma": 105,
+        "minimum": 170
+      },
+      {
+        "frame": 1,
+        "seed": [
+          51,
+          84
+        ],
+        "bounds": [
+          43,
+          76,
+          61,
+          94
+        ],
+        "chroma": 105,
+        "minimum": 170
+      },
+      {
+        "frame": 1,
+        "seed": [
+          64,
+          108
+        ],
+        "bounds": [
+          54,
+          101,
+          77,
+          114
+        ],
+        "chroma": 105,
+        "minimum": 170
+      },
+      {
+        "frame": 1,
+        "seed": [
+          68,
+          145
+        ],
+        "bounds": [
+          60,
+          138,
+          79,
+          153
+        ],
+        "chroma": 105,
+        "minimum": 170
+      },
+      {
+        "frame": 1,
+        "seed": [
+          134,
+          137
+        ],
+        "bounds": [
+          128,
+          128,
+          145,
+          148
+        ],
+        "chroma": 105,
+        "minimum": 170
+      }
+    ]
+  }
+}

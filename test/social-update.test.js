@@ -1,3 +1,4 @@
+import { reviewedColors } from "../src/elemental-colors.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { SocialHub } from "../server/social.js";
@@ -86,7 +87,7 @@ test("visible rewards preserve halo IDs and reject obsolete slots while earning 
   assert.ok(canEquip(s, "visible:five"));
   assert.ok(cosmeticCatalog().some((c) => c.id === "achievement:night"));
   assert.ok(
-    cosmeticCatalog().every((c) => ["aura", "attack"].includes(c.slot) || (c.element === "fire" && ["outfit", "skin", "hair", "weapon"].includes(c.slot))),
+    cosmeticCatalog().every((c) => ["aura", "attack"].includes(c.slot) || reviewedColors().some(m=>m.id===c.id&&m.slot===c.slot) || (c.element === "fire" && ["outfit", "skin", "hair", "weapon"].includes(c.slot))),
   );
 });
 test("halo previews and battle share unchanged world-space dimensions and transparency", () => {

@@ -1,3 +1,5 @@
+import { mountElementalCustomizer } from "./elemental-customizer.js";
+import { regionLabel } from "./elemental-colors.js";
 import { FIRE_COSMETICS_ENABLED } from "./fire-cosmetic-release.js";
 import { mountFireCustomizer } from "./fire-customizer.js";
 import { FIRE_SLOTS, FIRE_COLOR_SLOTS, FIRE_REGION_LABELS } from "./fire-cosmetics.js";
@@ -65,7 +67,7 @@ export function profileMarkup(
     )
     .replace(
       "<canvas ",
-      `<canvas data-cosmetic-preview="true" ${FIRE_SLOTS.map(slot => `data-${slot}="${esc(state.equipped[slot] || "")}"`).join(" ")} data-aura="${aura?.tone || ""}" data-attack="${attack?.id || ""}" `,
+      `<canvas data-material-colors="${esc(JSON.stringify(state.equipped))}" data-cosmetic-preview="true" ${FIRE_SLOTS.map(slot => `data-${slot}="${esc(state.equipped[slot] || "")}"`).join(" ")} data-aura="${aura?.tone || ""}" data-attack="${attack?.id || ""}" `,
     );
   return `<div class="progress-profile"><div class="profile-portrait">${portrait}</div><div><strong>${esc(username)}</strong><small>${items.map((c) => esc(c.name)).join(" · ") || "Original appearance"}</small></div></div>`;
 }
@@ -89,6 +91,7 @@ export function mountProgression(
     selected = null,
     preview = null,
     cosmeticGroup = null,
+    materialElement = null,
     mode = "overall",
     filter = "all",
     category = "All";
@@ -224,22 +227,23 @@ export function mountProgression(
       const selectedCosmetic = catalog.find((c) => c.id === preview);
       const categories = `<div class="cosmetic-groups">${groups
         .map(([slot, label, glyph]) => {
-          const items = catalog.filter((c) => slot === "outfit" ? FIRE_COLOR_SLOTS.includes(c.slot) : c.slot === slot);
+          const items = catalog.filter((c) => slot === "materials" ? c.slot.startsWith("c:") : slot === "outfit" ? FIRE_COLOR_SLOTS.includes(c.slot) : c.slot === slot);
           return `<button class="progress-card" data-cosmetic-group="${slot}">${icon(glyph)}<strong>${label}</strong><small>${items.length ? items.filter((c) => s.unlocks[c.id]).length + " / " + items.length + " unlocked" : "Awaiting isolated artwork masks"}</small></button>`;
         })
         .join(
           "",
         )}<button class="progress-card" data-cosmetic-group="all">All cosmetics</button></div>`;
-      body.innerHTML = `<h2>Cosmetics${cosmeticGroup ? " · " + (groups.find((g) => g[0] === cosmeticGroup)?.[1] || "All") : ""}</h2>${cosmeticGroup ? "<button data-cosmetic-categories>← Cosmetic groups</button>" : categories}<p>Preview a reward to compare it with your current look. Cosmetic rewards never change gameplay.</p><div data-fire-customizer></div>${selectedCosmetic ? `<section class="cosmetic-detail" aria-label="Selected cosmetic preview"><h3>Previewing · ${esc(selectedCosmetic.name)}</h3><p>${cosmeticLocation(selectedCosmetic)}</p><div class="cosmetic-comparison"><div><h4>Previewing</h4>${cosmeticPreview(selectedCosmetic, s, username, favorite, true)}</div><div><h4>Currently equipped</h4>${profileMarkup(s, username, selectedCosmetic.element || favorite, true)}</div></div>${cosmeticAction(selectedCosmetic, s)}<button data-close-preview>Close preview</button></section>` : ""}${
+      body.innerHTML = `<h2>Cosmetics${cosmeticGroup ? " · " + (groups.find((g) => g[0] === cosmeticGroup)?.[1] || "All") : ""}</h2>${cosmeticGroup ? "<button data-cosmetic-categories>← Cosmetic groups</button>" : categories}<p>Preview a reward to compare it with your current look. Cosmetic rewards never change gameplay.</p><div data-fire-customizer></div><div data-elemental-customizer></div>${selectedCosmetic ? `<section class="cosmetic-detail" aria-label="Selected cosmetic preview"><h3>Previewing · ${esc(selectedCosmetic.name)}</h3><p>${cosmeticLocation(selectedCosmetic)}</p><div class="cosmetic-comparison"><div><h4>Previewing</h4>${cosmeticPreview(selectedCosmetic, s, username, favorite, true)}</div><div><h4>Currently equipped</h4>${profileMarkup(s, username, selectedCosmetic.element || favorite, true)}</div></div>${cosmeticAction(selectedCosmetic, s)}<button data-close-preview>Close preview</button></section>` : ""}${
         cosmeticGroup
-          ? `${catalog.some((c) => cosmeticGroup === "all" || c.slot === cosmeticGroup) ? "" : "<p>Unavailable: this artwork needs verified, isolated color masks across every animation frame. No whole-character tint is applied.</p>"}<div class="progress-grid cosmetics-grid">${catalog
+          ? `${catalog.some((c) => cosmeticGroup === "materials" ? c.slot.startsWith("c:") : cosmeticGroup === "all" || c.slot === cosmeticGroup) ? "" : "<p>Unavailable: this artwork needs verified, isolated color masks across every animation frame. No whole-character tint is applied.</p>"}<div class="progress-grid cosmetics-grid">${catalog
               .filter(
-                (c) => !FIRE_COLOR_SLOTS.includes(c.slot) && (cosmeticGroup === "all" || c.slot === cosmeticGroup),
+                (c) => !c.slot.startsWith("c:") && !FIRE_COLOR_SLOTS.includes(c.slot) && (cosmeticGroup === "all" || c.slot === cosmeticGroup),
               )
               .map(card)
               .join("")}</div>`
           : ""
       }`;
+      if (["materials", "all"].includes(cosmeticGroup)) mountElementalCustomizer(body.querySelector("[data-elemental-customizer]"),store,(e)=>{materialElement=e;onEquip?.();render();},materialElement);
       if (FIRE_COSMETICS_ENABLED && ["outfit", "all"].includes(cosmeticGroup)) mountFireCustomizer(body.querySelector("[data-fire-customizer]"), store, () => { onEquip?.(); render(); });
       else if (!FIRE_COSMETICS_ENABLED) body.querySelector("[data-fire-customizer]").innerHTML = '<p role="status">Fire colors are temporarily paused for visual corrections. Your saved colors and unlocks are preserved.</p>';
       body.querySelectorAll("[data-cosmetic-group]").forEach(
@@ -292,6 +296,7 @@ export function mountProgression(
   return { refresh: render };
 }
 export function cosmeticLocation(c) {
+  if(c.slot.startsWith("c:")) return `${nameOf(c.element)} · ${regionLabel(c.slot)}. Uses the same material mask in previews, lobbies and battle.`;
   if (FIRE_COLOR_SLOTS.includes(c.slot)) return `Fire · ${FIRE_REGION_LABELS[c.slot]}. Changes this color throughout the original artwork, including its edges and embedded magic.`;
   return c.slot === "aura"
     ? "The same ground halo surrounds your character in battles, lobbies and previews."

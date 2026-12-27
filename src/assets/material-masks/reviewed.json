@@ -1,0 +1,5 @@
+{
+  "mud": ["skin", "armor"],
+  "earth": ["skin", "under"],
+  "demonic": ["darkness", "heat"]
+}

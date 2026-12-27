@@ -4,6 +4,7 @@ left-to-right frame order. RGBA originals retain alpha; RGB sheets are matted.
 Requires Pillow, numpy, scipy. Run from any directory.
 """
 from pathlib import Path
+import runpy
 import hashlib, json, sys
 import numpy as np
 from PIL import Image, ImageDraw
@@ -171,6 +172,10 @@ for element,(name,root,floor,height) in VICTORIES.items():
         placements.append((sprite,x,y));x+=sprite.width+8;row_h=max(row_h,sprite.height)
     atlas=Image.new('RGBA',(W,y+row_h+4))
     for sprite,x,y in placements:atlas.paste(sprite,(x,y))
+    # A saturation-only blanket fill used to retain white backing in enclosed
+    # gaps. Apply reviewed native-coordinate exclusions without repacking.
+    if element in {'water','fire','dark'}:
+        atlas,_=runpy.run_path(str(ROOT/'scripts/clean-base-background-gaps.py'))['clean_gaps'](element,atlas,frames)
     atlas.save(OUT/f'{element}-approved.webp',lossless=True,exact=True)
     (OUT/f'{element}-approved.json').write_text(json.dumps({element:dict(height=200,frames=frames), 'sources':provenance[element]},indent=2)+'\n')
     preview=Image.new('RGB',(1000,16*180),'#123c3d');d=ImageDraw.Draw(preview)

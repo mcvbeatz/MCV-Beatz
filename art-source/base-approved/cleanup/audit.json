@@ -1,0 +1,230 @@
+{
+  "fire": {
+    "dimensions": [
+      2048,
+      1523
+    ],
+    "originalRgbaSha256": "b2751c142bae565489df9408ecfd08a947b4fdd88b35325bbf5b6e128e82b762",
+    "cleanedRgbaSha256": "e5c0cc3e8ee0ed4c2938226522f46fa421d22e7314be72658127c002b2048559",
+    "metadataSha256": "d2186c3bcf64983dff3ceb9d4e7d2dfe7d4b25b6f8ee81a5bc3ec846fd8522ab",
+    "removedPixels": 396,
+    "protectedEyesAndHighlights": [
+      [
+        0,
+        60,
+        60,
+        110,
+        115
+      ]
+    ],
+    "frames": [
+      {
+        "frame": 0,
+        "pixels": 160
+      },
+      {
+        "frame": 1,
+        "pixels": 236
+      }
+    ]
+  },
+  "dark": {
+    "dimensions": [
+      2048,
+      1514
+    ],
+    "originalRgbaSha256": "ff655c1b9dfedbcc0fe4e7e4aa0e1751ae40e4add01e7a69f1d59a8e0f7b1670",
+    "cleanedRgbaSha256": "6169c794d8aa45144b8d354619f5a8258eb254826b6f4871cb938e31ae7295c3",
+    "metadataSha256": "07be55e51d0a91edf0e5a207a9c3a94d55cee1bcfdecda57b9d97bb3d4f509c2",
+    "removedPixels": 1203,
+    "protectedEyesAndHighlights": [
+      [
+        0,
+        60,
+        55,
+        111,
+        72
+      ]
+    ],
+    "frames": [
+      {
+        "frame": 0,
+        "pixels": 164
+      },
+      {
+        "frame": 1,
+        "pixels": 131
+      },
+      {
+        "frame": 2,
+        "pixels": 96
+      },
+      {
+        "frame": 3,
+        "pixels": 129
+      },
+      {
+        "frame": 8,
+        "pixels": 112
+      },
+      {
+        "frame": 16,
+        "pixels": 80
+      },
+      {
+        "frame": 20,
+        "pixels": 67
+      },
+      {
+        "frame": 21,
+        "pixels": 63
+      },
+      {
+        "frame": 22,
+        "pixels": 30
+      },
+      {
+        "frame": 23,
+        "pixels": 201
+      },
+      {
+        "frame": 31,
+        "pixels": 67
+      },
+      {
+        "frame": 32,
+        "pixels": 63
+      }
+    ]
+  },
+  "water": {
+    "dimensions": [
+      2048,
+      1760
+    ],
+    "originalRgbaSha256": "e3f9ab103e8b85a02752e6822cca94e5782b8f105678c08b7de6e381b67a999b",
+    "cleanedRgbaSha256": "9ccadc5572b6cef911dba88bb34a74fea82d5a0c77b7eee849a9693a11801500",
+    "metadataSha256": "950203a1a4ebfb61e94b9bf886879f70af00d8343e96a770c10b48cdb45bbb29",
+    "removedPixels": 12073,
+    "protectedEyesAndHighlights": [
+      [
+        0,
+        85,
+        72,
+        132,
+        92
+      ],
+      [
+        12,
+        98,
+        36,
+        105,
+        48
+      ],
+      [
+        16,
+        67,
+        84,
+        78,
+        97
+      ],
+      [
+        57,
+        75,
+        120,
+        82,
+        125
+      ]
+    ],
+    "frames": [
+      {
+        "frame": 0,
+        "pixels": 1017
+      },
+      {
+        "frame": 1,
+        "pixels": 419
+      },
+      {
+        "frame": 2,
+        "pixels": 1567
+      },
+      {
+        "frame": 3,
+        "pixels": 862
+      },
+      {
+        "frame": 4,
+        "pixels": 413
+      },
+      {
+        "frame": 7,
+        "pixels": 169
+      },
+      {
+        "frame": 8,
+        "pixels": 878
+      },
+      {
+        "frame": 9,
+        "pixels": 728
+      },
+      {
+        "frame": 11,
+        "pixels": 624
+      },
+      {
+        "frame": 12,
+        "pixels": 321
+      },
+      {
+        "frame": 13,
+        "pixels": 1661
+      },
+      {
+        "frame": 16,
+        "pixels": 474
+      },
+      {
+        "frame": 42,
+        "pixels": 76
+      },
+      {
+        "frame": 44,
+        "pixels": 497
+      },
+      {
+        "frame": 45,
+        "pixels": 533
+      },
+      {
+        "frame": 48,
+        "pixels": 164
+      },
+      {
+        "frame": 49,
+        "pixels": 217
+      },
+      {
+        "frame": 50,
+        "pixels": 112
+      },
+      {
+        "frame": 56,
+        "pixels": 1179
+      },
+      {
+        "frame": 57,
+        "pixels": 54
+      },
+      {
+        "frame": 58,
+        "pixels": 53
+      },
+      {
+        "frame": 59,
+        "pixels": 55
+      }
+    ]
+  }
+}

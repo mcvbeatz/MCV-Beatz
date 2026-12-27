@@ -1,0 +1,90 @@
+import reviewed from "./assets/material-masks/reviewed.json" with { type: "json" };
+// Presentation-only material catalog. Region IDs are stable account preferences;
+// neither these palettes nor their masks are consulted by combat physics.
+const palettes = {
+  colors: {azure:'#285fbc',jade:'#267e60',violet:'#7848ad',rose:'#ad477b',gold:'#c99c3d',white:'#dfe5ee'},
+  noRed: {azure:'#285fbc',jade:'#267e60',violet:'#684aad',gold:'#c99c3d',white:'#dfe5ee'},
+  blue: {azure:'#268be0',glacier:'#84d7ef',deep:'#2755a0',clear:'#e2f7ff'},
+  dark: {midnight:'#17263b',onyx:'#27272f',plum:'#392b45',pine:'#203b35',white:'#e0e6ee'},
+  bright: {azure:'#8acbfa',jade:'#86d9b3',violet:'#baa0e8',gold:'#f2d581',white:'#eef4fc'},
+  skin: {porcelain:'#f2c9ad',sand:'#cf9d71',copper:'#ad7150',umber:'#734b39'},
+  earthBright: {sand:'#d1ad6d',ochre:'#c49e45',clay:'#cfaa85',limestone:'#d5cbb3'},
+  earthDark: {umber:'#594332',peat:'#39382b',slate:'#4c5156',bark:'#624c38'},
+};
+// Label, constrained palette. Defaults always retain the exact source pixels.
+export const ELEMENTAL_REGIONS = {
+ light:[['hair','Hair','colors'],['skin','Skin','skin'],['trim','Trim','colors']],
+ dark:[['skin','Skin','skin'],['garb','Garb','dark']],
+ water:[['skin','Skin','blue'],['outfit','Outfit','noRed']],
+ air:[['jewels','Horns / jewels','bright'],['under','Under armor','dark']],
+ earth:[['skin','Skin','earthBright'],['under','Under armor','earthDark']],
+ ice:[['frost','Frost','blue'],['skin','Skin','skin'],['garb','Garb','dark']],
+ mud:[['skin','Skin','noRed'],['armor','Armor','colors']],
+ spirit:[['power','Eyes and hair','bright'],['skin','Skin','skin'],['armor','Armor','bright']],
+ mirror:[['armor','Armor and shield','colors'],['spear','Spear','colors'],['cloak','Cloak','colors']],
+ sun:[['heat','Heat','colors'],['radiance','Radiance','bright'],['brightness','Brightness','bright']],
+ blaze:[['heat','Heat','colors'],['radiance','Radiance','bright'],['hair','Hair','colors']],
+ cloud:[['skin','Skin','blue'],['outfit','Outfit','noRed']],
+ smoke:[['skin','Skin','skin'],['darkness','Darkness','dark'],['heat','Heat','colors']],
+ gravity:[['skin','Skin','skin'],['darkness','Darkness','dark'],['crystal','Crystal','bright']],
+ apparition:[['garb','Garb','dark'],['armor','Armor','colors']],
+ abyssal:[['power','Power','bright'],['under','Under armor','dark'],['armor','Armor','colors']],
+ demonic:[['darkness','Darkness','dark'],['heat','Heat','colors']],
+ divine:[['brightness','Brightness','bright'],['radiance','Radiance','colors'],['spear','Spear','colors']],
+ 'multi-dimensional':[['cloak','Cloak','colors'],['armor','Armor','colors'],['power','Power','bright']],
+ lightning:[['cloak','Cloak','colors'],['power','Power','bright'],['armor','Armor and weapons','colors']],
+ invincible:[['skin','Skin','skin'],['hair','Hair','colors'],['cloak','Cloak','colors'],['armor','Armor','colors']],
+ phoenix:[['heat','Heat','colors'],['brightness','Brightness','bright']],
+ terraformer:[['armor','Armor','colors'],['aura','Aura','bright']],
+ sanctuary:[['cloak','Cloak','colors'],['skin','Skin','bright'],['water','Water','blue']],
+};
+export const colorSlot=(element,region)=>`c:${element}:${region}`;
+export const regionSlots=element=>(ELEMENTAL_REGIONS[element]||[]).map(([id])=>colorSlot(element,id));
+export const regionLabel=slot=>{
+ const [,element,id]=slot.split(':');return ELEMENTAL_REGIONS[element]?.find(r=>r[0]===id)?.[1] || slot;
+};
+export const ELEMENTAL_COLORS=Object.entries(ELEMENTAL_REGIONS).flatMap(([element,regions])=>regions.flatMap(([region,label,palette],index)=>{
+ const colors=Object.entries(palettes[palette]);
+ if(element==='apparition')colors.push(['fade',null]);
+ return colors.map(([tone,color],i)=>({
+  id:`c:${element}:${region}:${tone}`,slot:colorSlot(element,region),element,region,index,
+  name:`${element[0].toUpperCase()+element.slice(1)} ${tone[0].toUpperCase()+tone.slice(1)} · ${label}`,tone,color,fade:tone==='fade',
+  level:i<2?2:i<4?5:10,source:`${element} mastery Level ${i<2?2:i<4?5:10}`,
+ }));
+}));
+const byId=new Map(ELEMENTAL_COLORS.map(c=>[c.id,c]));
+export function materialColors(element,equipped={}){
+ return regionSlots(element).map(slot=>{
+  const item=byId.get(equipped?.[slot]);return item?.slot===slot?item:null;
+ });
+}
+// Monotonic luminance ramp retains small shading differences and white glints.
+// A pixel belongs to exactly one material; there is no hue-wheel interpolation.
+export function recolorMaterials(source,mask,width,f,choices,references,sourceIsCropped=false){
+ const out=new Uint8ClampedArray(f.w*f.h*4);
+ const ramps=choices.map((choice,i)=>{
+  if(!choice?.color)return null;
+  const rgb=[1,3,5].map(j=>parseInt(choice.color.slice(j,j+2),16)/255);
+  const reference=Math.max(.08,Math.min(.92,references?.[i]||.5));
+  return Array.from({length:256},(_,n)=>{
+   const l=n/255;
+   return rgb.map(c=>Math.round(255*(l<=reference?c*l/reference:c+(1-c)*(l-reference)/(1-reference))));
+  });
+ });
+ for(let y=0;y<f.h;y++)for(let x=0;x<f.w;x++){
+  const at=((f.y+y)*width+f.x+x)*4,to=(y*f.w+x)*4;
+  const sourceAt=sourceIsCropped?to:at;
+  out.set(source.subarray(sourceAt,sourceAt+4),to);
+  const data=mask.data||mask,maskAt=mask.data?at/2:at;
+  const region=data[maskAt]-1,choice=choices[region];
+  if(!source[sourceAt+3]||!choice)continue;
+  if(choice.fade){out[to+3]=Math.round(source[sourceAt+3]*(1-data[maskAt+(mask.data?1:2)]/255));continue;}
+  const ramp=ramps[region];if(!ramp)continue;
+  const luminance=Math.round(.2126*source[sourceAt]+.7152*source[sourceAt+1]+.0722*source[sourceAt+2]);
+  for(let c=0;c<3;c++)out[to+c]=ramp[luminance][c];
+ }
+ return out;
+}
+
+export const reviewedRegions = element => (ELEMENTAL_REGIONS[element] || []).filter(([id]) => reviewed[element]?.includes(id));
+export const reviewedColors = () => ELEMENTAL_COLORS.filter(c=>reviewed[c.element]?.includes(c.region));

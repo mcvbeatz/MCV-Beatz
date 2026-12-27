@@ -1,4 +1,5 @@
 import { applyPortraitCosmetics } from "./characters.js";
+import { updatePrisonControls } from "./prison-controls.js";
 import { canPracticeForm, lockedFormMarkup } from "./fusion-discovery.js";
 import { endingActive, endingScene, celebrationDelta } from "./match-ending.js";
 import { cameraSpectating } from "./camera.js";
@@ -1380,6 +1381,14 @@ function updateHUD() {
       $("portal-instruction").textContent = "Tap the arena to teleport.";
     $("passive-note").hidden = true;
   }
+  updatePrisonControls([
+    [$("attack-btn"), "Strike"],
+    [$("teleport-info-btn"), "Teleport"],
+    ...["charge-btn", "utility-btn", "extra-skill-0", "extra-skill-1"].map(id => {
+      const button = $(id);
+      return [button, button.querySelector("strong")?.textContent || ""];
+    }),
+  ], battleVisible && ready && !watching && a.prisonHp > 0);
   $("pass-btn").hidden = game.mode !== "gridiron";
   $("pass-btn").disabled =
     !ready || !passTargets(game, a).length || a.prisonHp > 0 || !!a.blink;

@@ -1,0 +1,41 @@
+{
+  "mud": [
+    {
+      "atlas": "mud-approved",
+      "mask": "mud-mud-approved.png",
+      "width": 2048,
+      "height": 1998,
+      "references": [
+        0.482798431372549,
+        0.4813098039215685
+      ],
+      "sha256": "27a5220f9357f1e49fad3caacda2562df7f188ec44aaa948d6cbbe299f3a056e"
+    }
+  ],
+  "earth": [
+    {
+      "atlas": "earth-approved",
+      "mask": "earth-earth-approved.png",
+      "width": 2048,
+      "height": 2149,
+      "references": [
+        0.440758431372549,
+        0.3826188235294118
+      ],
+      "sha256": "c262323e2028f8efde61f52ee1a9169f0dc488425a4f58535d9b38d87c820f4a"
+    }
+  ],
+  "demonic": [
+    {
+      "atlas": "demonic-approved",
+      "mask": "demonic-demonic-approved.png",
+      "width": 2048,
+      "height": 2057,
+      "references": [
+        0.18157160784313725,
+        0.3553803921568627
+      ],
+      "sha256": "2c6981574a9c18f1fafb04fb063785cc728bbbcce1fa960f8b3d308aac0e6c7e"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { materialFrame } from "./material-cosmetic-renderer.js";
 import { cosmeticFrame, fireMasksReady } from "./fire-cosmetic-renderer.js";
 import { recipe } from "./combat.js";
 import {
@@ -13,6 +14,8 @@ import approvedWater from "./assets/water-approved.json" with { type: "json" };
 import approvedFire from "./assets/fire-approved.json" with { type: "json" };
 import approvedAir from "./assets/air-approved.json" with { type: "json" };
 import approvedDivine from "./assets/divine-approved.json" with { type: "json" };
+import approvedDemonic from "./assets/demonic-approved.json" with { type: "json" };
+import approvedLightning from "./assets/lightning-approved.json" with { type: "json" };
 import approvedInvincible from "./assets/invincible-approved.json" with { type: "json" };
 import approvedDimensional from "./assets/multi-dimensional-approved.json" with { type: "json" };
 import approvedPhoenix from "./assets/phoenix-approved.json" with { type: "json" };
@@ -163,6 +166,8 @@ const approvedLightAtlas = loadAtlas(
   new URL("./assets/light-approved.webp", import.meta.url).href,
 );
 const approvedAtlases = {
+  demonic: loadAtlas({ demonic: approvedDemonic.demonic }, new URL("./assets/demonic-approved.webp", import.meta.url).href),
+  lightning: loadAtlas({ lightning: approvedLightning.lightning }, new URL("./assets/lightning-approved.webp", import.meta.url).href),
   blaze: loadAtlas({ blaze: approvedBlaze.blaze }, new URL("./assets/blaze-approved.webp", import.meta.url).href),
   cloud: loadAtlas({ cloud: approvedCloud.cloud }, new URL("./assets/cloud-approved.webp", import.meta.url).href),
   mud: loadAtlas({ mud: approvedMud.mud }, new URL("./assets/mud-approved.webp", import.meta.url).href),
@@ -726,7 +731,7 @@ function paintFrame(
     c.closePath();
     c.clip();
   }
-  const recolored = cosmeticFrame(element, atlas.image, f, cosmetics);
+  const recolored = cosmeticFrame(element, atlas.image, f, cosmetics) || materialFrame(element, atlas.image, f, cosmetics);
   c.drawImage(
     recolored || atlas.image,
     recolored ? 0 : f.x,
@@ -773,7 +778,7 @@ const BODY_SCALE = {
   terraformer: 1.4,
   abyssal: 1.4,
   sanctuary: 1.3,
-  invincible: 1.1,
+  invincible: 1.4,
   gravity: 1.1,
 };
 export function characterScale(element) {
@@ -837,7 +842,7 @@ function drawCharacterSprite(c, a, time) {
         : elapsed < 1
           ? 2
           : 2 + (Math.floor((elapsed - 1) / 0.7) % 2);
-    return paintFrame(c, a.element, frame, false, 64, "cold-victory");
+    return paintFrame(c, a.element, frame, false, 64, "cold-victory", 0, a.cosmetics);
   }
   if (a.victory && coreAtlases[a.element]?.loaded)
     return paintFrame(
@@ -994,6 +999,7 @@ function drawCharacterSprite(c, a, time) {
     64,
     spriteKind,
     a.spawnFlash > 0 ? 0.35 + Math.abs(Math.sin(a.spawnFlash * 22)) * 0.65 : 0,
+    a.cosmetics,
   );
   if (a.parts.length === 2) {
     // Keep the level-II shine with the new silhouettes (and inherited alpha).
@@ -1133,6 +1139,9 @@ function drawTerrainDeath(c, death, pose) {
   return drawn;
 }
 
+function portraitEquipment(canvas) {
+  try { const data=JSON.parse(canvas.dataset.materialColors || '{}');return data && typeof data==='object' && !Array.isArray(data)?data:{}; } catch { return {}; }
+}
 export function paintPortraits(root = document) {
   for (const canvas of root.querySelectorAll(
     "canvas[data-character],canvas[data-mystery]",
@@ -1189,7 +1198,7 @@ export function paintPortraits(root = document) {
       c.restore();
     }
     paintFrame(c, element, frame, false, scale * referenceHeight, false, 0,
-      Object.fromEntries(["outfit", "skin", "hair", "weapon"].map(slot => [slot, canvas.dataset[slot]])));
+      {...Object.fromEntries(["outfit", "skin", "hair", "weapon"].map(slot => [slot, canvas.dataset[slot]])), ...portraitEquipment(canvas)});
     if (canvas.dataset.attack) {
       c.save();
       c.scale(scale * unit, scale * unit);
@@ -1386,3 +1395,5 @@ export function drawCharacterStrike(c, a) {
 }
 
 fireMasksReady.then(() => { if (typeof document !== "undefined") paintPortraits(); });
+
+if (typeof document !== "undefined") document.addEventListener("fusion-materials-ready", () => paintPortraits());

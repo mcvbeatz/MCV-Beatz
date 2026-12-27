@@ -1,3 +1,4 @@
+import { reviewedColors } from "./elemental-colors.js";
 import { FIRE_COSMETICS } from "./fire-cosmetics.js";
 import { FORMS, ORIGINS, mastery } from "./progression.js";
 import { nameOf } from "./combat.js";
@@ -285,10 +286,12 @@ export const COSMETIC_GROUPS = [
   ["aura", "Auras & Halos", "light"],
   ["attack", "Melee trail colors", "strike"],
   ["outfit", "Fire colors", "fire"],
+  ["materials", "Elemental colors", "fusion"],
 ];
 export function cosmeticCatalog() {
   return [
     ...FIRE_COSMETICS,
+    ...reviewedColors(),
     ...legacyCosmeticCatalog().filter((c) => c.slot === "aura"),
     ...FORMS.map((element) => ({
       id: `visible:early:${element}`,

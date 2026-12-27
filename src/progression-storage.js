@@ -1,3 +1,4 @@
+import { reviewedRegions, colorSlot } from "./elemental-colors.js";
 import { FIRE_SLOTS, FIRE_COSMETICS } from "./fire-cosmetics.js";
 import {
   ACHIEVEMENTS,
@@ -314,6 +315,20 @@ export class ProgressionStore {
     this.save.preferencesUpdatedAt = Math.max(Date.now(), this.save.preferencesUpdatedAt + 1);
     this.persist();
     return true;
+  }
+  setElementColors(element, equipped = {}) {
+    this.refreshFromDevice();
+    const slots = reviewedRegions(element).map(([region])=>colorSlot(element,region));
+    if (this.readOnly || !slots.length) return false;
+    for (const slot of slots) {
+      const id=equipped[slot];
+      if(id && (!cosmeticCatalog().some(c=>c.slot===slot&&c.id===id) || !canEquip(this.state,id))) return false;
+    }
+    for(const slot of slots){delete this.state.equipped[slot];if(equipped[slot])this.state.equipped[slot]=equipped[slot];}
+    this.revision++;if(this.userId)this.syncState='pending';if(this.syncing)this.syncAgain=true;
+    this.save.equipped={...this.state.equipped};
+    this.save.preferencesUpdatedAt=Math.max(Date.now(),this.save.preferencesUpdatedAt+1);
+    this.persist();return true;
   }
   async sync(client) {
     if (!this.userId || this.readOnly) return false;
