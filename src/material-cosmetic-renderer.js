@@ -21,7 +21,7 @@ function load(entry){
       if(weighted)compact[q++]=rgba[p+1];
       compact[q++]=rgba[p+2];
     }
-    state.mask={data:compact,material6};resolve(true);
+    state.mask={data:compact,material6,coverage8:entry.encoding==='coverage8'};resolve(true);
     document.dispatchEvent(new Event("fusion-materials-ready"));};im.onerror=()=>resolve(false);
   im.src=urls[entry.mask];
  });

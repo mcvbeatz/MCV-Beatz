@@ -5,6 +5,7 @@ Run after extraction when an atlas changes. Pillow, numpy and scipy required.
 from pathlib import Path
 import json,hashlib,sys
 import numpy as np
+from scipy.ndimage import gaussian_filter, uniform_filter
 from roster_masks import build_roster, RESERVED
 from sun_weights import build_sun, NAMES as SUN_REGIONS
 from PIL import Image,ImageDraw
@@ -23,11 +24,26 @@ def regions(e,p,f):
  sat=delta/np.maximum(hi,1e-9)
  yy=np.indices(hi.shape)[0]
  y=(f['anchorY']-yy)/f.get('height',200)
- red=((hue<28)|(hue>345))&(sat>.4)
+ # Separate muted leather from bright amber fittings and yellow scales.
+ brown=(hue>8)&(hue<35)&(sat>.24)&(hi<.65)&(rgb[:,:,1]<.41)
+ # Only the deep plum of the armor and smoke belongs to Darkness.
+ # Keep gold and the nearly white centers of the fire in Heat.
+ # A soft burgundy edge surrounds each flame. Require red dominance
+ # here so that low-saturation smoke doesn't break into isolated islands.
+ fire=((hue<68)|(hue>354))&((sat>.26)|(hi>.74))&((hi>.71)|((sat>.68)&(hi>.22)))
+ fire|=(hi>.87)&(sat<.28)
+ if e=='demonic':
+  density=uniform_filter(fire.astype(float),size=3)
+  fire=(fire&(density>.24))|(density>.76)
+  # Estimate local confidence only among painted pixels, so the outer
+  # semi-transparent trail doesn't pick up a second alpha falloff.
+  painted=p[:,:,3].astype(float)/255
+  coverage=gaussian_filter(fire*painted,1.15)/np.maximum(1e-6,gaussian_filter(painted,1.15))
+ dark=~fire
  defs={
-  'earth':[(hue>40)&(hue<85)&(sat>.2),(hue>12)&(hue<=40)&(sat>.22)],
+  'earth':[(hue>40)&(hue<85)&(sat>.2),brown],
   'mud':[(hue>125)&(hue<195)&(sat>.12),(hue>15)&(hue<62)&(sat>.2)],
-  'demonic':[((hue>275)&(hi<.5))|((hi<.22)&(sat>.08)),red],
+  'demonic':[dark,fire],
  }
  result=np.zeros((*hi.shape,3),dtype=np.uint8)
  # First matching region owns the pixel exclusively; no blended hue contamination.
@@ -35,6 +51,10 @@ def regions(e,p,f):
   take=match&(p[:,:,3]>0)&(result[:,:,0]==0)
   result[:,:,0][take]=i+1;result[:,:,1][take]=255
  result[:,:,2]=np.round(np.clip(1-y,0,1)*255).astype('uint8')
+ if e=='demonic':
+  # Use the unused vertical fade channel for inward antialiasing.
+  confidence=np.where(fire,coverage,1-coverage)
+  result[:,:,2]=np.rint(255*np.clip((confidence-.18)/.72,0,1))
  result[result[:,:,0]==0]=0
  return result
 
@@ -70,6 +90,7 @@ for e,labels in REGIONS.items():
    review.append((stem,i,pix,mask,f))
   key=e+'-'+stem;Image.fromarray(packed).save(OUT/(key+'.png'),optimize=True)
   manifest[e].append(dict(atlas=stem,mask=key+'.png',width=a.shape[1],height=a.shape[0],frames=len(fs),counts=counts,references=[float(np.percentile(v,60)) if v else .5 for v in values],sha256=hashlib.sha256((ASSETS/(stem+'.webp')).read_bytes()).hexdigest()))
+  if e=='demonic':manifest[e][-1]['encoding']='coverage8'
  # First pose, moving side, back and victory; full mask native pixels remain auditable.
  chosen=[review[i] for i in sorted(set([0,min(24,len(review)-1),min(40,len(review)-1),len(review)-1]))]
  sheet=Image.new('RGB',((len(labels)+1)*190,len(chosen)*200),'#123c3d');d=ImageDraw.Draw(sheet)

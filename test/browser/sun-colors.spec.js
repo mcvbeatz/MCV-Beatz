@@ -31,6 +31,8 @@ test('Sun V3 at native resolution, single regions and all four on every pose',as
     const ctx=board.getContext('2d',{willReadFrequently:true});
     const mask=new Image();mask.src="/src/assets/material-masks/sun-sun-approved.png";await mask.decode();
     ctx.drawImage(mask,0,0);const weights=ctx.getImageData(0,0,mask.width,mask.height).data;ctx.clearRect(0,0,mask.width,mask.height);
+    const eye=((sun.frames[0].y+80)*mask.width+sun.frames[0].x+91)*4;
+    if(weights[eye]!==255||weights[eye+1]!==255||weights[eye+2]===0)throw Error('Sun iris missing from Hair and eyes');
     const missing=[],alpha=[],defaultChanges=[],leaks=[];
     for(const [i,f] of sun.frames.entries()){
       if(materialFrame('sun',art,f,{}))defaultChanges.push(i);
@@ -76,7 +78,7 @@ for(const [width,height] of [[390,844],[844,390]])test(`Sun account controls at 
   await page.locator('[data-cosmetic-group="materials"]').click();
   await page.locator('[data-material-element]').selectOption('sun');
   await expect(page.locator('[data-material-status]')).toHaveText('Equipped');
-  await expect(page.locator('[data-material-region]')).toHaveText(['Heat','Radiance','Brightness','Hair']);
+  await expect(page.locator('[data-material-region]')).toHaveText(['Heat','Radiance','Brightness','Hair and eyes']);
   await page.locator('[data-material-color="c:sun:heat:white"]').click();
   await expect(page.locator('[data-material-save]')).toBeDisabled();
   await expect(page.locator('[data-material-status]')).toContainText('Preview only');

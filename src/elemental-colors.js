@@ -22,7 +22,7 @@ export const ELEMENTAL_REGIONS = {
  mud:[['skin','Skin','noRed'],['armor','Armor','colors']],
  spirit:[['power','Eyes and hair','bright'],['skin','Skin','skin'],['armor','Armor','bright']],
  mirror:[['armor','Armor and shield','colors'],['spear','Spear','colors'],['cloak','Cloak','colors']],
- sun:[['heat','Heat','colors'],['radiance','Radiance','bright'],['brightness','Brightness','bright'],['hair','Hair','colors']],
+ sun:[['heat','Heat','colors'],['radiance','Radiance','bright'],['brightness','Brightness','bright'],['hair','Hair and eyes','colors']],
  blaze:[['heat','Heat','colors'],['radiance','Radiance','bright'],['hair','Hair','colors']],
  cloud:[['skin','Skin','blue'],['outfit','Outfit','noRed']],
  smoke:[['skin','Skin','skin'],['darkness','Darkness','dark'],['heat','Heat','colors']],
@@ -31,7 +31,7 @@ export const ELEMENTAL_REGIONS = {
  abyssal:[['power','Power','bright'],['under','Under armor','dark'],['armor','Armor','colors']],
  demonic:[['darkness','Darkness','dark'],['heat','Heat','colors']],
  divine:[['brightness','Brightness','bright'],['radiance','Radiance','colors'],['spear','Spear','colors']],
- 'multi-dimensional':[['cloak','Cloak','colors'],['armor','Armor','colors'],['power','Power','bright']],
+ 'multi-dimensional':[['cloak','Cloak','colors'],['armor','Trim','colors'],['power','Power','bright']],
  lightning:[['cloak','Cloak','colors'],['power','Power','bright'],['armor','Armor and weapons','colors']],
  invincible:[['skin','Skin','skin'],['hair','Hair','colors'],['cloak','Cloak','colors'],['armor','Armor','colors']],
  phoenix:[['heat','Heat','colors'],['brightness','Brightness','bright']],
@@ -51,11 +51,16 @@ export const ELEMENTAL_COLORS=Object.entries(ELEMENTAL_REGIONS).flatMap(([elemen
    colors.find(pair=>pair[0]===tone)[1]=hex;
  }
  if(element==='apparition')colors.push(['fade',null]);
- return colors.map(([tone,color],i)=>({
-  id:`c:${element}:${region}:${tone}`,slot:colorSlot(element,region),element,region,index,
-  name:`${element[0].toUpperCase()+element.slice(1)} ${tone[0].toUpperCase()+tone.slice(1)} · ${label}`,tone,color,fade:tone==='fade',
-  level:i<2?2:i<4?5:10,source:`${element} mastery Level ${i<2?2:i<4?5:10}`,
- }));
+ if(element==='water'&&region==='outfit')colors.push(['black','#171923']);
+ // Keep inventory and equipment keys stable across palette changes.
+ return colors.map(([key,hex],i)=>{
+  const [tone,color]=(element==='light'&&{rose:['red','#cd2424'],violet:['black','#191a22']}[key])||[key,hex];
+  return {
+   id:`c:${element}:${region}:${key}`,slot:colorSlot(element,region),element,region,index,
+   name:`${element[0].toUpperCase()+element.slice(1)} ${tone[0].toUpperCase()+tone.slice(1)} · ${label}`,tone,color,fade:tone==='fade',
+   level:i<2?2:i<4?5:10,source:`${element} mastery Level ${i<2?2:i<4?5:10}`,
+  };
+ });
 }));
 const byId=new Map(ELEMENTAL_COLORS.map(c=>[c.id,c]));
 export function materialColors(element,equipped={}){
@@ -73,7 +78,9 @@ export function recolorMaterials(source,mask,width,f,choices,references,sourceIs
   const base=references?.[i]||.5;
   // Compress the midpoint shift for extreme pairs (white on black fabric,
   // midnight on silver). Keep both halves of the shading ramp visible.
-  const reference=mask.material6 ? Math.max(.24,Math.min(.85,.1+base*.8)) : Math.max(.08,Math.min(.92,base));
+  const matchSwatch=choice.tone==='black'||(choice.region==='skin'&&choice.tone==='umber');
+  const midpoint=mask.material6 ? Math.max(.24,Math.min(.85,.1+base*.8)) : Math.max(.08,Math.min(.92,base));
+  const reference=matchSwatch ? Math.min(.99,Math.max(.01,base)) : midpoint;
   return Array.from({length:256},(_,n)=>{
    const l=n/255;
    if(mask.material6&&choice.tone==='clear'){
@@ -81,7 +88,10 @@ export function recolorMaterials(source,mask,width,f,choices,references,sourceIs
     // and alpha. Do not flatten the upper luminance range to solid white.
     return [.64,.85,1].map(c=>Math.round(255*(l+(c-.52)*l*(1-l)*1.6)));
    }
-   return rgb.map(c=>Math.round(255*(l<=reference?c*l/reference:c+(1-c)*(l-reference)/(1-reference))));
+   // Anchor skin at the swatch and reserve neutral highlights for true glints.
+   const highlight=Math.max(0,(l-reference)/(1-reference));
+   const lift=matchSwatch ? .18*highlight+.82*highlight**2.6 : highlight;
+   return rgb.map(c=>Math.round(255*(l<=reference?c*l/reference:c+(1-c)*lift)));
   });
  });
  for(let y=0;y<f.h;y++)for(let x=0;x<f.w;x++){
@@ -106,12 +116,12 @@ export function recolorMaterials(source,mask,width,f,choices,references,sourceIs
   // neutral. A luminance-only ramp darkens the pale edges into thick lines.
   if(choice.element==='light' && choice.region==='trim'){
    const red=source[sourceAt], blue=source[sourceAt+2];
-   const ink=Math.min(1,Math.max(0,(red-blue)/180));
-   const shade=ramp[Math.round(.72*red)];
+   const ink=Math.min(1,Math.max(0,(red-blue)/Math.max(1,red*.7)));
+   const shade=ramp[Math.round(.65*red)];
    for(let c=0;c<3;c++)out[to+c]=Math.round(red*(1-ink)+shade[c]*ink);
    continue;
   }
-  const weight=mask.material6?(packed&63)/63:1;
+  const weight=mask.material6?(packed&63)/63:mask.coverage8?data[maskAt+1]/255:1;
   for(let c=0;c<3;c++)out[to+c]=Math.round(out[to+c]*(1-weight)+ramp[luminance][c]*weight);
  }
  return out;

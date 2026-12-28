@@ -97,7 +97,7 @@ OPENINGS = [
 
 def face_colors(n,x,y,r,g,b):
     if 40<=n<60:
-        return (np.zeros_like(x,dtype=bool),)*2
+        return (np.zeros_like(x,dtype=bool),)*3
     cx,cy,w,h,brow = OPENINGS[n] if n<40 else (121,94,26,19,91)
     x,y = 2*x,2*y
     a,bottom,c,peak,d,right,*_ = (FRONT+SIDE+[VICTORY])[min(n,40)]
@@ -106,6 +106,9 @@ def face_colors(n,x,y,r,g,b):
     opening &= (y>=hem)&(r>b+10)&(g>b)&(r>=g)
     # Separate the copper sheen of the bangs from the cheeks. The
     # eyelashes, mouth, and brown irises are not part of either material.
-    skin = opening&(r>185)&(g>.56*r)&(b>.27*r)&(y>brow-12)
+    skin = opening&(r>185)&(g>.62*r)&(b>.32*r)&(y>brow-6)
+    # Recover peach shadow along the jaw and the eye rims, only below
+    # the brow and connected to cheek color. Keep the copper fringe out.
+    skin |= opening&binary_dilation(skin,iterations=2)&(r>124)&(g>.54*r)&(b>.28*r)&(y>brow+1)
     hair = opening&~skin&(g<.71*r)&(r>55)&((y<brow-2)|(np.abs(x-cx)>.77*w))
-    return hair,skin
+    return hair,skin,opening

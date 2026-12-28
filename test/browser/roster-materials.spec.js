@@ -72,7 +72,12 @@ test('all reviewed materials, native animation frames and equipped portraits',as
         // semantic mistakes which a check against the entire mask cannot.
         const points={
           invincible:[[120,69,'skin'],[120,34,'hair'],[38,138,'cloak'],[96,92,'armor']],
-          mirror:[[40,28,'spear'],[180,113,'armor'],[114,18,'cloak']],
+          mirror:[[40,28,'spear'],[180,113,'armor'],[114,18,'cloak'],[110,196,null]],
+          water:[[102,129,'outfit'],[109,99,'skin'],[74,188,'skin'],[79,156,null]],
+          dark:[[59,57,'skin'],[81,60,'skin']],
+          air:[[92,88,null],[108,146,'jewels'],[47,79,'jewels'],[95,163,'under']],
+          gravity:[[115,55,'darkness'],[33,144,null],[39,133,'crystal']],
+          'multi-dimensional':[[80,206,null],[126,44,'armor']],
           light:[[38,20,null],[100,90,'skin']],
           blaze:[[98,15,'hair'],[104,83,'radiance']],
           apparition:[[24,104,null],[111,32,'armor']],
@@ -82,26 +87,38 @@ test('all reviewed materials, native animation frames and equipped portraits',as
           const region=value?items[value>>6].region:null;
           if(region!==expected)throw Error(e+' incorrect region at '+x+','+y);
         }
+        // Check both low horn tips from behind and the side-running
+        // spear head, shaft and butt on the alternate animation frame.
+        const posesToSample={
+          air:[[40,40,91,'jewels'],[40,160,91,'jewels']],
+          divine:[[25,169,47,'spear'],[25,161,95,'spear'],[25,156,192,'spear'],[25,89,59,'brightness']],
+        };
+        for(const [pose,x,y,expected] of posesToSample[e]||[]){
+          const f=fs[pose], value=regions[((f.y+y)*map.width+f.x+x)*4];
+          if(!value||items[value>>6].region!==expected)throw Error(e+' region mismatch at '+[pose,x,y]);
+        }
         if(e==='light'){
           // Native landmarks on the front crest, side hem, turning run,
-          // back star and victory pose. Keep the spell, shoulder and spear gold.
+          // back star and victory pose. Include gold fittings but protect spell, silver and leather.
           for(const [pose,x,y,trim] of [
             [0,94,30,true],[20,137,31,true],[20,106,62,true],
             [24,148,58,true],[40,81,37,true],[60,124,116,true],
-            [16,124,38,false],[30,102,80,false],[20,74,78,false],
+            [16,124,38,false],[30,102,80,true],[20,74,78,true],
+            [0,52,73,true],[0,122,100,true],[0,99,118,true],[40,95,150,true],[40,86,159,true],[60,128,70,true],
+            [0,64,180,false],[0,38,20,false],
           ]){
             const f=fs[pose], value=regions[((f.y+y)*map.width+f.x+x)*4];
             if((value===191)!==trim)throw Error('Light hood mismatch at '+[pose,x,y]);
           }
           for(const [pose,f] of fs.entries()){
-            let count=0;
+            let hood=0,lower=0;
             for(let y=0;y<f.h;y++)for(let x=0;x<f.w;x++){
               const value=regions[((f.y+y)*map.width+f.x+x)*4];
               if(value>>6!==2)continue;
-              if(y>f.h*.56)throw Error('Light trim leaked onto clothing in pose '+pose);
-              count++;
+              if(y>f.h*.56)lower++;
+              else hood++;
             }
-            if(count<20)throw Error('Missing hood embroidery in pose '+pose);
+            if(hood<20||lower<20)throw Error('Missing upper or lower trim in pose '+pose);
           }
         }
         for(const f of fs){

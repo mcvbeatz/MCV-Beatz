@@ -23,7 +23,7 @@ def smooth(lo, hi, values):
 
 
 def refine(pixels, original, head, face):
-    # Repair misplaced hair tips, keep eyes/face untouched, and restore the
+    # Repair misplaced hair tips, protect the face except the ruby irises, and restore the
     # gold collar and spear where the candidate head guard obscured them.
     r, g, b, alpha = np.moveaxis(pixels.astype(float)/255, -1, 0)
     high = np.maximum.reduce([r, g, b])
@@ -36,6 +36,9 @@ def refine(pixels, original, head, face):
     # Keep the supplied edge weights, extending only across missed hair.
     extension = np.rint(255*np.clip((high*255-28)/37,0,1))
     result[:,:,3] = np.where(hair, np.where(original[:,:,3],original[:,:,3],extension), 0)
+    # Saturated red irises, excluding the dark lashes, highlights and cheeks.
+    iris = protected & (alpha>0) & (r>.29) & (g<r*.39) & (b<r*.46)
+    result[iris,3] = 255
     # Fill only the candidate guard's omissions near the traced head.
     near = binary_dilation(hair | protected, iterations=26)
     fill = near & ~hair & ~protected & (alpha > 0) & (result.max(2)==0)
