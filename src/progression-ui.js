@@ -1,7 +1,6 @@
 import { mountElementalCustomizer } from "./elemental-customizer.js";
 import { regionLabel } from "./elemental-colors.js";
 import { FIRE_COSMETICS_ENABLED } from "./fire-cosmetic-release.js";
-import { mountFireCustomizer } from "./fire-customizer.js";
 import { FIRE_SLOTS, FIRE_COLOR_SLOTS, FIRE_REGION_LABELS } from "./fire-cosmetics.js";
 import { mountAccountMenu } from "./account-menu.js";
 import { mountFriends } from "./friends.js";
@@ -52,6 +51,7 @@ export function profileMarkup(
   username = "Guest",
   element = null,
   large = false,
+  showItems = true,
 ) {
   const catalog = cosmeticCatalog();
   const items = Object.entries(state.equipped).filter(([slot]) => FIRE_COSMETICS_ENABLED || !FIRE_SLOTS.includes(slot))
@@ -69,7 +69,7 @@ export function profileMarkup(
       "<canvas ",
       `<canvas data-material-colors="${esc(JSON.stringify(state.equipped))}" data-cosmetic-preview="true" ${FIRE_SLOTS.map(slot => `data-${slot}="${esc(state.equipped[slot] || "")}"`).join(" ")} data-aura="${aura?.tone || ""}" data-attack="${attack?.id || ""}" `,
     );
-  return `<div class="progress-profile"><div class="profile-portrait">${portrait}</div><div><strong>${esc(username)}</strong><small>${items.map((c) => esc(c.name)).join(" · ") || "Original appearance"}</small></div></div>`;
+  return `<div class="progress-profile"><div class="profile-portrait">${portrait}</div><div><strong>${esc(username)}</strong>${showItems ? `<small>${items.map((c) => esc(c.name)).join(" · ") || "Original appearance"}</small>` : ""}</div></div>`;
 }
 export function mountProgression(
   root,
@@ -102,7 +102,7 @@ export function mountProgression(
     const username = user?.user_metadata?.username || "Guest";
     const favorite = defaultElement(user);
     const card = (c) => cosmeticCard(c, s, username, favorite, preview);
-    root.innerHTML = `<div class="screen-intro"><span class="eyebrow">YOUR ELEMENTAL JOURNEY</span><h1>My Account</h1></div><section class="account-identity" aria-label="Account profile">${profileMarkup(s, username, favorite)}<div class="account-profile-actions"><p>Current Favorite Elemental: <strong>${esc(nameOf(favorite))}</strong></p><button data-favorite>Favorite Elemental</button><button data-auth>${user ? "Manage account" : "Sign in / Register"}</button></div></section><nav class="progress-tabs" aria-label="Account sections">${[
+    root.innerHTML = `<div class="screen-intro"><span class="eyebrow">YOUR ELEMENTAL JOURNEY</span><h1>My Account</h1></div><section class="account-identity" aria-label="Account profile">${profileMarkup(s, username, favorite, false, !user)}<div class="account-profile-actions"><p>Current Favorite Elemental: <strong>${esc(nameOf(favorite))}</strong></p><button data-favorite>Favorite Elemental</button><button data-auth>${user ? "Manage account" : "Sign in / Register"}</button></div></section><nav class="progress-tabs" aria-label="Account sections">${[
       ["records", "Stats"],
       ["mastery", "Elemental Mastery"],
       ["achievements", "Achievements"],
@@ -221,31 +221,30 @@ export function mountProgression(
       };
     } else {
       const groups = COSMETIC_GROUPS;
+      const isColor = c => c.slot.startsWith("c:") || FIRE_COLOR_SLOTS.includes(c.slot);
       const catalog = cosmeticCatalog().filter(
         (c) => !c.hidden && (FIRE_COSMETICS_ENABLED || !FIRE_SLOTS.includes(c.slot)) && (!c.element || formDiscovered(s, c.element)),
       );
       const selectedCosmetic = catalog.find((c) => c.id === preview);
       const categories = `<div class="cosmetic-groups">${groups
         .map(([slot, label, glyph]) => {
-          const items = catalog.filter((c) => slot === "materials" ? c.slot.startsWith("c:") : slot === "outfit" ? FIRE_COLOR_SLOTS.includes(c.slot) : c.slot === slot);
+          const items = catalog.filter((c) => slot === "materials" ? isColor(c) : c.slot === slot);
           return `<button class="progress-card" data-cosmetic-group="${slot}">${icon(glyph)}<strong>${label}</strong><small>${items.length ? items.filter((c) => s.unlocks[c.id]).length + " / " + items.length + " unlocked" : "Awaiting isolated artwork masks"}</small></button>`;
         })
         .join(
           "",
         )}<button class="progress-card" data-cosmetic-group="all">All cosmetics</button></div>`;
-      body.innerHTML = `<h2>Cosmetics${cosmeticGroup ? " · " + (groups.find((g) => g[0] === cosmeticGroup)?.[1] || "All") : ""}</h2>${cosmeticGroup ? "<button data-cosmetic-categories>← Cosmetic groups</button>" : categories}<p>Preview a reward to compare it with your current look. Cosmetic rewards never change gameplay.</p><div data-fire-customizer></div><div data-elemental-customizer></div>${selectedCosmetic ? `<section class="cosmetic-detail" aria-label="Selected cosmetic preview"><h3>Previewing · ${esc(selectedCosmetic.name)}</h3><p>${cosmeticLocation(selectedCosmetic)}</p><div class="cosmetic-comparison"><div><h4>Previewing</h4>${cosmeticPreview(selectedCosmetic, s, username, favorite, true)}</div><div><h4>Currently equipped</h4>${profileMarkup(s, username, selectedCosmetic.element || favorite, true)}</div></div>${cosmeticAction(selectedCosmetic, s)}<button data-close-preview>Close preview</button></section>` : ""}${
+      body.innerHTML = `<h2>Cosmetics${cosmeticGroup ? " · " + (groups.find((g) => g[0] === cosmeticGroup)?.[1] || "All") : ""}</h2>${cosmeticGroup ? "<button data-cosmetic-categories>← Cosmetic groups</button>" : categories}<p>Preview a reward to compare it with your current look. Cosmetic rewards never change gameplay.</p><div data-elemental-customizer></div>${selectedCosmetic ? `<section class="cosmetic-detail" aria-label="Selected cosmetic preview"><h3>Previewing · ${esc(selectedCosmetic.name)}</h3><p>${cosmeticLocation(selectedCosmetic)}</p><div class="cosmetic-comparison"><div><h4>Previewing</h4>${cosmeticPreview(selectedCosmetic, s, username, favorite, true)}</div><div><h4>Currently equipped</h4>${profileMarkup(s, username, selectedCosmetic.element || favorite, true)}</div></div>${cosmeticAction(selectedCosmetic, s)}<button data-close-preview>Close preview</button></section>` : ""}${
         cosmeticGroup
-          ? `${catalog.some((c) => cosmeticGroup === "materials" ? c.slot.startsWith("c:") : cosmeticGroup === "all" || c.slot === cosmeticGroup) ? "" : "<p>Unavailable: this artwork needs verified, isolated color masks across every animation frame. No whole-character tint is applied.</p>"}<div class="progress-grid cosmetics-grid">${catalog
+          ? `${catalog.some((c) => cosmeticGroup === "materials" ? isColor(c) : cosmeticGroup === "all" || c.slot === cosmeticGroup) ? "" : "<p>Unavailable: this artwork needs verified, isolated color masks across every animation frame. No whole-character tint is applied.</p>"}<div class="progress-grid cosmetics-grid">${catalog
               .filter(
-                (c) => !c.slot.startsWith("c:") && !FIRE_COLOR_SLOTS.includes(c.slot) && (cosmeticGroup === "all" || c.slot === cosmeticGroup),
+                (c) => !isColor(c) && (cosmeticGroup === "all" || c.slot === cosmeticGroup),
               )
               .map(card)
               .join("")}</div>`
           : ""
       }`;
       if (["materials", "all"].includes(cosmeticGroup)) mountElementalCustomizer(body.querySelector("[data-elemental-customizer]"),store,(e)=>{materialElement=e;onEquip?.();render();},materialElement);
-      if (FIRE_COSMETICS_ENABLED && ["outfit", "all"].includes(cosmeticGroup)) mountFireCustomizer(body.querySelector("[data-fire-customizer]"), store, () => { onEquip?.(); render(); });
-      else if (!FIRE_COSMETICS_ENABLED) body.querySelector("[data-fire-customizer]").innerHTML = '<p role="status">Fire colors are temporarily paused for visual corrections. Your saved colors and unlocks are preserved.</p>';
       body.querySelectorAll("[data-cosmetic-group]").forEach(
         (b) =>
           (b.onclick = () => {
@@ -270,8 +269,11 @@ export function mountProgression(
     for (const b of body.querySelectorAll("[data-preview]"))
       b.onclick = () => {
         preview = b.dataset.preview;
-        cosmeticGroup =
-          cosmeticCatalog().find((c) => c.id === preview)?.slot || "all";
+        const item = cosmeticCatalog().find(c => c.id === preview);
+        if (item && (item.slot.startsWith("c:") || FIRE_COLOR_SLOTS.includes(item.slot))) {
+          cosmeticGroup = "materials";
+          materialElement = item.element;
+        } else cosmeticGroup = item?.slot || "all";
         tab = "cosmetics";
         onTab?.(tab);
         render();

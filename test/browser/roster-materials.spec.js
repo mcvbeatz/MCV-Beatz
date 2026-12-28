@@ -82,6 +82,28 @@ test('all reviewed materials, native animation frames and equipped portraits',as
           const region=value?items[value>>6].region:null;
           if(region!==expected)throw Error(e+' incorrect region at '+x+','+y);
         }
+        if(e==='light'){
+          // Native landmarks on the front crest, side hem, turning run,
+          // back star and victory pose. Keep the spell, shoulder and spear gold.
+          for(const [pose,x,y,trim] of [
+            [0,94,30,true],[20,137,31,true],[20,106,62,true],
+            [24,148,58,true],[40,81,37,true],[60,124,116,true],
+            [16,124,38,false],[30,102,80,false],[20,74,78,false],
+          ]){
+            const f=fs[pose], value=regions[((f.y+y)*map.width+f.x+x)*4];
+            if((value===191)!==trim)throw Error('Light hood mismatch at '+[pose,x,y]);
+          }
+          for(const [pose,f] of fs.entries()){
+            let count=0;
+            for(let y=0;y<f.h;y++)for(let x=0;x<f.w;x++){
+              const value=regions[((f.y+y)*map.width+f.x+x)*4];
+              if(value>>6!==2)continue;
+              if(y>f.h*.56)throw Error('Light trim leaked onto clothing in pose '+pose);
+              count++;
+            }
+            if(count<20)throw Error('Missing hood embroidery in pose '+pose);
+          }
+        }
         for(const f of fs){
           const base=canvas(f.w,f.h);base.drawImage(art,f.x,f.y,f.w,f.h,0,0,f.w,f.h);
           const src=base.getImageData(0,0,f.w,f.h).data;

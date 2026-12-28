@@ -9,6 +9,8 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
+from scipy.ndimage import label, uniform_filter
+from light_hood import hood, face_colors
 
 ALIASES = {'horns-jewels': 'jewels', 'under-armor': 'under', 'eyes-hair': 'power'}
 RESERVED = {'fire','mud','earth','demonic','sun'}
@@ -27,11 +29,6 @@ def traces(front, side, back, win):
     return sum(rows, [])
 
 SPEARS = {
- 'light': traces(
-  '17,8,54,83*4 90,22,70,49*4 12,14,46,83 16,20,48,80 16,15,53,90 17,12,49,80 21,2,11,66 - 52,98,52,59*2 74,10,46,92 80,35,69,49 -*2',
-  '27,10,67,86 27,10,72,90 28,21,85,87 28,22,86,87 98,24,48,71*4 3,21,44,78*2 22,10,50,92 16,10,50,90 34,2,13,53 98,29,65,49 91,48,27,67 95,49,48,63 80,11,40,90 10,37,26,49 -*2',
-  '85,8,68,36*4 86,9,73,32*4 10,15,30,41 92,22,73,42 91,18,73,41 8,15,29,38 76,2,78,38 88,2,73,34 54,2,54,20 83,13,71,36 53,10,53,25 8,50,22,58*3',
-  '75,2,16,55'),
  'mirror': traces(
   '16,8,57,85*4 21,17,56,87*4 15,14,60,90 10,15,58,84 12,17,58,89 10,17,52,90 31,1,12,61 - 54,96,53,57*2 21,8,50,84 11,9,41,82 8,9,39,80 8,9,28,52',
   '11,9,61,94 14,11,66,95 15,13,68,90 11,11,67,94 98,24,28,81 98,24,19,80 98,25,28,81 98,24,19,80 8,15,55,86 4,19,53,83 10,12,62,86 10,15,60,85 37,1,2,72 99,36,48,59 97,48,31,65 96,48,35,66 79,11,26,81 3,41,33,55 4,41,32,53 6,42,19,48',
@@ -51,20 +48,16 @@ def shaft(form, n, x, y):
     a,b,c,d = line
     u,v = c-a,d-b
     t = np.clip(((x-a)*u+(y-b)*v)/(u*u+v*v),0,1)
-    radius = 3.6 if form == 'light' else 2.6
+    radius = 2.6
     head = 10 if form == 'divine' else 6
     return np.hypot(x-a-t*u,y-b-t*v) <= np.where(t*np.hypot(u,v)<24,head,radius)
 
 # Centre of opening in hood. Restrict warm-pixel selectors to the face, especially
 # for side casts, where the head can be very far from the frame midpoint.
 FACE = {
- 'light': traces(
-  '49,38*4 53,41*4 51,39 48,42 52,47 51,45 50,43 49,39 52,41 52,41 46,44 44,40 52,35 51,33',
-  '62,40 64,40 64,41 64,41 74,38 74,38 74,38 74,38 51,37 49,44 64,46 64,44 61,38 56,37 54,38 63,42 51,40 53,38 46,39 44,44',
-  '-*20','62,53'),
  'spirit': traces(
-  '52,41*4 52,45*4 49,41 52,42 49,46 51,39 51,43 51,45 49,45 50,45 51,42 50,41 51,33 51,41',
-  '78,41*4 86,40*4 72,44 69,49 70,50 76,45 77,45 72,39 61,42 63,44 78,36 71,36 60,36 54,36',
+  '52,41 50,33 51,39 51,41 50,41 54,41 52,39 50,41 50,42 49,37 49,40 49,41 51,40 50,43 50,46 50,42 50,36 50,37 50,32 50,37',
+  '76,41 77,41 77,41 77,41 86,41 86,41 86,41 86,41 67,40 70,49 68,45 76,43 76,42 72,42 60,40 64,39 70,39 65,40 56,40 56,40',
   '-*20','50,33'),
  'invincible': traces(
   '51,28*4 51,32*4 53,28 47,22 47,21 51,32 47,33 53,29 49,35 50,29 50,26 51,23 51,26 51,23',
@@ -72,7 +65,40 @@ FACE = {
   '-*20','47,31')
 }
 
-def correct(e,n,p,seed,weights,inside):
+def repair_materials(ids,strength,opaque,p):
+    def neighbors(a):
+        return uniform_filter(a.astype(np.float32),size=3,mode='constant')*9
+    # Compare only with the same region. Source RGB similarity is important
+    # for isolated gems, eyes, and tiny glints surrounded by fabric.
+    for region in range(1,int(ids.max())+1):
+        own = ids==region
+        count = neighbors(own)
+        stray = own&(count<1.5)&(strength<190)
+        ids[stray] = 0
+        interior = own&opaque&(count>8.5)
+        strength[interior] = 255
+        hole = (ids==0)&opaque&(count>7.5)
+        if hole.any():
+            for c in range(3):
+                channel = p[:,:,c]
+                hole &= np.abs(neighbors(channel*own)/8-channel)<16
+            ids[hole] = region
+            strength[hole] = 255
+
+
+# Ice has a separate four-frame celebration sheet. Use eye positions,
+# not the warm color alone, to exclude the gold fittings from Skin.
+ICE_EYES = [(130,74),(136,84),(133,93),(133,88),(132,95),
+            (110,73),(129,87),(103,64),(142,67),(161,82),
+            (159,91),(160,81),(159,91),(117,68),(152,85),(103,62)]
+ICE_VICTORY_EYES = [(110,68),(108,65),(101,60),(103,66)]
+LIGHTNING_FACE = traces(
+    '52,39*4 39,37*6 40,38*2 51,42 55,46 53,51 54,53 51,35 54,36 52,33 52,36',
+    '80,36 54,34 54,34 54,34 66,38*4 49,43 50,45 51,46 51,46 58,43 58,45 59,39 54,39 60,42 56,41 53,39 54,39',
+    '-*20','51,32')
+
+
+def correct(e,n,p,seed,weights,inside,stem):
     r,g,b = p[:,:,:3].astype(np.float32).transpose(2,0,1)
     alpha = p[:,:,3]
     y,x = np.indices(alpha.shape,dtype=np.float32)+.5
@@ -97,7 +123,11 @@ def correct(e,n,p,seed,weights,inside):
         ids.fill(0)
         for index,region in enumerate(regions,1):
             ids[region&(ids==0)] = index
-    if e in FACE:
+    if e=='light':
+        trim = hood(n,x,y,r,g,b,alpha)
+        hair,skin = face_colors(n,x,y,r,g,b)
+        assign(hair&~trim,skin&~trim,trim)
+    elif e in FACE:
         pos = FACE[e][n]
         u,v = pos or (-100,-100)
         side = 20<=n<40
@@ -107,14 +137,13 @@ def correct(e,n,p,seed,weights,inside):
         face = oval(u,v,rx,ry)
         flesh = face&warm&(g>r*.48)&(b>r*.23)&(r>143)&(l>92)
         fringe = oval(u,v-4,rx+2,ry+1)&warm&(g<r*.7)&(l<119)&~flesh
-        if e=='light':
-            trim = gold&(sat>.36)&(g>r*.62)&(l>96)&~face&~shaft(e,n,x,y)&(alpha>210)
-            if n in [14,15,16,17,18,19,34,35,36,37,38,39,54,55,56,57,58,59,60]:
-                trim &= (seed==3)&(l<210)
-            # Brown irises share the fringe palette. Stop at the eyebrows.
-            assign(fringe&((y<v-1)|(np.abs(x-u)>rx*.79)),flesh,trim)
-        elif e=='spirit':
-            eyes = face&((seed==1)|(warm&(l<89)))
+        if e=='spirit':
+            # Keep the light tips of the fringe with the darker roots.
+            # Forehead highlights have the same value as the cheeks, but
+            # the hair is considerably redder than skin at the same value.
+            flesh = face&warm&(r>177)&(g>.58*r)&(b>.26*r)&(y>v-5)
+            eyes = face&warm&(l<96)&(r>54)&(y<v+3)&(y>=v-2)
+            fringe = face&warm&~flesh&(g<.69*r)&(y<v)&(r>52)
             armor = (seed==3)&~blue&~face&(alpha>225)&(y<86)
             # Protect the star, horizontal spell and revolving energy trails.
             if n in [14,17,18,34,35,37,38,39,54,57,58,60]:
@@ -165,7 +194,23 @@ def correct(e,n,p,seed,weights,inside):
                (seed==2)|((seed==3)&~hair),hair)
     elif e=='dark':
         skin = (seed==1)&warm&(l>76)&(y<51)&((n<40)|(n==60))
-        assign(skin,(seed==2)&(l<148)&(sat<.65)&~warm&(b>g))
+        # The violet attack arc and victory sparks share the cloth hue.
+        fabric = (seed==2)&(l<148)&(sat<.65)&~warm&(b>g)
+        fabric &= (alpha>190)&(b<193)&(b-g<80)
+        if n==60:
+            # Only the figure, excluding the separate violet plumes and
+            # orbital stars floating above the raised weapon.
+            components,_ = label(alpha>190)
+            main = np.bincount(components.ravel())[1:].argmax()+1
+            fabric &= (components==main)&(b<152)&(y>22)
+        else:
+            # The top fold catches brighter violet light.
+            fabric |= (y<24)&(alpha>207)&(b>r+21)&(r>g)&(r<g+39)&(b<232)
+        # Protect the baked floor shadow and the lower edge of the arc.
+        fabric &= (y<94)|(l>39)
+        if n in (14,15,18,19):
+            fabric &= (y<62)|(r<g+24)
+        assign(skin,fabric)
     elif e in ('smoke','gravity'):
         skin = (seed==1)&warm&(l>85)&(y<54)&((n<40)|(n==60))
         energy = (seed==3)&((r>g*1.26) if e=='smoke' else purple&(l>68))
@@ -179,8 +224,14 @@ def correct(e,n,p,seed,weights,inside):
         horns &= (y<41)|((np.abs(x-50)<23)&(y<78)&(l<183))
         assign(horns,(seed==2)&blue&(l<95)&(alpha>192))
     elif e=='ice':
-        skin = (seed==2)&warm&(l>85)&(n<16)&(y<53)
-        assign((seed==1)&blue,skin,(seed==3)&(l<133)&~gold)
+        eyes = ICE_VICTORY_EYES if stem=='ice-abyssal-victory' else ICE_EYES
+        u,v = eyes[n] if n<len(eyes) else (-100,-100)
+        skin = oval(u/2,v/2,13,5)&(r>g+6)&(r>b+12)&(r>130)
+        # Indigo highlights on the scarf and hood are much less cyan
+        # than the ice blades, hair, and jewels, even when equally bright.
+        indigo = (b>g+12)&(g-r<.32*(b-r))&(b>r)&(b<226)&(alpha>155)
+        frost = (seed==1)&blue&~indigo
+        assign(frost,skin,((seed==3)&(l<133)&~gold)|indigo)
     elif e=='abyssal':
         assign((seed==1)&blue,(seed==2)&(l<38),(seed==3)|((seed==2)&(l>=38)))
     elif e=='apparition':
@@ -200,8 +251,13 @@ def correct(e,n,p,seed,weights,inside):
         # approved hood, cape, lightning trails and crown in their new poses.
         core = (alpha>204)
         body = (y>48)&(y<84)&(np.abs(x-50)<25)&(n<40)
-        face = (y>28)&(y<49)&((n<40)|(n==60))&warm&(r>g)&(b>r*.32)
-        cloth = core&(pale|((sat<.37)&(b>r)))&~face
+        u,v = LIGHTNING_FACE[n] or (-100,-100)
+        face = oval(u,v,10,7)&(r>g)&(r>b)&(b>r*.29)
+        cloth = core&(pale|((sat<.37)&(b>r))|((sat<.4)&(b>g*.88)&(l>110)))&~face
+        # The darker side of a billowing cloak grades from violet into
+        # mauve. Do not classify the shaded folds as the blue cuirass.
+        lining = (y>45)&~body&(r>g)&(b>g*.93)&(b<r*1.55)&(r<g*1.55)
+        cloth |= core&lining&~face
         cloth &= ~body|(l>138)
         bolt = ((blue&(sat>.58)&(y>68))|(gold&~core))&~cloth
         assign(cloth,bolt,core&(gold|(body&blue))&~face)
@@ -221,11 +277,20 @@ def correct(e,n,p,seed,weights,inside):
     strength = np.where(ids==seed,weights,255).astype(float)
     if e=='invincible':
         strength[ids==3] = 255
+    # Repair only interior pinholes and isolated mask noise, within a
+    # single source frame. Never spread a region over a competing material,
+    # sharp contrast edge, transparent effect, ink line or white glint.
+    if e not in ('light','apparition'):
+        repair_materials(ids,strength,valid&(alpha>224)&(l>36)&(l<228),p)
     strength *= np.clip((l-15)/18,0,1)*np.clip((253-l)/17,0,1)
     if e in ('water','ice','cloud','sanctuary'):
         # Preserve the original contrast in partially transparent spray.
         strength *= np.where(alpha<100,.72,1)
     if e == 'apparition':
+        strength[ids!=0] = 255
+    if e == 'light':
+        # The source already contains the edge coverage. Never mix the
+        # old gold back into the selected color at partially weighted pixels.
         strength[ids!=0] = 255
     levels = np.rint(strength*63/255).astype(np.uint8)
     ids[levels==0] = 0
@@ -235,7 +300,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def build_roster(directory, assets, out, regions):
+def build_roster(directory, assets, out, regions, only=None):
     package = Path(directory)
     # Reviewed landmarks apply only to this package and the production
     # replacement Lightning sheet. Refuse silent frame changes on a rebuild.
@@ -259,6 +324,8 @@ def build_roster(directory, assets, out, regions):
     records['lightning','lightning-approved'] = None
     manifest = {}
     for (e,stem),entry in records.items():
+        if only and e not in only:
+            continue
         image = assets/(stem+'.webp')
         metadata = assets/(stem+'.json')
         spec = json.loads(metadata.read_text())
@@ -287,7 +354,7 @@ def build_roster(directory, assets, out, regions):
                 poly = Image.new('1',(fw,fh))
                 ImageDraw.Draw(poly).polygon(list(map(tuple,f['clip'])),fill=1)
                 inside = np.asarray(poly)
-            m = correct(e,n,a,seed[box],weights[box],inside)
+            m = correct(e,n,a,seed[box],weights[box],inside,stem)
             packed[box][inside] = m[inside]
             counts.append([])
             lum = a[:,:,:3] @ [.2126,.7152,.0722]

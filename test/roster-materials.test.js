@@ -67,3 +67,14 @@ test('every material unlocks through its own mastery and saves within account li
   assert.ok(sqlSize(equipment)<=4096);
   assert.ok(sqlSize({achievements:dates(ACHIEVEMENTS),unlocks:dates(all)})<=32000);
 });
+
+test('Light trim keeps pale thread edges light and leaves neighboring gold intact',()=>{
+  const azure=reviewedColors().find(c=>c.id==='c:light:trim:azure');
+  const mask={material6:true,data:new Uint8Array([191,191,0])};
+  const source=new Uint8ClampedArray([254,216,74,255,253,252,245,255,254,216,74,255]);
+  const out=recolorMaterials(source,mask,3,{x:0,y:0,w:3,h:1},[null,null,azure],manifest.light[0].references);
+  assert.ok(out[2]>out[0]+100);
+  assert.ok(out[4]>230&&out[6]>out[4]);
+  assert.deepEqual(out.slice(8),source.slice(8));
+  assert.equal(out[3],255);
+});

@@ -21,10 +21,13 @@ test('built production preserves legacy inventory and offers only red/yellow col
  const masks=[];page.on('request',r=>{if(r.url().includes('fire-cosmetic-regions'))masks.push(r.url());});
  await open(page,'recovery-player');
  await page.evaluate(()=>{const s=__app.progressionStore();for(const id of ['fire:outfit:azure','fire:skin:copper','fire:hair:violet','fire:weapon:emerald'])s.save.earned.unlocks[id]='2026-12-20';s.rebuild();s.setFireColors({outfit:'fire:outfit:azure',skin:'fire:skin:copper',hair:'fire:hair:violet',weapon:'fire:weapon:emerald'});__app.openProgress('cosmetics');});
- await page.locator('[data-cosmetic-group="outfit"]').click();
- await expect(page.locator('[data-fire-region]')).toHaveText(['Outer Flame','Inner Flame']);
- await expect(page.locator('[data-fire-color^="fire:hair:"]')).toHaveCount(0);
- await expect(page.locator('[data-fire-color^="fire:weapon:"]')).toHaveCount(0);
+ await expect(page.locator('[data-cosmetic-group="outfit"]')).toHaveCount(0);
+ await page.locator('[data-cosmetic-group="materials"]').click();
+ await expect(page.locator('[data-material-element]')).toHaveCount(1);
+ await page.locator('[data-material-element]').selectOption('fire');
+ await expect(page.locator('[data-material-region]')).toHaveText(['Outer Flame','Inner Flame']);
+ await expect(page.locator('[data-material-color^="fire:hair:"]')).toHaveCount(0);
+ await expect(page.locator('[data-material-color^="fire:weapon:"]')).toHaveCount(0);
  expect(await page.evaluate(()=>Object.keys(__app.progressionStore().state.equipped).sort())).toEqual(['hair','outfit','skin','weapon']);
  expect(masks.length).toBeGreaterThan(0);
 });

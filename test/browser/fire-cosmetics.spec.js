@@ -64,21 +64,25 @@ test('native palette pixels and simultaneous red/yellow recolor preserve all fra
 });
 for(const [w,h] of [[390,844],[844,390]])test(`simple two-region swatches, locks, saved equipment and reset ${w}`,async({page})=>{
  test.setTimeout(60000);await open(page,w,h);await seed(page);await page.evaluate(()=>__app.openProgress('cosmetics'));
- await page.locator('[data-cosmetic-group="outfit"]').click();
- const editor=page.locator('[data-fire-customizer]');await expect(editor).toBeVisible();
- await expect(editor.locator('[data-fire-region]')).toHaveText(['Outer Flame','Inner Flame']);
- await expect(editor.locator('select')).toHaveCount(0);
- await editor.locator('[data-fire-color="fire:outfit:jade"]').click();await expect(editor.locator('[data-fire-save]')).toBeDisabled();await expect(editor.locator('[data-fire-status]')).toContainText('Level 5');
- await editor.locator('[data-fire-color="fire:outfit:azure"]').click();
- await editor.locator('[data-fire-region="skin"]').click();await editor.locator('[data-fire-color="fire:skin:violet"]').click();
- await expect(editor.locator('[data-fire-save]')).toBeEnabled();
- await editor.locator('[data-fire-save]').click();
+ await expect(page.locator('[data-cosmetic-group="outfit"]')).toHaveCount(0);
+ await page.locator('[data-cosmetic-group="materials"]').click();
+ await expect(page.locator('[data-material-element]')).toHaveCount(1);
+ await page.locator('[data-material-element]').selectOption('fire');
+ const editor=page.locator('[data-elemental-customizer]');await expect(editor).toBeVisible();
+ await expect(editor.locator('[data-material-region]')).toHaveText(['Outer Flame','Inner Flame']);
+ await expect(editor.locator('select')).toHaveCount(1);
+ await expect(editor.locator('[data-material-element]')).toHaveValue('fire');
+ await editor.locator('[data-material-color="fire:outfit:jade"]').click();await expect(editor.locator('[data-material-save]')).toBeDisabled();await expect(editor.locator('[data-material-status]')).toContainText('Level 5');
+ await editor.locator('[data-material-color="fire:outfit:azure"]').click();
+ await editor.locator('[data-material-region="skin"]').click();await editor.locator('[data-material-color="fire:skin:violet"]').click();
+ await expect(editor.locator('[data-material-save]')).toBeEnabled();
+ await editor.locator('[data-material-save]').click();
  expect(await page.evaluate(()=>Object.keys(__app.progressionStore().state.equipped).sort())).toEqual(['outfit','skin']);
- await expect(editor.locator('[data-fire-status]')).toContainText('Equipped');
+ await expect(editor.locator('[data-material-status]')).toContainText('Equipped');
  await editor.scrollIntoViewIfNeeded();await editor.screenshot({path:`${shots}/customizer-${w}.png`});
  expect(await editor.evaluate(e=>e.scrollWidth>e.clientWidth+1)).toBe(false);
- await editor.locator('[data-fire-motion]').click();await editor.locator('[data-fire-turn]').click();
- await editor.locator('[data-fire-reset]').click();await expect(editor.locator('[data-fire-status]')).toContainText('Original');expect(await page.evaluate(()=>__app.progressionStore().state.equipped)).toEqual({});
+ await editor.locator('[data-material-motion]').click();await editor.locator('[data-material-turn]').click();
+ await editor.locator('[data-material-reset]').click();await expect(editor.locator('[data-material-status]')).toContainText('Original');expect(await page.evaluate(()=>__app.progressionStore().state.equipped)).toEqual({});
 });
 test('two clients retain red/yellow colors through authoritative lobby, battle and reconnect',async({browser})=>{
  test.setTimeout(90000);const contexts=await Promise.all([1,2].map(()=>browser.newContext()));const [a,b]=await Promise.all(contexts.map(c=>c.newPage()));

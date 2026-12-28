@@ -285,7 +285,6 @@ export function legacyCosmeticCatalog() {
 export const COSMETIC_GROUPS = [
   ["aura", "Auras & Halos", "light"],
   ["attack", "Melee trail colors", "strike"],
-  ["outfit", "Fire colors", "fire"],
   ["materials", "Elemental colors", "fusion"],
 ];
 export function cosmeticCatalog() {

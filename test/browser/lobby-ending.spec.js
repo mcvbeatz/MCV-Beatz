@@ -99,11 +99,22 @@ test("cosmetics open as categories and retain locked preview rules", async ({
   await ready(page);
   await signedTestAccount(page);
   await page.evaluate(() => __app.openProgress("cosmetics"));
+  await expect(page.locator(".account-identity .progress-profile canvas")).toBeVisible();
+  await expect(page.locator(".account-identity .progress-profile small")).toHaveCount(0);
+  await expect(page.locator("[data-favorite]")).toBeVisible();
   await expect(page.locator(".cosmetic-card")).toHaveCount(0);
-  await expect(page.locator("[data-cosmetic-group]")).toHaveCount(7);
+  expect(await page.locator("[data-cosmetic-group]").evaluateAll(nodes => nodes.map(n=>n.dataset.cosmeticGroup))).toEqual(["aura","attack","materials","all"]);
   await page
     .locator(".cosmetic-groups")
     .screenshot({ path: `${shots}/cosmetic-groups.png` });
+  await page.locator("[data-cosmetic-group=materials]").click();
+  const picker = page.locator("[data-material-element]");
+  await expect(picker).toHaveCount(1);
+  await picker.selectOption("fire");
+  await expect(page.locator("[data-material-region]")).toHaveText(["Outer Flame","Inner Flame"]);
+  await picker.selectOption("light");
+  await expect(page.locator("[data-material-region]")).toHaveText(["Hair","Skin","Trim"]);
+  await page.locator("[data-cosmetic-categories]").click();
   for (const slot of ["aura", "attack"]) {
     await page.locator(`[data-cosmetic-group=${slot}]`).click();
     expect(

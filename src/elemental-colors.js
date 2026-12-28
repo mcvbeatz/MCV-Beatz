@@ -101,6 +101,16 @@ export function recolorMaterials(source,mask,width,f,choices,references,sourceIs
   }
   const ramp=ramps[region];if(!ramp)continue;
   const luminance=Math.round(.2126*source[sourceAt]+.7152*source[sourceAt+1]+.0722*source[sourceAt+2]);
+  // The fine gold embroidery is antialiased into white fabric. Estimate
+  // the pigment coverage from chroma, leaving the fabric contribution
+  // neutral. A luminance-only ramp darkens the pale edges into thick lines.
+  if(choice.element==='light' && choice.region==='trim'){
+   const red=source[sourceAt], blue=source[sourceAt+2];
+   const ink=Math.min(1,Math.max(0,(red-blue)/180));
+   const shade=ramp[Math.round(.72*red)];
+   for(let c=0;c<3;c++)out[to+c]=Math.round(red*(1-ink)+shade[c]*ink);
+   continue;
+  }
   const weight=mask.material6?(packed&63)/63:1;
   for(let c=0;c<3;c++)out[to+c]=Math.round(out[to+c]*(1-weight)+ramp[luminance][c]*weight);
  }

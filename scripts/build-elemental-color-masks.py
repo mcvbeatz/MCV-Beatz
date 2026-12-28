@@ -1,6 +1,6 @@
 """Build native-resolution, disjoint material masks and an auditable contact sheet.
 Never resize/repaint source art. Review gates live separately from generated masks.
-Run after extraction when an atlas changes. Pillow/numpy required.
+Run after extraction when an atlas changes. Pillow, numpy and scipy required.
 """
 from pathlib import Path
 import json,hashlib,sys
@@ -41,7 +41,12 @@ def regions(e,p,f):
 targets=set(sys.argv[1:])
 manifest=json.loads((OUT/"manifest.json").read_text()) if (OUT/"manifest.json").exists() else {}
 if '--roster' in targets:
- manifest.update(build_roster(sys.argv[sys.argv.index('--roster')+1], ASSETS, OUT, REGIONS))
+ index=sys.argv.index('--roster')+1
+ selected=sys.argv[index+1:]
+ unknown=set(selected)-set(REGIONS).difference(RESERVED)
+ if unknown:
+  sys.exit("Unknown roster mask(s): "+", ".join(sorted(unknown)))
+ manifest.update(build_roster(sys.argv[index], ASSETS, OUT, REGIONS, selected))
 for e,labels in REGIONS.items():
  if e not in RESERVED:continue
  if targets and e not in targets:continue

@@ -109,6 +109,7 @@ test("Next plays Selection once, mastery animates from empty with artwork, and t
   await expect(page.locator(".new-best").first()).toContainText(
     "NEW PERSONAL BEST",
   );
+  await expect(page.locator(".new-best").first()).not.toHaveCSS("text-shadow","none");
   expect(await page.evaluate(() => selectionCalls)).toBe(2);
   await expect(page.locator("#overlay-play")).toBeVisible();
   await page.screenshot({ path: "/tmp/session-trophy-portrait.png" });

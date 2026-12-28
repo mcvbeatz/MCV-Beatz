@@ -63,7 +63,7 @@ The source atlas and alignment JSON remain byte-identical:
 
 ## Controls and save compatibility
 
-My Account → Cosmetics → Fire colors opens two region buttons, eight swatches
+My Account → Cosmetics → Elemental colors → Fire opens two region buttons, eight swatches
 per region (Original plus seven rewards), one character preview, Equip, and
 Default. Turn and Run let players inspect movement without animation/facing
 form dropdowns. Locked choices preview but cannot be equipped. Layouts support
@@ -123,7 +123,7 @@ The user explicitly authorized publication after passing validation.
    Vite emits content-hashed scripts and masks; palette revision 4 is included in
    the in-memory sprite cache key. Reloading loads a new script and an empty cache.
    Never clear local storage or account data to refresh art.
-5. On iPhone, reload the game, sign in, open My Account → Cosmetics → Fire colors.
+5. On iPhone, reload the game, sign in, open My Account → Cosmetics → Elemental colors → Fire.
    Try each region separately, both together, Turn, Run, Equip, and Default. Test
    a lobby and match with a second device using a different account or a guest.
 6. If a visual regression occurs, switch FIRE_COSMETICS_ENABLED off and rebuild
