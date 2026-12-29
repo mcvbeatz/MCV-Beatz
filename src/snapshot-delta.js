@@ -15,29 +15,27 @@ export function difference(before, after) {
     Array.isArray(before) !== Array.isArray(after)
   )
     return [after];
-  const patch = Object.create(null);
-  let changed = false;
+  let patch;
   if (Array.isArray(after) && before.length !== after.length) {
+    patch = Object.create(null);
     patch.$ = after.length;
-    changed = true;
   }
   for (const key of Object.keys(after)) {
+    if (after[key] === before[key] && after[key] !== undefined) continue;
     const delta = own(before, key)
       ? difference(before[key], after[key])
       : [after[key]];
     if (delta !== undefined) {
-      patch[key] = delta;
-      changed = true;
+      (patch ??= Object.create(null))[key] = delta;
     }
   }
   if (!Array.isArray(after))
     for (const key of Object.keys(before)) {
       if (!own(after, key)) {
-        patch[key] = 0;
-        changed = true;
+        (patch ??= Object.create(null))[key] = 0;
       }
     }
-  return changed ? patch : undefined;
+  return patch;
 }
 export function applyDifference(before, patch) {
   if (Array.isArray(patch)) return patch[0];
@@ -57,21 +55,42 @@ export function applyDifference(before, patch) {
   }
   return result;
 }
+// packGame creates a fresh, detached, JSON-safe graph for each delta frame.
+// Only the envelope (room members, map state etc.) still has live references.
+const packed = new WeakSet();
+export function markPackedNodes(nodes) {
+  packed.add(nodes);
+  return nodes;
+}
+function detach(state) {
+  const nodes = state.game?.nodes;
+  if (!packed.has(nodes)) return JSON.parse(JSON.stringify(state));
+  const next = JSON.parse(
+    JSON.stringify({ ...state, game: { ...state.game, nodes: undefined } }),
+  );
+  next.game.nodes = nodes;
+  return next;
+}
 export class SnapshotEncoder {
   constructor() {
     this.id = 0;
     this.state = null;
+    this.fullLength = 0;
   }
   encode(state) {
-    // Canonical JSON also detaches references to live room metadata. Never diff
-    // mutable combat objects or allow undefined/Infinity to change wire semantics.
-    const json = JSON.stringify(state);
-    const next = JSON.parse(json);
+    const next = detach(state);
     const id = ++this.id;
-    const full = `{"kind":"snapshot","codec":"${SNAPSHOT_CODEC}","id":${id},"state":${json}}`;
-    let delta = full;
-    if (this.state)
-      delta = JSON.stringify({
+    let full;
+    const keyframe = () =>
+      (full ??= JSON.stringify({
+        kind: "snapshot",
+        codec: SNAPSHOT_CODEC,
+        id,
+        state: next,
+      }));
+    const patch =
+      this.state &&
+      JSON.stringify({
         kind: "snapshot",
         codec: SNAPSHOT_CODEC,
         id,
@@ -79,7 +98,23 @@ export class SnapshotEncoder {
         patch: difference(this.state, next) || {},
       });
     this.state = next;
-    return { id, full, delta: delta.length < full.length ? delta : full };
+    // Normal deltas never serialize the whole world. Materialize once for
+    // joins/resync, large changes and occasional full-size telemetry samples.
+    if (!patch || patch.length >= this.fullLength * 0.8 || id % 30 === 0)
+      this.fullLength = keyframe().length;
+    const useFull =
+      !patch || (full !== undefined && patch.length >= full.length);
+    return {
+      id,
+      get full() {
+        return keyframe();
+      },
+      get materialized() {
+        return full !== undefined;
+      },
+      keyframe: useFull,
+      delta: useFull ? full : patch,
+    };
   }
 }
 export class SnapshotDecoder {

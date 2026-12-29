@@ -1,3 +1,4 @@
+import { advanceSimulation } from "./simulation-clock.js";
 import { applyPortraitCosmetics } from "./characters.js";
 import { updatePrisonControls } from "./prison-controls.js";
 import { canPracticeForm, lockedFormMarkup } from "./fusion-discovery.js";
@@ -621,6 +622,7 @@ for (const type of ["pointerup", "pointercancel"])
 window.addEventListener("pagehide", releaseInput);
 window.addEventListener("pageshow", releaseInput);
 document.addEventListener("visibilitychange", () => {
+  frameTime = performance.now();
   if (document.hidden) releaseInput();
 });
 let arenaPointer = null;
@@ -992,11 +994,34 @@ whiteoutDisplay.id = "flash-whiteout";
 whiteoutDisplay.setAttribute("aria-hidden", "true");
 // Flash covers the field, while sibling HUD/controls remain above it.
 document.getElementById("game-wrap").append(whiteoutDisplay);
+// Writes to unchanged controls still trigger mutations and layout observers.
+const hudIcons = new WeakMap();
+function setIcon(node, svg) {
+  if (hudIcons.get(node) === svg) return;
+  node.innerHTML = svg;
+  hudIcons.set(node, svg);
+}
+function setText(node, value) {
+  const text = String(value ?? "");
+  if (node.textContent !== text) node.textContent = text;
+}
+function setLabel(node, text) {
+  if (node.getAttribute("aria-label") !== text)
+    node.setAttribute("aria-label", text);
+}
+function setDisabled(node, value) {
+  if (node.disabled !== !!value) node.disabled = !!value;
+}
+function setHidden(node, value) {
+  if (node.hidden !== !!value) node.hidden = !!value;
+}
 function updateHUD() {
   const battleVisible = app?.screen === "battle";
-  countdownDisplay.hidden =
-    !battleVisible || paused || !game.countdownLabel || game.finished;
-  countdownDisplay.textContent = game.countdownLabel;
+  setHidden(
+    countdownDisplay,
+    !battleVisible || paused || !game.countdownLabel || game.finished,
+  );
+  setText(countdownDisplay, game.countdownLabel);
   const death = game.fallenAnimations.find(
     (d) => d.fighter.id === game.player.id,
   );
@@ -1006,8 +1031,10 @@ function updateHUD() {
       ? Math.min(1, death.fighter.whiteout / 2) *
         Math.max(0, 1 - death.elapsed / 0.18)
       : 0;
-  whiteoutDisplay.hidden =
-    !battleVisible || paused || !inWorld(game.player) || whiteout <= 0;
+  setHidden(
+    whiteoutDisplay,
+    !battleVisible || paused || !inWorld(game.player) || whiteout <= 0,
+  );
   whiteoutDisplay.style.opacity = whiteout;
   const a = game.player,
     e = profile(a.element),
@@ -1049,7 +1076,7 @@ function updateHUD() {
   )
     skills[1] = null;
   if (a.element === "lightning" && form === "air") skills[1] = "Tailwind";
-  $("skill-switcher").hidden = !watching && game.mode === "turnpike";
+  setHidden($("skill-switcher"), !watching && game.mode === "turnpike");
   if (game.mode === "turnpike") {
     skills[0] = a.raceItem ? raceItemName(a.raceItem) : "Ability pickup";
     skills[1] =
@@ -1064,27 +1091,28 @@ function updateHUD() {
     skills[1] = null;
     extras.length = 0;
   }
-  $("leave-btn").textContent = "Leave →";
-  $("leave-btn").classList.add("match-leave");
-  $("hud-name").textContent = game.spectating
-    ? "SPECTATOR"
-    : e.name.toUpperCase();
-  $("hud-symbol").innerHTML = game.spectating ? "" : icon(a.element);
+  setText($("leave-btn"), "Leave →");
+  $("leave-btn").classList.toggle("match-leave", true);
+  setText($("hud-name"), game.spectating ? "SPECTATOR" : e.name.toUpperCase());
+  setIcon($("hud-symbol"), game.spectating ? "" : icon(a.element));
   $("hud-symbol").style.color = e.color;
   $("health-fill").style.width = `${(a.hp / a.maxHp) * 100}%`;
-  $("health-label").textContent = game.spectating
-    ? "CAMERA ONLY"
-    : !a.alive &&
-        ["boss", "gauntlet-team", "zombies"].includes(game.mode) &&
-        !game.finished
-      ? "FELLED · MOVE TO LOOK"
-      : !a.alive && a.respawnAt !== undefined && !game.finished
-        ? `RESPAWN ${Math.max(0, Math.ceil(a.respawnAt - game.time))}s`
-        : a.ghost
-          ? "ANGEL GUARD"
-          : a.dimension
-            ? "BETWEEN WORLDS"
-            : `${Math.ceil(a.hp)} / ${a.maxHp} ${game.mode === "corruption" ? "HITS" : "HP"}`;
+  setText(
+    $("health-label"),
+    game.spectating
+      ? "CAMERA ONLY"
+      : !a.alive &&
+          ["boss", "gauntlet-team", "zombies"].includes(game.mode) &&
+          !game.finished
+        ? "FELLED · MOVE TO LOOK"
+        : !a.alive && a.respawnAt !== undefined && !game.finished
+          ? `RESPAWN ${Math.max(0, Math.ceil(a.respawnAt - game.time))}s`
+          : a.ghost
+            ? "ANGEL GUARD"
+            : a.dimension
+              ? "BETWEEN WORLDS"
+              : `${Math.ceil(a.hp)} / ${a.maxHp} ${game.mode === "corruption" ? "HITS" : "HP"}`,
+  );
   $("health-fill").style.background = (
     game.mode === "corruption" ? a.hp / a.maxHp < 1 / 3 : a.hp < 40
   )
@@ -1093,15 +1121,21 @@ function updateHUD() {
   const clock = game.timeLimit
     ? Math.max(0, Math.ceil(game.timeLimit - game.time))
     : Math.floor(game.time);
-  $("timer").textContent = `${Math.floor(clock / 60)
-    .toString()
-    .padStart(2, "0")}:${Math.floor(clock % 60)
-    .toString()
-    .padStart(2, "0")}`;
-  $("enemy-count").textContent = game.fighters
-    .filter((b) => b.team !== a.team && b.alive && !b.echo)
-    .length.toString()
-    .padStart(2, "0");
+  setText(
+    $("timer"),
+    `${Math.floor(clock / 60)
+      .toString()
+      .padStart(2, "0")}:${Math.floor(clock % 60)
+      .toString()
+      .padStart(2, "0")}`,
+  );
+  setText(
+    $("enemy-count"),
+    game.fighters
+      .filter((b) => b.team !== a.team && b.alive && !b.echo)
+      .length.toString()
+      .padStart(2, "0"),
+  );
   const modeNames = {
     duel: "DUEL",
     team: "TEAM BRAWL",
@@ -1122,28 +1156,35 @@ function updateHUD() {
     gauntlet: "SOLO WAVES",
     "gauntlet-team": "TEAM WAVES",
   };
-  $("arena-title").textContent = game.map
-    ? game.map.name.toUpperCase()
-    : "THE SUNKEN COLOSSEUM";
-  $("round-mode").textContent =
-    `${modeNames[game.mode]} · ${Math.max(1, round).toString().padStart(2, "0")}`;
-  $("objective-score").hidden = ![
-    "zombies",
-    "gridiron",
-    "turnpike",
-    "dungeon",
-    "ctf",
-    "tdm",
-    "war",
-    "ffa",
-    "corruption",
-    "boss",
-    "rush",
-    "roulette",
-    "gauntlet",
-    "gauntlet-team",
-  ].includes(game.mode);
-  $("objective-score").textContent =
+  setText(
+    $("arena-title"),
+    game.map ? game.map.name.toUpperCase() : "THE SUNKEN COLOSSEUM",
+  );
+  setText(
+    $("round-mode"),
+    `${modeNames[game.mode]} · ${Math.max(1, round).toString().padStart(2, "0")}`,
+  );
+  setHidden(
+    $("objective-score"),
+    ![
+      "zombies",
+      "gridiron",
+      "turnpike",
+      "dungeon",
+      "ctf",
+      "tdm",
+      "war",
+      "ffa",
+      "corruption",
+      "boss",
+      "rush",
+      "roulette",
+      "gauntlet",
+      "gauntlet-team",
+    ].includes(game.mode),
+  );
+  setText(
+    $("objective-score"),
     game.mode === "zombies"
       ? `${game.fighters.filter((b) => b.team === 0 && b.alive).length} SURVIVORS · ${game.zombies.kills} KILLS · ${game.zombies.rate}/5s`
       : game.mode === "ctf"
@@ -1174,297 +1215,363 @@ function updateHUD() {
                           ? `BOSS ${Math.ceil(game.fighters.find((b) => b.element === "invincible")?.hp || 0)} HP · ${game.fighters.filter((b) => b.element !== "invincible" && b.alive).length} CHALLENGERS`
                           : game.mode === "ffa"
                             ? `${game.fighters.filter((b) => b.alive && !b.echo).length} STANDING · ${a.kills || 0} KILLS`
-                            : `${game.scores[0]} – ${game.scores[1]} ${game.mode === "ctf" ? "FLAGS · FIRST TO 3" : "KILLS"}`;
-  $("charge-btn").hidden = !skills[0];
-  $("utility-btn").hidden = !skills[1];
-  $("teleport-info-btn").hidden = form !== "multi-dimensional";
-  $("teleport-info-btn").disabled = !ready;
-  $("passive-note").hidden =
-    game.mode !== "corruption" &&
-    (!!skills[0] ||
-      !!skills[1] ||
-      extras.length > 0 ||
-      form === "multi-dimensional");
-  $("passive-note").textContent = a.skillsDisabled
-    ? `Strike Light twice to corrupt them. ${a.infections || 0}/3 conversions to Smoke.`
-    : game.mode === "corruption"
-      ? a.team === 1
-        ? "SMOKE · Immune to Spirit rescue · All Smoke skills unlocked."
-        : `${a.element === "spirit" ? "REVIVAL · Restores the oldest Dark to Light. No portals. · " : ""}${a.nightRebirth ? (game.rebirthUsed.has(a.id) ? "REBIRTH SPENT" : "REBIRTH READY · One automatic second chance") : "Last 3 Lights gain Rebirth."}`
-      : form === "invincible"
-        ? "2× strength applies to melee. Choose Earth, Fire or Light skills above."
-        : "Reflect is always active. Choose Earth or Light skills above.";
-  $("ability-name").textContent = skills[0] || "";
-  $("ability-symbol").innerHTML = icon(form);
-  $("utility-name").textContent = skills[1] || "";
-  $("ability-status").textContent =
-    form === "sanctuary" && game.springUsed.has(a.id)
-      ? "Spent this match"
-      : form === "terraformer" && a.abilityCd <= 0
-        ? "Tap arena · opens in 1s"
-        : form === "sanctuary" && a.abilityCd <= 0
-          ? "Tap · once per match"
-          : a.abilityCd > 0
-            ? `${a.abilityCd.toFixed(1)}s`
-            : a.charging && a.chargeForm === form
-              ? app?.settings.charging === "tap"
-                ? "Tap to release"
-                : "Release to cast"
-              : form === "gravity"
-                ? "Tap push · or swipe enemy"
-                : ["lightning", "smoke", "blindness", "invincible"].includes(
-                      form,
-                    )
-                  ? form === "lightning"
-                    ? "Tap · instant strike"
-                    : "Tap to activate"
-                  : form === "spirit"
-                    ? game.mode === "corruption"
-                      ? "Oldest Dark → Light"
-                      : "Nearest fallen ally"
-                    : app?.settings.charging === "tap"
-                      ? "Tap to charge"
-                      : "Hold to charge";
+                            : `${game.scores[0]} – ${game.scores[1]} ${game.mode === "ctf" ? "FLAGS · FIRST TO 3" : "KILLS"}`,
+  );
+  setHidden($("charge-btn"), !skills[0]);
+  if (game.mode !== "zombies") setHidden($("utility-btn"), !skills[1]);
+  setHidden($("teleport-info-btn"), form !== "multi-dimensional");
+  setDisabled($("teleport-info-btn"), !ready);
+  if (game.mode !== "turnpike" && game.mode !== "zombies") {
+    setHidden(
+      $("passive-note"),
+      game.mode !== "corruption" &&
+        (!!skills[0] ||
+          !!skills[1] ||
+          extras.length > 0 ||
+          form === "multi-dimensional"),
+    );
+    setText(
+      $("passive-note"),
+      a.skillsDisabled
+        ? `Strike Light twice to corrupt them. ${a.infections || 0}/3 conversions to Smoke.`
+        : game.mode === "corruption"
+          ? a.team === 1
+            ? "SMOKE · Immune to Spirit rescue · All Smoke skills unlocked."
+            : `${a.element === "spirit" ? "REVIVAL · Restores the oldest Dark to Light. No portals. · " : ""}${a.nightRebirth ? (game.rebirthUsed.has(a.id) ? "REBIRTH SPENT" : "REBIRTH READY · One automatic second chance") : "Last 3 Lights gain Rebirth."}`
+          : form === "invincible"
+            ? "2× strength applies to melee. Choose Earth, Fire or Light skills above."
+            : "Reflect is always active. Choose Earth or Light skills above.",
+    );
+  }
+  setText($("ability-name"), skills[0] || "");
+  setIcon($("ability-symbol"), icon(form));
+  if (game.mode !== "zombies") setText($("utility-name"), skills[1] || "");
+  if (game.mode !== "turnpike" && !isIcicleForm(form))
+    setText(
+      $("ability-status"),
+      form === "sanctuary" && game.springUsed.has(a.id)
+        ? "Spent this match"
+        : form === "terraformer" && a.abilityCd <= 0
+          ? "Tap arena · opens in 1s"
+          : form === "sanctuary" && a.abilityCd <= 0
+            ? "Tap · once per match"
+            : a.abilityCd > 0
+              ? `${a.abilityCd.toFixed(1)}s`
+              : a.charging && a.chargeForm === form
+                ? app?.settings.charging === "tap"
+                  ? "Tap to release"
+                  : "Release to cast"
+                : form === "gravity"
+                  ? "Tap push · or swipe enemy"
+                  : ["lightning", "smoke", "blindness", "invincible"].includes(
+                        form,
+                      )
+                    ? form === "lightning"
+                      ? "Tap · instant strike"
+                      : "Tap to activate"
+                    : form === "spirit"
+                      ? game.mode === "corruption"
+                        ? "Oldest Dark → Light"
+                        : "Nearest fallen ally"
+                      : app?.settings.charging === "tap"
+                        ? "Tap to charge"
+                        : "Hold to charge",
+    );
   $("ability-cooldown").style.width =
     `${(a.abilityCd / (form === "lightning" ? 3 : form === "smoke" ? 7 : form === "terraformer" ? 8 : 4.5)) * 100}%`;
-  $("utility-status").textContent =
-    form === "demonic"
-      ? game.deathUsed.has(a.id)
-        ? "Spent this match"
-        : "Place floor · once per match"
-      : form === "spirit"
-        ? game.portals.willClose(a)
-          ? "Tap to close oldest"
-          : "Tap, then place"
-        : form === "blaze"
-          ? a.burst > 0
-            ? "Dashing"
-            : "0s cooldown"
-          : a.utilityCd > 0
-            ? `${a.utilityCd.toFixed(1)}s`
-            : ["earth", "abyssal"].includes(form)
-              ? `Hold · ${Math.ceil(a.shieldHp)} HP`
-              : "Tap to use";
-  $("charge-btn").disabled =
-    !ready ||
-    a.abilityCd > 0 ||
-    (form === "sanctuary" && game.springUsed.has(a.id));
-  $("charge-btn").setAttribute(
-    "aria-label",
+  if (game.mode !== "zombies")
+    setText(
+      $("utility-status"),
+      form === "demonic"
+        ? game.deathUsed.has(a.id)
+          ? "Spent this match"
+          : "Place floor · once per match"
+        : form === "spirit"
+          ? game.portals.willClose(a)
+            ? "Tap to close oldest"
+            : "Tap, then place"
+          : form === "blaze"
+            ? a.burst > 0
+              ? "Dashing"
+              : "0s cooldown"
+            : a.utilityCd > 0
+              ? `${a.utilityCd.toFixed(1)}s`
+              : ["earth", "abyssal"].includes(form)
+                ? `Hold · ${Math.ceil(a.shieldHp)} HP`
+                : "Tap to use",
+    );
+  if (game.mode !== "turnpike")
+    setDisabled(
+      $("charge-btn"),
+      !ready ||
+        a.abilityCd > 0 ||
+        (form === "sanctuary" && game.springUsed.has(a.id)),
+    );
+  setLabel(
+    $("charge-btn"),
     form === "gravity"
       ? "Telekinesis: tap to push the nearest enemy away, or swipe an enemy in any direction"
       : skills[0] || "Ability",
   );
-  $("utility-btn").disabled =
-    !ready ||
-    (form === "demonic" && game.deathUsed.has(a.id)) ||
-    (!["spirit", "blaze"].includes(form) && a.utilityCd > 0);
-  for (let i = 0; i < 2; i++) {
-    const button = $("extra-skill-" + i),
-      skill = extras[i];
-    button.hidden = !skill;
-    if (!skill) continue;
-    const ability = skill.kind === "ability";
-    const cd = ability ? a.abilityCd : a.utilityCd;
-    button.disabled =
-      !ready || (!["blaze", "spirit"].includes(skill.form) && cd > 0);
-    button.querySelector("strong").textContent = skill.name;
-    button.querySelector(".ability-icon").innerHTML = icon(skill.form);
-    button.querySelector("small").textContent =
-      skill.form === "blaze"
-        ? a.burst > 0
-          ? "Dashing"
-          : "0s cooldown"
-        : skill.form === "spirit" && skill.kind === "utility"
-          ? game.portals.willClose(a)
-            ? "Tap to close oldest"
-            : "Tap, then place"
-          : cd > 0
-            ? `${cd.toFixed(1)}s`
-            : skill.form === "gravity" && ability
-              ? "Tap or swipe enemy"
-              : skill.form === "blindness"
-                ? "Tap to blind"
-                : ability
-                  ? a.charging && a.chargeForm === skill.form
-                    ? app?.settings.charging === "tap"
-                      ? "Tap to release"
-                      : "Release to cast"
-                    : app?.settings.charging === "tap"
-                      ? "Tap to charge"
-                      : "Hold to charge"
-                  : skill.form === "earth"
-                    ? `Hold · ${Math.ceil(a.shieldHp)} HP`
-                    : "Tap to use";
-    button.setAttribute("aria-label", skill.name);
+  if (game.mode !== "zombies") {
+    setDisabled(
+      $("utility-btn"),
+      !ready ||
+        (form === "demonic" && game.deathUsed.has(a.id)) ||
+        (!["spirit", "blaze"].includes(form) && a.utilityCd > 0),
+    );
+    for (let i = 0; i < 2; i++) {
+      const button = $("extra-skill-" + i),
+        skill = extras[i];
+      setHidden(button, !skill);
+      if (!skill) continue;
+      const ability = skill.kind === "ability";
+      const cd = ability ? a.abilityCd : a.utilityCd;
+      setDisabled(
+        button,
+        !ready || (!["blaze", "spirit"].includes(skill.form) && cd > 0),
+      );
+      setText(button.querySelector("strong"), skill.name);
+      setIcon(button.querySelector(".ability-icon"), icon(skill.form));
+      setText(
+        button.querySelector("small"),
+        skill.form === "blaze"
+          ? a.burst > 0
+            ? "Dashing"
+            : "0s cooldown"
+          : skill.form === "spirit" && skill.kind === "utility"
+            ? game.portals.willClose(a)
+              ? "Tap to close oldest"
+              : "Tap, then place"
+            : cd > 0
+              ? `${cd.toFixed(1)}s`
+              : skill.form === "gravity" && ability
+                ? "Tap or swipe enemy"
+                : skill.form === "blindness"
+                  ? "Tap to blind"
+                  : ability
+                    ? a.charging && a.chargeForm === skill.form
+                      ? app?.settings.charging === "tap"
+                        ? "Tap to release"
+                        : "Release to cast"
+                      : app?.settings.charging === "tap"
+                        ? "Tap to charge"
+                        : "Hold to charge"
+                    : skill.form === "earth"
+                      ? `Hold · ${Math.ceil(a.shieldHp)} HP`
+                      : "Tap to use",
+      );
+      setLabel(button, skill.name);
+    }
+    document
+      .querySelector(".skill-controls")
+      .classList.toggle("expanded-skills", extras.length > 0);
   }
-  document
-    .querySelector(".skill-controls")
-    .classList.toggle("expanded-skills", extras.length > 0);
-  $("attack-btn").disabled = !ready;
+  setDisabled($("attack-btn"), !ready);
   if (isIcicleForm(form))
-    $("ability-status").textContent = a.charging
-      ? "Firing · release to stop"
-      : "Hold to fire · 6 HP/s";
-  $("charge-meter").hidden = !a.charging || isIcicleForm(a.chargeForm);
-  $("charge-percent").textContent = `${Math.round((a.charge / 1.8) * 100)}%`;
+    setText(
+      $("ability-status"),
+      a.charging ? "Firing · release to stop" : "Hold to fire · 6 HP/s",
+    );
+  setHidden($("charge-meter"), !a.charging || isIcicleForm(a.chargeForm));
+  setText($("charge-percent"), `${Math.round((a.charge / 1.8) * 100)}%`);
   $("charge-fill").style.width = `${(a.charge / 1.8) * 100}%`;
-  $("dimension-notice").hidden = !a.dimension;
+  setHidden($("dimension-notice"), !a.dimension);
   if (game.mode === "turnpike") {
-    $("charge-btn").disabled =
-      !ready || !a.raceItem || game.time < (a.raceItemReadyAt || 0);
-    $("ability-status").textContent = a.raceTeleportReady
-      ? "Tap the arena to teleport"
-      : a.raceItem
-        ? "Tap to use · one charge"
-        : "Touch a ? pickup";
-    $("passive-note").hidden = false;
-    $("passive-note").textContent = a.ghost
-      ? "GUARDIAN ANGEL · Keep flying until respawn"
-      : a.raceBoostUntil > game.time
-        ? `BLAZE · ${Math.ceil(a.raceBoostUntil - game.time)}s remaining`
-        : game.map.onTrack(a)
-          ? "Follow the glowing checkpoints"
-          : "OFF COURSE · Return to the circuit";
+    setDisabled(
+      $("charge-btn"),
+      !ready || !a.raceItem || game.time < (a.raceItemReadyAt || 0),
+    );
+    setText(
+      $("ability-status"),
+      a.raceTeleportReady
+        ? "Tap the arena to teleport"
+        : a.raceItem
+          ? "Tap to use · one charge"
+          : "Touch a ? pickup",
+    );
+    setHidden($("passive-note"), false);
+    setText(
+      $("passive-note"),
+      a.ghost
+        ? "GUARDIAN ANGEL · Keep flying until respawn"
+        : a.raceBoostUntil > game.time
+          ? `BLAZE · ${Math.ceil(a.raceBoostUntil - game.time)}s remaining`
+          : game.map.onTrack(a)
+            ? "Follow the glowing checkpoints"
+            : "OFF COURSE · Return to the circuit",
+    );
   }
-  $("portal-notice").hidden = game.portals.placing !== a.id && !a.chasmReady;
-  $("portal-instruction").textContent = a.chasmReady
-    ? "Tap the arena within 400 range to open a Chasm."
-    : game.portals.owned(a).length
-      ? "Tap the arena to place the exit portal."
-      : "Tap the arena to place the first portal.";
+  if (game.mode !== "zombies") {
+    setHidden(
+      $("portal-notice"),
+      game.portals.placing !== a.id && !a.chasmReady,
+    );
+  }
+  if (!a.zombieTeleportReady)
+    setText(
+      $("portal-instruction"),
+      a.chasmReady
+        ? "Tap the arena within 400 range to open a Chasm."
+        : game.portals.owned(a).length
+          ? "Tap the arena to place the exit portal."
+          : "Tap the arena to place the first portal.",
+    );
   if (game.mode === "zombies") {
     for (let i = 0; i < 3; i++) {
       const button = $(["utility-btn", "extra-skill-0", "extra-skill-1"][i]),
         id = a.zombieSkills[i],
         skill = zombieAbility(id);
-      button.hidden = !skill;
+      setHidden(button, !skill);
       if (!skill) continue;
       const cd = Math.max(0, (a.zombieCooldowns[id] || 0) - game.time),
         passive = id === "rebirth" || id === "invisibility";
-      button.querySelector("strong").textContent = skill.name;
-      button.querySelector(".ability-icon").innerHTML = icon("ice");
-      button.setAttribute("aria-label", skill.name);
-      button.disabled =
+      setText(button.querySelector("strong"), skill.name);
+      setIcon(button.querySelector(".ability-icon"), icon("ice"));
+      setLabel(button, skill.name);
+      setDisabled(
+        button,
         !ready ||
-        passive ||
-        cd > 0 ||
-        (id === "spring" && game.springUsed.has(a.id));
-      button.querySelector("small").textContent = passive
-        ? id === "rebirth"
-          ? game.rebirthUsed.has(a.id)
-            ? "Rebirth used"
-            : "Passive · second chance"
-          : "Passive · concealment"
-        : cd > 0
-          ? `${cd.toFixed(1)}s`
-          : id === "shield"
-            ? `Hold · ${Math.ceil(a.shieldHp)} HP`
-            : id === "teleport"
-              ? "Tap, then choose destination"
-              : id === "chasm"
-                ? "Tap, then choose ground"
-                : id === "portals"
-                  ? game.portals.willClose(a)
-                    ? "Tap to close oldest"
-                    : "Tap, then place two"
-                  : id === "spring" && game.springUsed.has(a.id)
-                    ? "Placed · once per run"
-                    : "Tap to use";
+          passive ||
+          cd > 0 ||
+          (id === "spring" && game.springUsed.has(a.id)),
+      );
+      setText(
+        button.querySelector("small"),
+        passive
+          ? id === "rebirth"
+            ? game.rebirthUsed.has(a.id)
+              ? "Rebirth used"
+              : "Passive · second chance"
+            : "Passive · concealment"
+          : cd > 0
+            ? `${cd.toFixed(1)}s`
+            : id === "shield"
+              ? `Hold · ${Math.ceil(a.shieldHp)} HP`
+              : id === "teleport"
+                ? "Tap, then choose destination"
+                : id === "chasm"
+                  ? "Tap, then choose ground"
+                  : id === "portals"
+                    ? game.portals.willClose(a)
+                      ? "Tap to close oldest"
+                      : "Tap, then place two"
+                    : id === "spring" && game.springUsed.has(a.id)
+                      ? "Placed · once per run"
+                      : "Tap to use",
+      );
     }
     document
       .querySelector(".skill-controls")
       .classList.toggle("expanded-skills", a.zombieSkills.length > 1);
-    $("portal-notice").hidden =
-      game.portals.placing !== a.id && !a.chasmReady && !a.zombieTeleportReady;
+    setHidden(
+      $("portal-notice"),
+      game.portals.placing !== a.id && !a.chasmReady && !a.zombieTeleportReady,
+    );
     if (a.zombieTeleportReady)
-      $("portal-instruction").textContent = "Tap the arena to teleport.";
-    $("passive-note").hidden = true;
+      setText($("portal-instruction"), "Tap the arena to teleport.");
+    setHidden($("passive-note"), true);
   }
-  updatePrisonControls([
-    [$("attack-btn"), "Strike"],
-    [$("teleport-info-btn"), "Teleport"],
-    ...["charge-btn", "utility-btn", "extra-skill-0", "extra-skill-1"].map(id => {
-      const button = $(id);
-      return [button, button.querySelector("strong")?.textContent || ""];
-    }),
-  ], battleVisible && ready && !watching && a.prisonHp > 0);
-  $("pass-btn").hidden = game.mode !== "gridiron";
-  $("pass-btn").disabled =
-    !ready || !passTargets(game, a).length || a.prisonHp > 0 || !!a.blink;
+  updatePrisonControls(
+    [
+      [$("attack-btn"), "Strike"],
+      [$("teleport-info-btn"), "Teleport"],
+      ...["charge-btn", "utility-btn", "extra-skill-0", "extra-skill-1"].map(
+        (id) => {
+          const button = $(id);
+          return [button, button.querySelector("strong")?.textContent || ""];
+        },
+      ),
+    ],
+    battleVisible && ready && !watching && a.prisonHp > 0,
+  );
+  setHidden($("pass-btn"), game.mode !== "gridiron");
+  setDisabled(
+    $("pass-btn"),
+    game.mode !== "gridiron" ||
+      !ready ||
+      !passTargets(game, a).length ||
+      a.prisonHp > 0 ||
+      !!a.blink,
+  );
   if (game.mode === "gridiron")
-    $("pass-btn").querySelector("small").textContent =
+    setText(
+      $("pass-btn").querySelector("small"),
       game.ball.carrier === a.id
         ? "Furthest teammate"
-        : "Carry the ball to pass";
-  $("move-label").textContent = game.spectatorFocus ? "LOOK" : "MOVE";
-  $("joystick").setAttribute(
-    "aria-label",
+        : "Carry the ball to pass",
+    );
+  setText($("move-label"), game.spectatorFocus ? "LOOK" : "MOVE");
+  setLabel(
+    $("joystick"),
     game.spectatorFocus ? "Look around the battlefield" : "Movement joystick",
   );
-  $("arena-hint").textContent = game.waveTravel
-    ? "Follow the corridor. The next wave waits for you and your allies."
-    : game.spectating
-      ? "SPECTATING · Use Move to look around. You’ll join when a lobby seat opens."
-      : game.spectatorFocus
-        ? game.mode === "zombies"
-          ? "FELLED · Move to watch your team. A teammate with Revival can bring you back."
-          : !Number.isFinite(a.respawnAt)
-            ? "FELLED · Move to watch your team."
-            : `Respawn in ${Math.max(0, Math.ceil(a.respawnAt - game.time))}s · Move stick to look around. Camera returns on respawn.`
-        : a.prisonHp > 0
-          ? `STONE PRISON · ${Math.ceil(a.prisonHp)} / 65 HP · ${hasPassive(a, "multi-dimensional") ? "Tap outside to teleport free, or strike." : canUseSkill(a, "blaze", "utility") ? "Use Speed burst or Strike to break free." : "Strike to break free."}`
-          : activeForm(a) === "terraformer"
-            ? "CHASM · Tap the arena · opens after 1 second · flyers are safe."
-            : a.ghost
-              ? "ANGEL GUARD · Move between an enemy and an ally to block melee."
-              : !a.alive
-                ? game.respawnDelay
-                  ? `Respawn in ${Math.max(0, Math.ceil(a.respawnAt - game.time))} seconds. ${game.mode === "corruption" ? `You return as ${nameOf(a.spawn.element)}.` : "Your next life starts unfused."}`
-                  : game.mode === "ffa"
-                    ? "You are down. Watch the remaining fighters battle."
-                    : "You are down. Your allies can still win."
-                : a.dimension
-                  ? "Pull the stick back against your entry direction to return."
-                  : game.isShocked(a)
-                    ? "SHOCK · Contact stops movement. You can still strike."
-                    : form === "gravity"
-                      ? "TELEKINESIS · Swipe an enemy or tap to push the nearest away · 400 range."
-                      : hasPassive(a, "multi-dimensional")
-                        ? a.blink
-                          ? "TELEPORT PREPARING · You can still take damage."
-                          : "TAP TO TELEPORT · 180 range · 0.2s preparation · No cooldown."
-                        : game.mode === "zombies"
-                          ? zombieGateHint(game, a)
-                          : game.target(a)
-                            ? "AUTO LOCK · Nearest rival in strike range."
-                            : game.mode === "gridiron"
-                              ? "Carry the ball to the opposite end zone. Shields protect possession; hits cause fumbles."
-                              : game.mode === "turnpike"
-                                ? "Follow the circuit. Use your pickup before collecting another."
-                                : game.mode === "ctf"
-                                  ? game.flags.some((f) => f.carrier === a.id)
-                                    ? "FLAG CARRIED · Return home. Your flag must be at base to score."
-                                    : "Steal the red flag. Defend the blue flag. First to 3 or most at 3 minutes · Tied time: next capture wins."
-                                  : game.mode === "war"
-                                    ? game.mapId === "skykeep"
-                                      ? "ROOFTOP CHASMS · Flyers cross safely. Grounded elementals fall near the edges."
-                                      : game.mapId === "temple"
-                                        ? game.warElements[a.team] === "dark"
-                                          ? "SPIKE TRAPS · You can see them, but they still hurt you."
-                                          : "HIDDEN SPIKES · Trigger a trap to reveal it. Heal your teammates."
-                                        : game.warElements[a.team] === "light"
-                                          ? "LIGHT ARMY · No health drops. Every two deaths without a kill bring a base token."
-                                          : "BASE SUPPLIES · Healing every 7s · Every two deaths without a kill bring a token."
-                                    : game.mode === "ffa"
-                                      ? "Every rival is an enemy. Touch compatible tokens to fuse."
-                                      : game.mode === "corruption"
-                                        ? a.team === 1
-                                          ? `Two strikes corrupt Light. You can take ${Math.ceil(a.hp)} more Light strike${a.hp === 1 ? "" : "s"}.`
-                                          : "Take two hits before corruption. Heal yourself to recover. Dark respawns in 10 seconds."
-                                        : game.mode === "boss"
-                                          ? "Last team standing wins. Friendly fire and fusion are off."
-                                          : "Target lock and token fusion are automatic.";
+  setText(
+    $("arena-hint"),
+    game.waveTravel
+      ? "Follow the corridor. The next wave waits for you and your allies."
+      : game.spectating
+        ? "SPECTATING · Use Move to look around. You’ll join when a lobby seat opens."
+        : game.spectatorFocus
+          ? game.mode === "zombies"
+            ? "FELLED · Move to watch your team. A teammate with Revival can bring you back."
+            : !Number.isFinite(a.respawnAt)
+              ? "FELLED · Move to watch your team."
+              : `Respawn in ${Math.max(0, Math.ceil(a.respawnAt - game.time))}s · Move stick to look around. Camera returns on respawn.`
+          : a.prisonHp > 0
+            ? `STONE PRISON · ${Math.ceil(a.prisonHp)} / 65 HP · ${hasPassive(a, "multi-dimensional") ? "Tap outside to teleport free, or strike." : canUseSkill(a, "blaze", "utility") ? "Use Speed burst or Strike to break free." : "Strike to break free."}`
+            : activeForm(a) === "terraformer"
+              ? "CHASM · Tap the arena · opens after 1 second · flyers are safe."
+              : a.ghost
+                ? "ANGEL GUARD · Move between an enemy and an ally to block melee."
+                : !a.alive
+                  ? game.respawnDelay
+                    ? `Respawn in ${Math.max(0, Math.ceil(a.respawnAt - game.time))} seconds. ${game.mode === "corruption" ? `You return as ${nameOf(a.spawn.element)}.` : "Your next life starts unfused."}`
+                    : game.mode === "ffa"
+                      ? "You are down. Watch the remaining fighters battle."
+                      : "You are down. Your allies can still win."
+                  : a.dimension
+                    ? "Pull the stick back against your entry direction to return."
+                    : game.isShocked(a)
+                      ? "SHOCK · Contact stops movement. You can still strike."
+                      : form === "gravity"
+                        ? "TELEKINESIS · Swipe an enemy or tap to push the nearest away · 400 range."
+                        : hasPassive(a, "multi-dimensional")
+                          ? a.blink
+                            ? "TELEPORT PREPARING · You can still take damage."
+                            : "TAP TO TELEPORT · 180 range · 0.2s preparation · No cooldown."
+                          : game.mode === "zombies"
+                            ? zombieGateHint(game, a)
+                            : game.target(a)
+                              ? "AUTO LOCK · Nearest rival in strike range."
+                              : game.mode === "gridiron"
+                                ? "Carry the ball to the opposite end zone. Shields protect possession; hits cause fumbles."
+                                : game.mode === "turnpike"
+                                  ? "Follow the circuit. Use your pickup before collecting another."
+                                  : game.mode === "ctf"
+                                    ? game.flags.some((f) => f.carrier === a.id)
+                                      ? "FLAG CARRIED · Return home. Your flag must be at base to score."
+                                      : "Steal the red flag. Defend the blue flag. First to 3 or most at 3 minutes · Tied time: next capture wins."
+                                    : game.mode === "war"
+                                      ? game.mapId === "skykeep"
+                                        ? "ROOFTOP CHASMS · Flyers cross safely. Grounded elementals fall near the edges."
+                                        : game.mapId === "temple"
+                                          ? game.warElements[a.team] === "dark"
+                                            ? "SPIKE TRAPS · You can see them, but they still hurt you."
+                                            : "HIDDEN SPIKES · Trigger a trap to reveal it. Heal your teammates."
+                                          : game.warElements[a.team] === "light"
+                                            ? "LIGHT ARMY · No health drops. Every two deaths without a kill bring a base token."
+                                            : "BASE SUPPLIES · Healing every 7s · Every two deaths without a kill bring a token."
+                                      : game.mode === "ffa"
+                                        ? "Every rival is an enemy. Touch compatible tokens to fuse."
+                                        : game.mode === "corruption"
+                                          ? a.team === 1
+                                            ? `Two strikes corrupt Light. You can take ${Math.ceil(a.hp)} more Light strike${a.hp === 1 ? "" : "s"}.`
+                                            : "Take two hits before corruption. Heal yourself to recover. Dark respawns in 10 seconds."
+                                          : game.mode === "boss"
+                                            ? "Last team standing wins. Friendly fire and fusion are off."
+                                            : "Target lock and token fusion are automatic.",
+  );
   if (
     !game.spectating &&
     game.finished &&
@@ -1493,6 +1600,7 @@ function updateHUD() {
     app?.showResults(game);
   }
 }
+let wasInBattle = false;
 function frame(now) {
   const elapsed = Math.max(0, (now - frameTime) / 1000) || 0.016;
   const dt = Math.min(elapsed, 0.04);
@@ -1517,8 +1625,16 @@ function frame(now) {
       x = stick.x;
       y = stick.y;
     }
-    game.update(game.intermission ? elapsed : dt, { x, y });
-    if (heldStrike || keys.has("j")) game.strike(game.player);
+    const input = { x, y };
+    const step = (seconds) => {
+      game.update(seconds, input);
+      if (heldStrike || keys.has("j")) game.strike(game.player);
+      return !game.finished && !game.intermission && !game.dungeon?.reward;
+    };
+    // Network updates sample input and advance the camera once per paint.
+    if (game.networked || game.intermission || game.dungeon?.reward)
+      step(game.intermission ? elapsed : dt);
+    else advanceSimulation(elapsed, 0.04, step);
   }
   if (game.finished && app?.screen === "battle" && !paused)
     game.advanceCelebration(celebrationDelta(game, elapsed));
@@ -1531,7 +1647,10 @@ function frame(now) {
       app?.lobby?.diagnostics?.frame(elapsed, performance.now() - renderStart);
     } else renderer.draw(game, !started);
   }
-  updateHUD();
+  const inBattle = app?.screen === "battle";
+  if (inBattle || wasInBattle) updateHUD();
+  if (wasInBattle && !inBattle) renderer.releaseMap();
+  wasInBattle = inBattle;
   app?.tick(game);
   requestAnimationFrame(frame);
 }

@@ -86,7 +86,12 @@ export function refreshZombieTeams(g) {
   g.zombieTeams = [[], []];
   for (const a of g.fighters) if (a.alive) g.zombieTeams[a.team].push(a);
 }
-export function spawnZombie(g) {
+function spawnSlots(g) {
+  return g.zombieEdges.filter(
+    (e) => (g.zombies.rate >= 50 || e.room === 4) && !zombieSpawnBlocked(g, e),
+  );
+}
+export function spawnZombie(g, slots = spawnSlots(g)) {
   const r = g.map.rooms[4],
     margin = 28;
   const perimeter = 2 * (r.w + r.h - 4 * margin);
@@ -117,9 +122,6 @@ export function spawnZombie(g) {
   }
   if (!g.zombieCrowd) buildCrowdGrid(g);
   // Choose an unoccupied perimeter slot when a batch enters the map.
-  const slots = g.zombieEdges.filter(
-    (e) => (g.zombies.rate >= 50 || e.room === 4) && !zombieSpawnBlocked(g, e),
-  );
   if (!slots.length) return null;
   if (zombieSpawnBlocked(g, p)) p = slots[0];
   const start = Math.floor(g.random() * slots.length);
@@ -151,7 +153,7 @@ export function spawnZombie(g) {
   a.zombieNextStep = g.time + (g.zombies.nextId % 8) * 0.02;
   a.crowdIndex = g.fighters.length;
   g.fighters.push(a);
-  const cell = `${Math.floor(a.x / 90)},${Math.floor(a.y / 90)}`;
+  const cell = cellId(Math.floor(a.x / 90), Math.floor(a.y / 90));
   if (!g.zombieCrowd.has(cell)) g.zombieCrowd.set(cell, []);
   g.zombieCrowd.get(cell).push(a);
   g.zombies.spawned++;
@@ -169,8 +171,9 @@ export function beginZombiesFrame(g, dt) {
   else g.zombies.credit += dt;
   while (g.zombies.credit >= 5 - 1e-9) {
     g.zombies.credit -= 5;
+    const slots = spawnSlots(g);
     for (let i = 0; i < Math.min(100, g.zombies.rate); i++)
-      if (!spawnZombie(g)) break;
+      if (!spawnZombie(g, slots)) break;
   }
   for (const a of g.zombieTeams[1]) {
     a.zombieFar =
@@ -345,23 +348,31 @@ function dungeonEdges(map) {
   return edges;
 }
 function buildCrowdGrid(g) {
-  g.zombieCrowd = new Map();
+  // Keep a bucket per occupied map cell across passes, never its old fighters.
+  if (!g.zombieCrowd) g.zombieCrowd = new Map();
+  else for (const bucket of g.zombieCrowd.values()) bucket.length = 0;
   for (let i = 0; i < g.fighters.length; i++) {
     const a = g.fighters[i];
     if (!a.alive || !inWorld(a)) continue;
     a.crowdIndex = i;
-    const key = `${Math.floor(a.x / 90)},${Math.floor(a.y / 90)}`;
+    const key = cellId(Math.floor(a.x / 90), Math.floor(a.y / 90));
     if (!g.zombieCrowd.has(key)) g.zombieCrowd.set(key, []);
     g.zombieCrowd.get(key).push(a);
   }
 }
+// Dungeon coordinates span under 40 cells on either axis.
+const cellId = (x, y) => x * 256 + y;
 function neighbours(g, a) {
-  const out = [],
-    x = Math.floor(a.x / 90),
+  // Consumers finish iterating before the next query.
+  const out = (g.zombieCrowdScratch ??= []);
+  out.length = 0;
+  const x = Math.floor(a.x / 90),
     y = Math.floor(a.y / 90);
   for (let dx = -1; dx <= 1; dx++)
-    for (let dy = -1; dy <= 1; dy++)
-      out.push(...(g.zombieCrowd?.get(`${x + dx},${y + dy}`) || []));
+    for (let dy = -1; dy <= 1; dy++) {
+      const bucket = g.zombieCrowd.get(cellId(x + dx, y + dy));
+      if (bucket) for (const b of bucket) out.push(b);
+    }
   return out;
 }
 function away(a, b) {
@@ -386,8 +397,10 @@ function crowdMove(g, a, dx, dy, dt) {
   dy /= length;
   for (const b of neighbours(g, a)) {
     if (b === a || !b.alive) continue;
-    const v = away(a, b),
-      clearance = a.team === b.team ? 76 : 58;
+    const clearance = a.team === b.team ? 76 : 58;
+    if (Math.abs(a.x - b.x) >= clearance || Math.abs(a.y - b.y) >= clearance)
+      continue;
+    const v = away(a, b);
     if (v.d >= clearance) continue;
     const pressure = (3 * (clearance - v.d)) / clearance;
     dx += v.x * pressure;
@@ -412,6 +425,7 @@ export function separateZombies(g, dt) {
       dy = 0;
     for (const b of neighbours(g, a)) {
       if (a === b || !b.alive) continue;
+      if (Math.abs(a.x - b.x) >= 48 || Math.abs(a.y - b.y) >= 48) continue;
       const v = away(a, b);
       if (v.d >= 48) continue;
       dx += v.x * (48 - v.d);
@@ -575,11 +589,17 @@ export function zombieAI(g, a, dt) {
   } else if (a.charging) g.releaseCharge(a);
   return true;
 }
-export function drawZombies(c, g, t) {
+export function drawZombies(c, g, t, view, width, height) {
   if (g.mode !== "zombies") return;
   drawZombieGates(c, g, t);
   for (const d of g.zombieDrops) {
     if (d.owner) continue;
+    if (view) {
+      const x = d.x * view.scale + view.tx,
+        y = d.y * view.scale + view.ty;
+      const pad = 120 * view.scale + 40; // include label, bob and blurred glow
+      if (x < -pad || y < -pad || x > width + pad || y > height + pad) continue;
+    }
     const s = zombieAbility(d.id),
       y = d.y + Math.sin(t * 2 + d.x) * 3;
     c.save();

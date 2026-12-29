@@ -140,7 +140,12 @@ export const ATTACK_NAMES = {
   lightning: "Thunder lance",
   invincible: "Titan fist",
 };
+let replacements;
 function loadAtlas(spec, url) {
+  // Keep legacy frame metadata for selectors, but don't fetch a sheet
+  // whose every pose is superseded by an approved directional atlas.
+  if (replacements && Object.keys(spec).every(key => replacements[key.split(":")[0]]))
+    return { spec, image: null, loaded: false, ready: Promise.resolve(true) };
   const atlas = {
     spec,
     image: typeof Image === "undefined" ? null : new Image(),
@@ -189,6 +194,7 @@ const approvedAtlases = {
   fire: loadAtlas({ fire: approvedFire.fire }, new URL("./assets/fire-approved.webp", import.meta.url).href),
   air: loadAtlas({ air: approvedAir.air }, new URL("./assets/air-approved.webp", import.meta.url).href),
 };
+replacements = approvedAtlases;
 export const hasApprovedAnimation = (element) => !!approvedAtlases[element];
 
 const iceAtlas = loadAtlas(
@@ -746,21 +752,14 @@ function paintFrame(
     f.h * scale,
   );
   if (flash > 0) {
-    if (!atlas.white) {
-      atlas.white = document.createElement("canvas");
-      atlas.white.width = atlas.image.width;
-      atlas.white.height = atlas.image.height;
-      const tint = atlas.white.getContext("2d");
-      tint.drawImage(atlas.image, 0, 0);
-      tint.globalCompositeOperation = "source-in";
-      tint.fillStyle = "#fffbe5";
-      tint.fillRect(0, 0, atlas.white.width, atlas.white.height);
-    }
+    // Flash only the requested pose. A full white atlas per fighter held
+    // tens of megabytes per form after the first respawn.
+    const tint = flashFrame(atlas.image, f);
     c.globalAlpha *= flash;
     c.drawImage(
-      atlas.white,
-      f.x,
-      f.y,
+      tint,
+      0,
+      0,
       f.w,
       f.h,
       -f.anchorX * scale,
@@ -771,6 +770,30 @@ function paintFrame(
   }
   c.restore();
   return true;
+}
+
+// Frames are immutable objects unique to each atlas. Limit retained canvas
+// backing stores across respawns, transformations and repeated matches.
+const flashes = new Map();
+let flashBytes = 0;
+function flashFrame(image, f) {
+  if (flashes.has(f)) return flashes.get(f);
+  const canvas = document.createElement("canvas");
+  canvas.width = f.w;
+  canvas.height = f.h;
+  const c = canvas.getContext("2d");
+  c.drawImage(image, f.x, f.y, f.w, f.h, 0, 0, f.w, f.h);
+  c.globalCompositeOperation = "source-in";
+  c.fillStyle = "#fffbe5";
+  c.fillRect(0, 0, f.w, f.h);
+  flashes.set(f, canvas);
+  flashBytes += f.w * f.h * 4;
+  while (flashBytes > 4 * 1024 * 1024 && flashes.size > 1) {
+    const key = flashes.keys().next().value;
+    flashes.delete(key);
+    flashBytes -= key.w * key.h * 4;
+  }
+  return canvas;
 }
 
 // Uniform visual scale: match level-III heads to Lightning without stretching

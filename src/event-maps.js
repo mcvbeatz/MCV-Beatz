@@ -153,9 +153,27 @@ export function createTurnpikeMap() {
       dy: (segment.next.y - segment.y) / segment.size,
     };
   };
-  map.projectTrack = (p) => {
+  // Index the swept course once, including the complete wall radius.
+  // Insertion order preserves tie breaking at joints. Queries outside the
+  // tube (teleports, route planning) fall back to the exact full search.
+  const cells = new Map(),
+    cellSize = 128,
+    radius = map.trackRadius;
+  const cell = (v) => Math.floor(v / cellSize);
+  for (const s of map.track) {
+    const right = cell(Math.max(s.x, s.next.x) + radius);
+    const bottom = cell(Math.max(s.y, s.next.y) + radius);
+    for (let x = cell(Math.min(s.x, s.next.x) - radius); x <= right; x++) {
+      for (let y = cell(Math.min(s.y, s.next.y) - radius); y <= bottom; y++) {
+        const key = x * 64 + y;
+        if (!cells.has(key)) cells.set(key, []);
+        cells.get(key).push(s);
+      }
+    }
+  }
+  function project(p, segments) {
     let best = null;
-    for (const s of map.track) {
+    for (const s of segments) {
       const dx = s.next.x - s.x,
         dy = s.next.y - s.y;
       const t = clamp(
@@ -170,6 +188,11 @@ export function createTurnpikeMap() {
         best = { x, y, gap, progress: s.at + t * s.size };
     }
     return best;
+  }
+  map.projectTrack = (p) => {
+    const candidates = cells.get(cell(p.x) * 64 + cell(p.y));
+    const best = candidates && project(p, candidates);
+    return best && best.gap < radius ? best : project(p, map.track);
   };
   map.onTrack = (p) => map.projectTrack(p).gap <= map.trackRadius;
   const legacyMovement = Object.fromEntries(

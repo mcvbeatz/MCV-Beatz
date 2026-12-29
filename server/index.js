@@ -1,3 +1,4 @@
+import { advanceSimulation } from "../src/simulation-clock.js";
 import { SocialHub, SOCIAL_CAPABILITY } from "./social.js";
 import { authoritativeResults, ResultOutbox } from "./verified-results.js";
 import {
@@ -388,7 +389,7 @@ export function createLobbyServer({
     last = Date.now();
   const timer = setInterval(() => {
     const now = Date.now(),
-      dt = Math.min(0.05, (now - last) / 1000);
+      dt = Math.max(0, (now - last) / 1000);
     metrics.add(
       "playerSeconds",
       ([...clients.values()].filter((c) => c.room).length * (now - last)) /
@@ -400,7 +401,12 @@ export function createLobbyServer({
     for (const room of rooms.values()) {
       try {
         const combatStart = performance.now();
-        room.tick(dt);
+        if (room.phase === "battle" && !room.game.finished) {
+          advanceSimulation(dt, 0.05, (step) => {
+            room.tick(step);
+            return room.phase === "battle" && !room.game.finished;
+          });
+        } else room.tick(Math.min(dt, 0.05));
         if (
           saveVerifiedResult &&
           room.game.finished &&
@@ -434,10 +440,17 @@ export function createLobbyServer({
             if (!encoder) encoders.set(room, (encoder = new SnapshotEncoder()));
             const start = performance.now();
             encoded = encoder.encode(state);
+            if (
+              encoded.materialized ||
+              recipients.some(
+                ([, c]) => c.delta && c.frameId !== encoded.id - 1,
+              )
+            ) {
+              encoded.fullBytes = Buffer.byteLength(encoded.full);
+              metrics.observe("fullSnapshotBytes", encoded.fullBytes);
+            }
             metrics.observe("encodeMs", performance.now() - start);
-            encoded.fullBytes = Buffer.byteLength(encoded.full);
             encoded.deltaBytes = Buffer.byteLength(encoded.delta);
-            metrics.observe("fullSnapshotBytes", encoded.fullBytes);
           }
           for (const [ws, c] of recipients) {
             const member = room.members.get(c.user.id);
@@ -446,8 +459,7 @@ export function createLobbyServer({
             if (!c.delta)
               send(ws, { kind: "state", userId: c.user.id, ...legacy });
             else {
-              const full =
-                c.frameId !== encoded.id - 1 || encoded.delta === encoded.full;
+              const full = c.frameId !== encoded.id - 1 || encoded.keyframe;
               if (
                 transmit(
                   ws,

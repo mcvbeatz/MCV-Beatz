@@ -100,7 +100,8 @@ export function createBattleMap(
     };
   }
   if (id === "dungeon") configureDungeonMap(map);
-  const floorShapes = () =>
+  // Map geometry is fixed. Only room access changes during a match.
+  const selectFloor = () =>
     id === "dungeon"
       ? map.shapes.filter((s) => !s.section || s.section <= map.dungeonStage)
       : map.activeRoom != null
@@ -112,6 +113,27 @@ export function createBattleMap(
                 s.x + s.w <= map.rooms[map.travelRooms[1]].x + 800,
             )
           : map.shapes;
+  let floor, stage, active, from, to;
+  function floorShapes() {
+    if (
+      !floor ||
+      stage !== map.dungeonStage ||
+      active !== map.activeRoom ||
+      from !== map.travelRooms?.[0] ||
+      to !== map.travelRooms?.[1]
+    ) {
+      stage = map.dungeonStage;
+      active = map.activeRoom;
+      from = map.travelRooms?.[0];
+      to = map.travelRooms?.[1];
+      floor = selectFloor();
+    }
+    return floor;
+  }
+  // Per-map scratch for synchronous segment tests. Keep intervals ordered
+  // during insertion (usually only one or two components intersect).
+  const starts = [],
+    ends = [];
   // A body must fit wholly inside a component. Components overlap generously,
   // so the seams are continuous while bodies cannot clip the re-entrant edges.
   map.walkable = (p, r = 13) =>
@@ -146,8 +168,8 @@ export function createBattleMap(
     const dx = b.x - a.x,
       dy = b.y - a.y,
       length2 = dx * dx + dy * dy;
-    if (!length2) return map.walkable(a, r);
-    const intervals = [];
+    if (!length2) return true;
+    let count = 0;
     for (const s of floorShapes()) {
       let lo = 0,
         hi = 1;
@@ -160,24 +182,39 @@ export function createBattleMap(
         lo = Math.max(0, (-dot - Math.sqrt(disc)) / length2);
         hi = Math.min(1, (-dot + Math.sqrt(disc)) / length2);
       } else {
-        for (const [start, delta, min, max] of [
-          [a.x, dx, s.x + r, s.x + s.w - r],
-          [a.y, dy, s.y + r, s.y + s.h - r],
-        ]) {
-          if (!delta) {
-            if (start < min || start > max) hi = -1;
-          } else {
-            const t1 = (min - start) / delta,
-              t2 = (max - start) / delta;
-            lo = Math.max(lo, Math.min(t1, t2));
-            hi = Math.min(hi, Math.max(t1, t2));
-          }
-        }
+        const left = s.x + r,
+          right = s.x + s.w - r,
+          top = s.y + r,
+          bottom = s.y + s.h - r;
+        if (dx) {
+          const x1 = (left - a.x) / dx,
+            x2 = (right - a.x) / dx;
+          lo = Math.max(lo, Math.min(x1, x2));
+          hi = Math.min(hi, Math.max(x1, x2));
+          if (hi < lo) continue;
+        } else if (a.x < left || a.x > right) continue;
+        if (dy) {
+          const y1 = (top - a.y) / dy,
+            y2 = (bottom - a.y) / dy;
+          lo = Math.max(lo, Math.min(y1, y2));
+          hi = Math.min(hi, Math.max(y1, y2));
+        } else if (a.y < top || a.y > bottom) continue;
       }
-      if (hi >= lo) intervals.push([lo, hi]);
+      if (hi < lo) continue;
+      if (lo === 0 && hi === 1) return true;
+      let i = count++;
+      while (i && starts[i - 1] > lo) {
+        starts[i] = starts[i - 1];
+        ends[i] = ends[i - 1];
+        i--;
+      }
+      starts[i] = lo;
+      ends[i] = hi;
     }
     let covered = 0;
-    for (const [lo, hi] of intervals.sort((a, b) => a[0] - b[0])) {
+    for (let i = 0; i < count; i++) {
+      const lo = starts[i],
+        hi = ends[i];
       if (lo > covered + 1e-9) return false;
       covered = Math.max(covered, hi);
       if (covered >= 1 - 1e-9) return true;

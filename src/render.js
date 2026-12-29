@@ -325,7 +325,9 @@ export class Renderer {
     const pose = characterPose(a);
     const key = [
       a.element,
-      hasApprovedAnimation(a.element) ? approvedAnimationFrame(a, pose, time) : null,
+      hasApprovedAnimation(a.element)
+        ? approvedAnimationFrame(a, pose, time)
+        : null,
       pose.facing,
       pose.flip,
       pose.flyingMoving,
@@ -653,6 +655,55 @@ export class Renderer {
     const v = this.view || { scale: 1, tx: 0, ty: 0 };
     return { x: (x - v.tx) / v.scale, y: (y - v.ty) / v.scale };
   }
+  releaseMap() {
+    this.mazeSource = null;
+    this.mazeBackground = null;
+    this.floorView = null;
+  }
+  // Cache only the static floor at native backing resolution. Overscan by a
+  // short pan in each direction. All dynamic layers keep their original world
+  // transform and the minimap, touch mapping and HUD stay in CSS coordinates.
+  drawFloor(c, image, width, height) {
+    const w = this.canvas.width,
+      h = this.canvas.height;
+    const pad = Math.min(160, Math.ceil(Math.min(w, h) / 4));
+    const cw = w + 2 * pad,
+      ch = h + 2 * pad;
+    // On very large displays prefer the direct path to a second large buffer.
+    if (cw * ch > 3 * 1024 * 1024) {
+      this.floorView = null;
+      c.drawImage(image, 0, 0, width, height);
+      return;
+    }
+    const { a, d, e, f } = c.getTransform();
+    const floor = (this.floorView ??= {
+      canvas: document.createElement("canvas"),
+    });
+    const cache = floor.canvas;
+    if (
+      floor.image !== image ||
+      cache.width !== cw ||
+      cache.height !== ch ||
+      floor.a !== a ||
+      floor.d !== d ||
+      Math.abs(e - floor.e) >= pad ||
+      Math.abs(f - floor.f) >= pad
+    ) {
+      if (cache.width !== cw) cache.width = cw;
+      if (cache.height !== ch) cache.height = ch;
+      Object.assign(floor, { image, a, d, e, f });
+      const ctx = cache.getContext("2d");
+      ctx.resetTransform();
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.setTransform(a, 0, 0, d, e + pad, f + pad);
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(image, 0, 0, width, height);
+    }
+    c.save();
+    c.resetTransform();
+    c.drawImage(cache, e - floor.e - pad, f - floor.f - pad);
+    c.restore();
+  }
   draw(game, idle = false) {
     const c = this.ctx,
       w = this.canvas.clientWidth || 1024,
@@ -710,15 +761,18 @@ export class Renderer {
           game.map,
         );
       }
-      c.drawImage(this.mazeBackground, 0, 0, game.map.width, game.map.height);
-    } else c.drawImage(this.background, 0, 0, 1024, 680);
+      this.drawFloor(c, this.mazeBackground, game.map.width, game.map.height);
+    } else {
+      if (this.mazeSource) this.releaseMap();
+      this.drawFloor(c, this.background, 1024, 680);
+    }
     const t = idle ? performance.now() / 1000 : game.time;
     if (game.map) drawBattleAmbience(c, game.map, t);
     drawWaveGuidance(c, game, t);
     drawTerrain(c, game, t);
     if (game.map?.kind === "skykeep") drawSkykeepChasms(c, game.map);
     drawDungeon(c, game, t);
-    drawZombies(c, game, t);
+    drawZombies(c, game, t, view, w, h);
     drawWarSupplies(c, game, t);
     drawTempleTraps(c, game);
     for (const flag of game.flags) {

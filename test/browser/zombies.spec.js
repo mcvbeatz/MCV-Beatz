@@ -1,12 +1,17 @@
 import { test, expect } from "@playwright/test";
-async function start(page, mode = "zombies", count = "4") {
-  await page.addInitScript(() => {
+async function start(
+  page,
+  mode = "zombies",
+  count = "4",
+  orientation = "landscape",
+) {
+  await page.addInitScript((orientation) => {
     HTMLElement.prototype.requestFullscreen = undefined;
     localStorage.setItem(
       "elemental-settings",
-      JSON.stringify({ music: 0, sfx: 0, orientation: "landscape" }),
+      JSON.stringify({ music: 0, sfx: 0, orientation }),
     );
-  });
+  }, orientation);
   await page.setViewportSize({ width: 1200, height: 700 });
   await page.goto(`/?mode=${mode}`);
   await page.waitForFunction(() => window.__app?.screen === "setup");
@@ -77,7 +82,7 @@ test("collected abilities appear beside Icicle Burst and work through touch cont
 test("Zombies ability buttons fit both phone orientations and survive revival", async ({
   page,
 }) => {
-  await start(page);
+  await start(page, "zombies", "4", "auto");
   await page.evaluate(() => {
     __arena.game.player.zombieSkills = [
       "lightning",
@@ -90,8 +95,14 @@ test("Zombies ability buttons fit both phone orientations and survive revival", 
     [390, 844],
   ]) {
     await page.setViewportSize({ width, height });
+    await expect(page.locator("body")).toHaveClass(
+      height > width ? /portrait-play/ : /^(?!.*portrait-play)/,
+    );
+    await expect(page.locator("#skill-switcher .form-button")).toHaveCount(1);
+    await expect(page.locator("#hud-name")).toHaveText("ICE");
     for (const selector of [
-      "#skill-switcher",
+      // The compact landscape HUD shows the single form beside health.
+      width > height ? "#hud-name" : "#skill-switcher",
       "#joystick",
       "#attack-btn",
       "#charge-btn",
@@ -147,13 +158,24 @@ test("CTF shows a three-minute timer and sudden-death captures; Gridiron starts 
     g.ball.carrier = null;
     g.ball.x = 250;
     g.ball.y = 550;
-    (await import("/src/event-modes.js")).updateGridiron(g);
+    const { updateGridiron, advanceGridironCelebration } = await import(
+      "/src/event-modes.js"
+    );
+    updateGridiron(g);
+    const celebration = g.gridCelebration?.remaining;
+    const clock = g.time;
+    for (let i = 0; i < 61; i++)
+      advanceGridironCelebration(g, 0.05, { x: 0, y: 0 });
     return {
+      celebration,
+      elapsed: g.time - clock,
       carrier: g.ball.carrier,
       player: g.player.id,
       atStart: g.ball.x === g.player.spawn.x && g.ball.y === g.player.spawn.y,
     };
   });
+  expect(possession.celebration).toBe(3);
+  expect(possession.elapsed).toBe(0);
   expect(possession.carrier).toBe(possession.player);
   expect(possession.atStart).toBe(true);
   await expect(page.locator("#objective-score")).toContainText("0 – 2");

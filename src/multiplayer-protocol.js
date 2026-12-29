@@ -1,3 +1,4 @@
+import { markPackedNodes } from "./snapshot-delta.js";
 import { Combat } from "./combat.js";
 import { PortalSystem } from "./portals.js";
 export const LOBBY_PROTOCOL = 4;
@@ -33,12 +34,29 @@ export class SnapshotGraph {
     this.live = null;
   }
 }
+// Navigation scratch is only consumed by authoritative AI. Do not send
+// new path objects and scheduling timestamps to every observer at 10 Hz.
+const aiOnly = new Set([
+  "crowdIndex",
+  "zombieElapsed",
+  "zombieNextStep",
+  "zombieRouteAt",
+  "zombieWaypoint",
+  "zombieMemory",
+]);
 export function packGame(game, graph = null) {
   graph?.begin(game);
   const seen = new Map(),
     nodes = [];
   const encode = (value) => {
     if (value === game.map && value) return { map: true };
+    if (
+      graph &&
+      (value === undefined ||
+        typeof value === "symbol" ||
+        (typeof value === "number" && !Number.isFinite(value)))
+    )
+      return null;
     if (!value || typeof value !== "object")
       return typeof value === "function" ? null : value;
     if (seen.has(value)) return { ref: seen.get(value) };
@@ -69,6 +87,7 @@ export function packGame(game, graph = null) {
                 .filter(
                   ([k, v]) =>
                     typeof v !== "function" &&
+                    !aiOnly.has(k) &&
                     ![
                       "humanInputs",
                       "progressReport",
@@ -86,6 +105,9 @@ export function packGame(game, graph = null) {
     for (const key of Object.keys(value)) {
       const v = value[key];
       if (
+        v === undefined ||
+        typeof v === "symbol" ||
+        aiOnly.has(key) ||
         typeof v === "function" ||
         key === "humanInputs" ||
         key === "progressReport" ||
@@ -93,7 +115,12 @@ export function packGame(game, graph = null) {
         /Cache|Crowd/.test(key)
       )
         continue;
-      data[key] = encode(v);
+      data[key] =
+        v && typeof v === "object"
+          ? encode(v)
+          : typeof v === "number" && !Number.isFinite(v)
+            ? null
+            : v;
     }
     return data;
   };
@@ -116,7 +143,7 @@ export function packGame(game, graph = null) {
       players: game.fighters.length,
       size: game.fighters.length / 2,
     },
-    nodes,
+    nodes: graph ? markPackedNodes(nodes) : nodes,
   };
 }
 export function unpackGame(packet, previous = null) {
@@ -156,9 +183,9 @@ export function unpackGame(packet, previous = null) {
     else if (n.type === "map")
       n.data.forEach(([k, v]) => value.set(decode(k), decode(v)));
     else
-      for (const [key, v] of Object.entries(n.data))
+      for (const key of Object.keys(n.data))
         if (!["__proto__", "constructor", "prototype"].includes(key))
-          value[key] = decode(v);
+          value[key] = decode(n.data[key]);
   });
   if (game.map && packet.mapState) Object.assign(game.map, packet.mapState);
   game.map?.setWalls?.(packet.mapState?.courseWalls === true);

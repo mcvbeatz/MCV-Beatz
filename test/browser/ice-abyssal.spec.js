@@ -1,3 +1,4 @@
+import { discoverTestForms } from "./local-lobby-service.js";
 import { test, expect } from "@playwright/test";
 for (const [element, mode] of [
   ["ice", "fused"],
@@ -21,7 +22,10 @@ for (const [element, mode] of [
       );
     });
     await page.setViewportSize({ width: 1280, height: 720 });
-    await page.goto(`/?mode=${mode}`);
+    await page.goto("/");
+    await page.waitForFunction(() => window.__app?.screen === "home");
+    await discoverTestForms(page, [element]);
+    await page.evaluate((mode) => __app.chooseMode(mode), mode);
     await page.waitForFunction(() => window.__app?.screen === "setup");
     await page.locator(`[data-element="${element}"]`).click();
     expect(
@@ -29,17 +33,30 @@ for (const [element, mode] of [
         async () => await (await import("/src/characters.js")).charactersReady,
       ),
     ).toBe(true);
-    const previews = await page
-      .locator("#character-views canvas")
-      .evaluateAll((cs) =>
-        cs.map((c) => ({
-          image: c.toDataURL(),
-          ink: c
-            .getContext("2d")
-            .getImageData(0, 0, c.width, c.height)
-            .data.some((v, i) => i % 4 === 3 && v > 0),
-        })),
+    // Setup now shows the front portrait. Exercise both additional directions
+    // with the same production portrait renderer without changing the page.
+    const portrait = page.locator(
+      `.setup-champion canvas[data-character="${element}"]`,
+    );
+    await expect(portrait).toBeVisible();
+    const previews = await portrait.evaluate(async (front) => {
+      const { portraitMarkup, paintPortraits } = await import(
+        "/src/characters.js"
       );
+      const views = document.createElement("div");
+      views.innerHTML = [1, 2]
+        .map((i) => portraitMarkup(front.dataset.character, i))
+        .join("");
+      paintPortraits(views);
+      const cs = [front, ...views.querySelectorAll("canvas")];
+      return cs.map((c) => ({
+        image: c.toDataURL(),
+        ink: c
+          .getContext("2d")
+          .getImageData(0, 0, c.width, c.height)
+          .data.some((v, i) => i % 4 === 3 && v > 0),
+      }));
+    });
     expect(previews.length).toBe(3);
     expect(previews.every((p) => p.ink)).toBe(true);
     expect(new Set(previews.map((p) => p.image)).size).toBe(3);
@@ -125,8 +142,9 @@ test("new sprite sets render four distinct running steps, casts, attacks and hur
   await page.goto("/?mode=fused");
   await page.waitForFunction(() => window.__app);
   const result = await page.evaluate(async () => {
-    const { drawCharacter, charactersReady, characterScale } =
-      await import("/src/characters.js");
+    const { drawCharacter, charactersReady, characterScale } = await import(
+      "/src/characters.js"
+    );
     const { makeFighter } = await import("/src/combat.js");
     await charactersReady;
     const sheet = document.createElement("canvas");

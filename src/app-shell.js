@@ -50,6 +50,11 @@ import {
 import { AccountService } from "./account.js";
 import { Soundtrack } from "./sound.js";
 const $ = (id) => document.getElementById(id);
+// Catalog rewards are immutable. Match snapshots only carry equipped IDs.
+const auraTones = new Map(
+  cosmeticCatalog().filter(c => c.slot === "aura").map(c => [c.id,c.tone]),
+);
+
 export function createApp(api) {
   let settings = {
     sfx: 0.6,
@@ -393,10 +398,8 @@ export function createApp(api) {
       g.matchStats = g.sessionActors.get(g.player.id)?.stats || g.matchStats;
     }
     if (g.finished) g.result = resultFor(g, g.player);
-    const catalog = cosmeticCatalog();
     for (const a of g.fighters)
-      a.cosmeticAura =
-        catalog.find((c) => c.id === a.cosmetics?.aura)?.tone || null;
+      a.cosmeticAura = auraTones.get(a.cosmetics?.aura) || null;
     if (g.portals.placingOwners)
       g.portals.placing = g.portals.placingOwners.has(g.player.id)
         ? g.player.id
@@ -1349,8 +1352,7 @@ export function createApp(api) {
     api.game().player.displayName = matchTicket.displayName;
     api.game().player.cosmetics = { ...matchTicket.store.state.equipped };
     const auraId = matchTicket.store.state.equipped.aura;
-    api.game().cosmeticAura =
-      cosmeticCatalog().find((c) => c.id === auraId)?.tone || null;
+    api.game().cosmeticAura = auraTones.get(auraId) || null;
     $("game-overlay").classList.remove("results-report");
     $("game-overlay").dataset.reportStage = "";
     $("overlay-play").hidden = false;
@@ -1471,7 +1473,8 @@ export function createApp(api) {
       api.positionLobbyTeams?.(lobbyTeams);
       const state = lobby.state,
         remaining = lobby.remaining();
-      lobbyClock.hidden = state?.phase !== "countdown";
+      const hideClock = state?.phase !== "countdown";
+      if (lobbyClock.hidden !== hideClock) lobbyClock.hidden = hideClock;
       if (!lobbyClock.hidden) {
         const count = String(Math.max(1, Math.ceil(remaining)));
         if (lobbyClock.dataset.count !== count) {
@@ -1521,7 +1524,7 @@ export function createApp(api) {
       screen === "loading" || (screen === "battle" && api.paused()),
     );
     if ((g.intermission || g.dungeon?.reward) && screen === "battle") {
-      reward.hidden = false;
+      if (reward.hidden) reward.hidden = false;
       const rewardKey = g.dungeon?.reward?.boss || g.wave;
       if (lastReward !== rewardKey) {
         api.releaseInput();
@@ -1568,7 +1571,7 @@ export function createApp(api) {
           String(b.dataset.reward === g.rewardSelection),
         );
     } else {
-      reward.hidden = true;
+      if (!reward.hidden) reward.hidden = true;
       if (!g.intermission && !g.dungeon?.reward) lastReward = null;
     }
     if (g.finished && matchTicket && !matchTicket.saved) {
