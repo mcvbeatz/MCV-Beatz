@@ -6,6 +6,7 @@ export const PREDICTION_LIMITS = Object.freeze({
   maxHistory: 96,
   maxReplaySeconds: 0.5,
   staleMs: 500,
+  maxHeldSeconds: 0.1,
   maxStep: 1 / 30,
   softCorrection: 24,
   snapDistance: 70,
@@ -33,6 +34,9 @@ export const PRESENTATION_FIELDS = [
 ];
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 export function predictionSafe(g, a) {
+  return !predictionBlocker(g, a);
+}
+export function predictionBlocker(g, a) {
   if (
     !a ||
     g.finished ||
@@ -40,31 +44,28 @@ export function predictionSafe(g, a) {
     g.gridCelebration ||
     g.intermission ||
     g.waveTravel ||
-    g.dungeon?.reward ||
-    (!a.alive && !a.ghost) ||
-    !inWorld(a)
+    g.dungeon?.reward
   )
-    return false;
-  if (a.blink || a.prisonHp > 0 || a.teleportArrival > 0 || g.isShocked(a))
-    return false;
+    return "phase";
+  if (!a.alive && !a.ghost) return "felled";
+  if (!inWorld(a)) return "transit";
+  if (a.blink || a.teleportArrival > 0) return "teleport";
+  if (a.prisonHp > 0) return "prison";
+  if (g.isShocked(a)) return "shock";
   const margin = PREDICTION_LIMITS.transitionMargin;
-  if (
-    (g.portals?.portals || []).some(
-      (p) => distance(a, p) < (p.r || 21) + margin,
-    )
-  )
-    return false;
-  if (
-    !g.flying(a) &&
-    [
-      ...(g.hazards || []).filter((h) =>
-        ["chasm", "quicksand"].includes(h.kind),
-      ),
-      ...(g.map?.chasms || []),
-    ].some((h) => distance(a, h) < (h.r || 40) + margin)
-  )
-    return false;
-  return true;
+  if (g.portals?.portals?.some((p) => distance(a, p) < (p.r || 21) + margin))
+    return "portal";
+  if (!g.flying(a)) {
+    for (const h of g.hazards || [])
+      if (
+        (h.kind === "chasm" || h.kind === "quicksand") &&
+        distance(a, h) < (h.r || 40) + margin
+      )
+        return "hazard";
+    for (const h of g.map?.chasms || [])
+      if (distance(a, h) < (h.r || 40) + margin) return "hazard";
+  }
+  return null;
 }
 const identity = (g, a, context) =>
   JSON.stringify([
@@ -96,7 +97,9 @@ export class MovementPrediction {
     this.epoch = null;
     this.game = null;
     this.suspended = false;
+    this.reason = null;
     this.heldPresentation = null;
+    this.previousVector = null;
   }
   setInput(x, y) {
     if (!this.current || this.current.x !== x || this.current.y !== y)
@@ -107,6 +110,7 @@ export class MovementPrediction {
     this.history.push(entry);
     if (this.history.length > PREDICTION_LIMITS.maxHistory) {
       this.history.shift();
+      this.reason = "history";
       this.heldPresentation = this.presentation();
       this.suspended = true;
     }
@@ -142,15 +146,30 @@ export class MovementPrediction {
         PREDICTION_LIMITS.maxReplaySeconds
     ) {
       this.heldPresentation ||= this.presentation();
+      this.reason = "stale";
       this.suspended = true;
       this.offset = { x: 0, y: 0 };
       return;
     }
-    dt = Math.max(0, Math.min(0.04, dt));
+    // Low-FPS clients used to discard any time over 40 ms. Catch up on a
+    // continuous hold only, in server-sized substeps. Do not backdate new
+    // directions or replay a hitch across an authoritative reset.
+    const held =
+      this.previousVector?.x === this.current.x &&
+      this.previousVector?.y === this.current.y;
+    this.previousVector = this.current;
+    const limit = held
+      ? Math.min(
+          PREDICTION_LIMITS.maxHeldSeconds,
+          Math.max(0.04, (now - this.receivedAt) / 1000),
+        )
+      : 0.04;
+    dt = Math.max(0, Math.min(limit, dt));
     this.current.dt += dt;
     if (this.suspended || !predictionSafe(this.game, this.game.player)) return;
     if (!this.simulate(this.state, dt, this.current)) {
       this.heldPresentation = null;
+      this.reason = "unsafe-path";
       this.suspended = true;
       this.offset = { x: 0, y: 0 };
       return;
@@ -175,13 +194,15 @@ export class MovementPrediction {
     this.lastStep = step;
     this.epoch = epoch;
     this.key = key;
-    const safe = predictionSafe(game, game.player);
+    this.reason = predictionBlocker(game, game.player);
+    const safe = !this.reason;
     this.history = this.history.filter((e) => e.seq >= seq);
     let remaining = 0;
     const actor = { ...game.player };
     for (const e of this.history)
       remaining += e.seq === seq ? Math.max(0, e.dt - applied) : e.dt;
     if (changed || !safe || remaining > PREDICTION_LIMITS.maxReplaySeconds) {
+      this.previousVector = null;
       this.history = [];
       this.current = null;
     } else

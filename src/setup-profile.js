@@ -19,7 +19,7 @@ const SHORT_HELP = {
   "Rock shield": "Hold a breakable shield to absorb incoming attacks.",
   Flamethrower: "Charge and release a directional fire attack.",
   Magma: "Place molten ground ahead of you for 15 seconds.",
-  Sabotage: "Cancel an enemy's charge or nullify their next ability attempt.",
+  Sabotage: "Interrupt a charge or waste the next ability and its cooldown.",
   "Shadow step": "Dodge the next strike while the skill is active.",
   "Icicle Burst": "Hold to fire a rapid, continuous stream of icicles.",
   "Void Mantle":

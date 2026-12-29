@@ -292,3 +292,22 @@ test("delayed confirmed forces correct smoothly, stale history holds, teleport s
   assert.equal(p.presentation(), null);
   assert.equal(p.state.x, 800);
 });
+
+test("low FPS spends held time in bounded substeps without backdating turns", () => {
+  const { a, p } = setup("air");
+  const authority = setup("air");
+  const start = a.x;
+  p.setInput(1, 0);
+  for (let i = 1; i <= 6; i++) {
+    p.command();
+    p.advance(1 / 15, (i * 1000) / 15);
+  }
+  for (let i = 0; i < 12; i++) authority.g.move(authority.a, 1, 0, 1 / 30);
+  assert.ok(Math.abs(p.state.x - authority.a.x) < 5);
+  assert.equal(a.x, start);
+  assert.equal(p.history[0].dt, 0.04);
+  assert.equal(p.history[1].dt, 1 / 15);
+  p.setInput(-1, 0);
+  p.advance(0.08, 480);
+  assert.equal(p.current.dt, 0.04);
+});

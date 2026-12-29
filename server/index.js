@@ -24,11 +24,14 @@ export function createLobbyServer({
   loadPlayerStats = async () => null,
   origins = [],
   maxRooms = 12,
+  snapshotHz = 10,
   prediction = process.env.MOVEMENT_PREDICTION !== "0",
   diagnostics = process.env.NETWORK_DIAGNOSTICS === "1",
   compression = process.env.WS_COMPRESSION !== "0",
   compressionLevel = Number(process.env.WS_COMPRESSION_LEVEL || 6),
 } = {}) {
+  if (![10, 15, 20, 30].includes(snapshotHz))
+    throw Error("Unsupported snapshot cadence");
   const metrics = new NetworkMetrics(diagnostics);
   const rooms = new Map(),
     clients = new Map();
@@ -84,7 +87,7 @@ export function createLobbyServer({
       metrics.add("skippedSends");
       return false;
     }
-    const bytes = byteLength ?? Buffer.byteLength(json);
+    const bytes = byteLength ?? (diagnostics ? Buffer.byteLength(json) : 0);
     metrics.add("serializedBytes", bytes);
     if (snapshot) metrics.observe("snapshotBytes", bytes);
     const start = performance.now();
@@ -346,7 +349,12 @@ export function createLobbyServer({
           return;
         }
         if (msg.kind === "ping") {
-          send(ws, { kind: "pong", at: Number(msg.at) || 0 });
+          const tick = metrics.samples.tickMs;
+          send(ws, {
+            kind: "pong",
+            at: Number(msg.at) || 0,
+            tickMs: msg.timing && tick?.n ? tick.sum / tick.n : undefined,
+          });
           return;
         }
         if (!c.room) return;
@@ -420,8 +428,29 @@ export function createLobbyServer({
           continue;
         }
         metrics.observe("combatMs", performance.now() - combatStart);
-        if (++room.sequence % 3 === 0) {
-          const recipients = [...clients].filter(([, c]) => c.room === room);
+        const tick = ++room.sequence;
+        if (
+          Math.floor((tick * snapshotHz) / 30) !==
+          Math.floor(((tick - 1) * snapshotHz) / 30)
+        ) {
+          const recipients = [];
+          for (const entry of clients) {
+            const [ws, c] = entry;
+            if (c.room !== room) continue;
+            if (
+              ws.readyState !== WebSocket.OPEN ||
+              ws.snapshotPending ||
+              ws.bufferedAmount >= 256 * 1024
+            ) {
+              metrics.add("skippedSends");
+              continue;
+            }
+            recipients.push(entry);
+          }
+          if (!recipients.length) {
+            room.game.audioEvents = [];
+            continue;
+          }
           const hasDelta = recipients.some(([, c]) => c.delta);
           const packStart = performance.now();
           let graph = graphs.get(room);
@@ -441,16 +470,18 @@ export function createLobbyServer({
             const start = performance.now();
             encoded = encoder.encode(state);
             if (
-              encoded.materialized ||
-              recipients.some(
-                ([, c]) => c.delta && c.frameId !== encoded.id - 1,
-              )
+              diagnostics &&
+              (encoded.materialized ||
+                recipients.some(
+                  ([, c]) => c.delta && c.frameId !== encoded.id - 1,
+                ))
             ) {
               encoded.fullBytes = Buffer.byteLength(encoded.full);
               metrics.observe("fullSnapshotBytes", encoded.fullBytes);
             }
             metrics.observe("encodeMs", performance.now() - start);
-            encoded.deltaBytes = Buffer.byteLength(encoded.delta);
+            if (diagnostics)
+              encoded.deltaBytes = Buffer.byteLength(encoded.delta);
           }
           for (const [ws, c] of recipients) {
             const member = room.members.get(c.user.id);

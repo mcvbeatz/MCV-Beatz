@@ -20,21 +20,28 @@ export function difference(before, after) {
     patch = Object.create(null);
     patch.$ = after.length;
   }
-  for (const key of Object.keys(after)) {
+  const keys = Object.keys(after);
+  let added = false;
+  for (const key of keys) {
     if (after[key] === before[key] && after[key] !== undefined) continue;
-    const delta = own(before, key)
-      ? difference(before[key], after[key])
-      : [after[key]];
+    const present = own(before, key);
+    if (!present) added = true;
+    const delta = present ? difference(before[key], after[key]) : [after[key]];
     if (delta !== undefined) {
       (patch ??= Object.create(null))[key] = delta;
     }
   }
-  if (!Array.isArray(after))
-    for (const key of Object.keys(before)) {
+  // On the hot path only numeric values changed. Equal key counts with
+  // no additions prove there are no removals to search for.
+  if (!Array.isArray(after)) {
+    const oldKeys = Object.keys(before);
+    if (!added && oldKeys.length === keys.length) return patch;
+    for (const key of oldKeys) {
       if (!own(after, key)) {
         (patch ??= Object.create(null))[key] = 0;
       }
     }
+  }
   return patch;
 }
 export function applyDifference(before, patch) {

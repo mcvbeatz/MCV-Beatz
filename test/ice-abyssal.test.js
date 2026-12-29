@@ -199,6 +199,9 @@ test("Void Mantle cancels the stream, respects Sabotage and never survives death
   a.sabotaged = true;
   assert.equal(g.utility(a), false);
   assert.equal(a.shield, 0);
+  assert.equal(a.utilityCd, 5);
+  assert.equal(g.utility(a), false);
+  for (let i = 0; i < 502; i++) g.update(0.01, { x: 0, y: 0 }, false);
   g.startCharge(a);
   assert.ok(g.utility(a));
   assert.equal(a.charging, false);

@@ -52,6 +52,12 @@ export function samplePresentation(game, now = performance.now()) {
 const scenes = new WeakMap(),
   actors = new WeakMap();
 export function drawNetwork(renderer, game) {
+  if (game.presentationBuffer) {
+    const scene = game.presentationBuffer.sample(performance.now());
+    renderer.draw(scene, false);
+    game.localPrediction?.diagnostics?.drawPosition(scene.player);
+    return;
+  }
   const positions = samplePresentation(game);
   let scene = scenes.get(game);
   if (!scene) {

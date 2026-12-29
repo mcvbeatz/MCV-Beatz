@@ -47,6 +47,9 @@ test("Sabotage waits through cooldown and cancels exactly one valid ability atte
   assert.equal(g.startCharge(b), false);
   assert.equal(b.sabotaged, false);
   assert.equal(g.projectiles.length, 0);
+  assert.equal(b.abilityCd, 4.5);
+  assert.equal(g.startCharge(b), false);
+  advance(g, 4.52);
   assert.equal(g.startCharge(b), true);
 });
 test("Sabotage cancels utilities, instant lightning, swipe telekinesis and teleport without reflecting", () => {
@@ -67,6 +70,17 @@ test("Sabotage cancels utilities, instant lightning, swipe telekinesis and telep
     assert.equal(b.hp, 120);
     assert.equal(a.hp, 120);
     assert.equal(b.reflect, 0);
+    const cooldown = {
+      earth: 5,
+      lightning: 3,
+      gravity: 4.5,
+      "multi-dimensional": 0,
+    }[form];
+    assert.equal(form === "earth" ? b.utilityCd : b.abilityCd, cooldown);
+    if (cooldown) {
+      assert.equal(attempt(), false, form);
+      advance(g, cooldown + 0.02);
+    }
     assert.ok(attempt(), form);
   }
 });

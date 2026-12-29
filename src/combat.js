@@ -259,6 +259,13 @@ export const DRAIN_DPS = 3;
 export const VOID_MANTLE_DPS = 10;
 export const VOID_MANTLE_RANGE = 60;
 export const isIcicleForm = (form) => form === "ice" || form === "abyssal";
+function abilityRecharge(form) {
+  if (isIcicleForm(form)) return 0;
+  if (form === "lightning") return 3;
+  if (form === "smoke") return 7;
+  if (form === "terraformer") return 8;
+  return 4.5;
+}
 export const CHASM_RADIUS = 56;
 export const CHASM_RANGE = 400;
 export const TELEKINESIS_RANGE = 400;
@@ -803,10 +810,15 @@ export class Combat {
         ))
     );
   }
-  cancelSabotaged(a) {
+  // Charge and utility slots share their normal recharge across forms.
+  // Teleport, portals, continuous ice and Speed burst have no base cooldown.
+  cancelSabotaged(a, slot, form) {
     if (this.auroraProtected(a)) a.sabotaged = false;
     if (!a.sabotaged) return false;
     a.sabotaged = false;
+    if (slot === "ability") a.abilityCd = abilityRecharge(form);
+    if (slot === "utility" && form !== "blaze" && form !== "spirit")
+      a.utilityCd = form === "earth" || form === "abyssal" ? 5 : 7;
     a.charging = false;
     a.charge = 0;
     a.chargeForm = null;
@@ -961,7 +973,7 @@ export class Combat {
       return false;
     if (this.finished || (isIcicleForm(form) && a.prisonHp > 0)) return false;
     if (form === "sanctuary" && this.springUsed.has(a.id)) return false;
-    if (this.cancelSabotaged(a)) return false;
+    if (this.cancelSabotaged(a, "ability", form)) return false;
     if (form === "terraformer") {
       a.chasmReady = true;
       return true;
@@ -979,7 +991,7 @@ export class Combat {
       ].includes(form)
     ) {
       if (this.cast(a, 1, form) === false) return false;
-      a.abilityCd = form === "lightning" ? 3 : form === "smoke" ? 7 : 4.5;
+      a.abilityCd = abilityRecharge(form);
       return true;
     }
     if (form === "spirit" && !this.revivalTarget(a)) {
@@ -1007,7 +1019,7 @@ export class Combat {
     const p = 1 + Math.min(1, a.charge / 1.8) * 1.6;
     a.charge = 0;
     if (this.cast(a, p, a.chargeForm || activeForm(a)) !== false)
-      a.abilityCd = 4.5;
+      a.abilityCd = abilityRecharge(a.chargeForm || activeForm(a));
     a.chargeForm = null;
   }
   rebirth(a) {
@@ -1785,7 +1797,7 @@ export class Combat {
       length <= 0
     )
       return false;
-    if (this.cancelSabotaged(a)) return false;
+    if (this.cancelSabotaged(a, "ability", "gravity")) return false;
     if (!this.aiGesture(a, "ability:gravity")) return false;
     a.charging = false;
     a.charge = 0;
@@ -1860,7 +1872,7 @@ export class Combat {
           a.utilityCd <= 0 &&
           !(e === "demonic" && this.deathUsed.has(a.id))))
     ) {
-      this.cancelSabotaged(a);
+      this.cancelSabotaged(a, "utility", e);
       return false;
     }
     if (e === "blaze") {
@@ -1999,7 +2011,7 @@ export class Combat {
       distance(a, { x, y }) > CHASM_RANGE
     )
       return false;
-    if (this.cancelSabotaged(a)) {
+    if (this.cancelSabotaged(a, "ability", "terraformer")) {
       a.chasmReady = false;
       return false;
     }
@@ -2190,7 +2202,7 @@ export class Combat {
     if (a.prisonHp > 0 && distance(a, destination) < 48) return false;
     if (!this.walkablePoint(destination) || !this.aiGesture(a, "teleport"))
       return false;
-    if (this.cancelSabotaged(a)) return false;
+    if (this.cancelSabotaged(a, "teleport")) return false;
     a.zombieTeleportReady = false;
     if (a.raceTeleportReady) {
       a.raceItem = null;

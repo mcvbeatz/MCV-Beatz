@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { discoverTestForms } from "./local-lobby-service.js";
 async function ready(page, mode = "duel", element = "dark") {
   await page.addInitScript(() => {
     HTMLElement.prototype.requestFullscreen = undefined;
@@ -9,6 +10,7 @@ async function ready(page, mode = "duel", element = "dark") {
   });
   await page.goto("/");
   await page.waitForFunction(() => window.__app?.screen === "home");
+  if (mode.startsWith("fused")) await discoverTestForms(page, [element]);
   await page.evaluate((mode) => __app.chooseMode(mode), mode);
   await page.locator(`[data-element="${element}"]`).click();
   await page.locator("#begin-btn").click();
@@ -76,6 +78,7 @@ test("Dark has separate Blindness, Mud has direct shortcuts, and Flash fades the
   });
   await expect(page.locator("#flash-whiteout")).toBeHidden();
   await page.locator("#leave-btn").click();
+  await discoverTestForms(page, ["mud"]);
   await page.evaluate(() => __app.chooseMode("fused"));
   await page.locator('[data-element="mud"]').click();
   await page.locator("#begin-btn").click();
@@ -228,4 +231,58 @@ test("Blindness visibly darkens only the character without relying on canvas fil
   expect(result.samples).toBeGreaterThan(100);
   expect(result.ratio).toBeGreaterThan(0.3);
   expect(result.ratio).toBeLessThan(0.4);
+});
+
+test.describe("Sabotage and Gust presentation", () => {
+  test.use({ hasTouch: true, viewport: { width: 844, height: 390 } });
+  test("a touch consumes one covered ability and the trail ends with the boost", async ({
+    page,
+  }, info) => {
+    await ready(page, "duel", "air");
+    await freeze(page);
+    await page.evaluate(() => {
+      const g = __arena.game;
+      Object.assign(g.player, { sabotaged: true, utilityCd: 0, vx: 90, vy: 0 });
+    });
+    const covers = page.locator(".sabotage-cover:visible");
+    await expect(covers).toHaveCount(2);
+    await expect(covers).toHaveText(["SABOTAGED", "SABOTAGED"]);
+    await expect(covers.first()).toHaveCSS("pointer-events", "none");
+    await page.screenshot({ path: info.outputPath("sabotage.png") });
+    await page.locator("#utility-btn").tap();
+    await expect(covers).toHaveCount(0);
+    const status = () =>
+      page.evaluate(() => {
+        const a = __arena.game.player;
+        return [a.sabotaged, a.utilityCd, a.boost];
+      });
+    expect(await status()).toEqual([false, 7, 0]);
+    await page.evaluate(() => {
+      __arena.game.player.utilityCd = 0;
+    });
+    await expect(page.locator("#utility-btn")).toBeEnabled();
+    await page.locator("#utility-btn").tap();
+    expect(await status()).toEqual([false, 7, 2]);
+    expect(
+      await page.evaluate(() => {
+        const { game, renderer } = __arena;
+        const original = renderer.characterBody;
+        let samples = 0;
+        renderer.characterBody = function (c, a, ...args) {
+          if (a === game.player) samples++;
+          return original.call(this, c, a, ...args);
+        };
+        try {
+          renderer.draw(game, false);
+          const boosted = samples;
+          game.player.boost = 0;
+          samples = 0;
+          renderer.draw(game, false);
+          return [boosted, samples];
+        } finally {
+          renderer.characterBody = original;
+        }
+      }),
+    ).toEqual([4, 1]);
+  });
 });

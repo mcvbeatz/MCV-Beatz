@@ -453,6 +453,23 @@ export class Renderer {
       c.rect(-110, -160, 220, 160 - immersion - bob);
       c.clip();
     }
+    // Directional exposure samples share the current pose and dyed atlas.
+    // Keep the foreground sharp. Gust and team Tailwind both set boost.
+    if (a.boost > 0 && a.alive && !a.victory) {
+      const speed = Math.hypot(a.vx, a.vy);
+      const dx = speed > 1 ? a.vx / speed : a.fx;
+      const dy = speed > 1 ? a.vy / speed : a.fy;
+      const exposure = Math.min(1, a.boost * 5);
+      const length = exposure * (5 + Math.min(16, speed * 0.055));
+      const opacity = c.globalAlpha;
+      for (let i = 3; i > 0; i--) {
+        c.save();
+        c.translate((-dx * length * i) / 3, (-dy * length * i) / 3);
+        c.globalAlpha = opacity * exposure * (4 - i) * 0.075;
+        this.characterBody(c, a, time);
+        c.restore();
+      }
+    }
     if (!this.characterBody(c, a, time)) {
       c.scale(scale, scale);
       const px = (x, y, w, h, fill) => {
@@ -734,6 +751,13 @@ export class Renderer {
       overview: game.finished && !game.spectating,
     });
     const { scale, tx, ty } = view;
+    // World bounds include sprite overhangs, names, trails and blur kernels.
+    // Rendering alone is clipped; global effects and targeting remain intact.
+    const outside = (a, pad) =>
+      a.x + pad < -tx / scale ||
+      a.y + pad < -ty / scale ||
+      a.x - pad > (w - tx) / scale ||
+      a.y - pad > (h - ty) / scale;
     this.view = view;
     c.save();
     c.translate(tx, ty);
@@ -766,7 +790,7 @@ export class Renderer {
       if (this.mazeSource) this.releaseMap();
       this.drawFloor(c, this.background, 1024, 680);
     }
-    const t = idle ? performance.now() / 1000 : game.time;
+    const t = idle ? performance.now() / 1000 : (game.visualTime ?? game.time);
     if (game.map) drawBattleAmbience(c, game.map, t);
     drawWaveGuidance(c, game, t);
     drawTerrain(c, game, t);
@@ -860,6 +884,7 @@ export class Renderer {
       c.restore();
     }
     for (const token of game.visibleTokens()) {
+      if (outside(token, 110)) continue;
       const color = fighterColor(token);
       c.save();
       const age = game.time - (token.bornAt ?? -10);
@@ -914,35 +939,28 @@ export class Renderer {
     }
     drawEventObjects(c, game, t);
     const visualTime = performance.now() / 1000;
-    const bodies = game.fighters
-      .filter((a) => (a.alive || a.ghost) && inWorld(a))
-      .filter(
-        (a) =>
-          game.mode !== "zombies" ||
-          (a.x * this.view.scale + this.view.tx > -160 &&
-            a.x * this.view.scale + this.view.tx < w + 160 &&
-            a.y * this.view.scale + this.view.ty > -160 &&
-            a.y * this.view.scale + this.view.ty < h + 160),
+    const bodies = [];
+    for (const a of game.fighters) {
+      if (
+        (!a.alive && !a.ghost) ||
+        !inWorld(a) ||
+        outside(a, a.zombieEnemy ? 160 : 245)
       )
-      .map((a) => ({
-        a,
-        y: a.y,
-        alpha: a.ghost
-          ? 0.38
-          : this.characterOpacity(a, game.player, visualTime),
-      }))
-      .filter(
-        ({ a, alpha }) =>
-          alpha > 0 ||
-          clearAllyHealth(a, game.player) ||
-          (a.id === game.player.id && a.element === "divine"),
-      );
-    bodies.push(
-      ...(game.fallenAnimations || []).map((death) => ({
-        death,
-        y: death.fighter.y,
-      })),
-    );
+        continue;
+      const alpha = a.ghost
+        ? 0.38
+        : this.characterOpacity(a, game.player, visualTime);
+      if (
+        alpha > 0 ||
+        clearAllyHealth(a, game.player) ||
+        (a.id === game.player.id && a.element === "divine")
+      )
+        bodies.push({ a, y: a.y, alpha });
+    }
+    for (const death of game.fallenAnimations || []) {
+      if (!outside(death.fighter, 245))
+        bodies.push({ death, y: death.fighter.y });
+    }
     for (const body of bodies.sort((a, b) => a.y - b.y)) {
       if (body.death) {
         const death = body.death;
@@ -1015,7 +1033,12 @@ export class Renderer {
     }
     drawEventObjects(c, game, t, true);
     drawClashes(c, game);
-    for (const p of game.projectiles.filter(inWorld)) {
+    for (const p of game.projectiles) {
+      if (
+        !inWorld(p) ||
+        outside(p, Math.max(165, (p.trail || 0) + 30, p.r + 80))
+      )
+        continue;
       c.save();
       c.translate(p.x, p.y - 12);
       if (p.kind === "tornado") {
@@ -1053,7 +1076,12 @@ export class Renderer {
       }
       c.restore();
     }
-    for (const wave of game.waves.filter(inWorld)) {
+    for (const wave of game.waves) {
+      if (
+        !inWorld(wave) ||
+        outside({ x: wave.originX, y: wave.originY }, wave.radius + 40)
+      )
+        continue;
       c.save();
       c.translate(wave.originX, wave.originY - 12);
       c.rotate(Math.atan2(wave.fy, wave.fx));
@@ -1088,6 +1116,8 @@ export class Renderer {
       c.restore();
     }
     for (const e of game.effects) {
+      if (e.kind !== "cue" && outside(e, Math.max(230, (e.r || 0) + 60)))
+        continue;
       if (e.kind === "empty-prison") {
         c.globalAlpha = 1;
         drawEmptyPrison(c, e);
