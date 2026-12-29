@@ -78,6 +78,14 @@ export class PortalSystem {
       this.game.cue("unavailable", { x, y }, "#dc9c85");
       return false;
     }
+    if (
+      owner.sabotaged &&
+      this.game.cancelSabotaged(owner, "utility", "spirit")
+    ) {
+      this.placingOwners.delete(owner.id);
+      if (this.placing === owner.id) this.placing = null;
+      return false;
+    }
     const p = {
       id: ++this.nextId,
       owner: owner.id,

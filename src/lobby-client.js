@@ -20,7 +20,12 @@ export class LobbyClient {
     });
     this.closed = false;
     this.decoder = new SnapshotDecoder();
-    this.diagnostics = new ClientNetworkDiagnostics();
+    this.diagnostics =
+      new URLSearchParams(globalThis.location?.search || "").get("netdebug") ===
+      "1"
+        ? new ClientNetworkDiagnostics()
+        : null;
+    this.rttSum = this.rttCount = 0;
     this.prediction = new MovementPrediction(this.diagnostics);
   }
   guestResumeToken() {
@@ -109,7 +114,12 @@ export class LobbyClient {
       try {
         const msg = JSON.parse(event.data);
         if (msg.kind === "pong") {
-          this.diagnostics.observe("roundTripMs", performance.now() - msg.at);
+          const rtt = performance.now() - msg.at;
+          this.rttSum += rtt;
+          this.rttCount++;
+          this.diagnostics?.observe("roundTripMs", rtt);
+          if (Number.isFinite(msg.tickMs))
+            this.diagnostics?.observe("serverTickMs", msg.tickMs);
           return;
         }
         if (msg.kind === "identity") {
@@ -136,12 +146,12 @@ export class LobbyClient {
               (!this.lastResync || performance.now() - this.lastResync >= 1000)
             ) {
               this.lastResync = performance.now();
-              this.diagnostics.resyncs++;
+              if (this.diagnostics) this.diagnostics.resyncs++;
               this.send({ kind: "resync" });
             }
             return;
           }
-          this.diagnostics.snapshot(
+          this.diagnostics?.snapshot(
             new TextEncoder().encode(event.data).length,
           );
           this.acceptState({ ...state, userId: this.userId });
@@ -156,7 +166,7 @@ export class LobbyClient {
             this.onDirectory?.(msg);
             this.directoryTimer ??= setInterval(() => this.refresh(), 2500);
           } else {
-            this.diagnostics.snapshot(
+            this.diagnostics?.snapshot(
               new TextEncoder().encode(event.data).length,
             );
             this.acceptState(msg);
@@ -165,7 +175,7 @@ export class LobbyClient {
       } catch {
         this.onError("Could not read the lobby state. Please rejoin.");
       } finally {
-        this.diagnostics.observe("receiveMs", performance.now() - start);
+        this.diagnostics?.observe("receiveMs", performance.now() - start);
       }
     };
     this.socket.onclose = (event) => {
@@ -193,7 +203,12 @@ export class LobbyClient {
     this.receive(state);
     if (this.closed) return;
     this.pingTimer ??= setInterval(
-      () => this.send({ kind: "ping", at: performance.now() }),
+      () =>
+        this.send({
+          kind: "ping",
+          at: performance.now(),
+          timing: this.diagnostics ? true : undefined,
+        }),
       5000,
     );
   }
@@ -222,8 +237,9 @@ export class LobbyClient {
   receive(state) {
     if (this.closed || !this.checkProtocol(state)) return;
     const localNow = performance.now();
-    const rtt = this.diagnostics.values.roundTripMs;
-    const transit = rtt?.n ? Math.min(500, rtt.sum / rtt.n / 2) : 0;
+    const transit = this.rttCount
+      ? Math.min(500, this.rttSum / this.rttCount / 2)
+      : 0;
     this.endingServerAt = Math.max(
       this.endingServerAt == null
         ? 0
@@ -269,13 +285,14 @@ export class LobbyClient {
     if (this.state?.spectators?.some((m) => m.id === this.userId)) return;
     const now = performance.now();
     if ((x || y) && !(this.previousInput?.x || this.previousInput?.y))
-      this.diagnostics.armMovement();
+      this.diagnostics?.armMovement();
     this.previousInput = { x, y };
     const predict = this.prediction.enabled;
     if (predict) this.prediction.setInput(x, y);
     const released =
       x === 0 && y === 0 && (this.lastVector?.x || this.lastVector?.y);
-    if (now - (this.lastMove || 0) >= 45 || released) {
+    const started = (x || y) && !(this.lastVector?.x || this.lastVector?.y);
+    if (now - (this.lastMove || 0) >= 45 || released || started) {
       this.lastMove = now;
       this.lastVector = { x, y };
       this.send({

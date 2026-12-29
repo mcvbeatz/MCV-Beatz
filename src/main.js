@@ -470,7 +470,7 @@ window.addEventListener("keydown", (e) => {
       "arrowright",
     ].includes(k)
   )
-    app?.lobby?.diagnostics.inputEvent();
+    app?.lobby?.diagnostics?.inputEvent();
   if (
     ![
       "w",
@@ -576,7 +576,7 @@ function localPoint(el, clientX, clientY) {
   return orientationPoint(el, clientX, clientY);
 }
 function updateStick(e) {
-  app?.lobby?.diagnostics.inputEvent();
+  app?.lobby?.diagnostics?.inputEvent();
   const el = $("joystick"),
     p = localPoint(el, e.clientX, e.clientY),
     radius = el.clientWidth * 0.34;
@@ -1472,6 +1472,42 @@ function updateHUD() {
       setText($("portal-instruction"), "Tap the arena to teleport.");
     setHidden($("passive-note"), true);
   }
+  const sabotaged =
+    battleVisible &&
+    !game.lobby &&
+    !watching &&
+    a.alive &&
+    a.sabotaged &&
+    !game.auroraProtected(a);
+  for (const id of [
+    "charge-btn",
+    "utility-btn",
+    "extra-skill-0",
+    "extra-skill-1",
+    "teleport-info-btn",
+  ]) {
+    const button = $(id);
+    const covered = sabotaged && !button.hidden;
+    if (
+      covered &&
+      !button.lastElementChild?.classList.contains("sabotage-cover")
+    ) {
+      const cover = document.createElement("span");
+      cover.className = "sabotage-cover";
+      cover.textContent = "SABOTAGED";
+      button.append(cover);
+      button.setAttribute(
+        "aria-description",
+        "Sabotaged. Next ability fails and starts its cooldown.",
+      );
+    } else if (
+      !covered &&
+      button.lastElementChild?.classList.contains("sabotage-cover")
+    ) {
+      button.lastElementChild.remove();
+      button.removeAttribute("aria-description");
+    }
+  }
   updatePrisonControls(
     [
       [$("attack-btn"), "Strike"],
@@ -1633,7 +1669,7 @@ function frame(now) {
     };
     // Network updates sample input and advance the camera once per paint.
     if (game.networked || game.intermission || game.dungeon?.reward)
-      step(game.intermission ? elapsed : dt);
+      step(game.networked || game.intermission ? elapsed : dt);
     else advanceSimulation(elapsed, 0.04, step);
   }
   if (game.finished && app?.screen === "battle" && !paused)
@@ -1644,7 +1680,15 @@ function frame(now) {
     else if (game.networked) {
       const renderStart = performance.now();
       drawNetwork(renderer, game);
-      app?.lobby?.diagnostics?.frame(elapsed, performance.now() - renderStart);
+      app?.lobby?.diagnostics?.frame(
+        elapsed,
+        performance.now() - renderStart,
+        game.spectating
+          ? "spectator"
+          : !game.localPrediction?.enabled
+            ? "disabled"
+            : game.localPrediction.reason,
+      );
     } else renderer.draw(game, !started);
   }
   const inBattle = app?.screen === "battle";

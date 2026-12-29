@@ -1,7 +1,7 @@
 import { FriendsClient, friendsDialog, installInvitations } from "./friends.js";
 import { closeLobbyElementPicker } from "./lobby-element-picker.js";
 import { cameraSpectating, updateRespawnCamera } from "./camera.js";
-import { samplePresentation } from "./network-presentation.js";
+import { PresentationBuffer } from "./presentation-buffer.js";
 import {
   defaultElement,
   saveDefaultElement,
@@ -319,15 +319,12 @@ export function createApp(api) {
     const fresh = client.presentationContext !== context;
     client.presentationContext = context;
     const old = api.game();
-    const presentation = old.networked ? samplePresentation(old) : null;
     const localFocus =
       old.networked && !old.player.alive ? old.spectatorFocus : null;
     const earlyLobby =
       state.phase === "results" && member.resultsDone && state.waitingGame;
     const g = unpackGame(earlyLobby || state.game, old.networked ? old : null);
     g.matchClock = () => client.endingNow();
-    g.presentationFrom = presentation;
-    g.presentationAt = performance.now();
     const waiting =
       !!earlyLobby || ["lobby", "countdown"].includes(state.phase);
     g.spectating = !!member.spectator;
@@ -358,7 +355,7 @@ export function createApp(api) {
 
     g.networkCommand = (message) => client.send(message);
     g.update = (dt, input) => {
-      updateRespawnCamera(g, dt, input);
+      updateRespawnCamera(g, Math.min(dt, 0.04), input);
       if (cameraSpectating(g)) {
         if (!client.cameraOnly && !member.spectator)
           client.send({ kind: "neutral" });
@@ -404,6 +401,9 @@ export function createApp(api) {
       g.portals.placing = g.portals.placingOwners.has(g.player.id)
         ? g.player.id
         : null;
+    if (fresh) client.buffer = new PresentationBuffer();
+    g.presentationBuffer = client.buffer;
+    client.buffer.push(g, state.serverNow, performance.now(), client.diagnostics);
     if (screen !== "battle") setScreen("battle");
     api.receiveGame(g, fresh);
     lastResultsButton.hidden =

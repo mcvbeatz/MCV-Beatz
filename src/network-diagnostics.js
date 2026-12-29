@@ -12,6 +12,8 @@ export class ClientNetworkDiagnostics {
     this.bytes = 0;
     this.snapshots = 0;
     this.frames = 0;
+    this.fallbackSeconds = {};
+    this.inputEventAt = null;
     this.frameSeconds = 0;
     this.resyncs = 0;
     this.lastSnapshot = null;
@@ -21,6 +23,7 @@ export class ClientNetworkDiagnostics {
   }
   armMovement() {
     this.inputAt = this.inputEventAt ?? performance.now();
+    this.inputEventAt = null;
   }
   drawPosition(p) {
     if (
@@ -51,18 +54,25 @@ export class ClientNetworkDiagnostics {
     this.snapshots++;
     this.bytes += bytes;
   }
-  frame(seconds, renderMs) {
-    if (seconds > 0 && seconds < 1) {
+  frame(seconds, renderMs, reason) {
+    if (seconds > 0 && Number.isFinite(seconds)) {
       this.frames++;
+      this.observe("frameMs", seconds * 1000);
+      if (reason)
+        this.fallbackSeconds[reason] =
+          (this.fallbackSeconds[reason] || 0) + seconds;
       this.frameSeconds += seconds;
     }
     this.observe("renderMs", renderMs);
   }
   report() {
-    const seconds = (performance.now() - this.started) / 1000;
+    const seconds = Math.max(0.001, (performance.now() - this.started) / 1000);
     return {
       seconds,
       counters: { ...this.counts },
+      correctionsPerSecond: (this.counts.predictionCorrections || 0) / seconds,
+      fallbackSeconds: { ...this.fallbackSeconds },
+      heapBytes: performance.memory?.usedJSHeapSize ?? null,
       receivedJsonBytes: this.bytes,
       receivedJsonBytesPerMinute: (this.bytes * 60) / seconds,
       snapshotsPerSecond: this.snapshots / seconds,
@@ -80,6 +90,8 @@ export class ClientNetworkDiagnostics {
             {
               count: s.n,
               mean: s.sum / s.n,
+              p50: v[Math.floor(v.length / 2)],
+              p99: v[Math.ceil(v.length * 0.99) - 1],
               p95: v[Math.max(0, Math.ceil(v.length * 0.95) - 1)],
               max: s.max,
             },

@@ -511,7 +511,7 @@ export const SKILL_HELP = {
   Flash:
     "Tap to white out fighters within a radius 15% smaller than Vog for one second, then fade back over two seconds. Includes allies when friendly fire is on; Divine and Aurora remain immune.",
   Sabotage:
-    "Cancel the closest visible enemy’s current charge, or nullify their next ability attempt. No damage or blindness.",
+    "Interrupt the closest visible enemy’s charge or make their next ability fail and start its normal cooldown.",
   Blindness:
     "Tap to disable the nearest enemy’s target lock for three seconds. Their body darkens; their screen stays clear.",
   "Shadow step":

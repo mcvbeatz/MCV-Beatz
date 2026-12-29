@@ -232,13 +232,13 @@ export function drawEventObjects(c, g, t, foreground = false) {
                   Math.PI *
                     Math.min(
                       1,
-                      (g.time - g.ball.pass.start) / g.ball.pass.duration,
+                      Math.max(0, t - g.ball.pass.start) / g.ball.pass.duration,
                     ),
                 )
             : 0);
     c.save();
     c.translate(x, y);
-    c.rotate(g.ball.pass ? (g.time - g.ball.pass.start) * 12 : -0.4);
+    c.rotate(g.ball.pass ? Math.max(0, t - g.ball.pass.start) * 12 : -0.4);
     c.fillStyle = "#8b4b2b";
     c.strokeStyle = "#ffe3b5";
     c.lineWidth = 2;

@@ -5,6 +5,7 @@ Math.random = () =>
   (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
 const service = createLobbyServer({
   diagnostics: true,
+  snapshotHz: Number(process.env.HZ||10),
   compression: process.env.BENCH_COMPRESSION !== "0",
 });
 await new Promise((r) => service.server.listen(0, "127.0.0.1", r));

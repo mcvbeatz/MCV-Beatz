@@ -14,16 +14,23 @@ export class SnapshotGraph {
     if (this.root !== root) {
       this.root = root;
       this.ids = new Map();
+      this.refs = [];
       this.free = [];
       this.next = 0;
     }
-    this.live = new Set();
+    this.live = new Map();
   }
   id(value) {
-    this.live.add(value);
     if (!this.ids.has(value))
       this.ids.set(value, this.free.length ? this.free.pop() : this.next++);
-    return this.ids.get(value);
+    const id = this.ids.get(value);
+    this.live.set(value, id);
+    return id;
+  }
+  // References encode only an index. The same immutable index can be reused
+  // across packets, even when its previous owner has left the graph.
+  ref(id) {
+    return (this.refs[id] ??= Object.freeze({ ref: id }));
   }
   end() {
     for (const [value, id] of this.ids)
@@ -46,7 +53,7 @@ const aiOnly = new Set([
 ]);
 export function packGame(game, graph = null) {
   graph?.begin(game);
-  const seen = new Map(),
+  const seen = graph?.live ?? new Map(),
     nodes = [];
   const encode = (value) => {
     if (value === game.map && value) return { map: true };
@@ -59,9 +66,10 @@ export function packGame(game, graph = null) {
       return null;
     if (!value || typeof value !== "object")
       return typeof value === "function" ? null : value;
-    if (seen.has(value)) return { ref: seen.get(value) };
+    const known = seen.get(value);
+    if (known !== undefined) return graph ? graph.ref(known) : { ref: known };
     const id = graph ? graph.id(value) : nodes.length;
-    seen.set(value, id);
+    if (!graph) seen.set(value, id);
     nodes[id] = null;
     if (value instanceof Set)
       nodes[id] = { type: "set", data: [...value].map(encode) };
@@ -98,7 +106,7 @@ export function packGame(game, graph = null) {
                 .map(([k, v]) => [k, encode(v)]),
             ),
       };
-    return { ref: id };
+    return graph ? graph.ref(id) : { ref: id };
   };
   const encodeFields = (value) => {
     const data = {};
@@ -178,8 +186,9 @@ export function unpackGame(packet, previous = null) {
   packet.nodes.forEach((n, i) => {
     if (!n) return;
     const value = values[i];
-    if (n.type === "array") value.push(...n.data.map(decode));
-    else if (n.type === "set") n.data.forEach((v) => value.add(decode(v)));
+    if (n.type === "array") {
+      for (const v of n.data) value.push(decode(v));
+    } else if (n.type === "set") n.data.forEach((v) => value.add(decode(v)));
     else if (n.type === "map")
       n.data.forEach(([k, v]) => value.set(decode(k), decode(v)));
     else
@@ -187,6 +196,18 @@ export function unpackGame(packet, previous = null) {
         if (!["__proto__", "constructor", "prototype"].includes(key))
           value[key] = decode(n.data[key]);
   });
+  // Delta graphs keep object indices stable for the lifetime of an entity.
+  // Legacy indices can change, so presentation also checks trajectory and age.
+  for (const key of ["projectiles", "waves", "effects"]) {
+    const refs = packet.nodes[rootData[key]?.ref]?.data;
+    if (refs)
+      game[key].forEach((object, i) => {
+        Object.defineProperty(object, "wireIndex", {
+          value: refs[i].ref,
+          configurable: true,
+        });
+      });
+  }
   if (game.map && packet.mapState) Object.assign(game.map, packet.mapState);
   game.map?.setWalls?.(packet.mapState?.courseWalls === true);
   return game;

@@ -10,7 +10,7 @@ async function open(page) {
       JSON.stringify({ orientation: "landscape", music: 0, sfx: 0 }),
     );
   });
-  await page.goto("/");
+  await page.goto("/?netdebug=1");
   await page.waitForFunction(() => window.__app?.screen === "home");
   await page.evaluate(() => __app.openLobby("ffa"));
   await page.waitForFunction(() => __app.lobby?.state);
@@ -76,6 +76,9 @@ test("two rendered clients recover dropped, duplicate and delayed frames without
     expect(stats.snapshotsPerSecond).toBeGreaterThan(5);
     expect(stats.receivedJsonBytes).toBeGreaterThan(0);
     expect(stats.timings.receiveMs.mean).toBeGreaterThan(0);
+    const download = b.waitForEvent("download");
+    await b.locator("#network-debug button").click();
+    expect((await download).suggestedFilename()).toBe("fusion-network.json");
     expect(errors).toEqual([]);
   } finally {
     await first.close();
