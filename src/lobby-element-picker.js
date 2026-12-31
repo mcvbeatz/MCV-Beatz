@@ -15,7 +15,9 @@ export function closeLobbyElementPicker(root) {
 }
 export function showLobbyElementPicker(root, mode, member, onSelect) {
   if (member.elementLocked) return closeLobbyElementPicker(root);
-  if (root.elementPicker?.open) return;
+  // A profile snapshot can arrive after close() but before the close event
+  // clears the tab. Keep that dialog's ownership until cleanup finishes.
+  if (root.elementPicker) return;
   let selected = member.element;
   const dialog = document.createElement("dialog");
   dialog.className = "lobby-element-dialog";
@@ -54,6 +56,7 @@ export function showLobbyElementPicker(root, mode, member, onSelect) {
   for (const selector of ["[data-close]", "[data-cancel]"])
     dialog.querySelector(selector).onclick = () => dialog.close();
   dialog.addEventListener("close", () => {
+    if (root.elementPicker !== dialog) return;
     delete root.dataset.tab;
     root.elementPicker = null;
     dialog.remove();

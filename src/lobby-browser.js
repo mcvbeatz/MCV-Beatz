@@ -1,27 +1,39 @@
 import { roomStatusText } from "./lobby-status.js";
 import { MODES } from "./mode-catalog.js";
 import { escapeHTML as esc } from "./progression-ui.js";
+
+function roomMarkup(mode, room) {
+  const active = room.phase && room.phase !== "lobby";
+  const full = room.humans >= room.capacity;
+  const disabled = (active || full) && !room.canSpectate;
+  const action =
+    active || (full && room.canSpectate) ? "Spectate" : full ? "Full" : "Join";
+  return `<article class="open-lobby">
+    <div><strong>Captain: ${esc(room.captainName)}</strong>
+      <p>${room.humans} / ${room.capacity} players${room.spectators ? ` · ${room.spectators} watching` : ""}</p>
+      <p>${esc(MODES[mode].name)} · ${esc(roomStatusText(room) || "Waiting")}</p>
+    </div>
+    <button data-join="${esc(room.roomId)}" ${disabled ? "disabled" : ""}>${action}</button>
+  </article>`;
+}
+
 export function renderLobbyBrowser(
   root,
-  {
-    mode,
-    rooms = [],
-    signedIn = false,
-    loading = false,
-    message = "",
-    view = "choose",
-  },
-  { onCreate, onJoin, onRefresh, onAccount, onChooseJoin, onChooseBack },
+  { mode, rooms = [], signedIn = false, loading = false, message = "" },
+  { onCreate, onJoin, onRefresh, onAccount },
 ) {
-  root.innerHTML = `<section class="lobby-browser"><h1>${esc(MODES[mode].name)} · ${view === "choose" ? "Lobbies" : "Join Lobby"}</h1>${view === "choose" ? `<nav class="lobby-entry-actions"><button data-create ${loading ? "disabled" : ""}>Create Lobby</button><button data-choose-join>Join Lobby</button>${signedIn ? "" : "<button data-account>Sign in</button>"}</nav>` : `<nav class="lobby-browser-actions"><button data-choose-back>← Back</button><button data-refresh>Refresh</button></nav><div class="open-lobbies">${!loading && !rooms.length ? "<p>No open lobbies.</p>" : rooms.map((r) => `<article class="open-lobby"><div><strong>Captain: ${esc(r.captainName)}</strong><p>${r.humans} / ${r.capacity} players${r.spectators ? ` · ${r.spectators} watching` : ""}</p><p>${esc(MODES[mode].name)} · ${esc(roomStatusText(r) || "Waiting")}</p></div><button data-join="${esc(r.roomId)}" ${((r.phase && r.phase !== "lobby") || r.humans >= r.capacity) && !r.canSpectate ? "disabled" : ""}>${(r.phase && r.phase !== "lobby") || (r.humans >= r.capacity && r.canSpectate) ? "Spectate" : r.humans >= r.capacity ? "Full" : "Join"}</button></article>`).join("")}</div>`}<p class="lobby-browser-message" role="status">${esc(message || (loading ? "Connecting…" : ""))}</p></section>`;
-  root.querySelector("[data-create]")?.addEventListener("click", onCreate);
-  root
-    .querySelector("[data-choose-join]")
-    ?.addEventListener("click", onChooseJoin);
-  root
-    .querySelector("[data-choose-back]")
-    ?.addEventListener("click", onChooseBack);
-  root.querySelector("[data-refresh]")?.addEventListener("click", onRefresh);
+  root.innerHTML = `<section class="lobby-browser">
+    <h1>${esc(MODES[mode].name)} · Lobbies</h1>
+    <nav class="lobby-entry-actions">
+      <button data-create ${loading ? "disabled" : ""}>Create Lobby</button>
+      <button data-refresh>Refresh</button>
+      ${signedIn ? "" : "<button data-account>Sign in</button>"}
+    </nav>
+    <p class="lobby-browser-message" role="status">${esc(message || (loading ? "Connecting…" : ""))}</p>
+    <div class="open-lobbies">${rooms.length ? rooms.map((room) => roomMarkup(mode, room)).join("") : loading || message ? "" : "<p>No open lobbies.</p>"}</div>
+  </section>`;
+  root.querySelector("[data-create]").onclick = onCreate;
+  root.querySelector("[data-refresh]").onclick = onRefresh;
   root.querySelector("[data-account]")?.addEventListener("click", onAccount);
   root
     .querySelectorAll("[data-join]")

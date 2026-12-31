@@ -122,6 +122,14 @@ export function mountProgression(
         onTab?.(tab);
         selected = null;
         render();
+        const section = root.querySelector(".progress-content");
+        section.tabIndex = -1;
+        section.focus({ preventScroll: true });
+        section.scrollIntoView({
+          block: "start",
+          inline: "nearest",
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+        });
       };
     root.querySelector("[data-auth]").onclick = onAuth;
     root.querySelector("[data-favorite]").onclick = onDefault;

@@ -6,7 +6,10 @@ The client is configured for `wss://mcv-beatz.onrender.com`. Deploy the latest `
 
 Guests and signed-in players share the same online rooms. Guests receive a server-issued random identity and display name (for example, Guest A19E42); supplied account IDs or usernames are ignored. An invalid supplied sign-in token is rejected rather than downgraded to guest access. Guest matches have a temporary scoreboard, but save no new statistics, mastery XP, achievements, or rewards. Existing local saves and settings are preserved. Signed-in accounts retain their account storage and synchronization. There is no AI-only lobby choice or silent local fallback.
 
-After selecting a mode, the menu contains **Create Lobby** and **Join Lobby**, with **Sign in** centered underneath for guests. Join Lobby opens the captain-named room list. Quick Match joins a waiting room or creates one if none has space.
+Selecting a multiplayer mode shows the room list immediately under **Create Lobby** and **Refresh**. Guests also see **Sign in**. Choose **Join** or **Spectate** beside a captain’s name. Quick Match joins a waiting room or creates one if none has space.
+
+In a waiting lobby, open **Cosmetics** and swipe a color row horizontally to see more choices. Tap an unlocked color to equip it immediately or tap **Original** to reset that region. Locked colors show their required mastery level. Use **My Account → Cosmetics → Elemental Colors** to preview locked colors.
+
 ## Owner setup — Render example
 
 1. Push this release to `mcvbeatz/MCV-Beatz` on `main`.
@@ -24,7 +27,7 @@ After selecting a mode, the menu contains **Create Lobby** and **Join Lobby**, w
    The Supabase variables are required for account sign-in; the server can host guest rooms without them. Render supplies `PORT`. Set the health check path to `/health`. **Do not use a service-role key, database password, or user password.**
 5. Deploy. Open `https://YOUR-SERVICE.onrender.com/health`; it should return `{"ok":true,"rooms":0,"protocolVersion":4}` when nobody is playing.
 6. Set `multiplayerUrl` in [`public/app-config.json`](../public/app-config.json) to `wss://YOUR-SERVICE.onrender.com` (replace the example with the actual service hostname). Commit it and run `npm run deploy:pages` to publish that configuration with the game. Alternatively, send the deployed service URL to Codex to complete this step.
-7. Open separate browsers/devices (guests or different signed-in accounts). Both choose Multiplayer and the same mode. One clicks **Create Lobby**; the other clicks **Join Lobby**, then **Join** next to the captain’s username. Repeat with a signed-out browser to verify guest access. The lobby must say **Online lobby**, show both account names, and remove two AI seats. Move both players, change a form/cosmetic, and have the captain press Start. Both should see the same five-second countdown and match. Leave with the captain to check handoff. After a completed match, each player can page through results manually. After 30 seconds both return to the lobby; the captain must press START again.
+7. Open separate browsers/devices (guests or different signed-in accounts). Both choose Multiplayer and the same mode. One clicks **Create Lobby**. The other clicks **Join** next to the captain’s username. Repeat with a signed-out browser to verify guest access. The lobby must say **Online lobby**, show both account names, and remove two AI seats. Move both players, change a form/cosmetic, and have the captain press Start. Both should see the same five-second countdown and match. Leave with the captain to check handoff. After a completed match, each player can page through results manually. After 30 seconds both return to the lobby; the captain must press START again.
 
 For another host, use the same commands/environment variables and a public HTTPS/WSS endpoint that supports long-lived WebSockets. A container recipe is included at `server/Dockerfile` (build from the repository root).
 

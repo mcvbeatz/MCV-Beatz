@@ -37,7 +37,7 @@ test('two independent built clients: directory, room-ID join, countdown, authori
   for(const p of[a,b])p.on('pageerror',e=>errors.push(e.message));await open(a,'Alice');await open(b,'Bob');
   await a.evaluate(()=>__app.openLobby('tdm',false,{action:'create'}));await a.waitForFunction(()=>__app.lobby?.state);
   const id=await a.evaluate(()=>__app.lobby.state.roomId),room=server.rooms.get(id);
-  await b.evaluate(()=>__app.openLobby('tdm',false,{action:'browse'}));await b.locator('[data-choose-join]').click();await expect(b.locator('[data-join]').first()).toBeVisible();
+  await b.evaluate(()=>__app.openLobby('tdm',false,{action:'browse'}));await expect(b.locator('[data-join]').first()).toBeVisible();
   await b.evaluate(id=>__app.lobby.joinRoom(id),id);await b.waitForFunction(()=>__app.lobby?.state?.members.length===2);
   await a.evaluate(()=>__app.lobby.send({kind:'start'}));await a.waitForFunction(()=>__app.lobby.state.phase==='battle',null,{timeout:15000});await b.waitForFunction(()=>__app.lobby.state.phase==='battle');
   room.game.ai=()=>{};const fid=await a.evaluate(()=>__arena.game.player.id),actor=room.game.fighters.find(f=>f.id===fid),x=actor.x;

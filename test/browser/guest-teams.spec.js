@@ -55,12 +55,12 @@ test("guest and signed-in players share rooms, floor buttons lock full teams, us
     }
     await expect(a.locator(".lobby-entry-actions button")).toHaveText([
       "Create Lobby",
-      "Join Lobby",
+      "Refresh",
       "Sign in",
     ]);
     await expect(b.locator(".lobby-entry-actions button")).toHaveText([
       "Create Lobby",
-      "Join Lobby",
+      "Refresh",
     ]);
     await expect(a.locator("[data-offline]")).toHaveCount(0);
     await a.locator("[data-create]").click();
@@ -72,7 +72,7 @@ test("guest and signed-in players share rooms, floor buttons lock full teams, us
     await a.locator("select[data-size]").selectOption("4");
     await a.locator("[data-lobby-close]").click();
     for (const p of [b, c]) {
-      await p.locator("[data-choose-join]").click();
+      await expect(p.locator(".open-lobbies")).toBeAttached();
       await p
         .locator(".open-lobby")
         .filter({ hasText: captain.name })

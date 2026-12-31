@@ -57,7 +57,7 @@ test("lobby has four controls beside movement, hidden player-settings panel, max
   await page.locator("[data-launch=ffa]").click();
   await expect(page.locator(".lobby-entry-actions button")).toHaveText([
     "Create Lobby",
-    "Join Lobby",
+    "Refresh",
     "Sign in",
   ]);
   await page.locator("[data-create]").click();
@@ -425,7 +425,7 @@ test("players choose captain-named lobbies; reducing capacity requires selected 
     await a.locator("[data-create]").click();
     await expect(a.locator("#lobby-status")).toContainText("You are captain");
     for (const p of [b, c]) {
-      await p.locator("[data-choose-join]").click();
+      await expect(p.locator(".open-lobbies")).toBeAttached();
       await p.locator("[data-refresh]").click();
       const row = p
         .locator(".open-lobby")
@@ -460,12 +460,12 @@ test("players choose captain-named lobbies; reducing capacity requires selected 
     );
     await expect.poll(() => room.capacity).toBe(2);
     expect([...room.members.keys()]).toEqual(["Captain", "Joiner"]);
-    await c.locator("[data-choose-join]").click();
+    await expect(c.locator(".open-lobbies")).toBeVisible();
     const row = c
       .locator(".open-lobby")
       .filter({ hasText: "Captain: Captain" });
     await expect(row.locator("[data-join]")).toBeDisabled();
-    await c.locator("[data-choose-back]").click();
+    await expect(c.locator("[data-create]")).toBeVisible();
     await c.locator("[data-create]").click();
     await expect(c.locator("#lobby-status")).toContainText("You are captain");
     expect(await c.evaluate(() => __app.lobby.state.roomId)).not.toBe(room.id);
@@ -590,7 +590,7 @@ test("the open-lobby list scrolls by touch on a rotated phone", async ({
       (await import("/src/orientation.js")).setOrientation("landscape");
       await __app.openLobby("ffa", false, { action: "browse" });
     });
-    await page.locator("[data-choose-join]").click();
+    await expect(page.locator(".open-lobbies")).toBeVisible();
     await expect(page.locator(".open-lobby")).toHaveCount(8);
     const rect = await page.locator("#shell-content").boundingBox();
     const cdp = await ctx.newCDPSession(page);

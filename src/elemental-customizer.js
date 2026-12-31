@@ -10,8 +10,9 @@ import { formDiscovered } from "./fusion-discovery.js";
 import { cosmeticTone, drawCosmeticAura } from "./cosmetic-effects.js";
 
 // One picker, with Fire's existing palette and saved slots kept intact.
-function regionsFor(element) {
+export function regionsFor(element) {
   if (element === "fire") {
+    if (!FIRE_COSMETICS_ENABLED) return [];
     return FIRE_COLOR_SLOTS.map(slot => ({
       id: slot, slot, label: FIRE_REGION_LABELS[slot],
       original: slot === "outfit" ? "#ff4825" : "#ffe02f",
@@ -20,6 +21,18 @@ function regionsFor(element) {
   return reviewedRegions(element).map(([id, label]) => ({
     id, label, slot: colorSlot(element, id), original: "#c6b487",
   }));
+}
+
+// The account picker can preview locked colors. Lobby taps equip immediately.
+export function colorSwatches({ slot, original }, catalog, state, draft) {
+  const options = [{id:"", tone:"original", color:original}, ...catalog.filter(c => c.slot === slot && !c.hidden)];
+  return options.map(c => {
+    const locked = c.id && !state.unlocks[c.id];
+    const selected = ((draft ?? state.equipped)[slot] || "") === c.id;
+    const equipped = (state.equipped[slot] || "") === c.id;
+    const status = locked ? `Locked, Level ${c.level}` : equipped ? "Equipped" : "Unlocked";
+    return `<button class="fire-swatch" ${locked && !draft ? "disabled" : ""} data-material-color="${c.id}" style="--swatch:${c.color || "#bbc8d4"}" aria-pressed="${selected}" aria-label="${c.tone} · ${status}"><span class="fire-swatch-paint" aria-hidden="true">${selected ? "✓" : ""}</span><span>${c.tone[0].toUpperCase() + c.tone.slice(1)}</span><small>${locked ? "Lv " + c.level : equipped ? "Equipped" : ""}</small></button>`;
+  }).join("");
 }
 
 export function mountElementalCustomizer(root, store, onSave, initialElement) {
@@ -71,17 +84,10 @@ export function mountElementalCustomizer(root, store, onSave, initialElement) {
   }
 
   function refresh() {
-    const { slot, original } = region;
-    const options = [{id:"", tone:"original", color:original}, ...catalog.filter(c => c.slot === slot)];
+    const { slot } = region;
     for (const button of root.querySelectorAll("[data-material-region]"))
       button.setAttribute("aria-pressed", String(button.dataset.materialRegion === region.id));
-    root.querySelector("[data-material-swatches]").innerHTML = options.map(c => {
-      const locked = c.id && !store.state.unlocks[c.id];
-      const selected = (draft[slot] || "") === c.id;
-      const equipped = (store.state.equipped[slot] || "") === c.id;
-      const state = locked ? `Locked, Level ${c.level}` : equipped ? "Equipped" : "Unlocked";
-      return `<button class="fire-swatch" data-material-color="${c.id}" style="--swatch:${c.color || "#bbc8d4"}" aria-pressed="${selected}" aria-label="${c.tone} · ${state}"><span class="fire-swatch-paint" aria-hidden="true">${selected ? "✓" : ""}</span><span>${c.tone[0].toUpperCase() + c.tone.slice(1)}</span><small>${locked ? "Lv " + c.level : equipped ? "Equipped" : ""}</small></button>`;
-    }).join("");
+    root.querySelector("[data-material-swatches]").innerHTML = colorSwatches(region, catalog, store.state, draft);
     for (const b of root.querySelectorAll("[data-material-color]")) {
       b.onclick = () => {
         draft[slot] = b.dataset.materialColor;

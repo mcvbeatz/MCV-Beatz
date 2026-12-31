@@ -1,6 +1,5 @@
-import { reviewedRegions, colorSlot, regionLabel } from "./elemental-colors.js";
-import { FIRE_REGION_LABELS } from "./fire-cosmetics.js";
-import { FIRE_COSMETICS_ENABLED } from "./fire-cosmetic-release.js";
+import { colorSwatches, regionsFor } from "./elemental-customizer.js";
+import { enableOrientedScroll } from "./orientation.js";
 import { formDiscovered } from "./fusion-discovery.js";
 import {
   showLobbyElementPicker,
@@ -84,9 +83,23 @@ export function renderLobbyPanel(
     }
     if (tab === "elemental") {
       root.replaceChildren();
-      showLobbyElementPicker(root, s.mode, me, onProfile);
+      showLobbyElementPicker(
+        root,
+        s.mode,
+        { ...me, cosmetics: store.state.equipped },
+        onProfile,
+      );
       return;
     }
+    const preview = () =>
+      profileMarkup(store.state, me.name, me.element, false, false);
+    const regions = tab === "cosmetics" ? regionsFor(me.element) : [];
+    const positions = new Map(
+      Array.from(root.querySelectorAll("[data-color-slot]"), (row) => [
+        row.dataset.colorSlot,
+        row.scrollLeft,
+      ]),
+    );
     let content = "";
     if (tab === "players") {
       const sizes = lobbySizes(s.mode);
@@ -111,11 +124,18 @@ export function renderLobbyPanel(
       ).join("")}</ol>`;
     } else if (tab === "cosmetics") {
       content =
-        profileMarkup(store.state, me.name, me.element) +
-        ["aura", "attack", ...reviewedRegions(me.element).map(([id])=>colorSlot(me.element,id)), ...(FIRE_COSMETICS_ENABLED && me.element === "fire" ? ["outfit", "skin"] : [])]
+        regions
+          .map(
+            (region) => `<section class="lobby-palette">
+          <h3>${esc(region.label)}</h3>
+          <div role="group" aria-label="${esc(region.label)}" data-color-slot="${region.slot}">${colorSwatches(region, catalog, store.state)}</div>
+        </section>`,
+          )
+          .join("") +
+        ["aura", "attack"]
           .map(
             (slot) =>
-              `<label>${FIRE_REGION_LABELS[slot] || regionLabel(slot)}<select data-cosmetic="${slot}"><option value="">None</option>${catalog
+              `<label>${slot === "aura" ? "Aura" : "Attack"}<select data-cosmetic="${slot}"><option value="">None</option>${catalog
                 .filter((c) => c.slot === slot)
                 .map(
                   (c) =>
@@ -125,7 +145,7 @@ export function renderLobbyPanel(
           )
           .join("");
     }
-    root.innerHTML = `<header><h2>${tab[0].toUpperCase() + tab.slice(1)}</h2><button data-lobby-close aria-label="Close lobby settings">Done</button></header>${content}`;
+    root.innerHTML = `<header><h2>${tab[0].toUpperCase() + tab.slice(1)}</h2>${tab === "cosmetics" ? preview() : ""}<button data-lobby-close aria-label="Close lobby settings">Done</button></header>${content}`;
     root.querySelector("[data-lobby-close]").onclick = () => {
       delete root.dataset.tab;
       paint();
@@ -158,11 +178,38 @@ export function renderLobbyPanel(
       delete client.sizeDraft;
       paint();
     });
-    root
-      .querySelectorAll("[data-cosmetic]")
-      .forEach(
-        (el) => (el.onchange = () => onEquip(el.dataset.cosmetic, el.value)),
-      );
+    const equip = (slot, id) => {
+      if (!onEquip(slot, id)) return false;
+      root.querySelector(".progress-profile").outerHTML = preview();
+      paintPortraits(root);
+      return true;
+    };
+    for (const row of root.querySelectorAll("[data-color-slot]")) {
+      const region = regions.find((r) => r.slot === row.dataset.colorSlot);
+      enableOrientedScroll(row, "x");
+      row.scrollLeft = positions.get(region.slot) ?? 0;
+      row.onclick = (event) => {
+        const button = event.target.closest("[data-material-color]");
+        if (
+          !button ||
+          button.disabled ||
+          !equip(region.slot, button.dataset.materialColor)
+        )
+          return;
+        const left = row.scrollLeft;
+        row.innerHTML = colorSwatches(region, catalog, store.state);
+        row.scrollLeft = left;
+        row
+          .querySelector('[aria-pressed="true"]')
+          .focus({ preventScroll: true });
+      };
+    }
+    root.querySelectorAll("[data-cosmetic]").forEach((el) => {
+      el.onchange = () => {
+        if (!equip(el.dataset.cosmetic, el.value))
+          el.value = store.state.equipped[el.dataset.cosmetic] || "";
+      };
+    });
     root.querySelector("[data-friends]")?.addEventListener("click", onFriends);
     root
       .querySelectorAll("[data-player]")

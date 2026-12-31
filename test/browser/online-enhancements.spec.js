@@ -38,7 +38,7 @@ async function open(page, mode, action = "create") {
   await page.waitForFunction(() => window.__app?.screen === "home");
   await page.evaluate(
     ({ mode, action }) =>
-      __app.openLobby(mode, false, { action, view: "join" }),
+      __app.openLobby(mode, false, { action }),
     { mode, action },
   );
   if (action !== "browse") await page.waitForFunction(() => __app.lobby?.state);

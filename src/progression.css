@@ -954,6 +954,72 @@ body.portrait-play #lobby-panel {
   top: 42px;
   max-height: calc(100% - 230px);
 }
+#lobby-panel[data-tab="cosmetics"] {
+  width: min(550px, calc(100% - 16px));
+  background: #092820fc;
+  right: 8px;
+  max-height: calc(100% - 54px);
+  padding: 0 12px 10px;
+  touch-action: pan-x pan-y;
+}
+#lobby-panel[data-tab="cosmetics"] header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #092820;
+  border-bottom: 1px solid #c8a96966;
+}
+#lobby-panel .progress-profile {
+  margin: 0;
+  padding: 0;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+}
+#lobby-panel .progress-profile strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#lobby-panel .profile-portrait {
+  min-width: 56px;
+}
+#lobby-panel .character-portrait {
+  width: 56px;
+  height: 56px;
+}
+.lobby-palette h3 {
+  margin: 8px 0 2px;
+  font-size: 15px;
+}
+.lobby-palette [data-color-slot] {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c8a969 #102622;
+}
+#lobby-panel .lobby-palette .fire-swatch {
+  flex: 0 0 72px;
+  font-size: 12px;
+  border-radius: 8px;
+  color: #fff4db;
+  padding: 4px;
+}
+#lobby-panel .fire-swatch-paint {
+  height: 34px;
+}
+#lobby-panel .fire-swatch small {
+  font-size: 10px;
+}
+#lobby-panel .fire-swatch:disabled {
+  opacity: .78;
+}
+#lobby-panel [data-lobby-close] {
+  min-width: 48px;
+  color: #ffe0a0;
+  font-weight: bold;
+}
 .game-overlay.results-report,
 .scoreboard-scroll {
   touch-action: pan-x pan-y;
@@ -968,33 +1034,47 @@ body.portrait-play #lobby-panel {
 }
 
 /* Open rooms and post-match review use the existing teal/gold menu language. */
+body[data-screen="lobbies"] #shell-content {
+  display: block;
+  overflow-y: auto;
+  touch-action: pan-y;
+}
 .lobby-browser {
   max-width: 880px;
   margin: 0 auto;
-  padding: 12px;
 }
 .lobby-browser h1 {
+  margin: 4px 0;
+  font-size: clamp(25px, 5vh, 36px);
   color: #f2d18a;
 }
-.lobby-browser-actions {
+.lobby-entry-actions {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
-  margin: 16px 0;
+  margin: 12px 0;
 }
-.lobby-browser button {
-  min-height: 46px;
-  padding: 10px 20px;
+#app-shell .lobby-browser button {
+  min-height: 44px;
+  padding: 8px clamp(8px, 2vw, 18px);
   border: 1px solid #c8ab6d;
   color: #f2d18a;
   background: #122f2b;
   border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
 }
-.lobby-browser [data-create],
-.lobby-browser [data-account] {
+#app-shell .lobby-entry-actions [data-create] {
   color: #182c25;
   background: #f2d18a;
-  font-weight: bold;
+}
+#app-shell .lobby-entry-actions [data-account] {
+  border-color: transparent;
+  background: transparent;
+  text-decoration: underline;
+}
+.lobby-browser-message:empty {
+  display: none;
 }
 .open-lobbies {
   display: grid;
@@ -1005,7 +1085,7 @@ body.portrait-play #lobby-panel {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 18px;
+  padding: 12px;
   border: 1px solid #bba16988;
   border-radius: 10px;
   background: #09241ee8;
@@ -1086,29 +1166,6 @@ body[data-screen="lobbies"]
   touch-action: none;
 }
 
-.lobby-entry-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  width: min(100%, 440px);
-  margin: 34px auto 12px;
-}
-.lobby-entry-actions > button {
-  width: 100%;
-  min-height: 58px;
-  font-size: 20px;
-  font-weight: 700;
-}
-.lobby-entry-actions > [data-account] {
-  width: auto;
-  min-width: 120px;
-  min-height: 44px;
-  margin-top: 6px;
-  font-size: 15px;
-  background: transparent;
-  color: #f2d18a;
-}
 #lobby-team-picker {
   position: absolute;
   overflow: hidden;
@@ -1551,7 +1608,9 @@ body[data-screen="account"]
 [data-material-regions]:has(:nth-child(4)) { grid-template-columns:repeat(2,minmax(0,1fr)); }
 #app-shell .fire-customizer .fire-region-tabs button[aria-pressed=true] { color:#102b2c; background:#f2cc78; border-color:#ffe6ad; }
 .fire-swatches { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.6rem; margin-top:1rem; }
+#lobby-panel .fire-swatch,
 #app-shell .fire-swatch { display:flex; flex-direction:column; align-items:center; gap:.2rem; min-width:0; padding:.35rem; font-size:.8rem; border:1px solid transparent; background:transparent; }
+#lobby-panel .fire-swatch[aria-pressed=true],
 #app-shell .fire-customizer .fire-swatch[aria-pressed=true] { border-color:#ffe4a0; background:#e9c77720; }
 .fire-swatch-paint { display:grid; place-items:center; width:100%; height:44px; max-width:60px; border-radius:8px; background:var(--swatch); box-shadow:inset 0 0 0 2px #ffffff66; font-size:1.5rem; color:white; text-shadow:0 1px 3px #000; }
 .fire-swatch small { min-height:1em; font-size:.65rem; color:#e9d8a4; }

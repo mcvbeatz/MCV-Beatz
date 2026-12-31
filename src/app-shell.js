@@ -217,7 +217,6 @@ export function createApp(api) {
     let directory = {
       mode: id,
       loading: true,
-      view: options.view || "choose",
       signedIn: !!account.user,
       message: browsing ? "" : "Joining a lobby…",
     };
@@ -236,19 +235,10 @@ export function createApp(api) {
             return openLobby(id, false, { action: "create" });
           client.joinRoom();
         },
-        onChooseJoin: () => {
-          directory.view = "join";
-          paintDirectory();
-          client.refresh();
-        },
-        onChooseBack: () => {
-          directory.view = "choose";
-          paintDirectory();
-        },
         onJoin: (roomId) => client.joinRoom(roomId),
         onRefresh: () => {
           if (client.closed || client.socket?.readyState !== 1)
-            return openLobby(id, false, { action: "browse", view: "join" });
+            return openLobby(id, false, { action: "browse" });
           directory.message = "";
           directorySignature = "";
           client.refresh();
@@ -266,7 +256,6 @@ export function createApp(api) {
       onDirectory: (state) => {
         directory = {
           ...state,
-          view: directory.view,
           signedIn: !!account.user,
           message:
             directory.message === "Joining a lobby…" ? "" : directory.message,
@@ -455,7 +444,7 @@ export function createApp(api) {
           m.element,
           m.elementLocked,
           m.ready,
-          m.cosmetics,
+          m.team,
         ]),
       ]);
       if (signature !== lobbySignature) {
@@ -482,11 +471,11 @@ export function createApp(api) {
           onEquip: (slot, id) => {
             const store = progressionStore(),
               old = store.state.equipped[slot];
-            if (old && old !== id) store.equip(old);
-            if (id && old !== id) store.equip(id);
+            if ((old || "") === id || !store.equip(id || old)) return false;
             profile.cosmetics = { ...store.state.equipped };
             client.send({ kind: "profile", ...profile });
             if (account.user) syncProgress(store);
+            return true;
           },
         });
       }
