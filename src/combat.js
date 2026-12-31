@@ -252,7 +252,7 @@ export const quicksandImmune = (a) => a.parts.includes("earth");
 export const BURST_HIT_RANGE = 28 * 1.3;
 export const BURST_DAMAGE = 22;
 export const ICICLE_INTERVAL = 0.1;
-export const ICICLE_DPS = 6;
+export const ICICLE_DPS = 12;
 export const ICICLE_SPEED = 860;
 export const ICICLE_RANGE = 387;
 export const DRAIN_DPS = 3;

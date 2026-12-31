@@ -40,7 +40,7 @@ test("Ice and both Abyssal recipes fuse through tokens and enter their correct t
     assert.ok(hasPassive(g.player, "ice"));
   }
 });
-test("held Icicle Burst has endless ten-shot cadence, 6 base DPS, forward aim and no release shot", () => {
+test("held Icicle Burst has endless ten-shot cadence, 12 base DPS, forward aim and no release shot", () => {
   for (const element of ["ice", "abyssal"]) {
     const g = arena(element),
       a = g.player;
@@ -49,7 +49,7 @@ test("held Icicle Burst has endless ten-shot cadence, 6 base DPS, forward aim an
     assert.equal(g.projectiles.length, 100);
     near(
       g.projectiles.reduce((n, p) => n + p.damage, 0),
-      60,
+      120,
     );
     assert.ok(
       g.projectiles.every(
@@ -83,15 +83,15 @@ test("icicles use swept hits, shield defenses and stop after the first fighter",
   g.startCharge(a);
   g.updateIcicles(a, 0.01);
   g.updateProjectiles(0.3);
-  near(b.hp, 119.4);
+  near(b.hp, 118.8);
   assert.equal(behind.hp, 120);
   assert.equal(g.projectiles.length, 0);
   b.shield = 1;
   b.shieldHp = 65;
   g.updateIcicles(a, 0.2);
   g.updateProjectiles(0.3);
-  near(b.hp, 119.4);
-  near(b.shieldHp, 64.4);
+  near(b.hp, 118.8);
+  near(b.shieldHp, 63.8);
 });
 test("Icicle Burst stops on sabotage, death, prison and form change; stagger pauses shots", () => {
   const g = arena(),

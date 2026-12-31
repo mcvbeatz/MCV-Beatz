@@ -495,7 +495,7 @@ export const SKILL_HELP = {
   Explosion:
     "Tap to blast everyone within 150 units away, dealing 5 base damage. Uses Gravity’s current radius and fusion-strength knockback.",
   "Icicle Burst":
-    "Hold to fire an endless stream of ten icicles per second in your facing direction at double projectile speed, dealing 6 HP per second before defenses. Release to stop. No charge or cooldown; always hold, even with tap charging enabled.",
+    "Hold to fire an endless stream of ten icicles per second in your facing direction at double projectile speed, dealing 12 HP per second before defenses. Release to stop. No charge or cooldown; always hold, even with tap charging enabled.",
   "Void Mantle":
     "Hold for a swirling dark-water and stone shield with 65 HP. Blocks attacks and deals 10 base damage per second within a 60-unit radius, twice its original reach. Release or break it to end; five-second recharge. Cannot fire icicles while shielding.",
   Drain:

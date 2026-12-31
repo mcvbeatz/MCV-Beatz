@@ -76,6 +76,7 @@ for (const [element, mode] of [
     const button = page.locator("#charge-btn");
     await expect(button).toContainText("Icicle Burst");
     await expect(button).toContainText("Hold to fire");
+    await expect(button).toContainText("12 HP/s");
     const box = await button.boundingBox();
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     await page.mouse.down();

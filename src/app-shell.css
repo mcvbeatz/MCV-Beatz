@@ -132,44 +132,10 @@ body[data-screen] #app {
   margin: 0;
   font-weight: 500;
 }
-.home-hero p,
 .screen-intro p {
   margin: 0;
   color: #adbbb3;
   font-size: clamp(11px, 1.8vw, 14px);
-}
-.home-elements {
-  font-size: clamp(24px, 5vh, 45px);
-  letter-spacing: 12px;
-  color: #e5c183;
-  padding: 12px;
-}
-.home-menu {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  flex: 1;
-  min-height: 0;
-}
-.home-menu > button:first-child {
-  grid-column: 1/-1;
-  background: linear-gradient(120deg, #d2b276, #a78b59) !important;
-  color: #17211f !important;
-}
-.home-menu button {
-  display: flex;
-  flex-direction: column;
-  text-align: left;
-  justify-content: center;
-  gap: 5px;
-}
-.home-menu strong {
-  font-family: "Barlow Condensed", sans-serif;
-  font-size: clamp(20px, 3vw, 30px);
-}
-.home-menu span {
-  font-size: 11px;
-  opacity: 0.75;
 }
 .shell-note {
   margin: 0;
@@ -698,21 +664,6 @@ body[data-screen="battle"] .arena-panel:not(.immersive) {
     padding: 8px !important;
     max-width: 90px;
   }
-  .home-hero {
-    flex: 0.8;
-  }
-  .home-menu {
-    gap: 9px;
-  }
-  .home-menu button {
-    padding: 12px !important;
-  }
-  .home-menu span {
-    font-size: 10px;
-  }
-  .home-elements {
-    letter-spacing: 8px;
-  }
   .mode-card strong {
     font-size: 24px;
   }
@@ -934,33 +885,6 @@ body[data-screen="battle"] .arena-panel:not(.immersive) {
     padding: 8px 0;
     gap: 8px;
   }
-  .home-hero {
-    gap: 4px;
-    flex: 0.5;
-  }
-  .home-hero h1 {
-    font-size: 32px;
-  }
-  .home-hero .eyebrow,
-  .home-elements {
-    display: none;
-  }
-  .home-menu {
-    grid-template-columns: repeat(5, 1fr);
-    gap: 8px;
-  }
-  .home-menu > button:first-child {
-    grid-column: auto;
-  }
-  .home-menu button {
-    padding: 10px !important;
-  }
-  .home-menu strong {
-    font-size: 23px;
-  }
-  .home-menu span {
-    font-size: 9px;
-  }
   .shell-note {
     font-size: 9px;
   }
@@ -1176,12 +1100,6 @@ body[data-screen="battle"] .arena-panel:not(.immersive) {
   }
 }
 @container app (max-width: 360px) and (orientation: portrait) {
-  .home-menu span {
-    font-size: 9px;
-  }
-  .home-hero h1 {
-    font-size: 30px;
-  }
   .setup-app-heading h2 {
     font-size: 20px;
   }
@@ -1202,13 +1120,6 @@ body[data-screen="battle"] .game-wrap {
   aspect-ratio: auto;
   width: 100%;
   height: 0;
-}
-
-.home-elements {
-  white-space: nowrap;
-  font-size: 30px;
-  letter-spacing: 3px;
-  word-spacing: 5px;
 }
 
 #orientation-root {
@@ -1285,21 +1196,6 @@ body[data-screen="battle"] .game-wrap {
 }
 
 /* v0.14: compact lists and selectable elemental chapters. */
-.home-elements {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  padding: 5px;
-  letter-spacing: 0;
-}
-.home-elements span {
-  display: flex;
-}
-.home-elements svg {
-  width: 28px;
-  height: 28px;
-}
 .battle-categories {
   display: flex;
   flex-direction: column;
@@ -1416,15 +1312,6 @@ body[data-screen="setup"] #element-grid .element-option canvas {
   }
   body[data-screen="setup"] #element-grid {
     min-height: 81px;
-  }
-  .home-hero .home-elements {
-    display: flex;
-    gap: 12px;
-    padding: 0;
-  }
-  .home-elements svg {
-    width: 20px;
-    height: 20px;
   }
   .battle-categories {
     gap: 7px;

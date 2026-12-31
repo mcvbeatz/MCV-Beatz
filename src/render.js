@@ -1,3 +1,4 @@
+import { drawContactBurn, drawHeatwave } from "./heat-effects.js";
 import { drawCosmeticAura } from "./cosmetic-effects.js";
 import { approvedAnimationFrame } from "./approved-animation.js";
 import { drawZombies } from "./zombies.js";
@@ -577,15 +578,13 @@ export class Renderer {
       c.arc(0, -12, 42, angle - 0.5, angle + 0.5);
       c.stroke();
     }
-    if (a.burn > 0) {
-      for (let i = 0; i < 3; i++) {
-        const height = 8 + Math.sin(time * 13 + i * 2) * 4;
-        c.fillStyle = "#f16b32";
-        c.fillRect(-15 + i * 13, -height, 6, height);
-        c.fillStyle = "#ffd175";
-        c.fillRect(-13 + i * 13, -height * 0.6, 2, height * 0.6);
-      }
-    }
+    if (a.burn > 0)
+      drawContactBurn(
+        c,
+        time,
+        characterScale(a.element),
+        immersion ? -immersion : bob,
+      );
     c.restore();
     if (showHealth) this.healthIndicator(c, a, viewer);
   }
@@ -791,6 +790,16 @@ export class Renderer {
       this.drawFloor(c, this.background, 1024, 680);
     }
     const t = idle ? performance.now() / 1000 : (game.visualTime ?? game.time);
+    // Refract only the floor, before drawing objectives and other hazards.
+    for (const field of game.hazards)
+      if (field.kind === "heatwave" && inWorld(field))
+        drawHeatwave(
+          c,
+          field,
+          t,
+          this.mazeBackground ?? this.background,
+          game.map,
+        );
     if (game.map) drawBattleAmbience(c, game.map, t);
     drawWaveGuidance(c, game, t);
     drawTerrain(c, game, t);

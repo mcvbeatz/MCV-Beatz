@@ -1,3 +1,4 @@
+import originsArt from "./assets/origins-guardian.png";
 import { FriendsClient, friendsDialog, installInvitations } from "./friends.js";
 import { closeLobbyElementPicker } from "./lobby-element-picker.js";
 import { cameraSpectating, updateRespawnCamera } from "./camera.js";
@@ -640,7 +641,7 @@ export function createApp(api) {
     setScreen(next);
     const c = $("shell-content");
     if (next === "home")
-      c.innerHTML = `<section class="home-hero"><h1 class="fusion-logo"><svg viewBox="0 0 470 232" aria-hidden="true"><defs><clipPath id="menu-logo-frame"><rect width="470" height="232" /></clipPath></defs><image href="menu/fusion-throwdown-hd.webp" width="1280" height="720" clip-path="url(#menu-logo-frame)" /></svg><span>Fusion Throwdown</span></h1><p>Choose your arena. Find your next form.</p></section><section class="home-showcase" aria-label="Elemental champions and their fusion possibilities"><div class="showcase-caption"><span class="eyebrow">SIX ORIGINS. ENDLESS POSSIBILITIES.</span><div class="home-elements" aria-label="Light, Dark, Water, Air, Earth and Fire">${Object.keys(
+      c.innerHTML = `<section class="home-hero"><h1 class="fusion-logo"><svg viewBox="0 0 470 232" aria-hidden="true"><defs><clipPath id="menu-logo-frame"><rect width="470" height="232" /></clipPath></defs><image href="menu/fusion-throwdown-hd.webp" width="1280" height="720" clip-path="url(#menu-logo-frame)" /></svg><span>Fusion Throwdown</span></h1></section><section class="home-showcase"><img class="origins-art" src="${originsArt}" width="1536" height="1024" alt="Six elemental heroes beneath a golden guardian"><div class="showcase-caption"><span class="eyebrow">SIX ORIGINS. ENDLESS POSSIBILITIES.</span><div class="home-elements" aria-label="Light, Dark, Water, Air, Earth and Fire">${Object.keys(
         ELEMENTS,
       )
         .map(

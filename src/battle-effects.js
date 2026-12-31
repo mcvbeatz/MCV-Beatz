@@ -96,6 +96,7 @@ export function drawTerrain(c, game, time) {
       continue;
     }
     if (
+      h.kind === "heatwave" ||
       h.kind === "vog" ||
       h.kind === "gravity" ||
       (flooded && h.kind === "quicksand")
@@ -209,9 +210,7 @@ export function drawTerrain(c, game, time) {
     if (!["flood", "quicksand"].includes(h.kind)) {
       c.save();
       c.globalAlpha = 0.3 + Math.sin(time * 4) * 0.07;
-      c.fillStyle =
-        { magma: "#ef7642", vog: "#8d7599", heatwave: "#f4ad4f" }[h.kind] ||
-        "#aaa";
+      c.fillStyle = "#aaa";
       c.beginPath();
       c.ellipse(h.x, h.y, h.r, h.r * 0.7, 0, 0, TAU);
       c.fill();

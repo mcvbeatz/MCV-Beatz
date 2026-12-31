@@ -71,146 +71,226 @@
   outline: 2px solid #ffdf9e;
   outline-offset: 3px;
 }
+/* The supplied Origins illustration has no embedded controls. All layout
+   units follow the logical orientation container, including forced rotation. */
+body[data-screen="home"] #app-shell {
+  background: #102d34;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  --home-edge: clamp(12px, 3.5cqmin, 36px);
+}
 body[data-screen="home"] .menu-scenery {
-  opacity: 1;
+  display: none;
 }
 body[data-screen="home"] .shell-header {
-  height: 48px;
-  flex-basis: 48px;
+  flex: 0 0 clamp(42px, 10.25cqmin, 90px);
+  padding: 0 var(--home-edge);
   border: 0;
 }
 body[data-screen="home"] .shell-header > div {
-  opacity: 0.8;
+  gap: clamp(2px, 1cqmin, 8px);
+}
+body[data-screen="home"] .shell-wordmark {
+  color: #ffdc97;
+  font-size: clamp(12px, 2.9cqmin, 26px);
+  letter-spacing: .09em;
+}
+body[data-screen="home"] #shell-title {
+  font-size: clamp(8px, 1.6cqmin, 14px);
+  letter-spacing: .24em;
+}
+body[data-screen="home"] #shell-account {
+  background: #18343b;
+  color: #ffdf9f;
+  border-radius: 5px;
+  border-color: #aa915e;
+  min-height: clamp(38px, 7.3cqmin, 60px) !important;
+  font-size: clamp(13px, 2.3cqmin, 19px) !important;
+  padding: 5px clamp(10px, 2cqmin, 20px) !important;
 }
 body[data-screen="home"] #shell-content {
   display: grid;
-  grid-template-columns: minmax(230px, 34%) 1fr;
-  grid-template-rows: minmax(90px, 0.75fr) minmax(240px, 1.35fr) auto;
-  gap: 8px 5%;
-  max-width: 1500px;
-  padding: 0 1.5% 15px;
-}
-.home-hero {
-  grid-column: 1;
-  grid-row: 1;
-  align-items: center;
-  justify-content: end;
+  grid-template-columns: minmax(205px, 32.4%) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) minmax(clamp(218px, 65cqh, 242px), 65.7%) 9.3%;
   gap: 0;
+  max-width: 1800px;
+  padding: 0 0 0 var(--home-edge);
 }
 .home-hero .fusion-logo {
-  position: relative;
-  width: 100%;
-  max-width: 440px;
-  height: auto;
-  max-height: 100%;
-  aspect-ratio: 470 / 232;
-  background: none;
-  mask-image: radial-gradient(ellipse at 50% 50%, #000 52%, transparent 74%);
-}
-.fusion-logo > svg {
-  width: 100%;
+  display: grid;
+  container-type: size;
+  place-items: center;
   height: 100%;
-  display: block;
+  min-height: 0;
 }
-.fusion-logo > span {
+.fusion-logo svg {
+  display: block;
+  width: min(100cqw, 202cqh);
+  height: auto;
+  mask-image: radial-gradient(ellipse, black 60%, transparent 77%),
+    linear-gradient(90deg, transparent, black 9%, black 96%, transparent);
+  mask-composite: intersect;
+}
+.fusion-logo span {
   position: absolute;
+  clip-path: inset(50%);
   width: 1px;
   height: 1px;
   overflow: hidden;
-  clip-path: inset(50%);
-}
-.home-hero p {
-  font-size: 12px;
-  color: #c3d2ce;
-  letter-spacing: 0.5px;
 }
 .home-showcase {
   grid-column: 2;
   grid-row: 1 / 4;
-  display: flex;
-  justify-content: center;
-  align-items: end;
-  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  padding-bottom: 8cqh;
   pointer-events: none;
 }
+.origins-art {
+  display: block;
+  align-self: end;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  min-width: 0;
+  mask-image: linear-gradient(transparent, black 8%, black 81%, transparent 99%),
+    linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+  mask-composite: intersect;
+}
 .showcase-caption {
+  position: relative;
   text-align: center;
-  padding: 18px 28px 0;
-  background: radial-gradient(ellipse, #0b252cd9, transparent 70%);
+  margin-top: -3cqh;
 }
 .showcase-caption .eyebrow {
-  color: #ffdf9d;
-  font-size: 10px;
-  letter-spacing: 3px;
+  color: #ffdc97;
+  font: 700 clamp(9px, 1.92cqmin, 17px)/1.3 "DM Sans", sans-serif;
+  letter-spacing: .22em;
+  text-shadow: 0 1px 5px #091e24;
 }
 .home-elements {
-  padding: 10px;
-  gap: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: min(5.35cqmin, 4cqw);
+  padding: clamp(4px, 1.3cqmin, 12px) 0;
+}
+.home-elements span {
+  display: flex;
 }
 .home-elements svg {
-  width: 22px;
-  height: 22px;
-  filter: drop-shadow(0 0 6px currentColor);
+  width: clamp(17px, 3.85cqmin, 34px);
+  height: auto;
 }
 .home-menu {
-  grid-column: 1;
   grid-row: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 9px;
-  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: clamp(4px, 1.3cqmin, 13px);
 }
 #app-shell .home-menu > button {
   position: relative;
   display: flex;
-  flex-direction: row;
   align-items: center;
-  justify-content: start;
-  gap: 16px;
-  flex: 1 1 0;
-  min-height: 42px;
-  max-height: 70px;
-  padding: 8px 24px !important;
+  min-height: 0;
+  padding: 0 clamp(16px, min(5.3cqmin, 3.3cqw), 48px);
+  gap: clamp(10px, min(4.2cqmin, 2.5cqw), 36px);
   border: 0;
-  background: linear-gradient(110deg, #af8e53, #6f735e) !important;
-  color: #ffeac5 !important;
-  clip-path: polygon(5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%, 0 50%);
+  background: #b09154;
+  color: #ffdc97;
+  --tip: min(3.4cqmin, 30px);
+  clip-path: polygon(var(--tip) 0, calc(100% - var(--tip)) 0, 100% 50%,
+    calc(100% - var(--tip)) 100%, var(--tip) 100%, 0 50%);
 }
 #app-shell .home-menu > button::before {
   content: "";
   position: absolute;
-  inset: 1px;
+  inset: clamp(1px, .25cqmin, 2px);
   z-index: -1;
-  background: linear-gradient(100deg, #163b42ed, #102d34f2);
+  background: #19393b;
   clip-path: inherit;
 }
-#app-shell .home-menu > button:first-child {
-  background: linear-gradient(110deg, #ffe29a, #c2914b) !important;
+#app-shell .home-menu > button:is(:first-child, :hover, :focus-visible) {
+  background: #ffde83;
 }
-#app-shell .home-menu > button:first-child::before,
-#app-shell .home-menu > button:hover::before,
-#app-shell .home-menu > button:focus-visible::before {
-  background: linear-gradient(110deg, #805c36, #284148);
-  box-shadow: inset 0 0 18px #ffd7834d;
-}
-#app-shell .home-menu > button:focus-visible {
-  outline: none;
-  background: #fff2cc !important;
+#app-shell .home-menu > button:is(:first-child, :hover, :focus-visible)::before {
+  background: linear-gradient(160deg, #805d39, #253d3e 90%);
 }
 #app-shell .home-menu > button:focus-visible::before {
-  inset: 3px;
-}
-.home-menu .menu-copy {
-  display: grid;
-  gap: 3px;
-  opacity: 1;
+  inset: 4px;
 }
 .home-menu strong {
-  font:
-    600 clamp(19px, 2.1cqw, 28px)/1.1 "Barlow Condensed",
-    sans-serif;
-  letter-spacing: 0.6px;
+  font: 800 min(5cqmin, 3.15cqw, 44px)/1 "Barlow Condensed", sans-serif;
+}
+.home-menu .menu-icon svg {
+  width: min(5.9cqmin, 4cqw, 52px);
+  height: auto;
+}
+.home-menu .menu-chevron {
+  margin-left: auto;
+  font-size: clamp(22px, 4.6cqmin, 42px);
+}
+body[data-screen="home"] .shell-note {
+  grid-row: 3;
+  align-self: center;
+  font-size: clamp(9px, 1.85cqmin, 16px);
+  color: #a9bdbd;
+}
+@container app (orientation: portrait) {
+  body[data-screen="home"] #shell-content {
+    grid-template-columns: 100%;
+    grid-template-rows: minmax(0, 1fr) min(69cqw, 40cqh) clamp(240px, 35cqh, 560px) 5.5%;
+    padding: 0;
+  }
+  .home-hero {
+    width: 76%;
+    justify-self: center;
+  }
+  .home-showcase {
+    grid-column: 1;
+    grid-row: 2;
+    padding-bottom: 1.6cqh;
+  }
+  .showcase-caption {
+    margin-top: -5.5cqh;
+  }
+  .home-elements {
+    gap: 5.35cqmin;
+  }
+  #app-shell .home-menu > button {
+    padding-inline: clamp(22px, 5.6cqmin, 48px);
+    gap: clamp(15px, 4.2cqmin, 36px);
+  }
+  .home-menu {
+    grid-row: 3;
+    padding-inline: 4.8%;
+  }
+  .home-menu strong {
+    font-size: clamp(21px, 5cqmin, 4cqh);
+  }
+  .home-menu .menu-icon svg {
+    width: clamp(24px, 5.9cqmin, 4.5cqh);
+  }
+  body[data-screen="home"] .shell-note {
+    grid-row: 4;
+  }
+}
+@container app (orientation: portrait) and (max-height: 640px) {
+  body[data-screen="home"] #shell-content {
+    grid-template-rows: minmax(0, 1fr) 36cqh 236px 4%;
+  }
+}
+@container app (orientation: landscape) and (max-aspect-ratio: 3/2) {
+  .home-showcase {
+    align-self: center;
+    width: 100%;
+    padding: 0;
+  }
+  .home-menu strong {
+    font-size: 2.7cqw;
+  }
 }
 .menu-icon {
   display: inline-flex;
@@ -220,23 +300,6 @@ body[data-screen="home"] #shell-content {
 .menu-icon svg {
   width: 28px;
   height: 28px;
-}
-.home-menu .menu-icon {
-  opacity: 1;
-}
-.home-menu .menu-chevron {
-  margin-left: auto;
-  font-size: 30px;
-  opacity: 1;
-  color: #f7d99a;
-}
-body[data-screen="home"] .shell-note {
-  grid-column: 1;
-  grid-row: 3;
-  font-size: 9px;
-  line-height: 1.5;
-  color: #a9bdbd;
-  padding: 4px 15px 0;
 }
 .screen-intro {
   position: relative;
@@ -330,17 +393,6 @@ body[data-screen="setup"] .element-option.selected {
     font-size: 8px;
     letter-spacing: 1px;
   }
-  body[data-screen="home"] #shell-content {
-    grid-template-columns: 1fr;
-    grid-template-rows:
-      minmax(80px, 0.48fr) minmax(120px, 1fr) minmax(235px, 1.04fr)
-      auto;
-    gap: 4px;
-    padding: 0 0 8px;
-  }
-  body[data-screen="home"] .menu-scenery {
-    inset: 20% 0 40%;
-  }
   .menu-scenery::after {
     background: linear-gradient(
       0deg,
@@ -350,128 +402,15 @@ body[data-screen="setup"] .element-option.selected {
       #102b30
     );
   }
-  .home-hero {
-    grid-row: 1;
-    justify-content: center;
-  }
-  .home-hero .fusion-logo {
-    width: 270px;
-    max-height: 100%;
-  }
-  .home-hero p {
-    display: none;
-  }
-  .home-showcase {
-    grid-column: 1;
-    grid-row: 2;
-    align-items: end;
-  }
-  .showcase-caption {
-    padding: 5px 10px 0;
-  }
-  .showcase-caption .eyebrow {
-    font-size: 8px;
-    letter-spacing: 2px;
-  }
-  .home-elements {
-    padding: 5px;
-    gap: 18px;
-  }
-  .home-elements svg {
-    width: 18px;
-    height: 18px;
-  }
-  .home-menu {
-    grid-column: 1;
-    grid-row: 3;
-    gap: 6px;
-  }
-  #app-shell .home-menu > button {
-    padding: 6px 25px !important;
-    max-height: 62px;
-  }
-  .home-menu strong {
-    font-size: 22px;
-  }
-  body[data-screen="home"] .shell-note {
-    grid-column: 1;
-    grid-row: 4;
-    padding: 5px 10px;
-    font-size: 8px;
-  }
   .settings-panel,
   .account-form {
     padding: 12px;
   }
 }
 @container app (max-height: 500px) and (orientation: landscape) {
-  body[data-screen="home"] .shell-header {
-    height: 35px;
-    flex-basis: 35px;
-  }
-  body[data-screen="home"] .shell-header button {
-    min-height: 28px;
-    padding: 3px 12px;
-    font-size: 10px;
-  }
-  body[data-screen="home"] .shell-header > div {
-    flex-direction: row;
-    align-items: center;
-    gap: 12px;
-  }
-  body[data-screen="home"] .shell-wordmark {
-    font-size: 11px;
-  }
-  body[data-screen="home"] #shell-title {
-    font-size: 7px;
-  }
-  body[data-screen="home"] #shell-content {
-    grid-template-columns: minmax(190px, 34%) 1fr;
-    grid-template-rows: minmax(45px, 0.4fr) minmax(180px, 1.4fr) auto;
-    padding: 0 0 5px;
-    gap: 3px 4%;
-  }
-  .home-hero .fusion-logo {
-    width: 210px;
-    max-height: 100%;
-  }
-  .home-hero p {
-    display: none;
-  }
-  .home-menu {
-    gap: 5px;
-  }
-  #app-shell .home-menu > button {
-    min-height: 31px;
-    max-height: 48px;
-    padding: 3px 18px !important;
-    gap: 12px;
-  }
-  .home-menu strong {
-    font-size: 19px;
-  }
   .menu-icon svg {
     width: 23px;
     height: 23px;
-  }
-  .home-menu .menu-chevron {
-    font-size: 25px;
-  }
-  body[data-screen="home"] .shell-note {
-    font-size: 7px;
-    padding: 3px 5px;
-  }
-  .showcase-caption .eyebrow {
-    font-size: 8px;
-    letter-spacing: 2px;
-  }
-  .home-elements svg {
-    width: 16px;
-    height: 16px;
-  }
-  .home-elements {
-    gap: 14px;
-    padding: 5px;
   }
   .settings-panel,
   .account-form {
@@ -486,23 +425,6 @@ body[data-screen="setup"] .element-option.selected {
   }
   .intro-emblem {
     width: 30px;
-  }
-}
-@container app (max-height: 630px) and (orientation: portrait) {
-  body[data-screen="home"] #shell-content {
-    grid-template-rows: 72px minmax(70px, 1fr) 225px auto;
-  }
-  body[data-screen="home"] .menu-scenery {
-    inset: 20% 0 43%;
-  }
-  .home-hero .fusion-logo {
-    width: 170px;
-  }
-  .showcase-caption .eyebrow {
-    display: none;
-  }
-  .home-menu strong {
-    font-size: 19px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -546,28 +468,6 @@ body[data-screen="setup"] .element-option.selected {
 @keyframes menu-dissolve-in {
   from {
     opacity: 0;
-  }
-}
-.home-menu .menu-copy {
-  gap: 0;
-}
-.home-menu strong {
-  color: #f5d48f;
-  font-size: clamp(23px, 2.6cqw, 33px);
-}
-@container app (orientation: portrait) {
-  .home-menu strong {
-    font-size: 26px;
-  }
-}
-@container app (max-height: 500px) and (orientation: landscape) {
-  .home-menu strong {
-    font-size: 22px;
-  }
-}
-@container app (max-height: 630px) and (orientation: portrait) {
-  .home-menu strong {
-    font-size: 23px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
