@@ -1264,6 +1264,17 @@ export class Combat {
       a.id !== b.id
     ) {
       b.reflect = 0.65;
+      // Freeze the return path at contact. Never track a hidden attacker.
+      if (inWorld(a) && visibility(a) > 0)
+        this.effects.push({
+          kind: "reflect-beam",
+          x: b.x,
+          y: b.y,
+          toX: a.x,
+          toY: a.y,
+          life: 0.32,
+          max: 0.32,
+        });
       this.damage(
         b,
         a,
@@ -1598,6 +1609,7 @@ export class Combat {
       this.springUsed.add(a.id);
       this.hazards.push({
         kind: "spring",
+        createdAt: this.time,
         owner: a,
         element: e,
         x: a.x,
@@ -3219,7 +3231,19 @@ export class Combat {
       if (h.removed || this.portals.tick(h, dt) || this.portals.enter(h, h))
         continue;
       h.life -= dt;
-      if (h.life <= 0) continue;
+      if (h.life <= 0) {
+        // Keep concealment intact for the entire active lifetime.
+        if (h.kind === "vog")
+          this.effects.push({
+            kind: "vog-dispersal",
+            x: h.x,
+            y: h.y,
+            r: h.r,
+            life: 0.6,
+            max: 0.6,
+          });
+        continue;
+      }
       if (h.kind === "vog") {
         const inside = this.fighters.filter(
           (b) =>
@@ -3503,9 +3527,20 @@ export class Combat {
       if (this.portals.enter(a, old)) continue;
       this.touchTokens(a);
       if (a.alive && a.parts.includes("water"))
-        this.hazards = this.hazards.filter(
-          (h) => !inWorld(h) || h.kind !== "magma" || distance(a, h) > h.r + 12,
-        );
+        this.hazards = this.hazards.filter((h) => {
+          if (!inWorld(h) || h.kind !== "magma" || distance(a, h) > h.r + 12)
+            return true;
+          // Only a visual remnant. The magma stops dealing damage immediately.
+          this.effects.push({
+            kind: "cooling",
+            x: h.x,
+            y: h.y,
+            r: h.r,
+            life: 1.55,
+            max: 1.55,
+          });
+          return false;
+        });
     }
     for (const t of this.tokens) {
       if (t.removed || this.portals.tick(t, dt)) continue;
@@ -3523,6 +3558,7 @@ export class Combat {
     this.updateHazards(dt);
     for (const a of this.fighters) {
       a.burn = 0;
+      if (a.mantleSource) a.mantleSource = null;
       a.draining = 0;
       a.drained = 0;
     }
@@ -3539,7 +3575,8 @@ export class Combat {
         )
           continue;
         const gap = distance(a, b);
-        if (a.shield && a.shieldKind === "void" && gap < VOID_MANTLE_RANGE)
+        if (a.shield && a.shieldKind === "void" && gap < VOID_MANTLE_RANGE) {
+          const hp = b.hp;
           this.damage(
             a,
             b,
@@ -3549,6 +3586,8 @@ export class Combat {
             "abyssal",
             false,
           );
+          if (b.hp < hp) b.mantleSource = a;
+        }
         // Drain, venom and burn still require physical contact.
         if (gap >= 30) continue;
         if (hasPassive(a, "ice") && b.alive) {

@@ -179,3 +179,59 @@ export function drawContactBurn(c, time, scale, feet) {
   }
   c.restore();
 }
+
+// Burst already leaves short-lived samples along its swept movement path.
+export function drawFlameTrail(c, e, time) {
+  const life = e.life / e.max;
+  // Break up evenly spaced samples even on a perfectly straight dash.
+  const seed =
+    Math.sin(e.x * 1.71 + e.y * 0.53) * 19 +
+    Math.cos(e.y * 1.93 - e.x * 0.34) * 5;
+  const phase = seed + (reducedMotion?.matches ? 0 : time * 14);
+  const lift = 1 - life;
+  const h =
+    (18 + life * 29) * (0.8 + 0.32 * Math.sin(phase) + 0.19 * Math.sin(seed));
+  const tilt = Math.cos(phase * 0.65) * 8;
+  c.save();
+  c.translate(e.x, e.y + 4 - 9 * lift + Math.cos(seed) * 3);
+  if (seed < 0) c.scale(-1, 1);
+  const light = c.createRadialGradient(0, -6, 0, 0, -6, 24);
+  light.addColorStop(0, "#ffba33bc");
+  light.addColorStop(0.5, "#ff5a143e");
+  light.addColorStop(1, "#fb390000");
+  c.fillStyle = light;
+  c.fillRect(-24, -30, 48, 48);
+  const plume = c.createLinearGradient(0, 1, 0, -h);
+  plume.addColorStop(0, "#ff6a11b0");
+  plume.addColorStop(0.23, "#ffed6b");
+  plume.addColorStop(0.55, "#ff831d");
+  plume.addColorStop(0.88, "#fa3506cc");
+  plume.addColorStop(1, "#eb240033");
+  for (let i = 0; i < 2; i++) {
+    c.fillStyle = i ? "#ffffc8db" : plume;
+    c.beginPath();
+    c.moveTo(-9, 0);
+    c.bezierCurveTo(-16, -h * 0.52, tilt + 6, -h * 0.54, tilt - 3, -h);
+    c.quadraticCurveTo(tilt + 10, -h * 0.7, 4, -h * 0.39);
+    c.quadraticCurveTo(8, -h * 0.42, 9, -h * 0.69);
+    c.quadraticCurveTo(17, -h * 0.12, 6, 0);
+    c.quadraticCurveTo(0, 4, -9, 0);
+    c.fill();
+    c.scale(0.48, 0.58);
+  }
+  c.restore();
+  c.save();
+  c.fillStyle = "#ffdb61";
+  c.beginPath();
+  c.ellipse(
+    e.x + Math.sin(phase) * 10,
+    e.y - 14 - (0.35 + lift) * (24 + 16 * Math.cos(seed)),
+    1,
+    2.4,
+    tilt * 0.09,
+    0,
+    TAU,
+  );
+  c.fill();
+  c.restore();
+}

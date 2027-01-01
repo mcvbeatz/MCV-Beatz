@@ -1,10 +1,21 @@
-import { drawContactBurn, drawHeatwave } from "./heat-effects.js";
+import { drawSonicBoom, drawTornado } from "./wind-effects.js";
+import { drawReflectBeam, portalPose } from "./ability-effects.js";
+import {
+  drawContactBurn,
+  drawFlameTrail,
+  drawHeatwave,
+} from "./heat-effects.js";
 import { drawCosmeticAura } from "./cosmetic-effects.js";
 import { approvedAnimationFrame } from "./approved-animation.js";
 import { drawZombies } from "./zombies.js";
 import { drawEventObjects } from "./event-render.js";
 import { clearAllyHealth } from "./battle-awareness.js";
-import { drawVoidMantle, drawDrainGlow, drawIcicle } from "./ice-effects.js";
+import {
+  drawMantleImpact,
+  drawVoidMantle,
+  drawDrainGlow,
+  drawIcicle,
+} from "./ice-effects.js";
 import { drawStoneShell, drawEmptyPrison } from "./stone-prison.js";
 import { drawDungeon } from "./dungeon-render.js";
 import { drawTempleTraps } from "./temple-map-render.js";
@@ -38,7 +49,6 @@ import {
   drawCue,
   drawPortal,
   drawSmoke,
-  drawTornado,
   drawAurora,
 } from "./battle-effects.js";
 const PALETTE = {
@@ -950,9 +960,10 @@ export class Renderer {
     const visualTime = performance.now() / 1000;
     const bodies = [];
     for (const a of game.fighters) {
+      const slide = a.portalSlide && portalPose(a, game.portalTime ?? t);
       if (
         (!a.alive && !a.ghost) ||
-        !inWorld(a) ||
+        (!slide && !inWorld(a)) ||
         outside(a, a.zombieEnemy ? 160 : 245)
       )
         continue;
@@ -964,7 +975,7 @@ export class Renderer {
         clearAllyHealth(a, game.player) ||
         (a.id === game.player.id && a.element === "divine")
       )
-        bodies.push({ a, y: a.y, alpha });
+        bodies.push({ a, y: slide?.y ?? a.y, alpha, slide });
     }
     for (const death of game.fallenAnimations || []) {
       if (!outside(death.fighter, 245))
@@ -979,8 +990,15 @@ export class Renderer {
         c.restore();
         continue;
       }
-      const a = body.a;
+      const { a, slide } = body;
       c.save();
+      if (slide) {
+        // Compress around the sprite center. Never move the real fighter.
+        c.translate(slide.x, slide.y - 30);
+        c.scale(slide.scale, slide.scale);
+        c.translate(-a.x, 30 - a.y);
+        body.alpha *= slide.alpha;
+      }
       if (
         a.alive &&
         (a.cosmeticAura || (a === game.player && game.cosmeticAura))
@@ -1010,6 +1028,13 @@ export class Renderer {
       if (game.auroraProtected(a)) drawAurora(c, a, t);
       c.restore();
       c.save();
+      if (slide) {
+        if (!inWorld(a)) {
+          c.restore();
+          continue;
+        }
+        c.translate(slide.x - a.x, slide.y - a.y);
+      }
       c.globalAlpha = clearAllyHealth(a, game.player) ? 1 : body.alpha;
       this.healthIndicator(c, a, game.player);
       if (game.lobby && a.lobbyReady) {
@@ -1026,7 +1051,8 @@ export class Renderer {
       c.restore();
       if (a.ghost) {
         c.save();
-        c.translate(a.x, a.y - 30);
+        c.translate(slide?.x ?? a.x, (slide?.y ?? a.y) - 30);
+        if (slide) c.scale(slide.scale, slide.scale);
         c.strokeStyle = "#b8ede8bb";
         c.lineWidth = 3;
         c.beginPath();
@@ -1039,6 +1065,15 @@ export class Renderer {
         c.stroke();
         c.restore();
       }
+    }
+    // Show chips over the orbiting stones for either fighter depth order.
+    for (const { a, alpha, slide } of bodies) {
+      if (!a?.mantleSource || !alpha || slide) continue;
+      c.save();
+      c.globalAlpha = alpha;
+      c.translate(a.x, a.y);
+      drawMantleImpact(c, a, t, characterScale(a.element));
+      c.restore();
     }
     drawEventObjects(c, game, t, true);
     drawClashes(c, game);
@@ -1094,37 +1129,18 @@ export class Renderer {
       c.save();
       c.translate(wave.originX, wave.originY - 12);
       c.rotate(Math.atan2(wave.fy, wave.fx));
-      // Thin moving wind fronts use exactly the existing sonic cone and range.
-      for (let i = 0; i < 5; i++) {
-        const r = Math.max(0, wave.radius - i * 9);
-        c.strokeStyle =
-          i === 0 ? "#edfffcdd" : `rgba(184,237,231,${0.6 - i * 0.1})`;
-        c.lineWidth = i === 0 ? 3 : 1.5;
-        c.beginPath();
-        c.arc(0, 0, r, -wave.halfAngle, wave.halfAngle);
-        c.stroke();
-      }
-      for (let i = -4; i <= 4; i++) {
-        const angle = (i * wave.halfAngle) / 4;
-        const r = Math.max(0, wave.radius - (Math.abs(i) % 3) * 8);
-        c.strokeStyle = "#d7fff1aa";
-        c.lineWidth = 1.4;
-        c.beginPath();
-        c.moveTo(
-          Math.cos(angle) * Math.max(0, r - 28),
-          Math.sin(angle) * Math.max(0, r - 28),
-        );
-        c.quadraticCurveTo(
-          Math.cos(angle) * r,
-          Math.sin(angle) * r - 4,
-          Math.cos(angle) * r,
-          Math.sin(angle) * r,
-        );
-        c.stroke();
-      }
+      drawSonicBoom(c, wave, t);
       c.restore();
     }
     for (const e of game.effects) {
+      if (e.kind === "cooling" || e.kind === "vog-dispersal") continue;
+      if (e.kind === "reflect-beam") {
+        c.save();
+        c.globalAlpha = e.life / e.max;
+        drawReflectBeam(c, e);
+        c.restore();
+        continue;
+      }
       if (e.kind !== "cue" && outside(e, Math.max(230, (e.r || 0) + 60)))
         continue;
       if (e.kind === "empty-prison") {
@@ -1163,23 +1179,7 @@ export class Renderer {
         continue;
       }
       if (e.kind === "flame-trail") {
-        const flicker = Math.sin(e.x * 0.7 + e.y * 0.3 + t * 18);
-        const height = (10 + (23 * e.life) / e.max) * (0.85 + flicker * 0.35);
-        const lean = Math.cos(e.x * 0.4 + t * 12) * 6;
-        c.fillStyle = "#ef542d";
-        c.beginPath();
-        c.moveTo(e.x - 9, e.y + 3);
-        c.lineTo(e.x - 5, e.y - height * 0.6);
-        c.lineTo(e.x + lean, e.y - height);
-        c.lineTo(e.x + 4, e.y - height * 0.4);
-        c.lineTo(e.x + 9, e.y + 3);
-        c.fill();
-        c.fillStyle = "#ffd17b";
-        c.beginPath();
-        c.moveTo(e.x - 4, e.y + 2);
-        c.lineTo(e.x + lean * 0.3, e.y - height * 0.6);
-        c.lineTo(e.x + 5, e.y + 2);
-        c.fill();
+        drawFlameTrail(c, e, t);
         c.globalAlpha = 1;
         continue;
       }
@@ -1238,20 +1238,15 @@ export class Renderer {
         c.fillRect(x + Math.sin(t * 2) * 4, y - 20 - ((t * 9) % 15), 2, 2);
       }
     distortGravity(c, this.canvas, this.distortion, game, this.view, t);
-    drawSmoke(c, game, t);
+    const smokeCoverage = drawSmoke(c, game, t);
     if (
+      smokeCoverage > 0 &&
       inWorld(game.player) &&
       (game.player.alive || game.player.ghost) &&
       !game.player.parts.includes("dark") &&
-      !game.auroraProtected(game.player) &&
-      game.hazards.some(
-        (h) =>
-          h.kind === "vog" &&
-          inWorld(h) &&
-          h.life > 0 &&
-          Math.hypot(h.x - game.player.x, h.y - game.player.y) <= h.r,
-      )
+      !game.auroraProtected(game.player)
     ) {
+      c.globalAlpha *= smokeCoverage;
       this.outline(c, game.player, t);
     }
     c.restore();

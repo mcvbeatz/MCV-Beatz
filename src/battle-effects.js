@@ -1,3 +1,4 @@
+import { drawSpringFlash, drawSteam } from "./ability-effects.js";
 import { floorPath } from "./battle-maps-render.js";
 import { inWorld, visibility, distance, quicksandImmune } from "./combat.js";
 import { weaponStyle } from "./characters.js";
@@ -20,13 +21,105 @@ export function immersionFor(game, a) {
   return 0;
 }
 
+function drawMagma(c, game, h, time, progress) {
+  // Match the current floor, with molten channels and dark crust.
+  c.save();
+  const cooled = Math.min(1, Math.max(0, (progress - 0.13) / 0.42));
+  c.globalAlpha *= Math.min(1, (1 - progress) / 0.32);
+  floorPath(c, game.map);
+  c.clip();
+  c.beginPath();
+  c.ellipse(h.x, h.y, h.r, h.r * 0.7, 0, 0, TAU);
+  c.clip();
+  if (cooled < 1) {
+    const lava = c.createRadialGradient(h.x, h.y, 0, h.x, h.y, h.r);
+    lava.addColorStop(0, "#ffc14a");
+    lava.addColorStop(0.5, "#fa651b");
+    lava.addColorStop(1, "#a92a12");
+    c.fillStyle = lava;
+    c.fillRect(h.x - h.r, h.y - h.r, h.r * 2, h.r * 2);
+  }
+  if (cooled > 0) {
+    c.fillStyle = `rgba(76,54,43,${cooled})`;
+    c.fillRect(h.x - h.r, h.y - h.r, h.r * 2, h.r * 2);
+  }
+  const crust = cooled === 1 ? ["#5c4435", "#755843"] : ["#592c24", "#7a3524"];
+  const edge = `rgba(255,179,66,${1 - cooled})`;
+  for (let row = -4; row <= 4; row++)
+    for (let col = -4; col <= 4; col++) {
+      const seed = Math.sin(row * 47 + col * 19);
+      const x =
+        h.x + col * 22 + (row % 2) * 10 + Math.sin(time * 0.5 + row) * 2;
+      const y =
+        h.y +
+        row * 15 +
+        Math.sin(col * 31 + row * 13) * 5 +
+        Math.cos(time * 0.6 + col) * 2;
+      c.save();
+      c.translate(x, y);
+      c.rotate(seed * 0.45);
+      c.scale(0.6 + Math.abs(seed) * 0.65, 0.7 + Math.abs(seed) * 0.4);
+      c.translate(-x, -y);
+      c.fillStyle = crust[seed > 0 ? 0 : 1];
+      c.beginPath();
+      c.moveTo(x - 8, y - 5);
+      c.lineTo(x + 5, y - 7);
+      c.lineTo(x + 10, y - 1);
+      c.lineTo(x + 6, y + 5);
+      c.lineTo(x - 7, y + 4);
+      c.closePath();
+      c.fill();
+      if (cooled > 0 && cooled < 1) {
+        c.fillStyle =
+          seed > 0 ? `rgba(92,68,53,${cooled})` : `rgba(117,88,67,${cooled})`;
+        c.fill();
+      }
+      c.strokeStyle = edge;
+      c.lineWidth = 1;
+      c.beginPath();
+      c.moveTo(x - 8, y - 5);
+      c.lineTo(x + 5, y - 7);
+      c.stroke();
+      c.restore();
+    }
+  c.globalAlpha *= 1 - cooled;
+  for (let i = 0; cooled < 1 && i < 14; i++) {
+    const angle = i * 2.4,
+      r = h.r * Math.sqrt((i + 0.5) / 14);
+    const pulse = (time * 0.7 + i * 0.17) % 1;
+    c.strokeStyle = `rgba(255,231,113,${1 - pulse})`;
+    c.lineWidth = 2;
+    c.beginPath();
+    c.ellipse(
+      h.x + Math.cos(angle) * r,
+      h.y + Math.sin(angle) * r * 0.7,
+      1 + pulse * 5,
+      1 + pulse * 2,
+      0,
+      0,
+      TAU,
+    );
+    c.stroke();
+  }
+  c.restore();
+}
+
 export function drawTerrain(c, game, time) {
+  for (const e of game.effects || []) {
+    if (e.kind === "cooling") {
+      drawMagma(c, game, e, time, 1 - e.life / e.max);
+      drawSteam(c, e);
+    }
+  }
   const hazards = game.hazards.filter(inWorld);
   const flooded = hazards.some((h) => h.kind === "flood");
   for (const h of hazards) {
     if (h.kind === "spring") {
       c.save();
       c.translate(h.x, h.y);
+      const age = Math.max(0, time - (h.createdAt ?? time - 1));
+      const spread = 1 - 0.93 * (1 - Math.min(1, age / 0.48)) ** 3;
+      c.scale(spread, spread);
       const glow = c.createRadialGradient(0, 0, 0, 0, 0, h.r);
       glow.addColorStop(0, "#d5fff6bb");
       glow.addColorStop(0.7, "#55e3b899");
@@ -43,6 +136,7 @@ export function drawTerrain(c, game, time) {
         c.ellipse(0, 0, r, r * 0.7, 0, 0, TAU);
         c.stroke();
       }
+      drawSpringFlash(c, h.r, age);
       c.restore();
       continue;
     }
@@ -141,70 +235,7 @@ export function drawTerrain(c, game, time) {
       continue;
     }
     if (h.kind === "magma") {
-      // Match the current floor, with molten channels and dark crust.
-      c.save();
-      floorPath(c, game.map);
-      c.clip();
-      c.beginPath();
-      c.ellipse(h.x, h.y, h.r, h.r * 0.7, 0, 0, TAU);
-      c.clip();
-      const lava = c.createRadialGradient(h.x, h.y, 0, h.x, h.y, h.r);
-      lava.addColorStop(0, "#ffc14a");
-      lava.addColorStop(0.5, "#fa651b");
-      lava.addColorStop(1, "#a92a12");
-      c.fillStyle = lava;
-      c.fillRect(h.x - h.r, h.y - h.r, h.r * 2, h.r * 2);
-      for (let row = -4; row <= 4; row++)
-        for (let col = -4; col <= 4; col++) {
-          const seed = Math.sin(row * 47 + col * 19);
-          const x =
-            h.x + col * 22 + (row % 2) * 10 + Math.sin(time * 0.5 + row) * 2;
-          const y =
-            h.y +
-            row * 15 +
-            Math.sin(col * 31 + row * 13) * 5 +
-            Math.cos(time * 0.6 + col) * 2;
-          c.save();
-          c.translate(x, y);
-          c.rotate(seed * 0.45);
-          c.scale(0.6 + Math.abs(seed) * 0.65, 0.7 + Math.abs(seed) * 0.4);
-          c.translate(-x, -y);
-          c.fillStyle = seed > 0 ? "#592c24" : "#7a3524";
-          c.beginPath();
-          c.moveTo(x - 8, y - 5);
-          c.lineTo(x + 5, y - 7);
-          c.lineTo(x + 10, y - 1);
-          c.lineTo(x + 6, y + 5);
-          c.lineTo(x - 7, y + 4);
-          c.closePath();
-          c.fill();
-          c.strokeStyle = "#ffb342";
-          c.lineWidth = 1;
-          c.beginPath();
-          c.moveTo(x - 8, y - 5);
-          c.lineTo(x + 5, y - 7);
-          c.stroke();
-          c.restore();
-        }
-      for (let i = 0; i < 14; i++) {
-        const angle = i * 2.4,
-          r = h.r * Math.sqrt((i + 0.5) / 14);
-        const pulse = (time * 0.7 + i * 0.17) % 1;
-        c.strokeStyle = `rgba(255,231,113,${1 - pulse})`;
-        c.lineWidth = 2;
-        c.beginPath();
-        c.ellipse(
-          h.x + Math.cos(angle) * r,
-          h.y + Math.sin(angle) * r * 0.7,
-          1 + pulse * 5,
-          1 + pulse * 2,
-          0,
-          0,
-          TAU,
-        );
-        c.stroke();
-      }
-      c.restore();
+      drawMagma(c, game, h, time, 0);
       continue;
     }
     if (!["flood", "quicksand"].includes(h.kind)) {
@@ -681,102 +712,130 @@ export function vogBloom(h, time) {
   return { progress, scale: 0.06 + 0.94 * (1 - (1 - progress) ** 3) };
 }
 export function drawSmoke(c, game, time) {
-  for (const h of game.hazards.filter(
-    (h) => h.kind === "vog" && inWorld(h) && h.life > 0,
-  )) {
-    const bloom = vogBloom(h, time);
-    c.save();
-    // A compact eruption rapidly rolls out into the persistent smoke volume.
-    c.translate(h.x, h.y);
-    c.scale(bloom.scale, bloom.scale);
-    c.translate(-h.x, -h.y);
-    c.globalAlpha =
-      game.player.parts.includes("dark") || game.auroraProtected(game.player)
-        ? 0.28
-        : 1;
-    c.globalAlpha *= 0.35 + bloom.progress * 0.65;
-    if (bloom.progress < 1) {
-      c.strokeStyle = "#c4bacd";
-      c.lineWidth = 8 * (1 - bloom.progress) + 2;
-      c.beginPath();
-      c.arc(h.x, h.y, h.r * 0.95, 0, TAU);
-      c.stroke();
-    }
-    // Soft drifting billows surround the fully concealed core.
-    for (let i = 0; i < 36; i++) {
-      const angle = (i * TAU) / 36 + Math.sin(time * 0.3 + i) * 0.025;
-      const x = h.x + Math.cos(angle) * (h.r - 10);
-      const y = h.y + Math.sin(angle) * (h.r - 10);
-      const size = 30 + Math.sin(time * 0.7 + i * 2) * 9;
-      const puff = c.createRadialGradient(x, y, 0, x, y, size);
-      puff.addColorStop(0, "#292b30ff");
-      puff.addColorStop(0.45, "#292b30dd");
-      puff.addColorStop(1, "#292b3000");
-      c.fillStyle = puff;
-      c.fillRect(x - size, y - size, size * 2, size * 2);
-    }
-    c.beginPath();
-    c.arc(h.x, h.y, h.r, 0, TAU);
-    c.clip();
-    c.globalAlpha =
-      game.player.parts.includes("dark") || game.auroraProtected(game.player)
-        ? 0.28
-        : 1;
-    c.globalAlpha *= 0.35 + bloom.progress * 0.65;
-    c.fillStyle = "#292b30";
-    c.fillRect(h.x - h.r, h.y - h.r, h.r * 2, h.r * 2);
-    for (let i = 0; i < 48; i++) {
-      const angle = i * 2.39996 + time * 0.09;
-      const radius = Math.sqrt((i + 0.5) / 48) * h.r;
-      const x = h.x + Math.cos(angle) * radius,
-        y = h.y + Math.sin(angle) * radius;
-      const size = 42 + 18 * Math.sin(i * 3 + time);
-      const gradient = c.createRadialGradient(x, y, 0, x, y, size);
-      gradient.addColorStop(0, i % 2 ? "#68707899" : "#a6adb577");
-      gradient.addColorStop(1, "#45484a00");
-      c.fillStyle = gradient;
-      c.fillRect(x - size, y - size, size * 2, size * 2);
-    }
-    c.restore();
+  // The local outline dissolves with the smoke so a player never loses
+  // sight of their own fighter as concealment ends.
+  let coverage = 0;
+  for (const h of game.hazards) {
+    if (h.kind !== "vog" || !inWorld(h) || h.life <= 0) continue;
+    drawCloud(c, game, h, time, 1);
+    if (distance(h, game.player) <= h.r) coverage = 1;
   }
+  for (const e of game.effects || []) {
+    if (e.kind !== "vog-dispersal") continue;
+    const opacity = (e.life / e.max) ** 2;
+    drawCloud(c, game, e, time, opacity);
+    if (distance(e, game.player) <= e.r) coverage += (1 - coverage) * opacity;
+  }
+  return coverage;
 }
-export function drawTornado(c, p, time) {
-  // Stacked elliptical wind bands form a twisting funnel, with orbiting debris.
-  c.fillStyle = "#344c4d44";
-  c.beginPath();
-  c.ellipse(0, 12, p.r, 12, 0, 0, TAU);
-  c.fill();
-  const body = c.createLinearGradient(0, -80, 0, 8);
-  body.addColorStop(0, "#b5cbcdbb");
-  body.addColorStop(0.6, "#9daea8aa");
-  body.addColorStop(1, "#8c856477");
-  c.fillStyle = body;
-  c.beginPath();
-  c.moveTo(-4, 8);
-  c.bezierCurveTo(-9, -32, -28, -50, -42, -72);
-  c.quadraticCurveTo(0, -88, 42, -72);
-  c.bezierCurveTo(26, -50, 8, -24, 4, 8);
-  c.closePath();
-  c.fill();
-  for (let i = 0; i < 13; i++) {
-    const y = -i * 6,
-      r = 7 + i * 2.8;
-    const sway = Math.sin(time * 12 + i * 0.5) * i * 0.6;
-    c.strokeStyle = i % 3 ? "#d5efeaaf" : "#f2ffefed";
-    c.lineWidth = 1.5 + i / 10;
+// Composite Vog first so the whole cloud dissolves evenly, regardless of
+// how many translucent puffs overlap. Reuse one bounded tile per canvas.
+const smokeTiles = new WeakMap();
+function drawCloud(c, game, h, time, opacity) {
+  const bloom = vogBloom(h, time);
+  const scale = bloom.scale + (1 - opacity) * 0.09;
+  const half = h.r + 32;
+  const { a, d, e, f } = c.getTransform();
+  const x = h.x * a + e,
+    y = h.y * d + f,
+    extent = half * scale * Math.max(a, d);
+  if (
+    x + extent < 0 ||
+    y + extent < 0 ||
+    x - extent > c.canvas.width ||
+    y - extent > c.canvas.height
+  )
+    return;
+  const size = Math.min(1024, Math.ceil(half * Math.max(a, d)) * 2);
+  let tile = smokeTiles.get(c);
+  if (!tile) {
+    tile = { canvas: document.createElement("canvas") };
+    smokeTiles.set(c, tile);
+  }
+  const alpha =
+    (game.player.parts.includes("dark") || game.auroraProtected(game.player)
+      ? 0.28
+      : 1) *
+    (0.35 + bloom.progress * 0.65);
+  if (
+    tile.canvas.width !== size ||
+    tile.radius !== h.r ||
+    tile.time !== time ||
+    tile.alpha !== alpha
+  ) {
+    if (tile.canvas.width !== size || tile.canvas.height !== size)
+      tile.canvas.width = tile.canvas.height = size;
+    const layer = tile.canvas.getContext("2d");
+    layer.clearRect(0, 0, size, size);
+    layer.save();
+    layer.translate(size / 2, size / 2);
+    layer.scale(size / (2 * half), size / (2 * half));
+    layer.globalAlpha = alpha;
+    paintBillows(layer, h.r, time, bloom);
+    layer.restore();
+    tile.radius = h.r;
+    tile.time = time;
+    tile.alpha = alpha;
+  }
+  c.save();
+  c.globalAlpha *= opacity;
+  // Avoid resampling an already native-size cloud between fractional pixels.
+  if (scale === 1 && a === d && size < 1024) {
+    c.resetTransform();
+    c.drawImage(
+      tile.canvas,
+      Math.round(x - size / 2),
+      Math.round(y - size / 2),
+    );
+  } else
+    c.drawImage(
+      tile.canvas,
+      h.x - half * scale,
+      h.y - half * scale,
+      2 * half * scale,
+      2 * half * scale,
+    );
+  c.restore();
+}
+function paintBillows(c, r, time, bloom) {
+  if (bloom.progress < 1) {
+    c.strokeStyle = "#c4bacd";
+    c.lineWidth = 8 * (1 - bloom.progress) + 2;
     c.beginPath();
-    const turn = time * 13 - i * 0.9;
-    c.ellipse(sway, y, r, 4 + i * 0.35, 0, turn, turn + Math.PI * 1.65);
+    c.arc(0, 0, r * 0.95, 0, TAU);
     c.stroke();
   }
-  for (let i = 0; i < 14; i++) {
-    const a = time * 9 + i * 2.4,
-      r = 15 + (i % 5) * 7;
-    c.fillStyle = i % 2 ? "#b8c9a6" : "#897d5b";
-    c.fillRect(Math.cos(a) * r, (-(i * 7) % 80) + Math.sin(a) * 5, 3, 3);
+  // Soft drifting billows surround the fully concealed core.
+  for (let i = 0; i < 36; i++) {
+    const angle = (i * TAU) / 36 + Math.sin(time * 0.3 + i) * 0.025;
+    const x = Math.cos(angle) * (r - 10);
+    const y = Math.sin(angle) * (r - 10);
+    const size = 30 + Math.sin(time * 0.7 + i * 2) * 9;
+    const puff = c.createRadialGradient(x, y, 0, x, y, size);
+    puff.addColorStop(0, "#292b30ff");
+    puff.addColorStop(0.45, "#292b30dd");
+    puff.addColorStop(1, "#292b3000");
+    c.fillStyle = puff;
+    c.fillRect(x - size, y - size, size * 2, size * 2);
+  }
+  c.beginPath();
+  c.arc(0, 0, r, 0, TAU);
+  c.clip();
+  c.fillStyle = "#292b30";
+  c.fillRect(-r, -r, r * 2, r * 2);
+  for (let i = 0; i < 48; i++) {
+    const angle = i * 2.39996 + time * 0.09;
+    const radius = Math.sqrt((i + 0.5) / 48) * r;
+    const x = Math.cos(angle) * radius,
+      y = Math.sin(angle) * radius;
+    const size = 42 + 18 * Math.sin(i * 3 + time);
+    const gradient = c.createRadialGradient(x, y, 0, x, y, size);
+    gradient.addColorStop(0, i % 2 ? "#68707899" : "#a6adb577");
+    gradient.addColorStop(1, "#45484a00");
+    c.fillStyle = gradient;
+    c.fillRect(x - size, y - size, size * 2, size * 2);
   }
 }
-
 export function drawAurora(c, a, time) {
   c.save();
   c.translate(a.x, a.y - 28);

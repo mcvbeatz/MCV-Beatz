@@ -1,8 +1,14 @@
 import { VOID_MANTLE_RANGE } from "./combat.js";
+
+const orbitX = VOID_MANTLE_RANGE + 18;
+const orbitY = 64;
+const orbitSpeed = 2.5;
+const stoneCount = 12;
+const stoneStep = (Math.PI * 2) / stoneCount;
+
 // Smooth canvas effects share the character's baseline and the combat shield state.
 export function drawVoidMantle(c, a, time) {
   const rise = Math.min(1, a.shieldTime / 0.16);
-  const orbit = VOID_MANTLE_RANGE + 18;
   c.save();
   c.scale(rise, rise);
   c.strokeStyle = "#80dce688";
@@ -11,18 +17,18 @@ export function drawVoidMantle(c, a, time) {
   c.arc(0, 0, VOID_MANTLE_RANGE, 0, Math.PI * 2);
   c.stroke();
   c.translate(0, -34);
-  const glow = c.createRadialGradient(0, 0, 32, 0, 0, orbit + 18);
+  const glow = c.createRadialGradient(0, 0, 32, 0, 0, orbitX + 18);
   glow.addColorStop(0, "#12162900");
   glow.addColorStop(0.62, "#43337966");
   glow.addColorStop(0.82, "#51c3df66");
   glow.addColorStop(1, "#76cced00");
   c.fillStyle = glow;
   c.beginPath();
-  c.ellipse(0, 0, orbit + 18, 80, 0, 0, Math.PI * 2);
+  c.ellipse(0, 0, orbitX + 18, 80, 0, 0, Math.PI * 2);
   c.fill();
   for (let i = 0; i < 6; i++) {
     const angle = time * (i % 2 ? -3.8 : 4.4) + (i * Math.PI) / 3;
-    const radius = orbit - (i % 3) * 5;
+    const radius = orbitX - (i % 3) * 5;
     c.strokeStyle = ["#193751ee", "#60c5e6cc", "#a38bea99"][i % 3];
     c.lineWidth = 8 - (i % 3) * 2;
     c.beginPath();
@@ -42,10 +48,10 @@ export function drawVoidMantle(c, a, time) {
     );
     c.stroke();
   }
-  for (let i = 0; i < 12; i++) {
-    const angle = -time * 2.5 + (i * Math.PI) / 6;
+  for (let i = 0; i < stoneCount; i++) {
+    const angle = -time * orbitSpeed + i * stoneStep;
     c.save();
-    c.translate(Math.cos(angle) * orbit, Math.sin(angle) * 64);
+    c.translate(Math.cos(angle) * orbitX, Math.sin(angle) * orbitY);
     c.rotate(angle);
     c.fillStyle = i % 2 ? "#272d42" : "#3f4660";
     c.strokeStyle = "#87d3e8";
@@ -120,5 +126,60 @@ export function drawIcicle(c, p) {
   c.lineTo(-5, 0);
   c.closePath();
   c.fill();
+  c.restore();
+}
+
+// The orbit is an ellipse in canvas space (positive Y points down).
+// Its counterclockwise tangent points in the direction the rocks travel.
+export function mantleImpact(dx, dy) {
+  const angle = Math.atan2(dy / orbitY, dx / orbitX);
+  const vx = Math.sin(angle) * orbitX,
+    vy = -Math.cos(angle) * orbitY;
+  const speed = Math.hypot(vx, vy);
+  return { x: -vx / speed, y: -vy / speed, angle };
+}
+
+export function drawMantleImpact(c, a, time, scale) {
+  const source = a.mantleSource;
+  const { x, y, angle } = mantleImpact(a.x - source.x, a.y - source.y);
+  // Twelve stones, moving at 2.5 radians/s. A new spray starts as each
+  // stone sweeps through the target's bearing.
+  const cycle = (angle + time * orbitSpeed) / stoneStep;
+  c.save();
+  c.translate(0, -30 * scale);
+  c.scale(scale, scale);
+  c.translate(x * 21, y * 25);
+  c.rotate(Math.atan2(y, x));
+  const flash = 1 - (cycle - Math.floor(cycle));
+  const glow = c.createRadialGradient(0, 0, 0, 0, 0, 17);
+  glow.addColorStop(0, "#e1fbff");
+  glow.addColorStop(0.36, "#74d6ffbd");
+  glow.addColorStop(1, "#7879ff00");
+  c.globalAlpha *= 0.78 + 0.22 * flash;
+  c.fillStyle = glow;
+  c.fillRect(-17, -17, 34, 34);
+  for (let i = 0; i < 8; i++) {
+    const phase = cycle + i * 0.137;
+    const age = phase - Math.floor(phase);
+    const r = (1 - age * age) * ((i % 3) + 3);
+    c.save();
+    c.translate(
+      (9 + i * 2.25) * age,
+      (i % 2 ? 1 : -1) * (22 + 12 * Math.sin(i * 4)) * age,
+    );
+    c.rotate(age * 6 + i);
+    c.fillStyle = i % 2 ? "#252539" : "#464966";
+    c.strokeStyle = i % 3 ? "#89ccef" : "#b3faff";
+    c.lineWidth = 0.9;
+    c.beginPath();
+    c.moveTo(-r, -r * 0.45);
+    c.lineTo(r * 0.5, -r);
+    c.lineTo(r, 0);
+    c.lineTo(-r * 0.3, r);
+    c.closePath();
+    c.fill();
+    c.stroke();
+    c.restore();
+  }
   c.restore();
 }
