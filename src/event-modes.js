@@ -13,7 +13,7 @@ export const RACE_ITEMS = [
   ["lightning", "Lightning strikes"],
   ["fireball", "Fire ball"],
   ["laser", "Laser beam"],
-  ["hydro", "Hydro pump"],
+  ["hydro", "Water Burst"],
   ["portals", "Portals"],
   ["explosion", "Explosion"],
 ];

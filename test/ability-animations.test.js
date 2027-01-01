@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { Combat, makeFighter, inWorld } from "./combat-fixture.js";
-import { portalPose } from "../src/ability-effects.js";
 import { mantleImpact } from "../src/ice-effects.js";
 import {
   packGame,
@@ -125,7 +124,7 @@ test("Void Mantle fragments start on the incoming side and require actual damage
   assert.ok(!b.mantleSource);
 });
 
-test("Portal slide draws only at the mouths, preserves transit immunity, and follows remote timing", () => {
+test("Portals keep fighters hidden until they exit at the destination", () => {
   const g = arena("spirit"),
     [a, b] = g.fighters;
   g.portals.portals = [
@@ -133,26 +132,15 @@ test("Portal slide draws only at the mouths, preserves transit immunity, and fol
     { id: 2, x: 620, y: 350, r: 25, owner: a.id, opensAt: 0 },
   ];
   assert.ok(g.portals.enter(a, { x: 293, y: 350 }));
-  assert.equal(inWorld(a), false);
   assert.equal(g.damage(b, a, 20), 0);
-  assert.equal(portalPose(a, 0).x, 293);
-  const buffer = new PresentationBuffer();
-  buffer.push(snapshot(g), 1000, 2000);
-  const scene = buffer.sample(2090);
-  const mid = portalPose(scene.player, scene.portalTime);
-  assert.ok(mid.x > 293 && mid.x < 320);
-  assert.equal(a.x, 320);
-  tick(g, 19);
+  tick(g, 17);
+  assert.equal(inWorld(snapshot(g).player), false);
+  tick(g, 2);
   assert.equal(inWorld(a), true);
-  assert.equal(a.x, 669);
-  assert.equal(portalPose(a, a.portalSlide.at).x, 620);
-  assert.ok(portalPose(a, g.time + 0.06).x > 620);
-  tick(g, 20);
-  assert.equal(portalPose(a, g.time), null);
   assert.equal(a.x, 669);
 });
 
-test("A single portal hides the fighter after entry until backing out", () => {
+test("A single portal hides the fighter until backing out", () => {
   const g = arena("spirit"),
     a = g.player;
   g.portals.portals = [
@@ -161,8 +149,50 @@ test("A single portal hides the fighter after entry until backing out", () => {
   g.portals.enter(a, { x: 295, y: 350 });
   tick(g, 22);
   assert.ok(a.dimension);
-  assert.equal(portalPose(a, g.time), null);
+  assert.equal(inWorld(a), false);
   g.portals.tick(a, 0.25, { x: -1, y: 0 });
-  assert.equal(portalPose(a, g.time).x, 320);
   assert.ok(a.x < 320 && inWorld(a));
+});
+
+test("A Fireball hit shows a synchronized brief flame with no extra damage", () => {
+  const g = arena("fire");
+  const [a, b] = g.fighters;
+  b.x = 400;
+  assert.ok(g.cast(a, 1));
+  assert.equal(g.projectiles[0].kind, "flame");
+  g.updateProjectiles(0.2);
+  assert.equal(b.hp, 98);
+  assert.equal(b.burn, 0);
+  assert.equal(snapshot(g).fighters[1].fireHitUntil, 0.75);
+  tick(g, 60);
+  assert.ok(b.fireHitUntil > g.time);
+  tick(g, 20);
+  assert.equal(b.fireHitUntil, undefined);
+  assert.equal(b.hp, 98);
+});
+test("Rock Shield and Shadow Step prevent Fireball's visual on fully blocked hits", () => {
+  for (const element of ["earth", "dark"]) {
+    const g = arena("fire", element);
+    const [a, b] = g.fighters;
+    b.x = 400;
+    if (element === "earth") {
+      b.shield = 1;
+      b.shieldHp = 65;
+    } else b.dodge = 1;
+    g.cast(a, 1);
+    g.updateProjectiles(0.2);
+    assert.equal(b.hp, 120);
+    assert.equal(b.fireHitUntil, undefined);
+  }
+});
+test("Water Burst retains water projectile damage and knockback", () => {
+  const g = arena("water");
+  const [a, b] = g.fighters;
+  b.x = 400;
+  assert.ok(g.cast(a, 1));
+  assert.equal(g.projectiles[0].kind, "water");
+  g.updateProjectiles(0.2);
+  assert.equal(b.hp, 97);
+  assert.equal(b.knockX, 273);
+  assert.equal(b.fireHitUntil, undefined);
 });

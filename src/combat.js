@@ -109,9 +109,9 @@ export const ELEMENTS = {
     color: "#428edf",
     symbol: "◉",
     role: "Control & precision",
-    desc: "A focused hydro pump pushes rivals back. Water cools dangerous magma.",
+    desc: "Water Burst pushes rivals back. Water cools dangerous magma.",
     passive: "Burn immunity · cools magma · faster in Flood",
-    ability: "Hydro pump",
+    ability: "Water Burst",
     utility: null,
   },
   air: {
@@ -200,7 +200,7 @@ export const EXTRA_SKILLS = {
   sanctuary: [{ name: "Rock shield", form: "earth", kind: "utility" }],
   dark: [{ name: "Blindness", form: "blindness", kind: "ability" }],
   mud: [
-    { name: "Hydro pump", form: "water", kind: "ability" },
+    { name: "Water Burst", form: "water", kind: "ability" },
     { name: "Rock shield", form: "earth", kind: "utility" },
   ],
   spirit: [{ name: "Healing", form: "light", kind: "ability" }],
@@ -1089,6 +1089,7 @@ export class Combat {
   fell(a, { lost = false, killer = null, terrain = null } = {}) {
     if (!a.alive && !a.ghost) return;
     if (this.mode === "turnpike" && a.ghost) return;
+    if (a.fireHitUntil) delete a.fireHitUntil;
     fumble(this, a);
     const wasAlive = a.alive;
     if (wasAlive && !a.echo) {
@@ -3158,7 +3159,10 @@ export class Combat {
         let amount = p.damage;
         if (p.kind === "water" && b.parts.includes("fire")) amount *= 2;
         if (p.kind === "tornado" && this.flying(b)) amount *= 1.15;
-        this.damage(p.owner, b, amount, true, false, p.element);
+        const hit = this.damage(p.owner, b, amount, true, false, p.element);
+        // Purely visual. Never apply the contact passive or a second damage tick.
+        if (p.kind === "flame" && hit > 0 && b.alive)
+          b.fireHitUntil = this.time + 0.75;
         if (p.kind === "water") {
           b.knockX += p.dx * 0.7;
           b.knockY += p.dy * 0.7;
@@ -3436,6 +3440,7 @@ export class Combat {
     updateRespawnCamera(this, dt, input);
     this.portals.update();
     for (const a of this.fighters) {
+      if (a.fireHitUntil <= this.time) delete a.fireHitUntil;
       let actorDt = dt;
       if (a.zombieEnemy) {
         a.zombieElapsed = (a.zombieElapsed || 0) + dt;

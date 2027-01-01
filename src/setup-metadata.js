@@ -141,7 +141,7 @@ export function setupPassives(element) {
 // Capability rubric (not a DPS ranking): see backend/BATTLE-SETUP-DESIGN.md.
 const POWER = {
   Flamethrower: 4,
-  "Hydro pump": 4,
+  "Water Burst": 4,
   "Sonic boom": 3,
   "Icicle Burst": 3,
   "Void Mantle": 4,
@@ -162,7 +162,7 @@ const REACH = {
   Flash: 3,
   Sabotage: 3,
   Blindness: 3,
-  "Hydro pump": 5,
+  "Water Burst": 5,
   "Sonic boom": 4,
   "Icicle Burst": 4,
   "Void Mantle": 2,

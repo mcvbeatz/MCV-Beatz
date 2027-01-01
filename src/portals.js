@@ -11,8 +11,6 @@ export function segmentDistance(p, a, b) {
     : 0;
   return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy);
 }
-export const PORTAL_SLIDE_SECONDS = 0.18;
-
 export class PortalSystem {
   constructor(game) {
     this.game = game;
@@ -166,7 +164,6 @@ export class PortalSystem {
         e.transit && (e.transit.entry === id || e.transit.exit === id);
       if (!trapped && !crossing) continue;
       if (e.hp !== undefined) {
-        delete e.portalSlide;
         e.x = portal.x;
         e.y = portal.y;
         this.game.fell(e, { lost: trapped || e.ghost, killer: owner });
@@ -200,8 +197,6 @@ export class PortalSystem {
     return true;
   }
   exit(e, p, dx, dy) {
-    if (e.hp !== undefined)
-      e.portalSlide = { x: p.x, y: p.y, at: this.game.time, exiting: true };
     if (this.game.map) {
       Object.assign(e, this.game.map.safeExit(p, dx, dy));
       e.dimension = e.transit = null;
@@ -213,7 +208,8 @@ export class PortalSystem {
         e.originY = e.y;
         e.radius = e.previousRadius = 0;
       }
-      if (e.kind === "laser") e.trail = 0;
+      if (e.kind === "laser" || e.kind === "flame" || e.kind === "water")
+        e.trail = 0;
       return;
     }
     const length = Math.hypot(dx, dy) || 1;
@@ -236,14 +232,10 @@ export class PortalSystem {
       e.radius = 0;
       e.previousRadius = 0;
     }
-    if (e.kind === "laser") e.trail = 0;
+    if (e.kind === "laser" || e.kind === "flame" || e.kind === "water")
+      e.trail = 0;
   }
   tick(e, dt, input) {
-    if (
-      e.portalSlide &&
-      this.game.time - e.portalSlide.at >= PORTAL_SLIDE_SECONDS
-    )
-      delete e.portalSlide;
     e.portalCooldown = Math.max(0, (e.portalCooldown || 0) - dt);
     if (e.transit) {
       e.transit.time -= dt;
@@ -299,20 +291,13 @@ export class PortalSystem {
     const exit = this.portals.find(
       (q) => q.owner === p.owner && q.id !== p.id && this.active(q),
     );
-    if (e.hp !== undefined)
-      e.portalSlide = {
-        x: previous.x,
-        y: previous.y,
-        at: this.game.time,
-        exiting: false,
-      };
     e.x = p.x;
     e.y = p.y;
     if (exit)
       e.transit = {
         entry: p.id,
         exit: exit.id,
-        time: PORTAL_SLIDE_SECONDS,
+        time: 0.18,
         dx: dirX,
         dy: dirY,
       };

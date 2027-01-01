@@ -19,7 +19,7 @@ test("ability effects animate on the battle canvas without moving fighters or ch
     g.events = [];
     const sheet = document.createElement("canvas");
     sheet.width = 1080;
-    sheet.height = 800;
+    sheet.height = 1000;
     const c = sheet.getContext("2d");
     const snapshots = {};
     const check = (name, element, enemy, prepare) => {
@@ -123,40 +123,19 @@ test("ability effects animate on the battle canvas without moving fighters or ch
     check("Life Spring", "sanctuary", "light", (a, b, i) => {
       g.hazards = [{ kind: "spring", x: 510, y: 340, r: 85, createdAt: 2 }];
     });
-    g.hazards = [];
-    g.effects = [];
-    g.fighters = [(g.player = makeFighter("player", "light", 0, 385, 350))];
-    g.portals.portals = [
-      { id: 1, owner: "player", x: 405, y: 350, r: 25, opensAt: 0 },
-      { id: 2, owner: "player", x: 610, y: 350, r: 25, opensAt: 0 },
-    ];
+    for (const [name, form] of [
+      ["Fireball", "fire"],
+      ["Water Burst", "water"],
+    ]) {
+      check(name, form, "light", (a, b, i) => {
+        if (!i) g.cast(a, 1);
+        const p = g.projectiles[0];
+        p.x = 530;
+        p.trail = 113;
+      });
+    }
     const traveller = g.player;
-    const frame = () => {
-      r.draw(g);
-      const pixels = r.ctx.getImageData(300, 240, 430, 160).data;
-      traveller.alive = false;
-      r.draw(g);
-      traveller.alive = true;
-      const empty = r.ctx.getImageData(300, 240, 430, 160).data;
-      let x = 0,
-        count = 0;
-      for (let i = 0; i < pixels.length; i += 4)
-        if (pixels[i] !== empty[i]) {
-          x += 300 + ((i / 4) % 430);
-          count++;
-        }
-      return count ? x / count : null;
-    };
-    g.portals.enter(traveller, { x: 374, y: 350 });
-    const entry = frame();
-    g.time += 0.14;
-    const inside = frame();
-    g.time += 0.04;
-    g.portals.tick(traveller, 0.18);
-    g.time += 0.03;
-    const exit = frame();
-    g.time += 0.25;
-    const outside = frame();
+    g.hazards = [];
     const { drawSmoke } = await import("/src/battle-effects.js");
     const smoke = document.createElement("canvas").getContext("2d");
     g.effects = [
@@ -175,10 +154,6 @@ test("ability effects animate on the battle canvas without moving fighters or ch
     return {
       coverage,
       snapshots,
-      entry,
-      inside,
-      exit,
-      outside,
       image: sheet.toDataURL().split(",")[1],
     };
   });
@@ -189,8 +164,4 @@ test("ability effects animate on the battle canvas without moving fighters or ch
   for (const [name, changes] of Object.entries(result.snapshots))
     expect(Math.min(...changes), name).toBeGreaterThan(100);
   expect(result.coverage).toEqual([1, 0.25, 0]);
-  expect(result.inside).toBeGreaterThan(result.entry);
-  expect(result.inside).toBeLessThan(410);
-  expect(result.exit).toBeGreaterThan(600);
-  expect(result.exit).toBeLessThan(result.outside);
 });

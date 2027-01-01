@@ -92,7 +92,7 @@ skills, its inherited traits and `COMBOS`.
 
 - **Power:** normal melee starts at 2, Light at 1 (its reduced melee), inherited
   Invincible strength at 5. Use the highest available attack capability: sustained
-  icicles/sonic/floor pressure/Explosion 3; Hydro pump/Flamethrower/Tornado/Minions/
+  icicles/sonic/floor pressure/Explosion 3; Water Burst/Flamethrower/Tornado/Minions/
   Speed burst/Void Mantle 4; Laser beam/Lightning strikes/Chasm/Death 5. Contact
   burn, venom or drain adds one, capped at 5. Control-only skills add no damage.
 - **Defense:** start at 1. Add one each for Earth protection, Mirror reflection,

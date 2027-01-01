@@ -217,12 +217,12 @@ test("Speed burst, telekinesis, contact burn and venom bypass Reflect; other pro
   mud.damage(mud.player, mud.fighters[1], 20, true, false, "water");
   assert.ok(mud.fighters[1].reflect > 0);
 });
-test("Mud exposes Hydro pump and Rock shield without switching its fused tab", () => {
+test("Mud exposes Water Burst and Rock shield without switching its fused tab", () => {
   const g = arena("mud");
   const a = g.player;
   assert.deepEqual(
     extraSkillsFor("mud").map((s) => s.name),
-    ["Hydro pump", "Rock shield"],
+    ["Water Burst", "Rock shield"],
   );
   assert.ok(g.startCharge(a, "water"));
   g.releaseCharge(a);

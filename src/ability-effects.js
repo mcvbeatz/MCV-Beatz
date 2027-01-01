@@ -1,25 +1,6 @@
-import { PORTAL_SLIDE_SECONDS } from "./portals.js";
-
 const TAU = Math.PI * 2;
 const reduced = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)");
 const clamp = (n) => Math.min(1, Math.max(0, n));
-
-// Map a fighter's center into the portal, never across the distance between
-// portals. The camera, collision coordinates and inputs use the real position.
-export function portalPose(a, time) {
-  const slide = a.portalSlide;
-  if (!slide || a.removed || reduced?.matches) return null;
-  const t = clamp((time - slide.at) / PORTAL_SLIDE_SECONDS);
-  if (t >= 1 || slide.exiting === !!(a.transit || a.dimension)) return null;
-  const visible = slide.exiting ? 1 - (1 - t) ** 2 : 1 - t * t;
-  const strength = slide.exiting ? 1 - visible : visible;
-  return {
-    x: a.x + (slide.x - a.x) * strength,
-    y: a.y + (slide.y - a.y) * strength + (1 - visible) * 18,
-    scale: 0.12 + visible * 0.88,
-    alpha: Math.min(1, visible * 2.5),
-  };
-}
 
 export function drawReflectBeam(c, e) {
   const dx = e.toX - e.x,

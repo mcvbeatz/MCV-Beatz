@@ -1,5 +1,6 @@
+import { drawFireball, drawWaterBurst } from "./projectile-effects.js";
 import { drawSonicBoom, drawTornado } from "./wind-effects.js";
-import { drawReflectBeam, portalPose } from "./ability-effects.js";
+import { drawReflectBeam } from "./ability-effects.js";
 import {
   drawContactBurn,
   drawFlameTrail,
@@ -588,13 +589,15 @@ export class Renderer {
       c.arc(0, -12, 42, angle - 0.5, angle + 0.5);
       c.stroke();
     }
-    if (a.burn > 0)
+    if (a.burn > 0 || a.fireHitUntil > time) {
+      if (!a.burn) c.globalAlpha *= Math.min(1, (a.fireHitUntil - time) / 0.22);
       drawContactBurn(
         c,
         time,
         characterScale(a.element),
         immersion ? -immersion : bob,
       );
+    }
     c.restore();
     if (showHealth) this.healthIndicator(c, a, viewer);
   }
@@ -960,10 +963,9 @@ export class Renderer {
     const visualTime = performance.now() / 1000;
     const bodies = [];
     for (const a of game.fighters) {
-      const slide = a.portalSlide && portalPose(a, game.portalTime ?? t);
       if (
         (!a.alive && !a.ghost) ||
-        (!slide && !inWorld(a)) ||
+        !inWorld(a) ||
         outside(a, a.zombieEnemy ? 160 : 245)
       )
         continue;
@@ -975,7 +977,7 @@ export class Renderer {
         clearAllyHealth(a, game.player) ||
         (a.id === game.player.id && a.element === "divine")
       )
-        bodies.push({ a, y: slide?.y ?? a.y, alpha, slide });
+        bodies.push({ a, y: a.y, alpha });
     }
     for (const death of game.fallenAnimations || []) {
       if (!outside(death.fighter, 245))
@@ -990,15 +992,8 @@ export class Renderer {
         c.restore();
         continue;
       }
-      const { a, slide } = body;
+      const a = body.a;
       c.save();
-      if (slide) {
-        // Compress around the sprite center. Never move the real fighter.
-        c.translate(slide.x, slide.y - 30);
-        c.scale(slide.scale, slide.scale);
-        c.translate(-a.x, 30 - a.y);
-        body.alpha *= slide.alpha;
-      }
       if (
         a.alive &&
         (a.cosmeticAura || (a === game.player && game.cosmeticAura))
@@ -1028,13 +1023,6 @@ export class Renderer {
       if (game.auroraProtected(a)) drawAurora(c, a, t);
       c.restore();
       c.save();
-      if (slide) {
-        if (!inWorld(a)) {
-          c.restore();
-          continue;
-        }
-        c.translate(slide.x - a.x, slide.y - a.y);
-      }
       c.globalAlpha = clearAllyHealth(a, game.player) ? 1 : body.alpha;
       this.healthIndicator(c, a, game.player);
       if (game.lobby && a.lobbyReady) {
@@ -1051,8 +1039,7 @@ export class Renderer {
       c.restore();
       if (a.ghost) {
         c.save();
-        c.translate(slide?.x ?? a.x, (slide?.y ?? a.y) - 30);
-        if (slide) c.scale(slide.scale, slide.scale);
+        c.translate(a.x, a.y - 30);
         c.strokeStyle = "#b8ede8bb";
         c.lineWidth = 3;
         c.beginPath();
@@ -1067,8 +1054,8 @@ export class Renderer {
       }
     }
     // Show chips over the orbiting stones for either fighter depth order.
-    for (const { a, alpha, slide } of bodies) {
-      if (!a?.mantleSource || !alpha || slide) continue;
+    for (const { a, alpha } of bodies) {
+      if (!a?.mantleSource || !alpha) continue;
       c.save();
       c.globalAlpha = alpha;
       c.translate(a.x, a.y);
@@ -1091,7 +1078,11 @@ export class Renderer {
         continue;
       }
       c.rotate(Math.atan2(p.dy, p.dx));
-      if (p.kind === "icicle") {
+      if (p.kind === "flame") {
+        drawFireball(c, p, t);
+      } else if (p.kind === "water") {
+        drawWaterBurst(c, p, t);
+      } else if (p.kind === "icicle") {
         drawIcicle(c, p);
       } else if (p.kind === "laser") {
         for (const [width, color] of [

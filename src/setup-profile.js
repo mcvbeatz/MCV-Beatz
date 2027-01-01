@@ -14,7 +14,7 @@ import { icon } from "./icons.js";
 const SHORT_HELP = {
   Healing: "Charge to restore an ally’s health.",
   Flash: "Blind nearby enemies and create space.",
-  "Hydro pump": "Launch a focused jet of water that pushes rivals back.",
+  "Water Burst": "Launch a focused jet of water that pushes rivals back.",
   "Sonic boom": "Send a spreading sound wave that weakens with distance.",
   "Rock shield": "Hold a breakable shield to absorb incoming attacks.",
   Flamethrower: "Charge and release a directional fire attack.",
@@ -52,7 +52,7 @@ const abilitySymbols = {
   Healing: "healing",
   Radiance: "healing",
   Flash: "light",
-  "Hydro pump": "water",
+  "Water Burst": "water",
   Flood: "water",
   "Sonic boom": "air",
   Gust: "air",

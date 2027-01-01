@@ -189,9 +189,6 @@ export class PresentationBuffer {
         ? 1
         : (this.cursor - left.stamp) / (right.stamp - left.stamp);
     scene.visualTime = mix(left.time, right.time, t);
-    // Portal membership is immediate. Animate that short transition from the
-    // latest sample, without the interpolation delay or advancing game time.
-    scene.portalTime = latest.time + Math.min(age, this.period || 100) / 1000;
     const predicted = this.game.localPrediction?.presentation();
     for (const k of tracks) {
       const views = scene[k];

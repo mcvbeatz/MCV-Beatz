@@ -82,7 +82,7 @@ test("Dark has separate Blindness, Mud has direct shortcuts, and Flash fades the
   await page.evaluate(() => __app.chooseMode("fused"));
   await page.locator('[data-element="mud"]').click();
   await page.locator("#begin-btn").click();
-  await expect(page.locator("#extra-skill-0")).toContainText("Hydro pump");
+  await expect(page.locator("#extra-skill-0")).toContainText("Water Burst");
   await expect(page.locator("#extra-skill-1")).toContainText("Rock shield");
 });
 test("Divine owner outline has transparent interior and smoke conceals enemies from non-Dark viewers", async ({

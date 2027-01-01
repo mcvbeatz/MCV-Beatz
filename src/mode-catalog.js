@@ -112,7 +112,7 @@ export const MODES = {
       ],
       [
         "One pickup at a time",
-        "Sonic boom is replaced by ability drops. Carry one until you use it: Gravity x2, Stone prison, Flash, Tornado, Telekinesis, Randomizer, Teleport, Lightning strikes, Fire ball, Laser beam, Hydro pump, Portals or Explosion. Tap to use; Teleport then needs a destination tap, and Portals needs two clear placements.",
+        "Sonic boom is replaced by ability drops. Carry one until you use it: Gravity x2, Stone prison, Flash, Tornado, Telekinesis, Randomizer, Teleport, Lightning strikes, Fire ball, Laser beam, Water Burst, Portals or Explosion. Tap to use; Teleport then needs a destination tap, and Portals needs two clear placements.",
         "?",
       ],
       [
@@ -516,7 +516,7 @@ export const SKILL_HELP = {
     "Tap to disable the nearest enemy’s target lock for three seconds. Their body darkens; their screen stays clear.",
   "Shadow step":
     "Tap to dodge the next enemy attack; Light ignores this dodge.",
-  "Hydro pump":
+  "Water Burst":
     "Charge and release a water jet that damages and pushes targets. Water also hardens Magma.",
   "Sonic boom":
     "Charge and release a wide wind shockwave in your facing direction. Damage fades with distance.",
