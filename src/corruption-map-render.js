@@ -1,3 +1,4 @@
+import { material } from "./environment/materials.js";
 import { drawMinimapFighters } from "./battle-awareness.js";
 const TAU = Math.PI * 2;
 export function paintCorruptionMap(c, map) {
@@ -35,6 +36,7 @@ export function paintCorruptionMap(c, map) {
         c.fillRect(x + 10 + Math.floor(random() * 20), y + 8, 3, 2);
       }
     }
+  material(c, "stone", 1, 0.74, 0, 0, map.width, map.height, "overlay");
   c.strokeStyle = "#8f75b62a";
   c.lineWidth = 2;
   for (const r of [30, 70, 100]) {
@@ -54,6 +56,8 @@ export function paintCorruptionMap(c, map) {
   c.lineCap = "round";
   for (const wall of map.walls) {
     c.save();
+    c.shadowBlur = 14;
+    c.shadowColor = "#040211";
     c.translate(0, 7);
     trace(wall);
     c.strokeStyle = "#03060bcc";

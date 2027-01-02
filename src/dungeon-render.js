@@ -1,3 +1,5 @@
+import { stonework, chamberTrim } from "./environment/lighting.js";
+import { material } from "./environment/materials.js";
 const TAU = Math.PI * 2;
 function crystal(c, x, y, size = 28) {
   c.save();
@@ -55,6 +57,7 @@ export function paintDungeonMap(c, map, floorPath) {
   water.addColorStop(1, "#071b30");
   c.fillStyle = water;
   c.fillRect(0, 0, map.width, map.height);
+  material(c, "water", 0.74, 0.74, 0, 0, map.width, map.height, "source-over");
   for (let y = 30; y < map.height; y += 44)
     for (let x = 10; x < map.width; x += 72) {
       c.strokeStyle = `rgba(77,224,238,${0.025 + ((x + y) % 7) * 0.006})`;
@@ -105,19 +108,8 @@ export function paintDungeonMap(c, map, floorPath) {
   floor.addColorStop(1, "#315e70");
   c.fillStyle = floor;
   c.fillRect(0, 0, map.width, map.height);
-  for (let y = 0; y < map.height; y += 48)
-    for (let x = y % 96 ? 0 : -48; x < map.width; x += 96) {
-      c.fillStyle = (x * 7 + y * 11) % 5 === 0 ? "#aee5d40d" : "#0c314312";
-      c.fillRect(x + 2, y + 2, 92, 44);
-      c.strokeStyle = "#0c35434d";
-      c.lineWidth = 2;
-      c.strokeRect(x, y, 96, 48);
-      c.strokeStyle = "#c6f8e529";
-      c.beginPath();
-      c.moveTo(x + 2, y + 3);
-      c.lineTo(x + 92, y + 3);
-      c.stroke();
-    }
+  stonework(c, 0, 0, map.width, map.height, 96, 48, true);
+  for (const room of map.rooms) chamberTrim(c, room);
   for (const r of map.rooms) {
     // Fine fractures and worn chips stay subtle at play scale.
     for (let i = 0; i < 16; i++) {

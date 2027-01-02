@@ -1,3 +1,4 @@
+import { stonework, chamberTrim } from "./environment/lighting.js";
 export function paintWaveMap(c, map, floorPath) {
   c.fillStyle = "#080f19";
   c.fillRect(0, 0, map.width, map.height);
@@ -18,15 +19,8 @@ export function paintWaveMap(c, map, floorPath) {
   stone.addColorStop(1, "#263e4c");
   c.fillStyle = stone;
   c.fillRect(0, 0, map.width, map.height);
-  c.lineWidth = 1;
-  for (let y = 150; y < 900; y += 50) {
-    for (let x = y % 100 ? 25 : 0; x < map.width; x += 100) {
-      c.fillStyle = (x + y) % 3 ? "#bec5b207" : "#112b3c16";
-      c.fillRect(x, y, 100, 50);
-      c.strokeStyle = "#bfd2cd22";
-      c.strokeRect(x, y, 100, 50);
-    }
-  }
+  stonework(c, 0, 150, map.width, 700, 100, 50, true);
+  for (const room of map.rooms) chamberTrim(c, room);
   for (const corridor of map.shapes.slice(3)) {
     c.fillStyle = "#254b50";
     c.fillRect(corridor.x, 440, corridor.w, 120);

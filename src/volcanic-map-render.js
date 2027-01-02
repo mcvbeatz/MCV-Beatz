@@ -1,3 +1,4 @@
+import { material } from "./environment/materials.js";
 const TAU = Math.PI * 2;
 export function paintVolcanicMap(c, map) {
   let seed = 7531;
@@ -17,6 +18,7 @@ export function paintVolcanicMap(c, map) {
     c.ellipse(x, y, 30 + random() * 110, 8 + random() * 20, -0.3, 0, TAU);
     c.stroke();
   }
+  material(c, "stone", 1, 0.68, 0, 0, map.width, map.height, "overlay");
   // Jagged basalt crags rise out of the lava around the central caldera.
   for (let i = 0; i < 44; i++) {
     const angle = (i / 44) * TAU,
@@ -60,6 +62,7 @@ export function paintVolcanicMap(c, map) {
   rock.addColorStop(1, "#302c36");
   c.fillStyle = rock;
   c.fillRect(400, 80, 1250, 1200);
+  material(c, "stone", 1, 1.36, 400, 80, 1250, 1200, "overlay");
   for (let i = 0; i < 1800; i++) {
     c.fillStyle = i % 2 ? "#c7a58b16" : "#15131b22";
     c.beginPath();

@@ -1,3 +1,4 @@
+import { material, pattern, pool } from "./environment/materials.js";
 const TAU = Math.PI * 2;
 function trackPath(c, map) {
   c.beginPath();
@@ -9,6 +10,7 @@ function tree(c, x, y, size = 1) {
   c.save();
   c.translate(x, y);
   c.scale(size, size);
+  pool(c, 6, 5, 36, 16, "#021507d0");
   c.fillStyle = "#071e1899";
   c.beginPath();
   c.ellipse(4, 6, 15, 9, 0, 0, TAU);
@@ -44,6 +46,13 @@ export function paintEvergreen(c, map) {
       c.fillRect(x, y, 3, 2);
     }
   }
+  c.save();
+  c.beginPath();
+  c.arc(map.cx, map.cy, map.radius, 0, TAU);
+  c.clip();
+  material(c, "grass", 0.56, 0.52, 0, 0, map.width, map.height, "source-over");
+  material(c, "canopy", 0.65, 1.1, 0, 0, map.width, map.height);
+  c.restore();
   for (const s of map.segments) {
     const length = Math.hypot(s.b.x - s.a.x, s.b.y - s.a.y),
       n = Math.max(1, Math.ceil(length / 22));
@@ -90,6 +99,7 @@ export function paintStadium(c, map) {
     c.fillStyle = i % 2 ? "#39784f" : "#438456";
     c.fillRect(r.x + (i * r.w) / 12, r.y, r.w / 12, r.h);
   }
+  material(c, "grass", 0.34, 0.4, r.x, r.y, r.w, r.h, "overlay");
   for (const z of map.endZones) {
     c.fillStyle = z.team ? "#a96542" : "#347c77";
     c.fillRect(z.x, z.y, z.w, z.h);
@@ -185,6 +195,14 @@ export function paintTurnpike(c, map) {
   c.lineWidth = 132;
   c.strokeStyle = "#3a5480";
   c.stroke();
+  const road = pattern(c, "stone", 0.68);
+  if (road) {
+    c.save();
+    c.globalCompositeOperation = "overlay";
+    c.strokeStyle = road;
+    c.stroke();
+    c.restore();
+  }
   c.lineWidth = 2;
   c.setLineDash([22, 28]);
   c.strokeStyle = "#add2e764";

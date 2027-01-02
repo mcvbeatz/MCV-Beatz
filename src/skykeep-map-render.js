@@ -1,3 +1,4 @@
+import { stonework, chamberTrim } from "./environment/lighting.js";
 const TAU = Math.PI * 2;
 function cloud(c, x, y, w) {
   c.save();
@@ -86,14 +87,8 @@ export function paintSkykeepMap(c, map, floorPath) {
   c.fill();
   c.save();
   c.clip();
-  for (let y = 210; y < 1150; y += 64)
-    for (let x = 280 + (y % 128 ? 32 : 0); x < 1730; x += 96) {
-      c.fillStyle = (x + y) % 5 ? "#ffffff08" : "#25465714";
-      c.fillRect(x, y, 96, 64);
-      c.strokeStyle = "#526f7b44";
-      c.lineWidth = 1;
-      c.strokeRect(x, y, 96, 64);
-    }
+  stonework(c, 280, 210, 1490, 945, 96, 64);
+  chamberTrim(c, map.shapes[0]);
   // Pale wind compass at the center, between the broken floor openings.
   c.strokeStyle = "#e8f1d9aa";
   c.lineWidth = 3;

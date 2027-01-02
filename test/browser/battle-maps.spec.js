@@ -21,7 +21,8 @@ for (const mapId of ["garden", "tower"])
         },
         { mapId, orientation },
       );
-      await page.goto("/?mode=ctf");
+      // Duel still rotates between the classic, garden and tower arenas.
+      await page.goto("/?mode=duel");
       await page.waitForFunction(() => window.__app?.screen === "setup");
       await page.locator('[data-element="fire"]').click();
       await page.locator("#begin-btn").click();
@@ -121,4 +122,14 @@ test("Survive the Night label retains the maze and existing mode link", async ({
   await page.locator("#begin-btn").click();
   expect(await page.evaluate(() => __arena.game.map.kind)).toBe("corruption");
   await expect(page.locator("#round-mode")).toContainText("SURVIVE THE NIGHT");
+});
+
+test("Capture the Flag uses the dedicated Evergreen arena", async ({ page }) => {
+  await page.goto("/?mode=ctf");
+  await page.waitForFunction(() => window.__app?.screen === "setup");
+  await page.locator("#begin-btn").click();
+  expect(await page.evaluate(() => __arena.game.map.kind)).toBe("evergreen");
+  await expect(page.locator("#arena-title")).toHaveText(
+    "THE EVERGREEN LABYRINTH",
+  );
 });

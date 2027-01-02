@@ -1,3 +1,7 @@
+import { finishFloor } from "./environment/lighting.js";
+import { Environment, visibleToViewer } from "./environment/scene.js";
+import { graphicsSettings } from "./environment/quality.js";
+import { loaded } from "./environment/materials.js";
 import { drawFireball, drawWaterBurst } from "./projectile-effects.js";
 import { drawSonicBoom, drawTornado } from "./wind-effects.js";
 import { drawReflectBeam } from "./ability-effects.js";
@@ -27,6 +31,7 @@ import {
   paintBattleMap,
   drawBattleAmbience,
   drawBattleMinimap,
+  floorPath,
 } from "./battle-maps-render.js";
 import { paintCorruptionMap, drawMazeMap } from "./corruption-map-render.js";
 import { cameraView } from "./camera.js";
@@ -110,6 +115,19 @@ function shade(hex, factor) {
       .join("")
   );
 }
+// Only the atlas-backed, non-transition poses can share an exact silhouette.
+// A new frame, flip, form or equipped palette invalidates its small mirror.
+function reflectionFrame(a, t) {
+  if (
+    !hasApprovedAnimation(a.element) ||
+    a.blink ||
+    a.teleportArrival > 0 ||
+    a.spawnFlash > 0
+  )
+    return null;
+  const pose = characterPose(a);
+  return approvedAnimationFrame(a, pose, t) * 2 + Number(!!pose.flip);
+}
 export class Renderer {
   constructor(canvas) {
     this.canvas = canvas;
@@ -125,11 +143,12 @@ export class Renderer {
       c.width = BODY_BUFFER * 2;
       c.height = BODY_BUFFER * 2;
     }
-    this.background.width = 2048;
-    this.background.height = 1360;
-    this.makeBackground();
+    this.environment = new Environment(reflectionFrame);
+    this.graphics = graphicsSettings();
   }
   makeBackground() {
+    this.background.width = 2048;
+    this.background.height = 1360;
     const c = this.background.getContext("2d");
     c.setTransform(2, 0, 0, 2, 0, 0);
     c.fillStyle = "#26332e";
@@ -301,6 +320,7 @@ export class Renderer {
     c.fillStyle = "#172b2377";
     c.fillRect(0, 0, 1024, 66);
     c.fillRect(0, 636, 1024, 44);
+    finishFloor(c, null, floorPath);
   }
   characterBody(c, a, time) {
     if (!(a.blind > 0) && !(a.venomTint > 0) && !(a.drained > 0))
@@ -414,6 +434,7 @@ export class Renderer {
     immersion = 0,
     showHealth = true,
     viewer = { id: "player", team: 0 },
+    groundedEffects = true,
   ) {
     const scale = 2.35;
     const flying = a.parts.includes("air");
@@ -429,18 +450,14 @@ export class Renderer {
     const color = a.blind > 0 ? shade(fighterColor(a), 0.35) : fighterColor(a);
     c.save();
     c.translate(a.x, a.y);
-    c.fillStyle = "#162b2466";
-    c.beginPath();
-    c.ellipse(
-      0,
-      7,
-      21 * characterScale(a.element),
-      (flying ? 8 : 6) * characterScale(a.element),
-      0,
-      0,
-      Math.PI * 2,
-    );
-    if (!immersion) c.fill();
+    if (!immersion && groundedEffects)
+      this.environment.shadow(
+        c,
+        characterScale(a.element),
+        flying || this.environment.kind === "turnpike",
+        a,
+        time,
+      );
     if (a.parts.length >= 3) {
       c.shadowColor = color;
       c.shadowBlur = 22;
@@ -467,11 +484,22 @@ export class Renderer {
     }
     // Directional exposure samples share the current pose and dyed atlas.
     // Keep the foreground sharp. Gust and team Tailwind both set boost.
-    if (a.boost > 0 && a.alive && !a.victory) {
+    const exposureTime = Math.max(
+      a.boost || 0,
+      a.burst || 0,
+      a.teleportArrival || 0,
+    );
+    if (
+      groundedEffects &&
+      this.environment.trails &&
+      exposureTime > 0 &&
+      a.alive &&
+      !a.victory
+    ) {
       const speed = Math.hypot(a.vx, a.vy);
       const dx = speed > 1 ? a.vx / speed : a.fx;
       const dy = speed > 1 ? a.vy / speed : a.fy;
-      const exposure = Math.min(1, a.boost * 5);
+      const exposure = Math.min(1, exposureTime * 5);
       const length = exposure * (5 + Math.min(16, speed * 0.055));
       const opacity = c.globalAlpha;
       for (let i = 3; i > 0; i--) {
@@ -684,20 +712,29 @@ export class Renderer {
     const v = this.view || { scale: 1, tx: 0, ty: 0 };
     return { x: (x - v.tx) / v.scale, y: (y - v.ty) / v.scale };
   }
-  releaseMap() {
+  releaseMap(leavingBattle = true) {
+    if (leavingBattle) {
+      this.environment.clear();
+      this.background.width = this.background.height = 0;
+      this.classicLoaded = undefined;
+    }
     this.mazeSource = null;
     this.mazeBackground = null;
     this.floorView = null;
   }
-  // Cache only the static floor at native backing resolution. Overscan by a
+  // Cache only the static floor. Overscan by a
   // short pan in each direction. All dynamic layers keep their original world
   // transform and the minimap, touch mapping and HUD stay in CSS coordinates.
   drawFloor(c, image, width, height) {
     const w = this.canvas.width,
       h = this.canvas.height;
     const pad = Math.min(160, Math.ceil(Math.min(w, h) / 4));
-    const cw = w + 2 * pad,
-      ch = h + 2 * pad;
+    // On low-density surfaces a fractional pan filters already-downsampled
+    // blades and engravings twice. Give these caches extra samples, with a
+    // strict pixel cap. High-density phone buffers stay at native resolution.
+    const sampling = (w + 2 * pad) * (h + 2 * pad) <= 512 * 1024 ? 1.5 : 1;
+    const cw = Math.ceil((w + 2 * pad) * sampling),
+      ch = Math.ceil((h + 2 * pad) * sampling);
     // On very large displays prefer the direct path to a second large buffer.
     if (cw * ch > 3 * 1024 * 1024) {
       this.floorView = null;
@@ -713,6 +750,7 @@ export class Renderer {
       floor.image !== image ||
       cache.width !== cw ||
       cache.height !== ch ||
+      floor.sampling !== sampling ||
       floor.a !== a ||
       floor.d !== d ||
       Math.abs(e - floor.e) >= pad ||
@@ -720,17 +758,24 @@ export class Renderer {
     ) {
       if (cache.width !== cw) cache.width = cw;
       if (cache.height !== ch) cache.height = ch;
-      Object.assign(floor, { image, a, d, e, f });
+      Object.assign(floor, { image, a, d, e, f, sampling });
       const ctx = cache.getContext("2d");
       ctx.resetTransform();
       ctx.clearRect(0, 0, cw, ch);
-      ctx.setTransform(a, 0, 0, d, e + pad, f + pad);
+      ctx.scale(sampling, sampling);
+      ctx.transform(a, 0, 0, d, e + pad, f + pad);
       ctx.imageSmoothingQuality = "high";
       ctx.drawImage(image, 0, 0, width, height);
     }
     c.save();
     c.resetTransform();
-    c.drawImage(cache, e - floor.e - pad, f - floor.f - pad);
+    c.drawImage(
+      cache,
+      e - floor.e - pad,
+      f - floor.f - pad,
+      cw / sampling,
+      ch / sampling,
+    );
     c.restore();
   }
   draw(game, idle = false) {
@@ -762,6 +807,19 @@ export class Renderer {
       map: game.map,
       overview: game.finished && !game.spectating,
     });
+    const env = this.environment;
+    env.begin(game, this.graphics, performance.now());
+    if (
+      this.graphics.shake &&
+      !env.reduced &&
+      !this.graphics.reducedFlash &&
+      game.player.hitReact > 0 &&
+      !game.spectatorFocus
+    ) {
+      const amount = Math.min(1.5, game.player.hitReact * 7);
+      view.tx += Math.sin(game.time * 83) * amount;
+      view.ty += Math.cos(game.time * 97) * amount;
+    }
     const { scale, tx, ty } = view;
     // World bounds include sprite overhangs, names, trails and blur kernels.
     // Rendering alone is clipped; global effects and targeting remain intact.
@@ -777,7 +835,12 @@ export class Renderer {
     c.imageSmoothingEnabled = true;
     c.imageSmoothingQuality = "high";
     if (game.map) {
-      if (this.mazeSource !== game.map) {
+      // Dungeon and Zombies share one immutable set of rooms. Gate and stage
+      // changes are independent overlays. Reuse the raster on round resets.
+      if (game.map.kind === "dungeon" && this.mazeSource?.kind === "dungeon")
+        this.mazeSource = game.map;
+      if (this.mazeSource !== game.map || this.mapLoaded !== loaded) {
+        this.mapLoaded = loaded;
         this.mazeSource = game.map;
         this.mazeBackground = document.createElement("canvas");
         const backgroundScale =
@@ -796,10 +859,16 @@ export class Renderer {
           backgroundContext,
           game.map,
         );
+        finishFloor(backgroundContext, game.map, floorPath);
       }
       this.drawFloor(c, this.mazeBackground, game.map.width, game.map.height);
     } else {
-      if (this.mazeSource) this.releaseMap();
+      if (this.mazeSource) this.releaseMap(false);
+      if (this.classicLoaded !== loaded) {
+        this.makeBackground();
+        this.classicLoaded = loaded;
+        this.floorView = null;
+      }
       this.drawFloor(c, this.background, 1024, 680);
     }
     const t = idle ? performance.now() / 1000 : (game.visualTime ?? game.time);
@@ -815,7 +884,8 @@ export class Renderer {
         );
     if (game.map) drawBattleAmbience(c, game.map, t);
     drawWaveGuidance(c, game, t);
-    drawTerrain(c, game, t);
+    drawTerrain(c, game, t, env);
+    env.air(c, game, t, view, w, h);
     if (game.map?.kind === "skykeep") drawSkykeepChasms(c, game.map);
     drawDungeon(c, game, t);
     drawZombies(c, game, t, view, w, h);
@@ -983,7 +1053,24 @@ export class Renderer {
       if (!outside(death.fighter, 245))
         bodies.push({ death, y: death.fighter.y });
     }
-    for (const body of bodies.sort((a, b) => a.y - b.y)) {
+    const canImmerse =
+      env.flood ||
+      game.hazards.some((h) => h.kind === "quicksand" && inWorld(h));
+    // Composite reflections below every opaque sprite. Prefer the local fighter
+    // when a crowded viewport exhausts the decorative budget.
+    for (const body of bodies) {
+      const a = body.a;
+      if (!a) continue;
+      body.immersion = !canImmerse || a.victory ? 0 : immersionFor(game, a);
+      body.groundedEffects = visibleToViewer(game, a, body.alpha);
+      if (body.groundedEffects && a === game.player)
+        env.ground(c, game, a, t, body.immersion, drawCharacter);
+    }
+    bodies.sort((a, b) => a.y - b.y);
+    for (const body of bodies)
+      if (body.groundedEffects && !body.a.zombieEnemy && body.a !== game.player)
+        env.ground(c, game, body.a, t, body.immersion, drawCharacter);
+    for (const body of bodies) {
       if (body.death) {
         const death = body.death;
         c.save();
@@ -1006,7 +1093,7 @@ export class Renderer {
           body.alpha,
         );
       }
-      const immersion = a.victory ? 0 : immersionFor(game, a);
+      const immersion = body.immersion;
       if (
         a.id === game.player.id &&
         a.element === "divine" &&
@@ -1018,7 +1105,16 @@ export class Renderer {
         this.outline(c, a, t);
       }
       c.globalAlpha = body.alpha;
-      if (body.alpha > 0) this.avatar(c, a, t, immersion, false, game.player);
+      if (body.alpha > 0)
+        this.avatar(
+          c,
+          a,
+          t,
+          immersion,
+          false,
+          game.player,
+          body.groundedEffects,
+        );
       drawWaterline(c, a, immersion, t);
       if (game.auroraProtected(a)) drawAurora(c, a, t);
       c.restore();
@@ -1071,6 +1167,7 @@ export class Renderer {
       )
         continue;
       c.save();
+      env.projectile(c, game, p, t);
       c.translate(p.x, p.y - 12);
       if (p.kind === "tornado") {
         drawTornado(c, p, t);
@@ -1083,6 +1180,14 @@ export class Renderer {
       } else if (p.kind === "water") {
         drawWaterBurst(c, p, t);
       } else if (p.kind === "icicle") {
+        if (env.trails) {
+          c.fillStyle = "#d5ffff5c";
+          c.beginPath();
+          c.moveTo(0, -3);
+          c.lineTo(-36, 0);
+          c.lineTo(0, 3);
+          c.fill();
+        }
         drawIcicle(c, p);
       } else if (p.kind === "laser") {
         for (const [width, color] of [
@@ -1151,6 +1256,18 @@ export class Renderer {
         continue;
       }
       if (e.kind === "lightning") {
+        if (this.graphics.reducedFlash) c.globalAlpha *= 0.65;
+        else if (env.trails) {
+          c.strokeStyle = "#a9efff38";
+          c.lineWidth = 5;
+          c.beginPath();
+          c.moveTo(e.x - 23, e.y - 175);
+          c.lineTo(e.x + 1, e.y - 130);
+          c.lineTo(e.x - 16, e.y - 100);
+          c.lineTo(e.x + 9, e.y - 57);
+          c.lineTo(e.x, e.y);
+          c.stroke();
+        }
         for (const [width, color] of [
           [9, "#9acfff66"],
           [4, "#b3eaff"],
