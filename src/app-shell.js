@@ -1,3 +1,4 @@
+import { graphicsSettings, installGraphics } from "./environment/quality.js";
 import originsArt from "./assets/origins-guardian.png";
 import { FriendsClient, friendsDialog, installInvitations } from "./friends.js";
 import { closeLobbyElementPicker } from "./lobby-element-picker.js";
@@ -58,6 +59,7 @@ const auraTones = new Map(
 
 export function createApp(api) {
   let settings = {
+    graphics: graphicsSettings(),
     sfx: 0.6,
     music: 0.25,
     orientation: "landscape",
@@ -71,6 +73,7 @@ export function createApp(api) {
     for (const key of ["sfx", "music"])
       if (Number.isFinite(saved[key]))
         settings[key] = Math.max(0, Math.min(1, saved[key]));
+    settings.graphics = graphicsSettings(saved.graphics);
     if (["portrait", "landscape", "auto"].includes(saved.orientation))
       settings.orientation = saved.orientation;
     if (["standard", "cluster"].includes(saved.abilityLayout))
@@ -971,6 +974,7 @@ export function createApp(api) {
         .querySelectorAll("label[for]")
         .forEach((node) => (node.htmlFor = prefix + node.htmlFor));
     }
+    installGraphics(container, settings.graphics, saveSettings);
     control("ability-layout-setting").value = settings.abilityLayout;
     control("ability-layout-setting").onchange = (e) => {
       settings.abilityLayout = e.target.value;

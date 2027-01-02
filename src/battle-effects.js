@@ -1,3 +1,5 @@
+import { glints } from "./environment/tower.js";
+import { loaded, pattern } from "./environment/materials.js";
 import { drawSpringFlash, drawSteam } from "./ability-effects.js";
 import { floorPath } from "./battle-maps-render.js";
 import { inWorld, visibility, distance, quicksandImmune } from "./combat.js";
@@ -104,7 +106,7 @@ function drawMagma(c, game, h, time, progress) {
   c.restore();
 }
 
-export function drawTerrain(c, game, time) {
+export function drawTerrain(c, game, time, env) {
   for (const e of game.effects || []) {
     if (e.kind === "cooling") {
       drawMagma(c, game, e, time, 1 - e.life / e.max);
@@ -259,27 +261,35 @@ export function drawTerrain(c, game, time) {
     c.arc(h.x, h.y, h.r, 0, TAU);
     c.clip();
     if (h.kind === "flood") {
-      const water = c.createLinearGradient(0, h.y - h.r, 0, h.y + h.r);
-      water.addColorStop(0, "#377f9bcf");
-      water.addColorStop(1, "#195a78e8");
-      c.fillStyle = water;
-      c.fillRect(h.x - h.r, h.y - h.r, h.r * 2, h.r * 2);
-      for (let y = h.y - h.r; y <= h.y + h.r; y += 17) {
-        c.strokeStyle = y % 3 ? "#9cdeea66" : "#c5f3f277";
-        c.lineWidth = 1.5;
-        c.beginPath();
-        for (let x = h.x - h.r; x <= h.x + h.r; x += 9) {
-          const yy = y + Math.sin(x * 0.045 + time * 2 + y) * 3;
-          if (x === h.x - h.r) c.moveTo(x, yy);
-          else c.lineTo(x, yy);
-        }
-        c.stroke();
-      }
-      for (let i = 0; i < 30; i++) {
-        const x = h.x - h.r + ((i * 113 + time * 9) % (h.r * 2));
+      const level = env?.level ?? 1;
+      const clock = env?.reduced ? 0 : time;
+      c.save();
+      c.translate(Math.sin(clock * 0.84) * 10, Math.sin(clock * 0.55) * 5);
+      c.fillStyle = floodTile(c);
+      c.fillRect(h.x - h.r - 12, h.y - h.r - 8, h.r * 2 + 24, h.r * 2 + 16);
+      c.restore();
+      for (let i = 0; i < 18 + level * 18; i++) {
+        const x = h.x - h.r + ((i * 113 + clock * 8) % (h.r * 2));
         const y = h.y - h.r + ((i * 83) % (h.r * 2));
-        c.fillStyle = "#d7f9ed55";
-        c.fillRect(x, y + Math.sin(time * 3 + i) * 3, 8, 1);
+        c.fillStyle = "#c2fbff77";
+        c.fillRect(
+          x,
+          y + Math.sin(clock * 2 + i) * 3,
+          7 + 5 * Math.cos(i + clock),
+          1,
+        );
+      }
+      if (game.map?.kind === "tower" && env?.options.reflections) {
+        for (const [x, y] of glints)
+          for (let i = 0; i < 10; i++) {
+            c.fillStyle = i % 2 ? "#ffb44991" : "#ffdf9788";
+            c.fillRect(
+              x - 10 + Math.sin(clock * 2 + i * 1.5) * 8,
+              y + i * 5,
+              18 + Math.sin(clock + i) * 11,
+              1.9,
+            );
+          }
       }
     } else if (h.kind === "quicksand") {
       const sand = c.createRadialGradient(h.x, h.y, 3, h.x, h.y, h.r);
@@ -288,6 +298,14 @@ export function drawTerrain(c, game, time) {
       sand.addColorStop(1, "#d6b879");
       c.fillStyle = sand;
       c.fillRect(h.x - h.r, h.y - h.r, h.r * 2, h.r * 2);
+      const grit = pattern(c, "stone", 0.38);
+      if (grit) {
+        c.save();
+        c.globalAlpha = 0.18;
+        c.fillStyle = grit;
+        c.fillRect(h.x - h.r, h.y - h.r, h.r * 2, h.r * 2);
+        c.restore();
+      }
       for (let i = 0; i < 8; i++) {
         const radius = h.r * (1 - ((time * 0.16 + i / 8) % 1));
         c.strokeStyle = i % 2 ? "#efd49b88" : "#6d512e88";
@@ -855,4 +873,48 @@ export function drawAurora(c, a, time) {
     c.stroke();
   }
   c.restore();
+}
+
+// Composite deep water, caustics and fine wave crests once. Scroll the
+// seamless premultiplied surface with one clipped fill per flood.
+let waveCanvas, waveLoaded;
+const surfacePatterns = new WeakMap();
+function floodTile(c) {
+  if (!waveCanvas || waveLoaded !== loaded) {
+    waveLoaded = loaded;
+    waveCanvas = document.createElement("canvas");
+    waveCanvas.width = 384;
+    waveCanvas.height = 384;
+    const ctx = waveCanvas.getContext("2d");
+    ctx.fillStyle = "#034461ac";
+    ctx.fillRect(0, 0, 384, 384);
+    const water = pattern(ctx, "water", 0.5);
+    if (water) {
+      ctx.fillStyle = water;
+      ctx.globalAlpha = 0.25;
+      ctx.fillRect(0, 0, 384, 384);
+      ctx.globalAlpha = 1;
+    }
+    for (let y = 12; y < 384; y += 24) {
+      ctx.strokeStyle = y % 72 === 12 ? "#81e6fc75" : "#caffff45";
+      ctx.beginPath();
+      for (let x = 0; x <= 384; x += 4)
+        ctx.lineTo(
+          x,
+          y +
+            Math.sin((x * TAU) / 128 + y) * 3 +
+            Math.sin((x * TAU) / 384 + y) * 5,
+        );
+      ctx.stroke();
+    }
+  }
+  let surface = surfacePatterns.get(c);
+  if (surface?.tile !== waveCanvas) {
+    surface = {
+      tile: waveCanvas,
+      paint: c.createPattern(waveCanvas, "repeat"),
+    };
+    surfacePatterns.set(c, surface);
+  }
+  return surface.paint;
 }

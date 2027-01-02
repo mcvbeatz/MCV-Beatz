@@ -51,6 +51,7 @@ try {
           ]);
       });
   });
+  const loadStart = Date.now();
   await page.goto(`http://127.0.0.1:${port}/?mode=duel`);
   await page.waitForFunction(() => window.__app?.screen === "setup");
   await page.evaluate(async () => {
@@ -71,6 +72,7 @@ try {
       if (window.samples) window.drawMs += performance.now() - t;
     };
   });
+  console.error("Ready after (ms)", Date.now() - loadStart);
   // Optional real navigation/restart check. Sample the same setup screen after
   // collection so transient DOM/canvas objects don't count as persistent leaks.
   for (let i = 0; i < Number(process.env.RESTARTS || 0); i++) {
@@ -207,7 +209,16 @@ try {
       const n = frames.length,
         wall = frames.at(-1)[0] - frames[0][0];
       const times = frames.map((x) => x[1]).sort((a, b) => a - b);
+      const gaps = frames
+        .slice(1)
+        .map(([t], i) => t - frames[i][0])
+        .sort((a, b) => a - b);
+      const frame = (p) => gaps[Math.ceil(gaps.length * p) - 1];
       return {
+        frameP50: frame(0.5),
+        frameP95: frame(0.95),
+        frameP99: frame(0.99),
+        lowFps: 1000 / frame(0.99),
         fps: ((n - 1) * 1000) / wall,
         ratio: ((frames.at(-1)[2] - frames[0][2]) * 1000) / wall,
         n,

@@ -1,3 +1,6 @@
+import { paintGarden, waterBase } from "./environment/garden.js";
+import { paintTower, lamps } from "./environment/tower.js";
+import { pool } from "./environment/materials.js";
 import { paintEvergreen, paintStadium, paintTurnpike } from "./event-render.js";
 import { drawMinimapFighters, teamMapColor } from "./battle-awareness.js";
 import { paintDungeonMap } from "./dungeon-render.js";
@@ -85,20 +88,22 @@ export function floorPath(c, map) {
     c.closePath();
   }
 }
-function seeded() {
-  let seed = 78231;
-  return () => {
-    seed = (seed * 16807) % 2147483647;
-    return seed / 2147483647;
-  };
-}
+let lantern;
 function lamp(c, x, y, t = 0) {
-  y += Math.sin(t + x * 0.02) * 5;
-  const glow = c.createRadialGradient(x, y, 2, x, y, 45);
-  glow.addColorStop(0, "#ffe2a26b");
-  glow.addColorStop(1, "#eac08300");
-  c.fillStyle = glow;
-  c.fillRect(x - 45, y - 45, 90, 90);
+  if (!lantern) {
+    lantern = document.createElement("canvas");
+    lantern.width = lantern.height = 180;
+    const tile = lantern.getContext("2d");
+    tile.scale(2, 2);
+    paintLantern(tile, 45, 45);
+  }
+  c.drawImage(lantern, x - 45, y - 45 + Math.sin(t + x * 0.02) * 4, 90, 90);
+}
+function paintLantern(c, x, y) {
+  pool(c, x, y, 44, 44, "#ffc055ce");
+  c.translate(x, y);
+  c.scale(1.38, 1.38);
+  c.translate(-x, -y);
   c.strokeStyle = "#b49c73";
   c.lineWidth = 2;
   c.beginPath();
@@ -116,6 +121,13 @@ function lamp(c, x, y, t = 0) {
   c.fillRect(x - 4, y - 8, 8, 16);
   c.fillStyle = "#fff5d1";
   c.fillRect(x - 1, y - 7, 2, 13);
+  c.fillStyle = "#e89435";
+  c.fillRect(x - 7, y - 7, 2, 13);
+  c.fillRect(x + 5, y - 7, 2, 13);
+  c.fillStyle = "#f9c967";
+  c.fillRect(x - 9, y - 10, 18, 1);
+  c.fillRect(x - 7, y + 9, 14, 1);
+  pool(c, x, y, 11, 19, "#fffbcee6");
 }
 export function paintBattleMap(c, map) {
   if (map.kind === "evergreen") return paintEvergreen(c, map);
@@ -126,8 +138,7 @@ export function paintBattleMap(c, map) {
   if (map.kind === "temple") return paintTempleMap(c, map);
   if (map.kind === "waves") return paintWaveMap(c, map, floorPath);
   if (map.kind === "volcano") return paintVolcanicMap(c, map);
-  const garden = map.kind === "garden",
-    random = seeded();
+  const garden = map.kind === "garden";
   c.fillStyle = garden ? "#123b48" : "#070916";
   c.fillRect(0, 0, map.width, map.height);
   if (garden) {
@@ -136,15 +147,11 @@ export function paintBattleMap(c, map) {
     water.addColorStop(1, "#102e43");
     c.fillStyle = water;
     c.fillRect(0, 0, map.width, map.height);
-    for (let i = 0; i < 3200; i++) {
-      const x = random() * map.width,
-        y = random() * map.height;
-      c.fillStyle = random() > 0.5 ? "#98e7cf19" : "#0b2e4a2b";
-      c.fillRect(x, y, 5 + random() * 30, 1 + random() * 2);
-    }
+    waterBase(c, map);
     // Submerged bases, reflections and tall weathered stone columns.
     for (const x of [475, 610, 1438, 1573])
       for (const y of [165, 285, 1090, 1210]) {
+        pool(c, x + 6, y + 12, 62, 21, "#082939c9");
         c.fillStyle = "#061e2c55";
         c.beginPath();
         c.ellipse(x + 12, y + 22, 32, 13, 0, 0, TAU);
@@ -226,151 +233,14 @@ export function paintBattleMap(c, map) {
   floorPath(c, map);
   c.fillStyle = garden ? "#5b8149" : "#d2d3d9";
   c.fill();
-  c.save();
-  floorPath(c, map);
-  c.clip();
-  if (garden) {
-    const grass = c.createRadialGradient(1024, 680, 100, 1024, 680, 700);
-    grass.addColorStop(0, "#7e9a57");
-    grass.addColorStop(1, "#456e42");
-    c.fillStyle = grass;
-    c.fillRect(0, 0, 2048, 1360);
-    for (let i = 0; i < 15000; i++) {
-      const x = random() * 2048,
-        y = random() * 1360;
-      c.fillStyle = ["#c1c77e42", "#304f3855", "#a0b46b55"][i % 3];
-      c.fillRect(x, y, 1 + random() * 3, 2 + random() * 4);
-    }
-    for (let i = 0; i < 220; i++) {
-      const x = random() * 2048,
-        y = random() * 1360;
-      if (!map.walkable({ x, y }, 25)) continue;
-      c.fillStyle = "#345938";
-      c.fillRect(x, y, 2, 7);
-      c.fillStyle = ["#f1d9b2", "#d2b8dc", "#eed477", "#f4c0bc"][i % 4];
-      c.fillRect(x - 3, y - 1, 8, 3);
-      c.fillRect(x, y - 4, 2, 9);
-      c.fillStyle = "#d39d42";
-      c.fillRect(x, y, 2, 2);
-    }
-  } else {
-    // Low-contrast stone, with broad translucent mineral clouds. The slab
-    // colors blend into the floor instead of reading as large square pixels.
-    const marble = c.createLinearGradient(250, 150, 1800, 1250);
-    marble.addColorStop(0, "#dbdde3");
-    marble.addColorStop(0.5, "#d1d5df");
-    marble.addColorStop(1, "#c7ccd7");
-    c.fillStyle = marble;
-    c.fillRect(0, 0, map.width, map.height);
-    c.save();
-    c.globalAlpha = 0.12;
-    for (let y = 80; y < 1320; y += 56)
-      for (let x = 160; x < 1970; x += 72) {
-        c.fillStyle = ["#c9ccd6", "#d6d7dd", "#bfc5d1", "#dcdde1"][
-          Math.floor(random() * 4)
-        ];
-        c.fillRect(x, y, 72, 56);
-      }
-    c.restore();
-    for (let i = 0; i < 90; i++) {
-      const x = random() * map.width,
-        y = random() * map.height;
-      const radius = 70 + random() * 180;
-      const cloud = c.createRadialGradient(x, y, 0, x, y, radius);
-      cloud.addColorStop(0, i % 2 ? "#f9f6ec28" : "#8d9ab018");
-      cloud.addColorStop(1, i % 2 ? "#f9f6ec00" : "#8d9ab000");
-      c.fillStyle = cloud;
-      c.fillRect(x - radius, y - radius, radius * 2, radius * 2);
-    }
-    // Continuous, softly feathered veins cross the slab joins.
-    for (let i = 0; i < 36; i++) {
-      const x = random() * map.width,
-        y = random() * map.height;
-      const length = 100 + random() * 280;
-      c.beginPath();
-      c.moveTo(x, y);
-      c.bezierCurveTo(
-        x + 35,
-        y + length * 0.25,
-        x - 55,
-        y + length * 0.65,
-        x + 95,
-        y + length,
-      );
-      c.strokeStyle = "#8b99b008";
-      c.lineWidth = 7;
-      c.stroke();
-      c.strokeStyle = "#8b99b015";
-      c.lineWidth = 1;
-      c.stroke();
-    }
-    // Brass inlaid medallions and a tiled bridge link the unequal circles.
-    for (const [x, r] of [
-      [760, 490],
-      [1680, 207],
-    ]) {
-      for (const inset of [0, 8, 55]) {
-        c.strokeStyle = inset === 55 ? "#929cb370" : "#a48b60";
-        c.lineWidth = inset === 8 ? 2 : 3;
-        c.beginPath();
-        c.arc(x, 680, r - inset, 0, TAU);
-        c.stroke();
-      }
-      c.strokeStyle = "#8f96ae66";
-      c.lineWidth = 3;
-      c.beginPath();
-      for (let i = 0; i <= 8; i++) {
-        const angle = (i * TAU) / 8;
-        const radius = i % 2 ? 50 : 125;
-        const px = x + Math.cos(angle) * radius,
-          py = 680 + Math.sin(angle) * radius;
-        i ? c.lineTo(px, py) : c.moveTo(px, py);
-      }
-      c.stroke();
-    }
-    c.strokeStyle = "#b29a6b";
-    c.lineWidth = 3;
-    for (const y of [605, 755]) {
-      c.beginPath();
-      c.moveTo(1285, y);
-      c.lineTo(1450, y);
-      c.stroke();
-    }
-  }
-  c.restore();
-  floorPath(c, map);
-  c.strokeStyle = garden ? "#adc291" : "#f6ead0";
-  c.lineWidth = 5;
-  c.stroke();
-  floorPath(c, map);
-  c.strokeStyle = garden ? "#304e3c" : "#9e8a69";
-  c.lineWidth = 1;
-  c.stroke();
+  if (garden) paintGarden(c, map, floorPath);
+  else paintTower(c, map, floorPath);
 }
 export function drawBattleAmbience(c, map, time) {
   if (map.kind === "volcano") return drawVolcanicAmbience(c, map, time);
   if (map.kind !== "tower") return;
   // All lamps occupy the open gap, clear of both platform and tower masonry.
-  for (const [x, y] of [
-    [375, 235],
-    [600, 130],
-    [920, 130],
-    [1200, 195],
-    [1400, 320],
-    [1580, 400],
-    [1875, 480],
-    [1970, 680],
-    [1875, 880],
-    [1580, 965],
-    [1400, 1040],
-    [1200, 1160],
-    [920, 1230],
-    [600, 1230],
-    [375, 1125],
-    [170, 480],
-    [170, 880],
-  ])
-    lamp(c, x, y, time);
+  for (const [x, y] of lamps) lamp(c, x, y, time);
 }
 export function drawBattleMinimap(
   c,

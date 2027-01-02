@@ -38,6 +38,7 @@ import "@fontsource/barlow-condensed/500.css";
 import "@fontsource/barlow-condensed/600.css";
 import "@fontsource/barlow-condensed/latin-800.css";
 import "./style.css";
+import "./environment/settings.css";
 import "./app-shell.css";
 import "./menu-theme.css";
 import "./progression.css";
@@ -1037,6 +1038,9 @@ function updateHUD() {
     whiteoutDisplay,
     !battleVisible || paused || !inWorld(game.player) || whiteout <= 0,
   );
+  if (whiteout > 0)
+    whiteoutDisplay.style.backgroundColor = app?.settings.graphics.reducedFlash
+      ? "#283444" : "";
   whiteoutDisplay.style.opacity = whiteout;
   const a = game.player,
     e = profile(a.element),
@@ -1680,6 +1684,7 @@ function frame(now) {
     game.advanceCelebration(celebrationDelta(game, elapsed));
   if (app?.screen === "battle") {
     const endingView = endingScene(game);
+    renderer.graphics = app.settings.graphics;
     if (endingView) renderer.draw(endingView, false);
     else if (game.networked) {
       const renderStart = performance.now();

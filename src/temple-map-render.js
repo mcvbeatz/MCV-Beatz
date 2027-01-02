@@ -1,3 +1,5 @@
+import { stonework, chamberTrim } from "./environment/lighting.js";
+import { material } from "./environment/materials.js";
 import { canSeeWarTrap } from "./war.js";
 const TAU = Math.PI * 2;
 function roof(c, x, y, w, h) {
@@ -63,6 +65,7 @@ export function paintTempleMap(c, map) {
       c.fillStyle = "#60403b";
       c.fillRect(x + i * 45 - 20, 125, 8, 80);
     }
+    material(c, "wood", 0.47, 0.4, x - 180, 123, 360, 84, "source-over");
     roof(c, x, 40, 390, 80);
   }
   c.fillStyle = "#252e3d";
@@ -81,15 +84,8 @@ export function paintTempleMap(c, map) {
   c.beginPath();
   c.rect(r.x, r.y, r.w, r.h);
   c.clip();
-  for (let y = 230; y < 1130; y += 60) {
-    for (let x = 314 + (y % 120 ? 50 : 0); x < 1700; x += 100) {
-      c.fillStyle = (x + y) % 7 ? "#d4dfdd06" : "#132d3c18";
-      c.fillRect(x, y, 100, 60);
-      c.strokeStyle = "#c8d5e423";
-      c.lineWidth = 1;
-      c.strokeRect(x, y, 100, 60);
-    }
-  }
+  stonework(c, 314, 230, 1420, 900, 100, 60, true);
+  chamberTrim(c, r);
   // A pale stone approach through the center, with an engraved moon crest.
   c.fillStyle = "#b5c0b91a";
   c.fillRect(354, 620, 1340, 120);
